@@ -19,6 +19,11 @@ export default function StreakCard({ card }: { card: Card }) {
         <p className={styles.streakNote}>
           {card.complete ? "You made it to 100 days." : card.studiedToday ? "Today counts. See you tomorrow." : "Study today to keep the streak."}
         </p>
+        {card.day > 0 && !card.complete ? (
+          <p className={styles.streakNote} data-testid="streak-freezes">
+            {card.freezes === 1 ? "1 streak freeze covers a missed day." : `${card.freezes} streak freezes cover missed days.`}
+          </p>
+        ) : null}
       </div>
       <Meter value={card.day} max={card.goal} label={card.label} onDark />
     </Sheet>

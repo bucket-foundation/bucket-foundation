@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { dayKey, normalizeState } from "@academy/engine";
 import { DAY_MS } from "@academy/fsrs";
-import { liveStreak, streakCard } from "./streak";
+import { freezeStreak, liveStreak, streakCard } from "./streak";
 
 const NOW = new Date(2027, 2, 10, 12).getTime();
 const st = (streak: number, daysAgo: number | null) => {
@@ -13,10 +13,10 @@ const st = (streak: number, daysAgo: number | null) => {
 };
 
 test("liveStreak holds through yesterday and resets after a missed day", () => {
-  assert.deepEqual(liveStreak(st(5, 0).stats, NOW), { streak: 5, studiedToday: true });
-  assert.deepEqual(liveStreak(st(5, 1).stats, NOW), { streak: 5, studiedToday: false });
-  assert.deepEqual(liveStreak(st(5, 2).stats, NOW), { streak: 0, studiedToday: false });
-  assert.deepEqual(liveStreak(st(0, null).stats, NOW), { streak: 0, studiedToday: false });
+  assert.deepEqual(liveStreak(st(5, 0).stats, NOW), { streak: 5, studiedToday: true, freezes: 2 });
+  assert.deepEqual(liveStreak(st(5, 1).stats, NOW), { streak: 5, studiedToday: false, freezes: 2 });
+  assert.deepEqual(liveStreak(st(5, 2).stats, NOW), { streak: 0, studiedToday: false, freezes: 2 });
+  assert.deepEqual(liveStreak(st(0, null).stats, NOW), { streak: 0, studiedToday: false, freezes: 2 });
 });
 
 test("streakCard reads Day N of 100 from the best live system and caps at 100", () => {
@@ -27,4 +27,21 @@ test("streakCard reads Day N of 100 from the best live system and caps at 100", 
   const done = streakCard([st(130, 0)], NOW);
   assert.equal(done.label, "Day 100 of 100");
   assert.equal(done.complete, true);
+});
+
+test("freezeStreak grants two freezes at streak start and spends one per missed day", () => {
+  assert.deepEqual(freezeStreak([], "2027-03-10"), { streak: 0, studiedToday: false, freezes: 2 });
+  assert.deepEqual(freezeStreak(["2027-03-08", "2027-03-09", "2027-03-10"], "2027-03-10"), { streak: 3, studiedToday: true, freezes: 2 });
+  assert.deepEqual(freezeStreak(["2027-03-06", "2027-03-08", "2027-03-10"], "2027-03-10"), { streak: 3, studiedToday: true, freezes: 0 });
+  assert.deepEqual(freezeStreak(["2027-03-07"], "2027-03-10"), { streak: 1, studiedToday: false, freezes: 0 });
+  assert.deepEqual(freezeStreak(["2027-03-06"], "2027-03-10"), { streak: 0, studiedToday: false, freezes: 2 });
+  assert.deepEqual(freezeStreak(["2027-03-01", "2027-03-05", "2027-03-06"], "2027-03-06"), { streak: 2, studiedToday: true, freezes: 2 });
+});
+
+test("liveStreak reads study history so a frozen day keeps the streak", () => {
+  const s = normalizeState(null);
+  for (const ago of [4, 3, 1]) s.stats.history[dayKey(NOW - ago * DAY_MS)] = { new: 1, reviews: 0 };
+  s.stats.lastStudyDay = dayKey(NOW - DAY_MS);
+  s.stats.streak = 1;
+  assert.deepEqual(liveStreak(s.stats, NOW), { streak: 3, studiedToday: false, freezes: 1 });
 });

@@ -38,20 +38,21 @@ public enum ReminderPlan {
         }
     }
 
-    public static let riskMinute = 20 * 60
-    public static let riskLatest = 22 * 60
+    public static let saverMinute = 22 * 60
+    public static let returnAfter: TimeInterval = 23.5 * 3600
 
-    public static func riskTime(dailyMinute: Int) -> Int {
-        max(riskMinute, min(dailyMinute + 60, riskLatest))
-    }
-
-    public static func riskAlerts(now: Date, dailyMinute: Int, streak: Int, studiedToday: Bool, calendar cal: Calendar = .current) -> [RiskAlert] {
+    public static func riskAlerts(now: Date, streak: Int, studiedToday: Bool, calendar cal: Calendar = .current) -> [RiskAlert] {
         guard streak > 0 else { return [] }
-        let minute = riskTime(dailyMinute: dailyMinute)
         guard let day = cal.date(byAdding: .day, value: studiedToday ? 1 : 0, to: cal.startOfDay(for: now)),
-              let fire = cal.date(bySettingHour: minute / 60, minute: minute % 60, second: 0, of: day),
+              let fire = cal.date(bySettingHour: saverMinute / 60, minute: saverMinute % 60, second: 0, of: day),
               fire > now else { return [] }
         return [RiskAlert(date: fire, streak: streak)]
+    }
+
+    public static func returnAlert(now: Date, lastStudy: Date?, streak: Int) -> RiskAlert? {
+        guard streak > 0, let lastStudy else { return nil }
+        let fire = lastStudy.addingTimeInterval(returnAfter)
+        return fire > now ? RiskAlert(date: fire, streak: streak) : nil
     }
 
     public static func studied(_ states: [EngineState], at date: Date, tz: TimeZone = .current) -> Bool {

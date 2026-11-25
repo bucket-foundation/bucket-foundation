@@ -70,6 +70,7 @@ export interface PlayDeps {
   markTrial: (userId: string) => Promise<void>;
   funnel?: (visitor: string, name: PlayFunnelStep) => Promise<void>;
   claimPaid?: (userId: string) => Promise<boolean>;
+  trialCanceled?: (userId: string) => Promise<void>;
   now: () => number;
 }
 
@@ -154,6 +155,10 @@ export function funnelStep(prev: EntitlementState | null, status: string): "tria
   if (status === "trialing") return prev ? null : "trial_start";
   if (status === "active") return prev?.status === "active" ? null : "paid";
   return null;
+}
+
+export function trialCanceled(rec: PlayRecord, before: PlayRow | null): boolean {
+  return rec.row.trial && rec.cancelMs !== null && !before?.canceled_at;
 }
 
 export function dayZeroCancel(rec: PlayRecord, before: PlayRow | null): boolean {
@@ -294,5 +299,6 @@ export async function handleRtdn(deps: PlayDeps, authorized: boolean, body: unkn
   if (!userId) return { status: 200, body: { received: true, unbound: true } };
   const eventId = `play:${ev.token.slice(0, 32)}:${ev.eventMs ?? deps.now()}`;
   if (!(await applyEntitlement(deps, userId, rec, eventId, d0))) return { status: 500, body: { error: "record_failed" } };
+  if (trialCanceled(rec, before) && deps.trialCanceled) await deps.trialCanceled(userId);
   return { status: 200, body: { received: true, state: rec.row.state } };
 }

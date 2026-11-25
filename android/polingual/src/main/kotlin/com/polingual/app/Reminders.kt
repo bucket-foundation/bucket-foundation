@@ -37,8 +37,9 @@ class Reminders(private val context: Context, private val kv: KeyValue) {
 
     private val minutes: List<Int> get() = kv.get(MINUTES_KEY).orEmpty().split(',').mapNotNull { it.toIntOrNull() }
 
-    fun noteStudy(streak: Int, now: LocalTime = LocalTime.now()) {
+    fun noteStudy(streak: Int, now: LocalTime = LocalTime.now(), nowMs: Long = System.currentTimeMillis()) {
         kv.set(MINUTES_KEY, (minutes + (now.hour * 60 + now.minute)).takeLast(14).joinToString(","))
+        kv.set(LAST_STUDY_KEY, nowMs.toString())
         noteProgress(streak, studiedToday = true)
     }
 
@@ -55,7 +56,9 @@ class Reminders(private val context: Context, private val kv: KeyValue) {
     fun rescheduleRisk(nowMs: Long = System.currentTimeMillis()) {
         val streak = kv.get(STREAK_CACHE)?.toIntOrNull() ?: 0
         val studied = kv.get(STUDIED_CACHE) == LocalDate.now().toString()
-        set(KIND_RISK, if (streakRisk) ReminderPlan.riskFire(nowMs, ReminderPlan.usualMinute(minutes), streak, studied) else null)
+        val last = kv.get(LAST_STUDY_KEY)?.toLongOrNull()
+        set(KIND_RISK, if (streakRisk) ReminderPlan.riskFire(nowMs, streak, studied) else null)
+        set(KIND_RETURN, if (streakRisk && last != null) ReminderPlan.returnFire(last, nowMs, streak) else null)
     }
 
     private fun set(kind: String, at: Long?) {
@@ -74,6 +77,8 @@ class Reminders(private val context: Context, private val kv: KeyValue) {
         const val STUDIED_CACHE = "reminders.studiedDay"
         const val KIND_WORD = "word"
         const val KIND_RISK = "risk"
+        const val KIND_RETURN = "return"
+        const val LAST_STUDY_KEY = "reminders.lastStudyMs"
 
         private fun intent(context: Context, kind: String): PendingIntent =
             PendingIntent.getBroadcast(context, kind.hashCode(), Intent(context, ReminderReceiver::class.java).putExtra("kind", kind), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
@@ -123,8 +128,12 @@ class ReminderReceiver : BroadcastReceiver() {
                 }
                 graph.reminders.rescheduleWord()
             }
+            Reminders.KIND_RETURN -> {
+                val streak = syncedStreak(state)
+                if (streak > 0 && !ReminderPlan.studied(state)) Reminders.post(ctx, 9003, ctx.getString(R.string.notify_return_title, streak), ctx.getString(R.string.notify_risk_body))
+            }
             Reminders.KIND_RISK -> {
-                val streak = state?.streak ?: 0
+                val streak = syncedStreak(state)
                 val studied = ReminderPlan.studied(state)
                 if (streak > 0 && !studied) Reminders.post(ctx, 9002, ctx.getString(R.string.notify_risk_title, streak), ctx.getString(R.string.notify_risk_body))
                 graph.reminders.noteProgress(streak, studied)

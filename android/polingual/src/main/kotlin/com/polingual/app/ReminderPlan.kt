@@ -11,16 +11,17 @@ import java.time.ZonedDateTime
 
 object ReminderPlan {
     const val WORD_HOUR = 9
-    const val RISK_MINUTE = 20 * 60
-    const val RISK_LATEST = 22 * 60
+    const val SAVER_MINUTE = 22 * 60
+    const val RETURN_MS = 23L * 3_600_000L + 30L * 60_000L
     const val FALLBACK_MINUTE = 19 * 60
     const val DAY_MS = 86_400_000L
 
-    fun riskTime(dailyMinute: Int) = maxOf(RISK_MINUTE, minOf(dailyMinute + 60, RISK_LATEST))
+    fun returnFire(lastStudyMs: Long, nowMs: Long, streak: Int): Long? =
+        if (streak <= 0) null else (lastStudyMs + RETURN_MS).takeIf { it > nowMs }
 
-    fun riskFire(nowMs: Long, dailyMinute: Int, streak: Int, studiedToday: Boolean, zone: ZoneId = ZoneId.systemDefault()): Long? {
+    fun riskFire(nowMs: Long, streak: Int, studiedToday: Boolean, zone: ZoneId = ZoneId.systemDefault()): Long? {
         if (streak <= 0) return null
-        val m = riskTime(dailyMinute)
+        val m = SAVER_MINUTE
         val now = ZonedDateTime.ofInstant(java.time.Instant.ofEpochMilli(nowMs), zone)
         fun fireOn(day: LocalDate) = day.atTime(m / 60, m % 60).atZone(zone).toInstant().toEpochMilli()
         val tonight = fireOn(now.toLocalDate())

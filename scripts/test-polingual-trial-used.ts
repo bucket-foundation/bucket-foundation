@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { checkoutConfig, handleCheckout, type CheckoutConfig } from "../src/lib/billing/polingual-checkout";
 import type { EntitlementEvent } from "../src/lib/app-store/entitlement";
-import { handleTrialUsedGet, handleTrialUsedPost, trialUsed, type TrialStore, type TrialUsedDeps } from "../src/lib/billing/trial-used";
+import { appStoreTrialCanceled, handleTrialUsedGet, handleTrialUsedPost, trialUsed, type TrialStore, type TrialUsedDeps } from "../src/lib/billing/trial-used";
 
 const ENV = { STRIPE_SECRET_KEY: "sk", STRIPE_PRICE_POLINGUAL_MONTHLY: "pm", STRIPE_PRICE_POLINGUAL_YEARLY: "py" };
 
@@ -42,7 +42,7 @@ function world() {
 test("a new user gets the web trial", async () => {
   const w = world();
   assert.equal(await w.webCheckout("u1"), "7");
-  assert.deepEqual((await handleTrialUsedGet(w.deps("u1"))).body, { used: false, reminderEmail: true });
+  assert.deepEqual((await handleTrialUsedGet(w.deps("u1"))).body, { used: false, reminderEmail: true, offer: null, closeOffer: false });
 });
 
 test("Android trial first, then web: no second trial", async () => {
@@ -78,4 +78,19 @@ test("the trial-used routes need a user and a known store", async () => {
 test("an unconfigured App Store event store counts the trial as used", async () => {
   assert.equal(await trialUsed({ flag: async () => null, webRow: async () => false, appStoreEvents: async () => null }), true);
   assert.equal(await trialUsed({ flag: async () => null, webRow: async () => false, appStoreEvents: async () => [] }), false);
+});
+
+test("an App Store trial whose last event is a cancel opens the half-off offer", () => {
+  const ev = (kind: EntitlementEvent["kind"], day: number): EntitlementEvent => ({ kind, productId: "com.polingual.yearly", originalTransactionId: "1", signedAt: `2026-11-0${day}T00:00:00Z`, expiresAt: null });
+  assert.equal(appStoreTrialCanceled(null), false);
+  assert.equal(appStoreTrialCanceled([ev("trial", 1)]), false);
+  assert.equal(appStoreTrialCanceled([ev("cancel", 2), ev("trial", 1)]), true);
+  assert.equal(appStoreTrialCanceled([ev("trial", 1), ev("cancel", 2), ev("uncancel", 3)]), false);
+  assert.equal(appStoreTrialCanceled([ev("trial", 1), ev("renew", 2), ev("cancel", 3)]), false);
+});
+
+test("trial-used reports the open offers", async () => {
+  const w = world();
+  const deps = { ...w.deps("u1"), offers: async () => ({ cancel50: true, close25: true }) };
+  assert.deepEqual((await handleTrialUsedGet(deps)).body, { used: false, reminderEmail: true, offer: "cancel50", closeOffer: true });
 });

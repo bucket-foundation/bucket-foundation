@@ -1,9 +1,9 @@
 import { jsonResponse } from "@/lib/academy/device-server";
-import { handleWebhook, trialEndingEmail, type TrialEnding } from "@/lib/billing/polingual-checkout";
+import { handleWebhook, trialCancelEmail, trialEndingEmail, type TrialCancel, type TrialEnding } from "@/lib/billing/polingual-checkout";
 import { claimPaidOnce, sendBillingFunnel } from "@/lib/billing/funnel-send";
 import { giftFulfilDeps, sendGiftEmail } from "@/lib/billing/gift-store";
 import { giftMailConfig, handleGiftEvent } from "@/lib/billing/polingual-gift";
-import { entitlementStoreConfigured, markOfferUsed, patchEntitlement, releaseOffer, readEntitlementByCustomer, readEntitlementState, recordEntitlement } from "@/lib/billing/entitlement-store";
+import { entitlementStoreConfigured, grantOffer, markOfferUsed, patchEntitlement, releaseOffer, readEntitlementByCustomer, readEntitlementState, recordEntitlement } from "@/lib/billing/entitlement-store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -30,6 +30,20 @@ async function remindTrialEnding(t: TrialEnding): Promise<boolean> {
   const site = (process.env.POLINGUAL_SITE_URL ?? "https://www.polingual.com").replace(/\/$/, "");
   const m = trialEndingEmail(t.trialEnd, site);
   return sendGiftEmail(mail, { to: j.email, subject: m.subject, text: m.text, html: `<p>${m.text}</p>` }, `trial-ending-${t.eventId}`);
+}
+
+async function offerAfterCancel(t: TrialCancel): Promise<boolean> {
+  await grantOffer(t.userId, "cancel50");
+  const key = process.env.STRIPE_SECRET_KEY?.trim();
+  const mail = giftMailConfig(process.env);
+  if (!key || !mail || !t.customer) return true;
+  const res = await fetch(`${STRIPE_API}/v1/customers/${encodeURIComponent(t.customer)}`, { headers: { authorization: `Bearer ${key}` } });
+  if (!res.ok) return false;
+  const j = (await res.json().catch(() => ({}))) as { email?: unknown };
+  if (typeof j.email !== "string" || !j.email) return true;
+  const site = (process.env.POLINGUAL_SITE_URL ?? "https://www.polingual.com").replace(/\/$/, "");
+  const m = trialCancelEmail(site);
+  return sendGiftEmail(mail, { to: j.email, subject: m.subject, text: m.text, html: `<p>${m.text}</p>` }, `trial-cancel-${t.subscription}`);
 }
 
 async function cancelSubscription(subscription: string): Promise<boolean> {
@@ -63,6 +77,7 @@ export async function POST(req: Request): Promise<Response> {
         cancelSubscription,
         markOffer: markOfferUsed,
         releaseOffer,
+        trialCanceled: offerAfterCancel,
       },
       payload,
       req.headers.get("stripe-signature"),

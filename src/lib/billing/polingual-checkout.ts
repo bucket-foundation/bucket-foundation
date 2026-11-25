@@ -1,7 +1,13 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-export type Plan = "monthly" | "yearly" | "lifetime" | "winback";
-export const PLANS: readonly Plan[] = ["monthly", "yearly", "lifetime", "winback"];
+export type Offer = "winback" | "cancel50" | "close25";
+export const OFFERS: readonly Offer[] = ["winback", "cancel50", "close25"];
+export type Plan = "monthly" | "yearly" | "lifetime" | Offer;
+export const PLANS: readonly Plan[] = ["monthly", "yearly", "lifetime", ...OFFERS];
+
+export function isOffer(plan: unknown): plan is Offer {
+  return (OFFERS as readonly unknown[]).includes(plan);
+}
 export const UPGRADES: readonly Plan[] = ["lifetime"];
 export type AffiliateNetwork = "rewardful" | "impact";
 
@@ -9,6 +15,7 @@ export interface CheckoutConfig {
   secretKey: string;
   prices: Record<"monthly" | "yearly", string> & Partial<Record<"lifetime", string>>;
   winbackCoupon: string | null;
+  cancelCoupon: string | null;
   successUrl: string;
   cancelUrl: string;
   site: string;
@@ -33,6 +40,7 @@ export function checkoutConfig(env: Env): CheckoutConfig | null {
       ...(env.STRIPE_PRICE_POLINGUAL_LIFETIME ? { lifetime: env.STRIPE_PRICE_POLINGUAL_LIFETIME } : {}),
     },
     winbackCoupon: env.STRIPE_COUPON_POLINGUAL_WINBACK || null,
+    cancelCoupon: env.STRIPE_COUPON_POLINGUAL_CANCEL || null,
     successUrl: `${site}/welcome?session_id={CHECKOUT_SESSION_ID}`,
     cancelUrl: `${site}/pricing`,
     site,
@@ -75,8 +83,14 @@ export interface TrialHistory {
 
 export const FRESH: TrialHistory = { used: false, customer: null };
 
+export function couponFor(cfg: CheckoutConfig, plan: Plan): string | null {
+  if (plan === "winback" || plan === "close25") return cfg.winbackCoupon;
+  if (plan === "cancel50") return cfg.cancelCoupon;
+  return null;
+}
+
 export function priceFor(cfg: CheckoutConfig, plan: Plan): string | null {
-  if (plan === "winback") return cfg.winbackCoupon ? cfg.prices.yearly : null;
+  if (isOffer(plan)) return couponFor(cfg, plan) ? cfg.prices.yearly : null;
   return cfg.prices[plan] ?? null;
 }
 
@@ -89,7 +103,8 @@ export function checkoutForm(cfg: CheckoutConfig, req: CheckoutRequest, userId: 
   f.set("success_url", req.returnTo === "app" ? `${cfg.site}/app?checkout=done` : cfg.successUrl);
   f.set("cancel_url", req.returnTo === "app" ? `${cfg.site}/app` : cfg.cancelUrl);
   if (TRIAL_PLANS.includes(req.plan) && !history.used) f.set("subscription_data[trial_period_days]", String(TRIAL_DAYS));
-  if (req.plan === "winback" && cfg.winbackCoupon) f.set("discounts[0][coupon]", cfg.winbackCoupon);
+  const coupon = couponFor(cfg, req.plan);
+  if (coupon) f.set("discounts[0][coupon]", coupon);
   else f.set("allow_promotion_codes", "true");
   const meta = (k: string, v: string) => {
     f.set(`metadata[${k}]`, v);
@@ -248,14 +263,21 @@ export interface CheckoutDeps {
   currentStatus: (userId: string) => Promise<string | null>;
   trialHistory: (userId: string) => Promise<TrialHistory>;
   trialSubscription?: (userId: string) => Promise<string | null>;
-  offerUsed?: (userId: string, offer: "winback") => Promise<boolean>;
-  reserveOffer?: (userId: string, offer: "winback") => Promise<boolean>;
-  attachOffer?: (userId: string, offer: "winback", sessionId: string) => Promise<void>;
-  releaseOffer?: (userId: string, offer: "winback", sessionId: string | null) => Promise<void>;
+  offerUsed?: (userId: string, offer: Offer) => Promise<boolean>;
+  offerGranted?: (userId: string, offer: Offer) => Promise<boolean>;
+  reserveOffer?: (userId: string, offer: Offer) => Promise<boolean>;
+  attachOffer?: (userId: string, offer: Offer, sessionId: string) => Promise<void>;
+  releaseOffer?: (userId: string, offer: Offer, sessionId: string | null) => Promise<void>;
   createSession: (cfg: CheckoutConfig, form: URLSearchParams) => Promise<{ url: string | null; id: string | null }>;
 }
 
 export type HandlerResult = { status: number; body: Record<string, unknown> };
+
+async function offerEligible(deps: CheckoutDeps, uid: string, offer: Offer, history: TrialHistory): Promise<boolean> {
+  if (offer === "winback" && !history.used) return false;
+  if (offer === "cancel50" && !(await deps.offerGranted?.(uid, offer))) return false;
+  return !(await deps.offerUsed?.(uid, offer));
+}
 
 export async function handleCheckout(deps: CheckoutDeps, body: unknown): Promise<HandlerResult> {
   const cfg = deps.config();
@@ -267,14 +289,15 @@ export async function handleCheckout(deps: CheckoutDeps, body: unknown): Promise
   const plan = parsed.req.plan;
   if (!priceFor(cfg, plan)) return { status: 503, body: { error: "plan_unavailable" } };
   const current = await deps.currentStatus(uid);
-  const upgrade = current === "trialing" && UPGRADES.includes(plan);
+  const upgrade = current === "trialing" && (UPGRADES.includes(plan) || plan === "cancel50");
   if (current && ACTIVE_STATUSES.has(current) && !upgrade) return { status: 409, body: { error: "already_subscribed", portal: true } };
   const history = await deps.trialHistory(uid);
-  if (plan === "winback" && (!history.used || (await deps.offerUsed?.(uid, "winback")))) return { status: 409, body: { error: "not_eligible" } };
-  const reserved = plan === "winback" && deps.reserveOffer ? await deps.reserveOffer(uid, "winback") : null;
+  const offer = isOffer(plan) ? plan : null;
+  if (offer && !(await offerEligible(deps, uid, offer, history))) return { status: 409, body: { error: "not_eligible" } };
+  const reserved = offer && deps.reserveOffer ? await deps.reserveOffer(uid, offer) : null;
   if (reserved === false) return { status: 409, body: { error: "not_eligible" } };
   const release = async () => {
-    if (reserved) await deps.releaseOffer?.(uid, "winback", null).catch(() => undefined);
+    if (reserved && offer) await deps.releaseOffer?.(uid, offer, null).catch(() => undefined);
   };
   const replaces = upgrade ? ((await deps.trialSubscription?.(uid)) ?? undefined) : undefined;
   let s: { url: string | null; id: string | null };
@@ -288,7 +311,7 @@ export async function handleCheckout(deps: CheckoutDeps, body: unknown): Promise
     await release();
     return { status: 502, body: { error: "checkout_failed" } };
   }
-  if (reserved && s.id) await deps.attachOffer?.(uid, "winback", s.id);
+  if (reserved && offer && s.id) await deps.attachOffer?.(uid, offer, s.id);
   return { status: 200, body: { url: s.url, id: s.id } };
 }
 
@@ -314,6 +337,35 @@ export function trialEndingEmail(trialEnd: number, site: string): { subject: str
   return {
     subject: "Your Polingual trial ends in 3 days",
     text: `Your free trial ends on ${day}, when your yearly plan starts at $59.99. To cancel and pay nothing, open ${site}/app/account before then.`,
+  };
+}
+
+export interface TrialCancel {
+  eventId: string;
+  userId: string;
+  subscription: string;
+  customer: string | null;
+}
+
+export function trialCancelFrom(event: unknown): TrialCancel | null {
+  const e = (event && typeof event === "object" ? event : {}) as Obj;
+  if (e.type !== "customer.subscription.updated") return null;
+  const data = (e.data ?? {}) as Obj;
+  const o = (data.object ?? {}) as Obj;
+  const prev = (data.previous_attributes ?? {}) as Obj;
+  const meta = (o.metadata ?? {}) as Obj;
+  const eventId = str(e.id);
+  const userId = str(meta.user_id);
+  const subscription = str(o.id);
+  if (!eventId || !userId || !subscription || meta.product !== "polingual") return null;
+  if (o.status !== "trialing" || o.cancel_at_period_end !== true || prev.cancel_at_period_end !== false) return null;
+  return { eventId, userId, subscription, customer: str(o.customer) };
+}
+
+export function trialCancelEmail(site: string): { subject: string; text: string } {
+  return {
+    subject: "Half off Polingual for your first year",
+    text: `Your trial is canceled and you will not be charged. If you want to keep going, your first year is $29.99, half the usual $59.99. Open ${site}/app?offer=cancel50 to claim it.`,
   };
 }
 
@@ -344,8 +396,9 @@ export interface WebhookDeps {
   funnel?: (visitor: string, name: FunnelBillingStep) => Promise<void>;
   claimPaid?: (userId: string) => Promise<boolean>;
   cancelSubscription?: (subscription: string) => Promise<boolean>;
-  markOffer?: (userId: string, offer: "winback") => Promise<void>;
-  releaseOffer?: (userId: string, offer: "winback", sessionId: string | null) => Promise<void>;
+  markOffer?: (userId: string, offer: Offer) => Promise<void>;
+  releaseOffer?: (userId: string, offer: Offer, sessionId: string | null) => Promise<void>;
+  trialCanceled?: (t: TrialCancel) => Promise<boolean>;
 }
 
 async function emitPaid(deps: WebhookDeps, event: unknown, ent: Pick<Entitlement, "user_id">): Promise<void> {
@@ -379,14 +432,15 @@ async function applyCustomerEvent(deps: WebhookDeps, ce: CustomerEvent, event: u
   return { status: 200, body: { received: true, status: ce.patch.status } };
 }
 
-export function expiredWinback(event: unknown): { userId: string; sessionId: string } | null {
+export function expiredOffer(event: unknown): { userId: string; sessionId: string; offer: Offer } | null {
   const e = (event && typeof event === "object" ? event : {}) as Obj;
   if (e.type !== "checkout.session.expired") return null;
   const object = ((e.data as Obj | undefined)?.object ?? {}) as Obj;
   const meta = (object.metadata ?? {}) as Obj;
   const userId = str(meta.user_id);
   const sessionId = str(object.id);
-  return meta.product === "polingual" && meta.plan === "winback" && userId && sessionId ? { userId, sessionId } : null;
+  const plan = meta.plan;
+  return meta.product === "polingual" && isOffer(plan) && userId && sessionId ? { userId, sessionId, offer: plan } : null;
 }
 
 export async function handleWebhook(deps: WebhookDeps, payload: string, signature: string | null): Promise<HandlerResult> {
@@ -404,11 +458,13 @@ export async function handleWebhook(deps: WebhookDeps, payload: string, signatur
     if (deps.trialEnding && !(await deps.trialEnding(ending))) return { status: 500, body: { error: "reminder_failed" } };
     return { status: 200, body: { received: true, reminded: !!deps.trialEnding } };
   }
-  const lapsed = expiredWinback(event);
+  const lapsed = expiredOffer(event);
   if (lapsed) {
-    if (deps.releaseOffer) await deps.releaseOffer(lapsed.userId, "winback", lapsed.sessionId);
+    if (deps.releaseOffer) await deps.releaseOffer(lapsed.userId, lapsed.offer, lapsed.sessionId);
     return { status: 200, body: { received: true, released: !!deps.releaseOffer } };
   }
+  const canceled = trialCancelFrom(event);
+  if (canceled && deps.trialCanceled && !(await deps.trialCanceled(canceled))) return { status: 500, body: { error: "offer_failed" } };
   const d0 = dayZeroCancel(event);
   if (d0 && deps.funnel) await deps.funnel(d0, "trial_cancel_d0").catch(() => undefined);
   const ce = customerEventFrom(event);
@@ -443,7 +499,7 @@ async function afterPurchase(deps: WebhookDeps, event: unknown, ent: Entitlement
   if (ent.status !== "active") return null;
   const replaced = replacesFrom(event);
   if (replaced && replaced !== ent.stripe_subscription && deps.cancelSubscription && !(await deps.cancelSubscription(replaced))) return { status: 500, body: { error: "cancel_failed" } };
-  if (ent.plan === "winback" && deps.markOffer) await deps.markOffer(ent.user_id, "winback");
+  if (isOffer(ent.plan) && deps.markOffer) await deps.markOffer(ent.user_id, ent.plan);
   return null;
 }
 

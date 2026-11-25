@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { isLifetime, type Entitlement, type EntitlementPatch, type EntitlementState } from "./polingual-checkout";
+import { isLifetime, type Entitlement, type EntitlementPatch, type EntitlementState, type Offer } from "./polingual-checkout";
 
 let bucket: SupabaseClient | null = null;
 
@@ -78,29 +78,40 @@ export async function claimFunnelPaid(userId: string): Promise<boolean> {
   return Array.isArray(data) && data.length > 0;
 }
 
-export async function offerUsed(userId: string, offer: "winback"): Promise<boolean> {
+export async function grantOffer(userId: string, offer: Offer): Promise<void> {
+  const { error } = await client().from("polingual_offer_grant").upsert({ user_id: userId, offer }, { onConflict: "user_id,offer", ignoreDuplicates: true });
+  if (error) throw new Error(`polingual_offer_grant write failed: ${error.message}`);
+}
+
+export async function offerGranted(userId: string, offer: Offer): Promise<boolean> {
+  const { data, error } = await client().from("polingual_offer_grant").select("offer").eq("user_id", userId).eq("offer", offer).maybeSingle();
+  if (error) throw new Error(`polingual_offer_grant read failed: ${error.message}`);
+  return data !== null;
+}
+
+export async function offerUsed(userId: string, offer: Offer): Promise<boolean> {
   const { data, error } = await client().from("polingual_offer_used").select("offer").eq("user_id", userId).eq("offer", offer).maybeSingle();
   if (error) throw new Error(`polingual_offer_used read failed: ${error.message}`);
   return data !== null;
 }
 
-export async function markOfferUsed(userId: string, offer: "winback"): Promise<void> {
+export async function markOfferUsed(userId: string, offer: Offer): Promise<void> {
   const { error } = await client().from("polingual_offer_used").upsert({ user_id: userId, offer }, { onConflict: "user_id,offer", ignoreDuplicates: true });
   if (error) throw new Error(`polingual_offer_used write failed: ${error.message}`);
 }
 
-export async function reserveOffer(userId: string, offer: "winback"): Promise<boolean> {
+export async function reserveOffer(userId: string, offer: Offer): Promise<boolean> {
   const { data, error } = await client().from("polingual_offer_used").upsert({ user_id: userId, offer }, { onConflict: "user_id,offer", ignoreDuplicates: true }).select("offer");
   if (error) throw new Error(`polingual_offer_used reserve failed: ${error.message}`);
   return Array.isArray(data) && data.length > 0;
 }
 
-export async function attachOffer(userId: string, offer: "winback", sessionId: string): Promise<void> {
+export async function attachOffer(userId: string, offer: Offer, sessionId: string): Promise<void> {
   const { error } = await client().from("polingual_offer_used").update({ session_id: sessionId }).eq("user_id", userId).eq("offer", offer).is("session_id", null);
   if (error) throw new Error(`polingual_offer_used attach failed: ${error.message}`);
 }
 
-export async function releaseOffer(userId: string, offer: "winback", sessionId: string | null): Promise<void> {
+export async function releaseOffer(userId: string, offer: Offer, sessionId: string | null): Promise<void> {
   const base = client().from("polingual_offer_used").delete().eq("user_id", userId).eq("offer", offer);
   const { error } = await (sessionId === null ? base.is("session_id", null) : base.eq("session_id", sessionId));
   if (error) throw new Error(`polingual_offer_used release failed: ${error.message}`);

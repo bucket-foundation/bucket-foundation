@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 import { verifyRequestUser } from "@/lib/auth/verify";
 import { jsonResponse, readJson } from "@/lib/academy/device-server";
 import { entitlementStoreConfigured, markTrialUsed } from "@/lib/billing/entitlement-store";
-import { trialSources } from "@/lib/billing/trial-sources";
+import { openOffers, trialSources } from "@/lib/billing/trial-sources";
 import { giftMailConfig } from "@/lib/billing/polingual-gift";
 import { handleTrialUsedGet, handleTrialUsedPost, type TrialUsedDeps } from "@/lib/billing/trial-used";
 
@@ -15,6 +15,7 @@ function deps(req: NextRequest): TrialUsedDeps {
     userId: async () => (await user)?.id ?? null,
     sources: trialSources,
     mark: markTrialUsed,
+    offers: openOffers,
     reminderEmail: async () => giftMailConfig(process.env) !== null && Boolean((await user)?.email),
   };
 }

@@ -187,7 +187,7 @@ fun TodayPlanCard(graph: Graph, nav: NavHostController) {
     var plan by remember(systems) { mutableStateOf(graph.todayPlan.load().adopt(TodayPlanStore.defaults(systems))) }
     val day = today()
     val study = app?.system?.let { app?.study?.get(it.id) }
-    val streak = study?.streak ?: 0
+    val streak = syncedStreak(study)
     val left = plan.items.count { !plan.isDone(it.id, day) }
     val status = TodayStatus.evaluate(streak, study?.days?.contains(java.time.LocalDate.now().toString()) == true, plan.items.size, left, ZonedDateTime.now(ZoneId.systemDefault()))
     val next = plan.items.firstOrNull { !plan.isDone(it.id, day) }

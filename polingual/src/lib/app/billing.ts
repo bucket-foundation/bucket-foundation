@@ -1,5 +1,5 @@
 import { visitor } from "@/lib/funnel";
-export type WebPlan = "monthly" | "yearly" | "lifetime" | "winback";
+export type WebPlan = "monthly" | "yearly" | "lifetime" | "winback" | "cancel50" | "close25";
 
 export type BillingResult = { ok: true; url: string } | { ok: false; error: string };
 
@@ -9,7 +9,7 @@ const MESSAGES: Record<string, string> = {
   no_web_subscription: "Your plan was bought in the app. Manage it in your Apple account settings.",
   unauthorized: "Sign in again to continue.",
   plan_unavailable: "That plan is not open on the web yet. Pick another plan.",
-  not_eligible: "The welcome-back price is for returning members.",
+  not_eligible: "This offer is no longer open on your account.",
 };
 
 export function billingMessage(error: string): string {
@@ -45,14 +45,16 @@ export function openPortal(f: typeof fetch = fetch): Promise<BillingResult> {
   return post(f, "/api/polingual/portal", {});
 }
 
-export type TrialState = { used: boolean; reminderEmail: boolean };
+export type TrialState = { used: boolean; reminderEmail: boolean; offer: "cancel50" | null; closeOffer: boolean };
+
+export const NO_TRIAL: TrialState = { used: false, reminderEmail: false, offer: null, closeOffer: false };
 
 export async function fetchTrial(f: typeof fetch = fetch): Promise<TrialState> {
   try {
     const r = await f("/api/polingual/trial-used", { cache: "no-store" });
-    const b = (await r.json().catch(() => null)) as { used?: unknown; reminderEmail?: unknown } | null;
-    return { used: r.ok && b?.used === true, reminderEmail: r.ok && b?.reminderEmail === true };
+    const b = (await r.json().catch(() => null)) as { used?: unknown; reminderEmail?: unknown; offer?: unknown; closeOffer?: unknown } | null;
+    return { used: r.ok && b?.used === true, reminderEmail: r.ok && b?.reminderEmail === true, offer: r.ok && b?.offer === "cancel50" ? "cancel50" : null, closeOffer: r.ok && b?.closeOffer === true };
   } catch {
-    return { used: false, reminderEmail: false };
+    return NO_TRIAL;
   }
 }

@@ -20,7 +20,10 @@ import {
   isLifetime,
   trialEndingEmail,
   trialEndingFrom,
+  trialCancelFrom,
+  trialCancelEmail,
   type CheckoutConfig,
+  type Offer,
   type CheckoutDeps,
   type Entitlement,
   type EntitlementState,
@@ -420,7 +423,7 @@ test("lifetime bought during a trial cancels the trial and outlives its events",
 test("a delayed lifetime payment opens access when it clears, and win-back is marked used", async () => {
   const h = harness(null);
   const marked: string[] = [];
-  const deps = { ...h.deps, markOffer: async (u: string, o: "winback") => void marked.push(`${u}:${o}`) };
+  const deps = { ...h.deps, markOffer: async (u: string, o: Offer) => void marked.push(`${u}:${o}`) };
   const pending = evt("evt_p", 100, "checkout.session.completed", { id: "cs_a", metadata: { ...META, plan: "lifetime" }, payment_status: "unpaid", customer: "cus_1" });
   assert.equal((await handleWebhook(deps, pending, sign(pending, "whsec", 1000))).body.ignored, true);
   const cleared = evt("evt_q", 200, "checkout.session.async_payment_succeeded", { id: "cs_a", metadata: { ...META, plan: "lifetime" }, payment_status: "paid", customer: "cus_1" });
@@ -494,7 +497,7 @@ test("an expired win-back session releases only the offer it holds", async () =>
   const h = harness(null);
   const deps = {
     ...h.deps,
-    releaseOffer: async (u: string, _o: "winback", sid: string | null) => {
+    releaseOffer: async (u: string, _o: Offer, sid: string | null) => {
       if (held.has(u) && held.get(u) === sid) held.delete(u);
     },
   };
@@ -543,4 +546,71 @@ test("the checkout session id is attached to the win-back reservation", async ()
   };
   await handleCheckout(deps, { plan: "winback" });
   assert.deepEqual(attached, ["cs_1"]);
+});
+
+test("trialCancelFrom reads a trial switched to cancel at period end", () => {
+  const ev = (prev: Record<string, unknown>, over: Record<string, unknown> = {}) => ({
+    id: "evt_c",
+    type: "customer.subscription.updated",
+    data: { object: { id: "sub_t", status: "trialing", cancel_at_period_end: true, customer: "cus_1", metadata: META, ...over }, previous_attributes: prev },
+  });
+  assert.deepEqual(trialCancelFrom(ev({ cancel_at_period_end: false })), { eventId: "evt_c", userId: "u1", subscription: "sub_t", customer: "cus_1" });
+  assert.equal(trialCancelFrom(ev({})), null);
+  assert.equal(trialCancelFrom(ev({ cancel_at_period_end: false }, { status: "active" })), null);
+  assert.equal(trialCancelFrom(ev({ cancel_at_period_end: false }, { metadata: { ...META, product: "bucket" } })), null);
+  assert.match(trialCancelEmail("https://p.test").text, /\$29\.99.*https:\/\/p\.test\/app\?offer=cancel50/);
+});
+
+test("a trial cancel grants the half-off offer and retries when the grant fails", async () => {
+  const h = harness({ user_id: "u1", status: "trialing", stripe_subscription: "sub_t", last_event_id: "evt_0", last_event_at: new Date(50_000).toISOString() });
+  const got: string[] = [];
+  let ok = false;
+  const deps = { ...h.deps, trialCanceled: async (t: { userId: string; subscription: string }) => (got.push(`${t.userId}:${t.subscription}`), ok) };
+  const body = JSON.stringify({ id: "evt_c", created: 100, type: "customer.subscription.updated", data: { object: { id: "sub_t", status: "trialing", cancel_at_period_end: true, customer: "cus_1", metadata: META }, previous_attributes: { cancel_at_period_end: false } } });
+  assert.equal((await handleWebhook(deps, body, sign(body, "whsec", 1000))).status, 500);
+  ok = true;
+  assert.equal((await handleWebhook(deps, body, sign(body, "whsec", 1000))).status, 200);
+  assert.deepEqual(got, ["u1:sub_t", "u1:sub_t"]);
+  assert.equal(h.row()?.status, "trialing");
+});
+
+test("cancel50 needs a grant and replaces a running trial; close25 opens once to anyone", async () => {
+  const cfg = checkoutConfig({ ...ENV, STRIPE_COUPON_POLINGUAL_WINBACK: "co_25", STRIPE_COUPON_POLINGUAL_CANCEL: "co_50" }) as CheckoutConfig;
+  let form: URLSearchParams | null = null;
+  const run = (plan: string, status: string | null, opts: { granted?: boolean; used?: boolean; trial?: boolean; c?: CheckoutConfig } = {}) =>
+    handleCheckout(
+      {
+        config: () => opts.c ?? cfg,
+        userId: async () => "u1",
+        currentStatus: async () => status,
+        trialHistory: async () => ({ used: opts.trial ?? true, customer: null }),
+        trialSubscription: async () => (status === "trialing" ? "sub_t" : null),
+        offerGranted: async (_u, o) => o === "cancel50" && opts.granted === true,
+        offerUsed: async () => opts.used === true,
+        createSession: async (_c, f) => ((form = f), { url: "https://s", id: "cs" }),
+      },
+      { plan },
+    );
+  assert.equal((await run("cancel50", "trialing")).body.error, "not_eligible");
+  assert.equal((await run("cancel50", "trialing", { granted: true })).status, 200);
+  const f = form as URLSearchParams | null;
+  assert.equal(f?.get("discounts[0][coupon]"), "co_50");
+  assert.equal(f?.get("metadata[replaces]"), "sub_t");
+  assert.equal(f?.get("subscription_data[trial_period_days]"), null);
+  assert.equal((await run("cancel50", "canceled", { granted: true, used: true })).body.error, "not_eligible");
+  assert.equal((await run("cancel50", "active", { granted: true })).status, 409);
+  assert.equal((await run("cancel50", null, { granted: true, c: checkoutConfig({ ...ENV, STRIPE_COUPON_POLINGUAL_WINBACK: "co_25" }) as CheckoutConfig })).body.error, "plan_unavailable");
+  assert.equal((await run("close25", null, { trial: false })).status, 200);
+  assert.equal((form as URLSearchParams | null)?.get("discounts[0][coupon]"), "co_25");
+  assert.equal((await run("close25", null, { trial: false, used: true })).body.error, "not_eligible");
+  assert.equal((await run("close25", "trialing", { trial: false })).status, 409);
+});
+
+test("an expired offer checkout releases the reservation for that offer", async () => {
+  const h = harness(null);
+  const released: string[] = [];
+  const deps = { ...h.deps, releaseOffer: async (u: string, o: Offer, sid: string | null) => void released.push(`${u}:${o}:${sid}`) };
+  const gone = evt("evt_x", 100, "checkout.session.expired", { id: "cs_9", metadata: { ...META, plan: "close25" } });
+  assert.equal((await handleWebhook(deps, gone, sign(gone, "whsec", 1000))).body.released, true);
+  assert.deepEqual(released, ["u1:close25:cs_9"]);
 });
