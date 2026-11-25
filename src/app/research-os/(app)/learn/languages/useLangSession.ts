@@ -128,12 +128,12 @@ export function useLangSession(h: LangSystemHandle, heritage = false, limit?: nu
     if (!system || !corpus || !freq) return;
     tally.current = new SoundTally();
     const mixed = mixSession(system, corpus, state, Date.now(), freq, { heritage });
-      setQueue(limit && limit > 0 ? mixed.slice(0, limit) : mixed);
+    setQueue(limit && limit > 0 ? mixed.slice(0, limit) : mixed);
     setI(0);
     setGraded(0);
     setCorrect(0);
     xpStart.current = state.stats.xp;
-  }, [system, corpus, state, heritage, freq]);
+  }, [system, corpus, state, heritage, freq, limit]);
   const showReadings = useCallback((on: boolean) => {
     setReadings(on);
     writeReadingsPref(on);

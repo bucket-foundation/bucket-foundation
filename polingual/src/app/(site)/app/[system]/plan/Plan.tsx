@@ -66,6 +66,7 @@ function MicroLesson({ word, meaning, lang, onDone }: { word: string; meaning: s
           <Button onClick={onDone} data-testid="micro-done">Continue</Button>
         </>
       ) : null}
+      <Button variant="quiet" size="sm" onClick={onDone} data-testid="micro-skip">Skip for now</Button>
     </Card>
   );
 }
