@@ -2,7 +2,7 @@ import BucketKit
 import SwiftUI
 
 struct Onboarding: View {
-    enum Step: Int, CaseIterable { case welcome, speak, languages }
+    enum Step: Int, CaseIterable { case welcome, heard, speak, languages }
 
     @Environment(LangStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var still
@@ -46,6 +46,10 @@ struct Onboarding: View {
     func page(_ s: Step) -> some View {
         switch s {
         case .welcome: welcome
+        case .heard: HeardAboutPage { key in
+            AppFunnel.send("heard_about", detail: key)
+            advance()
+        }
         case .speak: speak
         case .languages: languages
         }
@@ -185,6 +189,7 @@ struct Onboarding: View {
     var label: String {
         switch step {
         case .welcome: "Get started"
+        case .heard: "Skip"
         case .speak: "Continue"
         case .languages: creating ? "Setting up" : failed == nil ? "Continue" : "Try again"
         }

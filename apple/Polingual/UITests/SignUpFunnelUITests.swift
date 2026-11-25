@@ -39,6 +39,9 @@ final class SignUpFunnelUITests: XCTestCase {
         let app = launch([])
         guard app.buttons["Get started"].waitForExistence(timeout: 30) else { throw XCTSkip("Onboarding already finished on this install") }
         app.buttons["Get started"].tap()
+        XCTAssertTrue(app.staticTexts["How did you hear about Polingual?"].waitForExistence(timeout: 10))
+        shot("onboarding-heard")
+        app.buttons["Skip"].tap()
         XCTAssertTrue(app.staticTexts["Which languages do you speak?"].waitForExistence(timeout: 10))
         shot("onboarding-speak")
         app.buttons["Continue"].tap()

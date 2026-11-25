@@ -20,6 +20,7 @@ final class ReviewRecordingUITests: XCTestCase {
         let app = walk.app
         guard app.buttons["Get started"].waitForExistence(timeout: 30) else { return }
         walk.tap(app.buttons["Get started"])
+        walk.tap(app.buttons["Skip"])
         walk.tap(app.buttons["Continue"])
     }
 
