@@ -28,7 +28,7 @@ export interface LangSession {
   restart: () => void;
 }
 
-export function useLangSession(h: LangSystemHandle, heritage = false): LangSession {
+export function useLangSession(h: LangSystemHandle, heritage = false, limit?: number): LangSession {
   const { system, corpus, state } = h;
   const [queue, setQueue] = useState<QueueEntry[] | null>(null);
   const [i, setI] = useState(0);
@@ -58,9 +58,10 @@ export function useLangSession(h: LangSystemHandle, heritage = false): LangSessi
     if (h.status === "ready" && system && corpus && freq && queue === null) {
       xpStart.current = state.stats.xp;
       tally.current = new SoundTally();
-      setQueue(mixSession(system, corpus, state, Date.now(), freq, { heritage }));
+      const mixed = mixSession(system, corpus, state, Date.now(), freq, { heritage });
+      setQueue(limit && limit > 0 ? mixed.slice(0, limit) : mixed);
     }
-  }, [h.status, system, corpus, state, queue, heritage, freq]);
+  }, [h.status, system, corpus, state, queue, heritage, freq, limit]);
 
   const entry = queue?.[i];
   const unitTitle = entry && corpus ? corpus.units[corpus.byId.get(entry.itemId)?.unit ?? -1]?.title : undefined;
@@ -126,7 +127,8 @@ export function useLangSession(h: LangSystemHandle, heritage = false): LangSessi
   const restart = useCallback(() => {
     if (!system || !corpus || !freq) return;
     tally.current = new SoundTally();
-    setQueue(mixSession(system, corpus, state, Date.now(), freq, { heritage }));
+    const mixed = mixSession(system, corpus, state, Date.now(), freq, { heritage });
+      setQueue(limit && limit > 0 ? mixed.slice(0, limit) : mixed);
     setI(0);
     setGraded(0);
     setCorrect(0);

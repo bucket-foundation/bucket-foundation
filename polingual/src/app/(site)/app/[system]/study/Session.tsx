@@ -9,12 +9,14 @@ import { streakCard } from "@/lib/app/streak";
 import StreakCard from "../../StreakCard";
 import WordCard, { QuizCard } from "./WordCard";
 import styles from "../../app.module.css";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { track } from "@/lib/funnel";
 import { deferredCards, subscribeDeferred } from "@academy/lang-deferred";
 import { langName } from "@academy/lang-systems";
 import { Button, ButtonLink, Card, Meter, SilentSwitch, Stage } from "@/ui";
 import { markFirstLesson, notifyFirstLesson } from "@/lib/app/first-lesson";
+import { lessonLimit, readQuiz } from "@/lib/app/quiz";
+import { local } from "@/lib/storage";
 
 type Lang = ReturnType<typeof useLangSystem>;
 type Run = ReturnType<typeof useLangSession>;
@@ -113,7 +115,8 @@ function ActiveSession({ h, s, queue, ex }: { h: Lang; s: Run; queue: NonNullabl
 
 export default function Session({ systemId }: { systemId: string }) {
   const h = useLangSystem(systemId);
-  const s = useLangSession(h);
+  const [limit] = useState(() => lessonLimit(readQuiz(local())));
+  const s = useLangSession(h, false, limit);
   const { system, corpus, state } = h;
 
   if (h.status === "loading" || (h.status === "ready" && s.queue === null))

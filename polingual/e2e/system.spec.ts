@@ -9,6 +9,11 @@ for (const width of [1280, 390]) {
     const errors: string[] = [];
     page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
     const api = await mockApi(page);
+    await page.addInitScript(() => {
+      localStorage.setItem("pl.heard", "friend");
+      localStorage.setItem("pl.quiz", JSON.stringify({ reason: "travel", deadline: "3", minutes: "10", level: "new", days: "5", time: "evening", focus: "speak", tried: "apps" }));
+      localStorage.setItem("pl.plan-seen", "1");
+    });
     await signIn(page);
     await expect(page.getByTestId("new-system")).toBeVisible();
     await page.getByTestId("create-system").click();

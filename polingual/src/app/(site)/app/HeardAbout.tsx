@@ -13,7 +13,7 @@ export default function HeardAbout({ children }: { children: React.ReactNode }) 
   useEffect(() => {
     const show = heardAboutDue(local());
     setDue(show);
-    onboarding(show ? "heard_about" : "languages");
+    if (show) onboarding("heard_about");
   }, []);
   function answer(a: Answer) {
     try {
@@ -21,7 +21,6 @@ export default function HeardAbout({ children }: { children: React.ReactNode }) 
     } catch {
     }
     track("heard_about", undefined, a);
-    onboarding("languages");
     setDue(false);
   }
   if (due === null) return null;

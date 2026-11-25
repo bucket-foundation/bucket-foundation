@@ -7,6 +7,8 @@ import { useEffect, useState } from "react";
 import { webProgressStore } from "@academy/progress-store";
 import { streakCard, type StreakCard as StreakData } from "@/lib/app/streak";
 import NewSystem from "./NewSystem";
+import HeardAbout from "./HeardAbout";
+import Quiz from "./Quiz";
 import StreakCard from "./StreakCard";
 import { useSystems } from "./useSystems";
 import styles from "./app.module.css";
@@ -65,7 +67,13 @@ export default function Home() {
       </p>
     );
   if (state.status === "error") return <p className={styles.error}>Your languages did not load. Reload the page to try again.</p>;
-  if (state.systems.length === 0) return <NewSystem first create={create} />;
+  if (state.systems.length === 0) return (
+      <HeardAbout>
+        <Quiz>
+          <NewSystem first create={create} />
+        </Quiz>
+      </HeardAbout>
+    );
   return (
     <Stage>
       <section className={styles.stack} data-testid="app-home">

@@ -7,7 +7,9 @@ import { useCefrPlacement } from "@learn/languages/useCefrPlacement";
 import LangExercise from "@learn/languages/LangExercise";
 import { appHref } from "@/lib/app/systems";
 import { onboarding } from "@/lib/funnel";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { planDue } from "@/lib/app/quiz";
+import { local } from "@/lib/storage";
 import styles from "../../app.module.css";
 import { Button, ButtonLink, Card, Stage } from "@/ui";
 
@@ -17,6 +19,8 @@ function PlacementDone({ h, system, lang, result, asked }: { h: ReturnType<typeo
   const nextLang = system.targets.find((t) => t !== lang && system.placement[t] === undefined);
   const known = result.placeIds.length;
   const level = levelLabel(result);
+  const [plan, setPlan] = useState(false);
+  useEffect(() => setPlan(planDue(local())), []);
   return (
     <Stage ground="paper">
       <Card as="section" className={styles.card} data-testid="placement-done" data-level={result.level}>
@@ -38,7 +42,7 @@ function PlacementDone({ h, system, lang, result, asked }: { h: ReturnType<typeo
           {nextLang ? (
             <ButtonLink href={appHref.place(system.id, nextLang)}>Place {langName(nextLang)}</ButtonLink>
           ) : (
-            <ButtonLink href={appHref.study(system.id)}>Start today</ButtonLink>
+            plan ? <ButtonLink href={appHref.plan(system.id)} data-testid="see-plan">See your plan</ButtonLink> : <ButtonLink href={appHref.study(system.id)}>Start today</ButtonLink>
           )}
           <ButtonLink variant="ghost" size="md" href={appHref.home}>Your systems</ButtonLink>
         </div>
