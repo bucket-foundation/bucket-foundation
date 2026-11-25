@@ -31,7 +31,6 @@ export function appStoreTrialCanceled(events: readonly EntitlementEvent[] | null
 
 export interface OpenOffers {
   cancel50: boolean;
-  close25: boolean;
 }
 
 export interface TrialUsedDeps {
@@ -47,8 +46,8 @@ export type Reply = { status: number; body: Record<string, unknown> };
 export async function handleTrialUsedGet(deps: TrialUsedDeps): Promise<Reply> {
   const uid = await deps.userId();
   if (!uid) return { status: 401, body: { error: "unauthorized" } };
-  const offers = (await deps.offers?.(uid)) ?? { cancel50: false, close25: false };
-  return { status: 200, body: { used: await trialUsed(deps.sources(uid)), reminderEmail: await deps.reminderEmail(), offer: offers.cancel50 ? "cancel50" : null, closeOffer: offers.close25 } };
+  const offers = (await deps.offers?.(uid)) ?? { cancel50: false };
+  return { status: 200, body: { used: await trialUsed(deps.sources(uid)), reminderEmail: await deps.reminderEmail(), offer: offers.cancel50 ? "cancel50" : null } };
 }
 
 export async function handleTrialUsedPost(deps: TrialUsedDeps, body: unknown): Promise<Reply> {

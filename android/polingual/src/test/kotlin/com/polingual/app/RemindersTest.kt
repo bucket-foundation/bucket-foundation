@@ -26,9 +26,12 @@ class RemindersTest {
 
     @Test
     fun returnFiresTwentyThreeAndAHalfHoursAfterLastSession() {
-        assertEquals(at(7, 30, day = 2), ReminderPlan.returnFire(at(8), at(9), 3))
-        assertNull(ReminderPlan.returnFire(at(8), at(8, day = 3), 3))
-        assertNull(ReminderPlan.returnFire(at(8), at(9), 0))
+        assertEquals(at(9, 30, day = 2), ReminderPlan.returnFire(at(10), at(11), 3, utc))
+        assertEquals(at(8, day = 2), ReminderPlan.returnFire(at(8), at(9), 3, utc))
+        assertEquals(at(8, day = 3), ReminderPlan.returnFire(at(22), at(23), 3, utc))
+        assertEquals(at(21, 29, day = 2), ReminderPlan.returnFire(at(21, 59), at(23), 3, utc))
+        assertNull(ReminderPlan.returnFire(at(10), at(10, day = 3), 3, utc))
+        assertNull(ReminderPlan.returnFire(at(10), at(11), 0, utc))
     }
 
     @Test

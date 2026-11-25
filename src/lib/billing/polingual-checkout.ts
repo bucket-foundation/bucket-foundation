@@ -1,7 +1,8 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-export type Offer = "winback" | "cancel50" | "close25";
-export const OFFERS: readonly Offer[] = ["winback", "cancel50", "close25"];
+export type Offer = "winback" | "cancel50";
+export const OFFERS: readonly Offer[] = ["winback", "cancel50"];
+export const DISCOUNT_KEY: Offer = "winback";
 export type Plan = "monthly" | "yearly" | "lifetime" | Offer;
 export const PLANS: readonly Plan[] = ["monthly", "yearly", "lifetime", ...OFFERS];
 
@@ -84,7 +85,7 @@ export interface TrialHistory {
 export const FRESH: TrialHistory = { used: false, customer: null };
 
 export function couponFor(cfg: CheckoutConfig, plan: Plan): string | null {
-  if (plan === "winback" || plan === "close25") return cfg.winbackCoupon;
+  if (plan === "winback") return cfg.winbackCoupon;
   if (plan === "cancel50") return cfg.cancelCoupon;
   return null;
 }
@@ -276,7 +277,7 @@ export type HandlerResult = { status: number; body: Record<string, unknown> };
 async function offerEligible(deps: CheckoutDeps, uid: string, offer: Offer, history: TrialHistory): Promise<boolean> {
   if (offer === "winback" && !history.used) return false;
   if (offer === "cancel50" && !(await deps.offerGranted?.(uid, offer))) return false;
-  return !(await deps.offerUsed?.(uid, offer));
+  return !(await deps.offerUsed?.(uid, DISCOUNT_KEY));
 }
 
 export async function handleCheckout(deps: CheckoutDeps, body: unknown): Promise<HandlerResult> {
@@ -294,10 +295,10 @@ export async function handleCheckout(deps: CheckoutDeps, body: unknown): Promise
   const history = await deps.trialHistory(uid);
   const offer = isOffer(plan) ? plan : null;
   if (offer && !(await offerEligible(deps, uid, offer, history))) return { status: 409, body: { error: "not_eligible" } };
-  const reserved = offer && deps.reserveOffer ? await deps.reserveOffer(uid, offer) : null;
+  const reserved = offer && deps.reserveOffer ? await deps.reserveOffer(uid, DISCOUNT_KEY) : null;
   if (reserved === false) return { status: 409, body: { error: "not_eligible" } };
   const release = async () => {
-    if (reserved && offer) await deps.releaseOffer?.(uid, offer, null).catch(() => undefined);
+    if (reserved) await deps.releaseOffer?.(uid, DISCOUNT_KEY, null).catch(() => undefined);
   };
   const replaces = upgrade ? ((await deps.trialSubscription?.(uid)) ?? undefined) : undefined;
   let s: { url: string | null; id: string | null };
@@ -311,7 +312,7 @@ export async function handleCheckout(deps: CheckoutDeps, body: unknown): Promise
     await release();
     return { status: 502, body: { error: "checkout_failed" } };
   }
-  if (reserved && offer && s.id) await deps.attachOffer?.(uid, offer, s.id);
+  if (reserved && s.id) await deps.attachOffer?.(uid, DISCOUNT_KEY, s.id);
   return { status: 200, body: { url: s.url, id: s.id } };
 }
 
@@ -460,7 +461,7 @@ export async function handleWebhook(deps: WebhookDeps, payload: string, signatur
   }
   const lapsed = expiredOffer(event);
   if (lapsed) {
-    if (deps.releaseOffer) await deps.releaseOffer(lapsed.userId, lapsed.offer, lapsed.sessionId);
+    if (deps.releaseOffer) await deps.releaseOffer(lapsed.userId, DISCOUNT_KEY, lapsed.sessionId);
     return { status: 200, body: { received: true, released: !!deps.releaseOffer } };
   }
   const canceled = trialCancelFrom(event);
@@ -499,7 +500,7 @@ async function afterPurchase(deps: WebhookDeps, event: unknown, ent: Entitlement
   if (ent.status !== "active") return null;
   const replaced = replacesFrom(event);
   if (replaced && replaced !== ent.stripe_subscription && deps.cancelSubscription && !(await deps.cancelSubscription(replaced))) return { status: 500, body: { error: "cancel_failed" } };
-  if (isOffer(ent.plan) && deps.markOffer) await deps.markOffer(ent.user_id, ent.plan);
+  if (isOffer(ent.plan) && deps.markOffer) await deps.markOffer(ent.user_id, DISCOUNT_KEY);
   return null;
 }
 

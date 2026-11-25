@@ -46,6 +46,9 @@ class StudyTest {
         assertEquals(Streak.Frozen(1, false, 0), Streak.withFreezes(listOf("2026-11-09"), "2026-11-12"))
         assertEquals(Streak.Frozen(0, false, 2), Streak.withFreezes(listOf("2026-11-08"), "2026-11-12"))
         assertEquals(Streak.Frozen(2, true, 2), Streak.withFreezes(listOf("2026-11-01", "2026-11-05", "2026-11-06"), "2026-11-06"))
+        val week = listOf("2026-11-01", "2026-11-03", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09")
+        assertEquals(Streak.Frozen(7, true, 2), Streak.withFreezes(week, "2026-11-09"))
+        assertEquals(Streak.Frozen(6, true, 0), Streak.withFreezes(week.take(6), "2026-11-08"))
     }
 }
 

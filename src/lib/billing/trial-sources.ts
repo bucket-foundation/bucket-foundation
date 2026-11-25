@@ -1,7 +1,7 @@
 import { POLINGUAL_BUNDLE_ID } from "@/app/api/app-store/notifications/handler";
 import { supabaseAppStoreEventStore } from "@/lib/app-store/store";
 import { offerGranted, offerUsed, readEntitlementState, readTrialFlag } from "./entitlement-store";
-import type { Offer } from "./polingual-checkout";
+import { DISCOUNT_KEY, type Offer } from "./polingual-checkout";
 import { appStoreTrialCanceled, type OpenOffers, type TrialSources } from "./trial-used";
 
 export function trialSources(userId: string): TrialSources {
@@ -22,6 +22,6 @@ export async function polingualOfferGranted(userId: string, offer: Offer): Promi
 }
 
 export async function openOffers(userId: string): Promise<OpenOffers> {
-  const [cancelGranted, cancelUsed, closeUsed] = await Promise.all([polingualOfferGranted(userId, "cancel50"), offerUsed(userId, "cancel50"), offerUsed(userId, "close25")]);
-  return { cancel50: cancelGranted && !cancelUsed, close25: !closeUsed };
+  const [granted, used] = await Promise.all([polingualOfferGranted(userId, "cancel50"), offerUsed(userId, DISCOUNT_KEY)]);
+  return { cancel50: granted && !used };
 }

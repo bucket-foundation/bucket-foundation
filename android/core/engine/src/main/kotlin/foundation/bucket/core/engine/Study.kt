@@ -29,6 +29,7 @@ object Streak {
     }
 
     const val FREE_FREEZES = 2
+    const val FREEZE_MILESTONE = 7
 
     data class Frozen(val streak: Int, val studiedToday: Boolean, val freezes: Int)
 
@@ -43,6 +44,7 @@ object Streak {
             if (streak > 0 && missed <= freezes) {
                 freezes -= missed
                 streak += 1
+                if (streak % FREEZE_MILESTONE == 0) freezes = FREE_FREEZES
             } else {
                 streak = 1
                 freezes = FREE_FREEZES

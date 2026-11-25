@@ -49,9 +49,23 @@ public enum ReminderPlan {
         return [RiskAlert(date: fire, streak: streak)]
     }
 
-    public static func returnAlert(now: Date, lastStudy: Date?, streak: Int) -> RiskAlert? {
+    public static let quietStart = 21 * 60 + 30
+    public static let quietEnd = 8 * 60
+
+    public static func outOfQuiet(_ date: Date, calendar cal: Calendar = .current) -> Date {
+        let c = cal.dateComponents([.hour, .minute], from: date)
+        let m = (c.hour ?? 0) * 60 + (c.minute ?? 0)
+        let start = cal.startOfDay(for: date)
+        let day: Date
+        if m >= quietStart { day = cal.date(byAdding: .day, value: 1, to: start) ?? start }
+        else if m < quietEnd { day = start }
+        else { return date }
+        return cal.date(bySettingHour: quietEnd / 60, minute: quietEnd % 60, second: 0, of: day) ?? date
+    }
+
+    public static func returnAlert(now: Date, lastStudy: Date?, streak: Int, calendar cal: Calendar = .current) -> RiskAlert? {
         guard streak > 0, let lastStudy else { return nil }
-        let fire = lastStudy.addingTimeInterval(returnAfter)
+        let fire = outOfQuiet(lastStudy.addingTimeInterval(returnAfter), calendar: cal)
         return fire > now ? RiskAlert(date: fire, streak: streak) : nil
     }
 

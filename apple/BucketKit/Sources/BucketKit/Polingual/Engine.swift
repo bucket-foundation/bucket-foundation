@@ -366,6 +366,7 @@ func dayTime(_ d: String) -> Double {
 }
 
 public let freeStreakFreezes = 2
+public let streakFreezeMilestone = 7
 
 public struct FrozenStreak: Equatable, Sendable {
     public let streak: Int
@@ -399,6 +400,7 @@ public func freezeStreak(days: [String], today: String) -> FrozenStreak {
         if streak > 0 && missed <= freezes {
             freezes -= missed
             streak += 1
+            if streak % streakFreezeMilestone == 0 { freezes = freeStreakFreezes }
         } else {
             streak = 1
             freezes = freeStreakFreezes

@@ -3,6 +3,7 @@ import { DAY_MS } from "@academy/fsrs";
 
 const STREAK_GOAL = 100;
 export const FREE_FREEZES = 2;
+export const FREEZE_MILESTONE = 7;
 
 export interface StreakCard {
   day: number;
@@ -35,6 +36,7 @@ export function freezeStreak(days: readonly string[], today: string): LiveStreak
     if (streak > 0 && missed <= freezes) {
       freezes -= missed;
       streak += 1;
+      if (streak % FREEZE_MILESTONE === 0) freezes = FREE_FREEZES;
     } else {
       streak = 1;
       freezes = FREE_FREEZES;

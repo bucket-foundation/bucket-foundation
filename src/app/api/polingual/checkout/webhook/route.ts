@@ -34,6 +34,15 @@ async function remindTrialEnding(t: TrialEnding): Promise<boolean> {
 
 async function offerAfterCancel(t: TrialCancel): Promise<boolean> {
   await grantOffer(t.userId, "cancel50");
+  try {
+    if (!(await emailCancelOffer(t))) console.error("polingual trial-cancel email not sent", t.subscription);
+  } catch (e) {
+    console.error("polingual trial-cancel email", e);
+  }
+  return true;
+}
+
+async function emailCancelOffer(t: TrialCancel): Promise<boolean> {
   const key = process.env.STRIPE_SECRET_KEY?.trim();
   const mail = giftMailConfig(process.env);
   if (!key || !mail || !t.customer) return true;

@@ -574,7 +574,7 @@ test("a trial cancel grants the half-off offer and retries when the grant fails"
   assert.equal(h.row()?.status, "trialing");
 });
 
-test("cancel50 needs a grant and replaces a running trial; close25 opens once to anyone", async () => {
+test("cancel50 needs a grant, replaces a running trial and shares one discount with win-back", async () => {
   const cfg = checkoutConfig({ ...ENV, STRIPE_COUPON_POLINGUAL_WINBACK: "co_25", STRIPE_COUPON_POLINGUAL_CANCEL: "co_50" }) as CheckoutConfig;
   let form: URLSearchParams | null = null;
   const run = (plan: string, status: string | null, opts: { granted?: boolean; used?: boolean; trial?: boolean; c?: CheckoutConfig } = {}) =>
@@ -586,11 +586,12 @@ test("cancel50 needs a grant and replaces a running trial; close25 opens once to
         trialHistory: async () => ({ used: opts.trial ?? true, customer: null }),
         trialSubscription: async () => (status === "trialing" ? "sub_t" : null),
         offerGranted: async (_u, o) => o === "cancel50" && opts.granted === true,
-        offerUsed: async () => opts.used === true,
+        offerUsed: async (_u, o) => (asked.push(o), opts.used === true),
         createSession: async (_c, f) => ((form = f), { url: "https://s", id: "cs" }),
       },
       { plan },
     );
+  const asked: string[] = [];
   assert.equal((await run("cancel50", "trialing")).body.error, "not_eligible");
   assert.equal((await run("cancel50", "trialing", { granted: true })).status, 200);
   const f = form as URLSearchParams | null;
@@ -600,17 +601,16 @@ test("cancel50 needs a grant and replaces a running trial; close25 opens once to
   assert.equal((await run("cancel50", "canceled", { granted: true, used: true })).body.error, "not_eligible");
   assert.equal((await run("cancel50", "active", { granted: true })).status, 409);
   assert.equal((await run("cancel50", null, { granted: true, c: checkoutConfig({ ...ENV, STRIPE_COUPON_POLINGUAL_WINBACK: "co_25" }) as CheckoutConfig })).body.error, "plan_unavailable");
-  assert.equal((await run("close25", null, { trial: false })).status, 200);
-  assert.equal((form as URLSearchParams | null)?.get("discounts[0][coupon]"), "co_25");
-  assert.equal((await run("close25", null, { trial: false, used: true })).body.error, "not_eligible");
-  assert.equal((await run("close25", "trialing", { trial: false })).status, 409);
+  assert.equal((await run("winback", "canceled", { used: true })).body.error, "not_eligible");
+  assert.equal((await run("close25", null)).body.error, "bad_plan");
+  assert.ok(asked.length > 0 && asked.every((o) => o === "winback"));
 });
 
 test("an expired offer checkout releases the reservation for that offer", async () => {
   const h = harness(null);
   const released: string[] = [];
   const deps = { ...h.deps, releaseOffer: async (u: string, o: Offer, sid: string | null) => void released.push(`${u}:${o}:${sid}`) };
-  const gone = evt("evt_x", 100, "checkout.session.expired", { id: "cs_9", metadata: { ...META, plan: "close25" } });
+  const gone = evt("evt_x", 100, "checkout.session.expired", { id: "cs_9", metadata: { ...META, plan: "cancel50" } });
   assert.equal((await handleWebhook(deps, gone, sign(gone, "whsec", 1000))).body.released, true);
-  assert.deepEqual(released, ["u1:close25:cs_9"]);
+  assert.deepEqual(released, ["u1:winback:cs_9"]);
 });

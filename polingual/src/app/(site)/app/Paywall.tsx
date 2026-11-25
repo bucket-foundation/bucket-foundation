@@ -1,6 +1,6 @@
 "use client";
 
-import { APP_STORE_URL, CANCEL_OFFER, CLOSE_OFFER, CLOSE_OFFER_KEY, closeOfferDue, PLANS, WINBACK, type Access } from "@/lib/app/plans";
+import { APP_STORE_URL, CANCEL_OFFER, PLANS, WINBACK, type Access } from "@/lib/app/plans";
 import {
   billingMessage,
   fetchTrial,
@@ -15,7 +15,6 @@ import { track } from "@/lib/funnel";
 import { DEFAULT_PLAN, perWeek, TRIAL_DAYS, trialDays, trialTimeline } from "@/lib/app/trial";
 import styles from "./app.module.css";
 import { Button, ButtonLink, Stage } from "@/ui";
-import { local } from "@/lib/storage";
 import OfferCard from "./OfferCard";
 
 const WEB_PLANS: readonly string[] = ["monthly", "yearly", "lifetime"];
@@ -70,33 +69,6 @@ function PlanList({
   );
 }
 
-
-function closeSeen(): boolean {
-  try {
-    return local()?.getItem(CLOSE_OFFER_KEY) != null;
-  } catch {
-    return true;
-  }
-}
-
-function CloseOffer({ open, busy, buy, dismiss }: { open: boolean; busy: WebPlan | null; buy: (plan: WebPlan) => Promise<void>; dismiss: () => void }) {
-  return (
-    <section role="dialog" aria-modal="true" aria-labelledby="close-offer-title" className={styles.stack} data-testid="close-offer">
-      <p className={styles.label} id="close-offer-title">Before you go</p>
-      {open ? (
-        <>
-          <p className={styles.body}>This price shows once. Take 25% off your first year of Polingual.</p>
-          <OfferCard offer={CLOSE_OFFER} busy={busy} buy={buy} />
-        </>
-      ) : (
-        <p className={styles.body}>Your lessons stay saved. Come back when you are ready.</p>
-      )}
-      <Button variant="quiet" size="sm" onDark onClick={dismiss} data-testid="close-offer-dismiss">
-        Back to plans
-      </Button>
-    </section>
-  );
-}
 
 function Actions({ apple, retry }: { apple: boolean; retry: () => void }) {
   return (
@@ -171,26 +143,6 @@ export default function Paywall({
 }) {
   const { apple, busy, error, trial, buy } = usePaywall();
   const [all, setAll] = useState(false);
-  const [closing, setClosing] = useState<{ offer: boolean } | null>(null);
-
-  function close() {
-    const offer = closeOfferDue(trial.closeOffer, closeSeen());
-    if (offer) {
-      try {
-        local()?.setItem(CLOSE_OFFER_KEY, new Date().toISOString());
-      } catch {
-      }
-    }
-    setClosing({ offer });
-  }
-
-  if (closing) {
-    return (
-      <Stage ground="lattice">
-        <CloseOffer open={closing.offer} busy={busy} buy={buy} dismiss={() => setClosing(null)} />
-      </Stage>
-    );
-  }
 
   return (
     <Stage ground="lattice">
@@ -209,9 +161,6 @@ export default function Paywall({
           </p>
         ) : null}
         <Actions apple={apple} retry={retry} />
-        <Button variant="quiet" size="sm" onDark onClick={close} data-testid="paywall-close">
-          Not now
-        </Button>
         {access.status === "unknown" ? (
           <p className={styles.error} data-testid="access-unknown">
             Your subscription could not be checked. Try again in a minute.

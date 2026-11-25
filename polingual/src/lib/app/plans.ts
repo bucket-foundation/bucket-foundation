@@ -19,18 +19,11 @@ export const WINBACK = { id: "winback", name: "Welcome back", price: "$44.99", c
 
 export const CANCEL_OFFER = { id: "cancel50", name: "Half off", price: "$29.99", cadence: "for your first year", note: "50% off, then $59.99 a year" } as const;
 
-export const CLOSE_OFFER = { id: "close25", name: "One-time offer", price: "$44.99", cadence: "for your first year", note: "25% off, then $59.99 a year" } as const;
-
 export const CANCEL_OFFER_KEY = "polingual-web/cancel-offer-shown/v1";
-export const CLOSE_OFFER_KEY = "polingual-web/close-offer-shown/v1";
 
 export function cancelOfferDue(search: string, offer: string | null, seen: boolean): boolean {
   if (offer !== "cancel50") return false;
   return !seen || new URLSearchParams(search).get("offer") === "cancel50";
-}
-
-export function closeOfferDue(open: boolean, seen: boolean): boolean {
-  return open && !seen;
 }
 
 export const UPSELL_KEY = "polingual-web/upsell-shown/v1";

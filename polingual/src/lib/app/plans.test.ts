@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { accessFrom, cancelOfferDue, closeOfferDue, fetchAccess, PLANS, upsellDue, WINBACK } from "./plans";
+import { accessFrom, cancelOfferDue, fetchAccess, PLANS, upsellDue, WINBACK } from "./plans";
 
 test("plans list the five prices", () => {
   assert.deepEqual(PLANS.map((p) => `${p.name} ${p.price}`), ["Monthly $9.99", "Yearly $59.99", "Family $89.99", "Lifetime $149.99", "Student $29.99"]);
@@ -44,8 +44,3 @@ test("the cancel offer shows once after a trial cancel, again from the email lin
   assert.equal(cancelOfferDue("?offer=cancel50", null, false), false);
 });
 
-test("the paywall close offer shows once while the server keeps it open", () => {
-  assert.equal(closeOfferDue(true, false), true);
-  assert.equal(closeOfferDue(true, true), false);
-  assert.equal(closeOfferDue(false, false), false);
-});

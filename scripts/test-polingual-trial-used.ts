@@ -42,7 +42,7 @@ function world() {
 test("a new user gets the web trial", async () => {
   const w = world();
   assert.equal(await w.webCheckout("u1"), "7");
-  assert.deepEqual((await handleTrialUsedGet(w.deps("u1"))).body, { used: false, reminderEmail: true, offer: null, closeOffer: false });
+  assert.deepEqual((await handleTrialUsedGet(w.deps("u1"))).body, { used: false, reminderEmail: true, offer: null });
 });
 
 test("Android trial first, then web: no second trial", async () => {
@@ -91,6 +91,6 @@ test("an App Store trial whose last event is a cancel opens the half-off offer",
 
 test("trial-used reports the open offers", async () => {
   const w = world();
-  const deps = { ...w.deps("u1"), offers: async () => ({ cancel50: true, close25: true }) };
-  assert.deepEqual((await handleTrialUsedGet(deps)).body, { used: false, reminderEmail: true, offer: "cancel50", closeOffer: true });
+  const deps = { ...w.deps("u1"), offers: async () => ({ cancel50: true }) };
+  assert.deepEqual((await handleTrialUsedGet(deps)).body, { used: false, reminderEmail: true, offer: "cancel50" });
 });

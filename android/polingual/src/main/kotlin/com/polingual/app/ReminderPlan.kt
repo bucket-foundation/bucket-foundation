@@ -16,8 +16,22 @@ object ReminderPlan {
     const val FALLBACK_MINUTE = 19 * 60
     const val DAY_MS = 86_400_000L
 
-    fun returnFire(lastStudyMs: Long, nowMs: Long, streak: Int): Long? =
-        if (streak <= 0) null else (lastStudyMs + RETURN_MS).takeIf { it > nowMs }
+    const val QUIET_START = 21 * 60 + 30
+    const val QUIET_END = 8 * 60
+
+    fun outOfQuiet(atMs: Long, zone: ZoneId = ZoneId.systemDefault()): Long {
+        val t = ZonedDateTime.ofInstant(java.time.Instant.ofEpochMilli(atMs), zone)
+        val m = t.hour * 60 + t.minute
+        val day = when {
+            m >= QUIET_START -> t.toLocalDate().plusDays(1)
+            m < QUIET_END -> t.toLocalDate()
+            else -> return atMs
+        }
+        return day.atTime(QUIET_END / 60, QUIET_END % 60).atZone(zone).toInstant().toEpochMilli()
+    }
+
+    fun returnFire(lastStudyMs: Long, nowMs: Long, streak: Int, zone: ZoneId = ZoneId.systemDefault()): Long? =
+        if (streak <= 0) null else outOfQuiet(lastStudyMs + RETURN_MS, zone).takeIf { it > nowMs }
 
     fun riskFire(nowMs: Long, streak: Int, studiedToday: Boolean, zone: ZoneId = ZoneId.systemDefault()): Long? {
         if (streak <= 0) return null

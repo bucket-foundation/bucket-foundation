@@ -1,5 +1,5 @@
 import { visitor } from "@/lib/funnel";
-export type WebPlan = "monthly" | "yearly" | "lifetime" | "winback" | "cancel50" | "close25";
+export type WebPlan = "monthly" | "yearly" | "lifetime" | "winback" | "cancel50";
 
 export type BillingResult = { ok: true; url: string } | { ok: false; error: string };
 
@@ -45,15 +45,15 @@ export function openPortal(f: typeof fetch = fetch): Promise<BillingResult> {
   return post(f, "/api/polingual/portal", {});
 }
 
-export type TrialState = { used: boolean; reminderEmail: boolean; offer: "cancel50" | null; closeOffer: boolean };
+export type TrialState = { used: boolean; reminderEmail: boolean; offer: "cancel50" | null };
 
-export const NO_TRIAL: TrialState = { used: false, reminderEmail: false, offer: null, closeOffer: false };
+export const NO_TRIAL: TrialState = { used: false, reminderEmail: false, offer: null };
 
 export async function fetchTrial(f: typeof fetch = fetch): Promise<TrialState> {
   try {
     const r = await f("/api/polingual/trial-used", { cache: "no-store" });
-    const b = (await r.json().catch(() => null)) as { used?: unknown; reminderEmail?: unknown; offer?: unknown; closeOffer?: unknown } | null;
-    return { used: r.ok && b?.used === true, reminderEmail: r.ok && b?.reminderEmail === true, offer: r.ok && b?.offer === "cancel50" ? "cancel50" : null, closeOffer: r.ok && b?.closeOffer === true };
+    const b = (await r.json().catch(() => null)) as { used?: unknown; reminderEmail?: unknown; offer?: unknown } | null;
+    return { used: r.ok && b?.used === true, reminderEmail: r.ok && b?.reminderEmail === true, offer: r.ok && b?.offer === "cancel50" ? "cancel50" : null };
   } catch {
     return NO_TRIAL;
   }

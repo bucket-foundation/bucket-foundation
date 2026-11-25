@@ -36,6 +36,9 @@ test("freezeStreak grants two freezes at streak start and spends one per missed 
   assert.deepEqual(freezeStreak(["2027-03-07"], "2027-03-10"), { streak: 1, studiedToday: false, freezes: 0 });
   assert.deepEqual(freezeStreak(["2027-03-06"], "2027-03-10"), { streak: 0, studiedToday: false, freezes: 2 });
   assert.deepEqual(freezeStreak(["2027-03-01", "2027-03-05", "2027-03-06"], "2027-03-06"), { streak: 2, studiedToday: true, freezes: 2 });
+  const week = ["2027-03-01", "2027-03-03", "2027-03-05", "2027-03-06", "2027-03-07", "2027-03-08", "2027-03-09"];
+  assert.deepEqual(freezeStreak(week, "2027-03-09"), { streak: 7, studiedToday: true, freezes: 2 });
+  assert.deepEqual(freezeStreak(week.slice(0, 6), "2027-03-08"), { streak: 6, studiedToday: true, freezes: 0 });
 });
 
 test("liveStreak reads study history so a frozen day keeps the streak", () => {
