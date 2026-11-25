@@ -297,7 +297,7 @@ struct StudyView: View {
                 path.replaceTop(with: LangRoute.study(other.id))
             }
             #endif
-            .modifier(EnjoyPrompt(streak: Int(state.streak), graded: graded))
+            .modifier(EnjoyPrompt(streak: Int(state.streak), graded: graded, correct: correct))
         } else if let ex = current {
             let maps = readingMaps(ex, corpus)
             let page = VStack(alignment: .leading, spacing: 12) {

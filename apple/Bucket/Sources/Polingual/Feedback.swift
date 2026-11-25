@@ -32,7 +32,7 @@ enum Feedback {
         return c.url!
     }
 
-    static let lastAskKey = "feedback.lastReviewAsk"
+    static let lastAskKey = EnjoyAsk.lastKey
 
     static func shouldAsk(streak: Int, graded: Int, correct: Int, now: Date = .now, last: Double) -> Bool {
         let quiet = last == 0 || now.timeIntervalSince1970 - last > 60 * 86_400
@@ -48,8 +48,8 @@ enum EnjoyAsk {
     static let firstOpenKey = "polingual.firstOpen"
     static let day = 86_400.0
 
-    static func due(streak: Int, graded: Int, firstOpen: Double, last: Double, now: Double) -> Bool {
-        guard graded > 0, firstOpen > 0 else { return false }
+    static func due(streak: Int, graded: Int, correct: Int, firstOpen: Double, last: Double, now: Double) -> Bool {
+        guard graded >= 5, Double(correct) >= 0.8 * Double(graded), firstOpen > 0 else { return false }
         let quiet = last == 0 || now - last >= 120 * day
         let dayThree = now - firstOpen >= 2 * day
         return quiet && (dayThree || streak >= 7)
@@ -61,25 +61,25 @@ enum EnjoyAsk {
 }
 
 struct EnjoyPrompt: ViewModifier {
-    @Environment(\.requestReview) private var requestReview
     @Environment(\.openURL) private var openURL
     @AppStorage(EnjoyAsk.lastKey) private var last = 0.0
     @AppStorage(EnjoyAsk.firstOpenKey) private var firstOpen = 0.0
     @State private var asking = false
     let streak: Int
     let graded: Int
+    let correct: Int
 
     func body(content: Content) -> some View {
         content
             .task {
-                guard EnjoyAsk.due(streak: streak, graded: graded, firstOpen: firstOpen, last: last, now: Date().timeIntervalSince1970) else { return }
+                guard EnjoyAsk.due(streak: streak, graded: graded, correct: correct, firstOpen: firstOpen, last: last, now: Date().timeIntervalSince1970) else { return }
                 try? await Task.sleep(for: .seconds(1.2))
                 last = Date().timeIntervalSince1970
                 asking = true
             }
             .alert("Enjoying Polingual?", isPresented: $asking) {
-                Button("Yes") { requestReview() }
-                Button("Not really") { openURL(Feedback.mailURL) }
+                Button("Yes") { openURL(Feedback.reviewURL) }
+                Button("No") { openURL(Feedback.mailURL) }
             } message: {
                 Text("Your answer helps us decide what to build next.")
             }

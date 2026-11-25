@@ -6,16 +6,18 @@ enum AppFunnel {
     static let visitorKey = "polingual.funnel.visitor"
     static let oncePrefix = "polingual.funnel.once."
     static let once: Set<String> = ["heard_about"]
-    static let heard: [(key: String, label: LocalizedStringKey)] = [
-        ("tiktok", "TikTok"), ("instagram", "Instagram"), ("youtube", "YouTube"), ("reddit", "Reddit"),
-        ("app_store", "App Store search"), ("friend", "A friend or family"), ("school", "A teacher"), ("other", "Somewhere else"),
+    struct Option: Sendable, Identifiable {
+        let id: String
+        let label: String
+    }
+    static let heard: [Option] = [
+        Option(id: "tiktok", label: "TikTok"), Option(id: "instagram", label: "Instagram"), Option(id: "youtube", label: "YouTube"),
+        Option(id: "reddit", label: "Reddit"), Option(id: "app_store", label: "App Store search"), Option(id: "friend", label: "A friend or family"),
+        Option(id: "school", label: "A teacher"), Option(id: "other", label: "Somewhere else"),
     ]
 
     static func body(_ name: String, detail: String?, defaults d: UserDefaults, makeId: () -> String = { UUID().uuidString.lowercased() }) -> Data? {
-        if once.contains(name) {
-            if d.string(forKey: oncePrefix + name) != nil { return nil }
-            d.set("1", forKey: oncePrefix + name)
-        }
+        if once.contains(name), d.string(forKey: oncePrefix + name) != nil { return nil }
         let visitor = d.string(forKey: visitorKey) ?? {
             let v = makeId()
             d.set(v, forKey: visitorKey)
@@ -33,7 +35,10 @@ enum AppFunnel {
         req.setValue("application/json", forHTTPHeaderField: "content-type")
         req.setValue("ios", forHTTPHeaderField: "x-polingual-client")
         req.httpBody = data
-        Task.detached { _ = try? await URLSession.shared.data(for: req) }
+        Task.detached {
+            guard let (_, res) = try? await URLSession.shared.data(for: req), let code = (res as? HTTPURLResponse)?.statusCode, (200..<300).contains(code) else { return }
+            if once.contains(name) { d.set("1", forKey: oncePrefix + name) }
+        }
     }
 }
 
@@ -50,10 +55,10 @@ struct HeardAboutPage: View {
                 .fixedSize(horizontal: false, vertical: true)
             ScrollView {
                 FlowLayout(spacing: 8) {
-                    ForEach(AppFunnel.heard, id: \.key) { h in
-                        Button(h.label) { answer(h.key) }
+                    ForEach(AppFunnel.heard) { h in
+                        Button(LocalizedStringKey(h.label)) { answer(h.id) }
                             .buttonStyle(.pl(.secondary, size: .sm, full: false))
-                            .accessibilityIdentifier("heard-\(h.key)")
+                            .accessibilityIdentifier("heard-\(h.id)")
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

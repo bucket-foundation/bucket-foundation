@@ -33,6 +33,7 @@ struct Onboarding: View {
             footer
         }
         .background(Backdrop().ignoresSafeArea())
+        .onChange(of: step) { _, s in if s == .heard { AppFunnel.send("onboarding_view", detail: "heard_about") } }
         .task {
             await store.load()
             if !store.known.isBlank, !picks.touched { picks = KnownPicks(device: InterfaceLanguage.deviceRoot, stored: store.known) }

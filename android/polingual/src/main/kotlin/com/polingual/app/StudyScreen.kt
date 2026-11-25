@@ -123,7 +123,7 @@ private fun AnsweredNext(ex: foundation.bucket.core.engine.Exercise, corpus: fou
 @Composable
 private fun SessionDone(graph: Graph, s: StudySession, mark: () -> Unit, done: () -> Unit) {
     LaunchedEffect(Unit) { mark() }
-    EnjoyPrompt(graph, s.answered, s.state.streak)
+    EnjoyPrompt(graph, s.answered, s.correct, s.state.streak)
     EmptyState(if (s.total == 0) "pebble" else "streak-flame", if (s.total == 0) "Nothing due" else "Session done")
     Text(if (s.total == 0) "Come back tomorrow for new words, or play a game." else "${s.correct} of ${s.answered} right. Misses come back in your next session.", color = PL.InkDim)
     PrimaryButton("Back to Today", onClick = done)
