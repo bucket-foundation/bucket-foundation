@@ -188,6 +188,11 @@ def relation_links(relations):
     return translations[:LINKS_KEPT], etymology[:LINKS_KEPT]
 
 
+ETYMOLOGY_RULE = (
+    "Kaikki etymology links are keyed by word and part of speech. When one word and part of speech carry several "
+    "etymology sections, the lowest-numbered section is kept and every case is listed in <lang>/etymology-conflicts.json. "
+    "A word whose part of speech has no entry takes links only when the word has a single etymology section."
+)
 LANG_CODE = re.compile(r"^[a-z]{2,3}(?:-[a-z]{2,5}){0,3}$")
 
 
@@ -247,9 +252,15 @@ class KaikkiEtymology:
     def for_language(self, lang):
         by_pos = {}
         sections = {}
+        pos_sections = {}
         for word, pos, section, links in self.db.execute("select word, pos, section, links from ety where lang = ? order by section, rowid", (lang,)):
             sections.setdefault(word, set()).add(section)
+            pos_sections.setdefault((word, pos), {}).setdefault(section, json.loads(links)[:LINKS_KEPT])
             by_pos.setdefault((word, pos), json.loads(links)[:LINKS_KEPT])
+        self.pos_conflicts = [
+            {"word": w, "pos": p, "kept_section": min(secs), "sections": {str(k): v for k, v in sorted(secs.items())}}
+            for (w, p), secs in sorted(pos_sections.items()) if len(secs) > 1
+        ]
         single = {}
         for (word, pos), links in by_pos.items():
             if len(sections[word]) == 1:
@@ -536,6 +547,9 @@ def export_all(source, out_dir, *, languages=None, concepts=frozenset(), max_byt
             report["packs"].append({**{k: m[k] for k in ("id", "language", "language_name", "rows", "bytes", "db_bytes", "sha256", "dropped")}, "with_translations": m["counts"]["with_translations"], "with_etymology": m["counts"]["with_etymology"]})
             if etymology:
                 report["packs"][-1]["etymology_homographs"] = etymology.conflicts
+                report["packs"][-1]["etymology_pos_conflicts"] = len(etymology.pos_conflicts)
+                report["etymology_rule"] = ETYMOLOGY_RULE
+                (out_dir / lang / "etymology-conflicts.json").write_text(json.dumps(etymology.pos_conflicts, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             report["total_rows"] += m["rows"]
             report["total_bytes"] += m["bytes"]
             for k in report["dropped"]:
