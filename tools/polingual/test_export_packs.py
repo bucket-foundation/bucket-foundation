@@ -230,6 +230,7 @@ KAIKKI = [
     {"word": "fin", "lang_code": "zh", "etymology_templates": [{"name": "bor", "args": {"1": "zh", "2": "en", "3": "fin"}}]},
     {"word": "agua", "lang_code": "es", "etymology_text": "From Latin aqua."},
     {"word": "fin", "lang_code": "es", "pos": "noun", "etymology_number": 1, "etymology_templates": [{"name": "inh", "args": {"1": "es", "2": "la", "3": "finis"}}]},
+    {"word": "fin", "lang_code": "es", "pos": "noun", "etymology_number": 3, "etymology_templates": [{"name": "bor", "args": {"1": "es", "2": "fr", "3": "fin"}}]},
     {"word": "fin", "lang_code": "es", "pos": "adj", "etymology_number": 2, "etymology_templates": [{"name": "bor", "args": {"1": "es", "2": "en", "3": "fine"}}]},
 ]
 
@@ -252,6 +253,8 @@ class KaikkiEtymologyField(unittest.TestCase):
             self.assertEqual(look.get("fin", "verb"), [])
             self.assertEqual(look.get("gato", "verb"), ["osp:gato", "la:cattus"])
             self.assertEqual(ety.conflicts, 1)
+            self.assertEqual(ety.pos_conflicts, [{"word": "fin", "pos": "noun", "kept_section": 1.0,
+                                                  "sections": {"1.0": ["la:finis"], "3.0": ["fr:fin"]}}])
         self.assertEqual(ep.section_of({"etymology_number": "1.1"}), 1.1)
         self.assertEqual(ep.section_of({"etymology_number": "x"}), 0.0)
 
@@ -265,6 +268,9 @@ class KaikkiEtymologyField(unittest.TestCase):
             es = next(p for p in report["packs"] if p["language"] == "es")
             self.assertEqual(es["with_etymology"], 3)
             self.assertEqual(es["etymology_homographs"], 1)
+            self.assertEqual(es["etymology_pos_conflicts"], 1)
+            self.assertEqual(json.loads((out / "es" / "etymology-conflicts.json").read_text())[0]["kept_section"], 1.0)
+            self.assertIn("lowest-numbered section", report["etymology_rule"])
             _, db = open_pack(out, "es")
             rows = dict(db.execute("select surface, etymology from words"))
             self.assertEqual(json.loads(rows["gato"]), ["osp:gato", "la:cattus"])
