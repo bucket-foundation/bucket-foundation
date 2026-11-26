@@ -203,6 +203,13 @@ def template_target(t):
     return f"{lang}:{form}"
 
 
+def section_of(entry):
+    try:
+        return float(entry.get("etymology_number") or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
 def kaikki_etymology(entry):
     out = []
     for t in entry.get("etymology_templates") or ():
@@ -215,7 +222,7 @@ def kaikki_etymology(entry):
 class KaikkiEtymology:
     def __init__(self, path, index_path, languages=None):
         self.db = sqlite3.connect(index_path)
-        self.db.executescript("pragma journal_mode=off; pragma synchronous=off; create table if not exists ety(lang text, word text, pos text, section integer, links text);")
+        self.db.executescript("pragma journal_mode=off; pragma synchronous=off; create table if not exists ety(lang text, word text, pos text, section real, links text);")
         wanted = set(languages) if languages else None
         batch = []
         opener = gzip.open if str(path).endswith(".gz") else open
@@ -229,7 +236,7 @@ class KaikkiEtymology:
                     continue
                 links = kaikki_etymology(entry)
                 if links:
-                    batch.append((lang, word, (entry.get("pos") or "").strip(), int(entry.get("etymology_number") or 0), json.dumps(links, ensure_ascii=False)))
+                    batch.append((lang, word, (entry.get("pos") or "").strip(), section_of(entry), json.dumps(links, ensure_ascii=False)))
                 if len(batch) >= INSERT_ROWS:
                     self.db.executemany("insert into ety values(?,?,?,?,?)", batch)
                     batch = []

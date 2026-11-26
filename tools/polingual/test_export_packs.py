@@ -252,6 +252,8 @@ class KaikkiEtymologyField(unittest.TestCase):
             self.assertEqual(look.get("fin", "verb"), [])
             self.assertEqual(look.get("gato", "verb"), ["osp:gato", "la:cattus"])
             self.assertEqual(ety.conflicts, 1)
+        self.assertEqual(ep.section_of({"etymology_number": "1.1"}), 1.1)
+        self.assertEqual(ep.section_of({"etymology_number": "x"}), 0.0)
 
     def test_export_fills_etymology_from_kaikki_when_relations_lack_it(self):
         with tempfile.TemporaryDirectory() as tmp:
