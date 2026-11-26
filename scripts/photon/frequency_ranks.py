@@ -153,6 +153,29 @@ def hermitdave_source(lang: str, hd_dir: str | None) -> dict | None:
     }
 
 
+CORPUS_DIR = os.path.join(REPO_ROOT, "_intake", "polingual-frequency", "corpora")
+
+
+def corpus_source(lang: str, corpus_dir: str | None) -> dict | None:
+    if not corpus_dir:
+        return None
+    tsv, meta_path = os.path.join(corpus_dir, f"{lang}.tsv"), os.path.join(corpus_dir, f"{lang}.json")
+    if not (os.path.isfile(tsv) and os.path.isfile(meta_path)):
+        return None
+    with open(meta_path, encoding="utf-8") as fh:
+        meta = json.load(fh)
+
+    def pairs() -> Iterator[tuple[str, float]]:
+        with open(tsv, encoding="utf-8") as fh:
+            for line in fh:
+                word, _, n = line.rstrip("\n").partition("\t")
+                if word and n.isdigit():
+                    yield word, float(n)
+
+    return {"name": f"{meta['name']} token counts", "url": meta["url"], "licence": meta["licence"],
+            "file": f"{lang}.tsv", "sha256": sha256_file(tsv), "pairs": pairs()}
+
+
 def pack_rows(lang: str, packs_dir: str, tmp: str) -> Iterator[tuple[str, str]]:
     src = os.path.join(packs_dir, lang, f"polingual-{lang}.sqlite.zst")
     db = os.path.join(tmp, f"{lang}.sqlite")
@@ -193,6 +216,7 @@ def main() -> int:
     ap.add_argument("--manifest", default=MANIFEST)
     ap.add_argument("--out", default=OUT_DIR)
     ap.add_argument("--hermitdave", default=None)
+    ap.add_argument("--corpora", default=CORPUS_DIR)
     ap.add_argument("--langs", default="")
     args = ap.parse_args()
     if not args.packs:
@@ -209,9 +233,12 @@ def main() -> int:
         by_lang.setdefault(r[1], []).append(r)
 
     manifest = {"field": "freq_rank", "column": 7, "derived_field": "freq_derived", "derived_column": 8, "derived_meaning": "1 marks a rank taken from a compound's rarest part; treat it as an upper bound on frequency", "rule": "rank of the lemma group: the best rank among the lemma and every pack entry whose meaning names it as a form; an unlisted compound of hyphen or space separated parts takes its rarest part's rank and is marked derived", "subtlex": SUBTLEX_NOTE, "languages": {}}
+    if args.langs and os.path.isfile(args.manifest):
+        with open(args.manifest, encoding="utf-8") as fh:
+            manifest["languages"] = json.load(fh).get("languages", {})
     with tempfile.TemporaryDirectory(dir=args.out) as tmp:
         for lang in langs:
-            src = wordfreq_source(lang) or hermitdave_source(lang, args.hermitdave)
+            src = wordfreq_source(lang) or hermitdave_source(lang, args.hermitdave) or corpus_source(lang, args.corpora)
             entry: dict = {"pack_rows": 0, "shipped": len(by_lang.get(lang, []))}
             if src is None:
                 entry.update({"source": None, "reason": "no frequency list with a redistributable licence covers this language"})

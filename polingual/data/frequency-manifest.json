@@ -35,10 +35,21 @@
       "table_sha256": "5f9b650ac97ae5f9bdc6a0576404a952a3adfed4018d241215e534aa6e534b4f"
     },
     "cop": {
-      "pack_rows": 0,
-      "reason": "no frequency list with a redistributable licence covers this language",
+      "coverage": null,
+      "licence": "CC-BY 4.0 and CC-BY-SA 3.0 or 4.0 by document; Sahidica New Testament left out",
+      "pack_ranked": 1335,
+      "pack_rows": 2283,
+      "pack_surfaces": 2283,
       "shipped": 0,
-      "source": null
+      "shipped_compound_derived": 0,
+      "shipped_ranked": 0,
+      "shipped_surface_ranked": 0,
+      "source": "Coptic SCRIPTORIUM corpora token counts",
+      "source_file": "cop.tsv",
+      "source_sha256": "ea698363f45879477bbe6309c39e624c86664fec0889fcb2e268298c1e29f417",
+      "source_url": "https://github.com/CopticScriptorium/corpora",
+      "source_words": 22365,
+      "table_sha256": "8a2c68fc99ed01afaec4f523ed67b58e593abbe7f42e8deae39b82fc4d90afeb"
     },
     "cs": {
       "coverage": 0.9926,
@@ -189,10 +200,21 @@
       "source": null
     },
     "grc": {
-      "pack_rows": 0,
-      "reason": "no frequency list with a redistributable licence covers this language",
+      "coverage": null,
+      "licence": "CC-BY-SA 4.0",
+      "pack_ranked": 48794,
+      "pack_rows": 59040,
+      "pack_surfaces": 58946,
       "shipped": 0,
-      "source": null
+      "shipped_compound_derived": 0,
+      "shipped_ranked": 0,
+      "shipped_surface_ranked": 0,
+      "source": "Perseus Digital Library canonical-greekLit token counts",
+      "source_file": "grc.tsv",
+      "source_sha256": "d2f8ba77b4773f3b9272d06cfb01d2b1b4483a1da7f7b407ea445995ebe76893",
+      "source_url": "https://github.com/PerseusDL/canonical-greekLit",
+      "source_words": 495214,
+      "table_sha256": "87f96f11b42ad63132c1dff06a8bb17acaf7063d463b9fcc152a6603e8213880"
     },
     "he": {
       "coverage": 0.9876,
@@ -297,10 +319,21 @@
       "table_sha256": "997ba495de3910de84d17925f14f8f89f6ceba5825bb3ef45763deb434108ae6"
     },
     "la": {
-      "pack_rows": 0,
-      "reason": "no frequency list with a redistributable licence covers this language",
+      "coverage": 0.8159,
+      "licence": "CC-BY-SA 4.0",
+      "pack_ranked": 546481,
+      "pack_rows": 825329,
+      "pack_surfaces": 825329,
       "shipped": 8000,
-      "source": null
+      "shipped_compound_derived": 0,
+      "shipped_ranked": 6527,
+      "shipped_surface_ranked": 6319,
+      "source": "Perseus Digital Library canonical-latinLit token counts",
+      "source_file": "la.tsv",
+      "source_sha256": "107b0dee1cad495d8cb52a9b8f84f16631b41fa8ff325ee50512b439e8ff4c24",
+      "source_url": "https://github.com/PerseusDL/canonical-latinLit",
+      "source_words": 293404,
+      "table_sha256": "56218d3271836ddf0dfc52bf08ab14231bf87148a99c1390df8efd375e151b57"
     },
     "nl": {
       "coverage": 0.9891,
@@ -492,6 +525,6 @@
     }
   },
   "rule": "rank of the lemma group: the best rank among the lemma and every pack entry whose meaning names it as a form; an unlisted compound of hyphen or space separated parts takes its rarest part's rank and is marked derived",
-  "shipped_sha256": "edc781e84b8f3fbbe53ca9c2de203d4bd65c8c16df4bf7ee0c7ad3271d37fcba",
+  "shipped_sha256": "5197c283bbddef108a128bc45afc7be234fe26ca7f0ee4b4e67e10d6969b0992",
   "subtlex": "SUBTLEX lists (SUBTLEX-US, -UK, -NL, -DE, -ESP, -PL, -CH, -GR) were checked and not used: none carries a licence that grants redistribution of derived ranks, and every language they cover already has a wordfreq list."
 }

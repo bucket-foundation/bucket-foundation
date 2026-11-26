@@ -5,6 +5,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import ancient_corpus_counts as acc  # noqa: E402
 import frequency_ranks as fr
 
 
@@ -81,6 +82,29 @@ class Determinism(unittest.TestCase):
             h2 = fr.write_table(p, dict(reversed(list(t.items()))))
             b2 = open(p, "rb").read()
         self.assertEqual((h1, b1), (h2, b2))
+
+
+class AncientCorpora(unittest.TestCase):
+    def test_corpus_counts_rank_and_carry_licence(self):
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, "la.tsv"), "w", encoding="utf-8").write("et\t50\nest\t20\nbad\tx\n")
+            open(os.path.join(d, "la.json"), "w", encoding="utf-8").write('{"name": "Perseus", "url": "u", "licence": "CC-BY-SA 4.0"}')
+            src = fr.corpus_source("la", d)
+            self.assertEqual(src["licence"], "CC-BY-SA 4.0")
+            self.assertEqual(fr.ranks_from_counts(src["pairs"]), {"et": 1, "est": 2})
+            self.assertIsNone(fr.corpus_source("grc", d))
+            self.assertIsNone(fr.corpus_source("la", None))
+
+    def test_greek_grave_folds_to_acute_and_latin_drops_macrons(self):
+        self.assertEqual(acc.norm("καὶ", "grc"), acc.norm("καί", "grc"))
+        self.assertEqual(acc.norm("Rōma", "la"), "roma")
+
+    def test_tei_reads_body_and_skips_notes(self):
+        xml = "<TEI><teiHeader>Header</teiHeader><text><p>Arma virumque<note>editor</note> cano</p></text></TEI>"
+        self.assertEqual(list(acc.tei_tokens(xml)), ["Arma", "virumque", "cano"])
+
+    def test_conllu_reads_forms(self):
+        self.assertEqual(list(acc.conllu_tokens("# id\n1\tⲁⲩⲱ\t_\n1-2\tx\t_\n2\tϯ\tⲡⲓ\n")), ["ⲁⲩⲱ", "ⲡⲓ"])
 
 
 if __name__ == "__main__":
