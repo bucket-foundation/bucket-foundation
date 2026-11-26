@@ -218,5 +218,41 @@ class Export(unittest.TestCase):
             self.assertIn("total passed 1 bytes after ar", report["stopped"])
 
 
+
+KAIKKI = [
+    {"word": "gato", "lang_code": "es", "etymology_templates": [
+        {"name": "inh", "args": {"1": "es", "2": "osp", "3": "gato"}},
+        {"name": "inh", "args": {"1": "es", "2": "LL.", "3": "cattus"}},
+        {"name": "cog", "args": {"1": "pt", "2": "gato"}},
+        {"name": "bor", "args": {"1": "es", "2": "la", "3": "", "4": "cattus"}},
+    ]},
+    {"word": "gato", "lang_code": "es", "etymology_templates": [{"name": "inh", "args": {"1": "es", "2": "osp", "3": "gato"}}]},
+    {"word": "fin", "lang_code": "zh", "etymology_templates": [{"name": "bor", "args": {"1": "zh", "2": "en", "3": "fin"}}]},
+    {"word": "agua", "lang_code": "es", "etymology_text": "From Latin aqua."},
+]
+
+
+class KaikkiEtymologyField(unittest.TestCase):
+    def test_templates_give_source_words_and_skip_cognates(self):
+        self.assertEqual(ep.kaikki_etymology(KAIKKI[0]), ["osp:gato", "LL.:cattus", "la:cattus"])
+        self.assertIsNone(ep.template_target({"name": "inh", "args": {"2": "la", "3": "-"}}))
+
+    def test_export_fills_etymology_from_kaikki_when_relations_lack_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp) / "raw.jsonl"
+            raw.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in KAIKKI), encoding="utf-8")
+            ety = ep.KaikkiEtymology(raw, Path(tmp) / "ety.sqlite", ["es", "zh"])
+            out = Path(tmp) / "out"
+            report = ep.export_all(FakeSource(), out, languages=["es", "zh"], log=lambda _l: None, level=3, etymology=ety)
+            es = next(p for p in report["packs"] if p["language"] == "es")
+            self.assertEqual(es["with_etymology"], 2)
+            _, db = open_pack(out, "es")
+            rows = dict(db.execute("select surface, etymology from words"))
+            self.assertEqual(json.loads(rows["gato"]), ["osp:gato", "LL.:cattus", "la:cattus"])
+            self.assertEqual(json.loads(rows["raro"]), ["la:rarus"])
+            self.assertEqual(rows["agua"], "")
+            _, zh = open_pack(out, "zh")
+            self.assertEqual(json.loads(dict(zh.execute("select surface, etymology from words"))["fin"]), ["en:fin"])
+
 if __name__ == "__main__":
     unittest.main()
