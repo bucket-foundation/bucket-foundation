@@ -246,8 +246,9 @@ def main(argv: list[str] | None = None) -> int:
         out_rows = []
         for w in rows:
             stats["works"] += 1
-            if w.get("abstract") or w.get("abstract_sha256") or (args.limit and seen >= args.limit):
-                stats["had_abstract"] += bool(w.get("abstract") or w.get("abstract_sha256"))
+            has = isinstance(w.get("abstract"), str) or bool(w.get("abstract_sha256"))
+            if has or (args.limit and seen >= args.limit):
+                stats["had_abstract"] += has
                 out_rows.append(w)
                 continue
             seen += 1
