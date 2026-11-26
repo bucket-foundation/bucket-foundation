@@ -173,7 +173,9 @@ def corpus_source(lang: str, corpus_dir: str | None) -> dict | None:
                     yield word, float(n)
 
     return {"name": f"{meta['name']} token counts", "url": meta["url"], "licence": meta["licence"],
-            "file": f"{lang}.tsv", "sha256": sha256_file(tsv), "pairs": pairs()}
+            "file": f"{lang}.tsv", "sha256": sha256_file(tsv), "pairs": pairs(),
+            "extra": {"source_commit": meta.get("commit"), "source_files": meta.get("files"),
+                      "source_files_skipped": meta.get("skipped_files", 0)}}
 
 
 def pack_rows(lang: str, packs_dir: str, tmp: str) -> Iterator[tuple[str, str]]:
@@ -279,6 +281,7 @@ def main() -> int:
                 "shipped_compound_derived": hit_derived,
                 "coverage": round(hit_lemma / len(shipped_rows), 4) if shipped_rows else None,
             })
+            entry.update(src.get("extra") or {})
             manifest["languages"][lang] = entry
             print(lang, entry["source"], entry.get("coverage"), file=sys.stderr)
             del table, rank

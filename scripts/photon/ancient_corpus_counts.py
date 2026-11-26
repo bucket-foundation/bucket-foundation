@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import re
@@ -40,13 +41,12 @@ CORPORA = {
     "cop": {
         "name": "Coptic SCRIPTORIUM corpora",
         "url": "https://github.com/CopticScriptorium/corpora",
-        "licence": "CC-BY 4.0 and CC-BY-SA 3.0 or 4.0 by document; Sahidica New Testament left out",
+        "licence": "CC-BY 3.0, CC-BY 4.0, CC-BY-SA 3.0 or 4.0, or public domain text, by document; NC and academic-use documents left out",
         "repo": "CopticScriptorium-corpora",
         "conllu": True,
     },
 }
 
-EXCLUDE_DIRS = ("sahidica",)
 UNCOVERED = {
     "sa": "Digital Corpus of Sanskrit counts (CC-BY 4.0) are romanized lemmas; the pack holds Devanagari surfaces and no IAST mapping ships in this repo",
     "got": "the open Gothic Bible editions with token data (PROIEL) carry CC-BY-NC-SA, which the CC-BY-SA packs cannot take",
@@ -89,13 +89,36 @@ def conllu_tokens(text: str) -> Iterator[str]:
             yield cols[2] if cols[2] not in ("", "_") else cols[1]
 
 
-def conllu_files(root: str) -> Iterator[str]:
+LICENCE_ATTR = re.compile(r'license="([^"]*)"')
+OPEN_LICENCE = re.compile(r"creativecommons\.org/licenses/by(?:-sa)?/[34]\.0|\bCC[- ]BY(?:-SA)? [34]\.0|public domain", re.I)
+CLOSED_LICENCE = re.compile(r"-nc|\bNC\b|academic use|non-?commercial", re.I)
+
+
+def document_licence(conllu_path: str) -> str | None:
+    d, f = os.path.split(conllu_path)
+    tt = os.path.join(d[: -len("_CONLLU")] + "_TT", f[: -len(".conllu")] + ".tt") if d.endswith("_CONLLU") else None
+    if not tt or not os.path.isfile(tt):
+        return None
+    with open(tt, encoding="utf-8", errors="replace") as fh:
+        m = LICENCE_ATTR.search(fh.read(20000))
+    return html.unescape(m.group(1)) if m else None
+
+
+def open_licence(text: str | None) -> bool:
+    return bool(text and OPEN_LICENCE.search(text) and not CLOSED_LICENCE.search(text))
+
+
+def conllu_files(root: str, skipped: Counter | None = None) -> Iterator[str]:
     for d, _, files in os.walk(root):
-        if any(x in d.lower() for x in EXCLUDE_DIRS):
-            continue
         for f in sorted(files):
-            if f.endswith(".conllu"):
-                yield os.path.join(d, f)
+            if not f.endswith(".conllu"):
+                continue
+            p = os.path.join(d, f)
+            lic = document_licence(p)
+            if open_licence(lic):
+                yield p
+            elif skipped is not None:
+                skipped[(lic or "no licence found")[:80]] += 1
 
 
 def count(lang: str, tokens: Iterable[str]) -> Counter:
@@ -117,8 +140,9 @@ def head_commit(path: str) -> str | None:
 def build(lang: str, src_dir: str, out_dir: str) -> dict:
     spec = CORPORA[lang]
     root = os.path.join(src_dir, spec["repo"])
+    skipped: Counter = Counter()
     if spec.get("conllu"):
-        files = list(conllu_files(root))
+        files = list(conllu_files(root, skipped))
         reader = conllu_tokens
     else:
         files = list(tei_files(root, spec["suffix"]))
@@ -135,7 +159,8 @@ def build(lang: str, src_dir: str, out_dir: str) -> dict:
         for w, n in sorted(c.items(), key=lambda kv: (-kv[1], kv[0])):
             fh.write(f"{w}\t{n}\n")
     meta = {k: spec[k] for k in ("name", "url", "licence")}
-    meta.update({"commit": head_commit(root), "files": len(files), "tokens": sum(c.values()), "types": len(c)})
+    meta.update({"commit": head_commit(root), "files": len(files), "tokens": sum(c.values()), "types": len(c),
+                 "skipped_files": sum(skipped.values()), "skipped_by_licence": dict(skipped)})
     with open(os.path.join(out_dir, f"{lang}.json"), "w", encoding="utf-8") as fh:
         json.dump(meta, fh, ensure_ascii=False, indent=2, sort_keys=True)
         fh.write("\n")

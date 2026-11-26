@@ -103,6 +103,24 @@ class AncientCorpora(unittest.TestCase):
         xml = "<TEI><teiHeader>Header</teiHeader><text><p>Arma virumque<note>editor</note> cano</p></text></TEI>"
         self.assertEqual(list(acc.tei_tokens(xml)), ["Arma", "virumque", "cano"])
 
+    def test_coptic_documents_filter_by_licence(self):
+        self.assertTrue(acc.open_licence("<a href='https://creativecommons.org/licenses/by/4.0/'>CC-BY 4.0</a>"))
+        self.assertTrue(acc.open_licence("CC BY-SA 3.0 Unported https://creativecommons.org/licenses/by-sa/3.0/"))
+        self.assertTrue(acc.open_licence("Coptic text is in public domain. Annotations CC-BY 4.0"))
+        self.assertFalse(acc.open_licence("<a href='https://creativecommons.org/licenses/by-nc-sa/4.0/'>CC BY-NC-SA 4.0</a>"))
+        self.assertFalse(acc.open_licence("Coptic text (c)2000-2006 by J Warren Wells, for academic use only"))
+        self.assertFalse(acc.open_licence(None))
+        with tempfile.TemporaryDirectory() as d:
+            for name, lic in (("a", "https://creativecommons.org/licenses/by/4.0/"), ("b", "https://creativecommons.org/licenses/by-nc-sa/4.0/")):
+                os.makedirs(os.path.join(d, f"{name}_CONLLU"))
+                os.makedirs(os.path.join(d, f"{name}_TT"))
+                open(os.path.join(d, f"{name}_CONLLU", "doc.conllu"), "w").write("1\tx\t_\n")
+                open(os.path.join(d, f"{name}_TT", "doc.tt"), "w").write(f'<meta license="{lic}">')
+            skipped = acc.Counter()
+            got = [os.path.basename(os.path.dirname(p)) for p in acc.conllu_files(d, skipped)]
+            self.assertEqual(got, ["a_CONLLU"])
+            self.assertEqual(sum(skipped.values()), 1)
+
     def test_conllu_reads_forms(self):
         self.assertEqual(list(acc.conllu_tokens("# id\n1\tⲁⲩⲱ\t_\n1-2\tx\t_\n2\tϯ\tⲡⲓ\n")), ["ⲁⲩⲱ", "ⲡⲓ"])
 
