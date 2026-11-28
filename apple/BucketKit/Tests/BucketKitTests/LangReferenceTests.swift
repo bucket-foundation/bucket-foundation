@@ -86,6 +86,50 @@ struct LangReferenceTests {
         #expect(words[1].reading?.ipa == "ˈkasa")
     }
 
+    @Test func wordListMeaningMatchesATappedWord() {
+        let c = Self.corpus()
+        let listed = LangReference.words("es", corpus: c, top: [], root: "fr")[0]
+        let tapped = WordLookup.detail("beber", lang: "es", corpus: c, top: [], root: "fr")
+        #expect(listed.gloss == "boire")
+        #expect(listed.rootLang == "fr")
+        #expect(listed.gloss == tapped.gloss)
+        #expect(listed.rootLang == tapped.rootLang)
+        let english = LangReference.words("es", corpus: c, top: [], root: "de")[0]
+        #expect(english.gloss == "to drink")
+        #expect(english.rootLang == "en")
+        let top = [TopWord(rank: 2, word: "casa", meaning: "house", band: "A1")]
+        let topOnly = LangReference.words("es", corpus: c, top: top, root: "fr")[1]
+        #expect(topOnly.gloss == "house")
+        #expect(topOnly.rootLang == "en")
+        let rooted = LangReference.words("es", corpus: c, top: top, root: "fr")
+        #expect(LangReference.filter(rooted, query: "boir").map(\.word) == ["beber"])
+    }
+
+    @Test func meaningRootPrefersTheSystemThatTeachesTheLanguage() {
+        let romance = LangSystem(id: "a", name: "A", root: "en", targets: ["es", "fr"], createdAt: 0)
+        let italian = LangSystem(id: "b", name: "B", root: "fr", targets: ["it", "es"], createdAt: 1)
+        let systems = [romance, italian]
+        #expect(WordLookup.meaningRoot("it", systems: systems, daily: romance) == "fr")
+        #expect(WordLookup.meaningRoot("es", systems: systems, daily: italian) == "fr")
+        #expect(WordLookup.meaningRoot("es", systems: systems, daily: romance) == "en")
+        #expect(WordLookup.meaningRoot("de", systems: systems, daily: italian) == "fr")
+        #expect(WordLookup.meaningRoot("de", systems: [], daily: nil) == "en")
+    }
+
+    @Test func meaningRootPrefersTheLessonSystem() {
+        let romance = LangSystem(id: "a", name: "A", root: "en", targets: ["es", "fr"], createdAt: 0)
+        let italian = LangSystem(id: "b", name: "B", root: "fr", targets: ["it", "es"], createdAt: 1)
+        let systems = [romance, italian]
+        #expect(WordLookup.meaningRoot("es", systems: systems, daily: romance, lesson: italian) == "fr")
+        #expect(WordLookup.meaningRoot("es", systems: systems, daily: italian, lesson: romance) == "en")
+        #expect(WordLookup.meaningRoot("fr", systems: systems, daily: italian, lesson: italian) == "en")
+        #expect(WordLookup.meaningRoot("es", systems: systems, daily: romance, lesson: nil) == "en")
+        #expect(WordLookup.meaningRoot("es", systems: systems, daily: romance, lessonId: "b") == "fr")
+        #expect(WordLookup.meaningRoot("es", systems: systems, daily: italian, lessonId: "a") == "en")
+        #expect(WordLookup.meaningRoot("es", systems: systems, daily: romance, lessonId: "gone") == "en")
+        #expect(WordLookup.meaningRoot("it", systems: systems, daily: romance, lessonId: nil) == "fr")
+    }
+
     @Test func searchMatchesWordAndMeaning() {
         let words = LangReference.words("es", corpus: Self.corpus(), top: [])
         #expect(LangReference.filter(words, query: "BEB").count == 1)
@@ -117,6 +161,28 @@ struct LangReferenceTests {
         let en = WordLookup.detail("beber", lang: "es", corpus: c, top: [])
         #expect(en.rootLang == "en")
         #expect(en.gloss != nil)
+    }
+
+    @Test func tappedWordFallsBackToEnglishWhenTheRootCannotHelp() {
+        let c = Self.corpus()
+        let missing = WordLookup.detail("beber", lang: "es", corpus: c, top: [], root: "de")
+        #expect(missing.rootLang == "en")
+        #expect(missing.gloss == "to drink")
+        let same = WordLookup.detail("beber", lang: "es", corpus: c, top: [], root: "es")
+        #expect(same.rootLang == "en")
+        #expect(same.gloss == "to drink")
+        let english = WordLookup.detail("beber", lang: "es", corpus: c, top: [], root: "en")
+        #expect(english.rootLang == "en")
+        #expect(english.gloss == "to drink")
+    }
+
+    @Test func rootFormSpelledLikeTheWordGivesTheEnglishMeaning() {
+        let taxi = LangItem(id: "taxi", kind: .word, baseId: "taxi", tier: 1, unit: 0, category: "noun", gloss: "cab", forms: ["es": "taxi", "fr": "Taxi"], readings: [:], root: nil, cognateLangs: [],
+                            note: nil, example: [:], sentences: [:], gender: OrderedMap(), conj: [:], conjPast: [:], falseFriends: [:])
+        let c = LangCorpus(items: [taxi], byId: ["taxi": taxi], attribution: "", sources: [], pool: [:], poolKeys: [], persons: [:], falseFriends: [], units: [])
+        let d = WordLookup.detail("taxi", lang: "es", corpus: c, top: [], root: "fr")
+        #expect(d.rootLang == "en")
+        #expect(d.gloss == "cab")
     }
 
     @Test func factsForAnUnknownWordStayEmpty() {

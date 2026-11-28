@@ -35,28 +35,67 @@ final class SignUpFunnelUITests: XCTestCase {
         }
     }
 
-    func testOnboardingLandsFreeUserOnGamesInThreeTaps() throws {
-        let app = launch([])
-        guard app.buttons["Get started"].waitForExistence(timeout: 30) else { throw XCTSkip("Onboarding already finished on this install") }
+    func testOnboardingQuizEndsOnPlanThenPaywall() throws {
+        let app = launch(["-replayOnboarding", "-freshGuest", "-polingualLocked", "-adsOff", "-polingual.saveProgress", "NO", "-polingual.knownAskedOwners", "guest"])
+        XCTAssertTrue(app.buttons["Get started"].waitForExistence(timeout: 30))
         app.buttons["Get started"].tap()
+        XCTAssertTrue(app.staticTexts["How did you hear about Polingual?"].waitForExistence(timeout: 10))
+        shot("onboarding-heard")
+        app.buttons["heard-friend"].tap()
         XCTAssertTrue(app.staticTexts["Which languages do you speak?"].waitForExistence(timeout: 10))
         shot("onboarding-speak")
         app.buttons["Continue"].tap()
         XCTAssertTrue(app.staticTexts["Which languages?"].waitForExistence(timeout: 10))
         shot("onboarding-languages")
         app.buttons["Continue"].tap()
-        let games = app.buttons["Play"]
-        let home = app.buttons["Today"]
-        let deadline = Date().addingTimeInterval(60)
-        while !games.exists && !home.exists && Date() < deadline { Thread.sleep(forTimeInterval: 1) }
-        XCTAssertTrue(games.exists || home.exists, "Onboarding did not leave after three taps")
-        shot(games.exists ? "games-free" : "home-already-subscribed")
+        for (title, key) in [("Why are you learning?", "travel"), ("How much do you know already?", "words")] {
+            XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 10))
+            shot("onboarding-\(key)")
+            app.buttons["quiz-\(key)"].tap()
+        }
+        XCTAssertTrue(app.staticTexts["One word, every language"].waitForExistence(timeout: 10))
+        shot("onboarding-motivation")
+        app.buttons["Continue"].tap()
+        for (title, key) in [("How many minutes a day?", "10"), ("When do you want to practice?", "evening"), ("When do you want to see results?", "quarter")] {
+            XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 10))
+            shot("onboarding-\(title.prefix(12))")
+            app.buttons["quiz-\(key)"].tap()
+        }
+        XCTAssertTrue(app.staticTexts["Your plan"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["10 minutes a day"].exists)
+        XCTAssertTrue(app.staticTexts["Practice time: Evening"].exists)
+        shot("onboarding-plan")
+        app.buttons["Continue"].tap()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label ENDSWITH 'first word'")).firstMatch.waitForExistence(timeout: 10))
+        shot("onboarding-say")
+        app.buttons["Start learning"].tap()
+        XCTAssertTrue(app.buttons["Restore"].waitForExistence(timeout: 60), "A locked learner did not see the paywall after the plan")
+        shot("plan-paywall")
+        dismissStoreSignIn(app)
+        app.swipeDown(velocity: .fast)
+        XCTAssertTrue(app.buttons["Play"].waitForExistence(timeout: 20))
+        shot("games-free")
+    }
+
+    func testPlanPageFitsWithoutAnswers() throws {
+        let app = launch(["-onboardingStep", "10", "-polingual.onboarded", "NO"])
+        guard app.staticTexts["Your plan"].waitForExistence(timeout: 30) else { throw XCTSkip("Onboarding already finished on this install") }
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'In 3 months: about'")).firstMatch.exists || app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'By '")).firstMatch.exists)
+        XCTAssertTrue(app.buttons["Continue"].isHittable)
+        shot("plan-unanswered")
+    }
+
+    func testSayPageShowsHelloInEveryPickedLanguage() throws {
+        let app = launch(["-onboardingStep", "11", "-polingual.onboarded", "NO"])
+        guard app.staticTexts.matching(NSPredicate(format: "label ENDSWITH 'first word'")).firstMatch.waitForExistence(timeout: 30) else { throw XCTSkip("Onboarding already finished on this install") }
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'say-tile-'")).firstMatch.exists)
+        XCTAssertTrue(app.buttons["Start learning"].isHittable)
+        shot("say-page")
     }
 
     func testLockedTodayOpensPaywall() throws {
-        let app = launch(["-polingual.onboarded", "YES", "-polingual.saveProgress", "NO", "-polingual.knownAskedOwners", "guest"])
-        guard app.navigationBars["Games"].waitForExistence(timeout: 60) else { throw XCTSkip("Subscribed on this simulator") }
-        passConsent(app)
+        let app = launch(["-polingual.onboarded", "YES", "-freshGuest", "-polingualLocked", "-adsOff", "-polingual.saveProgress", "NO", "-polingual.knownAskedOwners", "guest"])
+        XCTAssertTrue(app.navigationBars["Games"].waitForExistence(timeout: 60))
         app.buttons["Today"].firstMatch.tap()
         let plans = app.buttons["See plans"]
         XCTAssertTrue(plans.waitForExistence(timeout: 20))

@@ -1,0 +1,11 @@
+@page { size: Letter; margin: 0.9in 0.85in; @bottom-center { content: counter(page); font-size: 9pt; color: #777; } }
+body { font-family: "Georgia", serif; font-size: 11.5pt; line-height: 1.55; color: #1a1a1a; }
+h1 { font-size: 24pt; page-break-before: always; margin-top: 0; }
+h2 { font-size: 15pt; margin-top: 1.6em; }
+h3 { font-size: 12.5pt; }
+img { max-width: 100%; display: block; margin: 1em auto; }
+blockquote { border-left: 3px solid #c9a227; margin-left: 0; padding-left: 1em; color: #444; }
+table { border-collapse: collapse; font-size: 10pt; margin: 1em 0; }
+td, th { border: 1px solid #ccc; padding: 4px 8px; }
+a { color: #1a4f8b; text-decoration: none; }
+nav#TOC { page-break-after: always; }

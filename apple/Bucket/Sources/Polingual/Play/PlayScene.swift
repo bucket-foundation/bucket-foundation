@@ -26,6 +26,10 @@ enum PlayLaunch {
 extension LangStore {
     var playRoot: String { dailySystem?.root ?? "en" }
 
+    func meaningRoot(_ lang: String, lesson: String? = nil) -> String {
+        WordLookup.meaningRoot(lang, systems: systems, daily: dailySystem, lessonId: lesson)
+    }
+
     var playTargets: [String] {
         let t = dailySystem?.targets ?? []
         return t.isEmpty ? ["es", "fr", "de"] : t
@@ -151,7 +155,14 @@ struct PlayRevealItem: Identifiable, Hashable {
     let lang: String
     let form: String
     let meaning: String
+    var root: String? = nil
     var id: String { "\(lang):\(form)" }
+}
+
+extension PlayRevealItem {
+    init(_ word: GameWord) {
+        self.init(lang: word.lang, form: word.form, meaning: word.gloss, root: word.root)
+    }
 }
 
 typealias PlayResults = GameResults
