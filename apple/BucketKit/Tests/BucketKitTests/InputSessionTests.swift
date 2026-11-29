@@ -74,9 +74,9 @@ private func plan(_ mode: InputMode, _ b: InputBundle, _ state: EngineState, clo
     #expect(InputMode.of("1", debug: false) == .on)
 }
 
-@Test func aBeginnerGetsNoStageUnlessDemoIsOn() throws {
+@Test func aBeginnerGetsTheClosestGlossedUnitUnlessOff() throws {
     let b = try fixture()
-    #expect(plan(.on, b, EngineState()) == nil)
+    #expect(plan(.on, b, EngineState()) != nil)
     #expect(plan(.off, b, knowsAllBut(b, ["mi"])) == nil)
     let demo = try #require(plan(.demo, b, EngineState()))
     #expect(demo.mix.units == 1)

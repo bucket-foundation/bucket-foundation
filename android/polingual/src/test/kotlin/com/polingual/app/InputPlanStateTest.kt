@@ -41,8 +41,8 @@ class InputPlanStateTest {
     }
 
     @Test
-    fun aBeginnerGetsNoStageUnlessDemoIsOn() {
-        assertNull(plan(InputModeFlag.Mode.On, StudyState()))
+    fun aBeginnerGetsTheClosestGlossedUnitUnlessOff() {
+        assertNotNull(plan(InputModeFlag.Mode.On, StudyState()))
         assertNull(plan(InputModeFlag.Mode.Off, knowsAllBut("mi")))
         val demo = assertNotNull(plan(InputModeFlag.Mode.Demo, StudyState()))
         assertEquals(1, demo.mix.units)

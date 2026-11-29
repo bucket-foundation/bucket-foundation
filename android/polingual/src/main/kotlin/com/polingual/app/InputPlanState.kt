@@ -100,12 +100,12 @@ class InputPlanState(
         ): InputPlanState? {
             if (mode == InputModeFlag.Mode.Off) return null
             val learner = InputStage.learner(state, lang, resolve, now, tier, InputStage.dueLemmas(bundle, state, lang, resolve, now), emptyMap(), null, freq)
-            val demo = mode == InputModeFlag.Mode.Demo
-            val eligible = InputStage.eligibleUnitSeconds(bundle, learner).ifEmpty { if (demo) listOfNotNull(InputStage.choose(bundle, learner, true)?.plan?.tokens?.times(1.5)) else emptyList() }
+            val fallback = mode != InputModeFlag.Mode.Off
+            val eligible = InputStage.eligibleUnitSeconds(bundle, learner).ifEmpty { if (fallback) listOfNotNull(InputStage.choose(bundle, learner, true)?.plan?.tokens?.times(1.5)) else emptyList() }
             val planned = InputExperiment.mix(consent ?: InputExperiment.Consent(false, false, false, false), enrolment, key, tier, cards, eligible, now)
             val mix = planned.mix
             if (mix.units == 0) return null
-            return InputPlanState(lang, bundle, glossOf, resolve, mix, tier, systemId, now, demo, device, clock, ids, tz, freq, planned.arm, planned.enrolment)
+            return InputPlanState(lang, bundle, glossOf, resolve, mix, tier, systemId, now, fallback, device, clock, ids, tz, freq, planned.arm, planned.enrolment)
         }
 
         suspend fun load(graph: Graph, s: StudySession, targets: List<String>, placement: Map<String, Double>, systemId: String): InputPlanState? {

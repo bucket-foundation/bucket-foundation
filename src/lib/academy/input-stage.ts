@@ -25,7 +25,7 @@ export function inputStageOn(env?: string, nodeEnv?: string, vercelEnv?: string)
 export function eligibleUnitSeconds(bundle: InputBundle, learner: Learner, mode: InputMode): number[] {
   const plans = planBundle(bundle, learner);
   const ok = plans.filter((p) => p.eligible).map((p) => unitSeconds(p.tokens));
-  if (ok.length || mode !== "demo") return ok;
+  if (ok.length || mode === "off") return ok;
   const fallback = chooseUnit(bundle, learner);
   return fallback ? [unitSeconds(fallback.plan.tokens)] : [];
 }
