@@ -92,6 +92,7 @@ public final class LangStore {
     public static let unknownOwner = "unknown-owner"
     @ObservationIgnored private var reloadAfter = false
     @ObservationIgnored var pullWait: Duration = .seconds(3)
+    @ObservationIgnored private var merging: Task<Void, Never>?
     @ObservationIgnored private(set) var replacing: Set<String> = [] { didSet { if replacing != oldValue { saveReplacing() } } }
 
     public init(api: BucketAPI, disk: LangDisk = FileLangDisk(), cache: LangDisk? = nil, seed: @escaping @Sendable (String) -> Data? = LangStore.bundled, token: @escaping @MainActor () async -> String?, now: @escaping @MainActor () -> Double = { Date().timeIntervalSince1970 * 1000 }, studyPrefs: StudyPrefs = StudyPrefs()) {
@@ -230,6 +231,8 @@ public final class LangStore {
         guard epoch == mine else { return }
         pulled = true
         await healPlacements(epoch: mine)
+        guard epoch == mine else { return }
+        await retryPending()
     }
 
     public func retryPending() async {
@@ -876,6 +879,13 @@ public final class LangStore {
     }
 
     func merge(_ server: JSObject, epoch mine: Int) async {
+        let previous = merging
+        let next = Task { await previous?.value; await mergeNow(server, epoch: mine) }
+        merging = next
+        await next.value
+    }
+
+    func mergeNow(_ server: JSObject, epoch mine: Int) async {
         guard let t = await token(), epoch == mine else { return }
         let remoteDoc = SystemsDoc(js: server[Self.systemsBranch]?["data"])
         let doc = mergeSystems(readLocalSystems(), remoteDoc)
