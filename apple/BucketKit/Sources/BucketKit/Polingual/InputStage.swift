@@ -66,6 +66,7 @@ public struct ExposureInput: Equatable, Sendable {
     public var completed: Bool
     public var revealed: Bool
     public var playback: String? = nil
+    public var rawCoverage: Double? = nil
 }
 
 public enum InputStage {
@@ -90,6 +91,27 @@ public enum InputStage {
             return InputUnitRef(id: id, kind: kind, itemIds: ids, targetLemmas: u["targetLemmas"] as? [String] ?? [])
         }
         return InputBundle(lang: lang, items: items, units: units)
+    }
+
+    public static func sentenceSets(_ b: InputBundle) -> InputBundle {
+        let items = b.items.filter { $0.media == nil && !$0.text.isEmpty && !$0.tokens.isEmpty }
+        let ids = Set(items.map(\.id))
+        let units = b.units.filter { ["sentence_set", "passage"].contains($0.kind) && !$0.itemIds.isEmpty && $0.itemIds.allSatisfy(ids.contains) }
+        return InputBundle(lang: b.lang, items: items, units: units)
+    }
+
+    public static func humanMeaning(_ item: InputItem) -> String? {
+        guard item.media == nil, item.translationSource == nil || item.translationSource == "human", let t = item.translation, !t.isEmpty else { return nil }
+        return t
+    }
+
+    public static func bestFirst(_ b: InputBundle, learner: InputLearner) -> [(unit: InputUnitRef, coverage: Double)] {
+        let map = b.byId
+        return b.units.enumerated().map { i, u in
+            (i, u, InputSelector.rawCoverage(u.itemIds.flatMap { map[$0]?.tokens.map(\.lemma) ?? [] }, learner))
+        }
+        .sorted { $0.2 != $1.2 ? $0.2 > $1.2 : $0.0 < $1.0 }
+        .map { (unit: $0.1, coverage: $0.2) }
     }
 
     public static let bandRanks = [500, 1000, 2000, 4000, 8000]
@@ -194,7 +216,8 @@ public enum InputStage {
             let taps = Array(distinct(v.taps[item.id] ?? []).filter(lemmaOk).prefix(50))
             let secs = Int(min(Double(maxExposureSeconds), max(0, jsRound(ms / 1000))))
             let cov = jsRound(min(1, max(0, choice.plan.coverage)) * 1e4) / 1e4
-            return ExposureInput(item: item.id, unit: choice.unit.id, lemmasSeen: lemmas, taps: taps, seconds: secs, coveragePred: cov, completed: completed, revealed: v.revealed.contains(item.id), playback: playerUnavailable && item.media != nil ? "unavailable" : nil)
+            return ExposureInput(item: item.id, unit: choice.unit.id, lemmasSeen: lemmas, taps: taps, seconds: secs, coveragePred: cov, completed: completed, revealed: v.revealed.contains(item.id), playback: playerUnavailable && item.media != nil ? "unavailable" : nil,
+                                 rawCoverage: choice.plan.rawCoverage.map { jsRound(min(1, max(0, $0)) * 1e4) / 1e4 })
         }
     }
 }

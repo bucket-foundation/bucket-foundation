@@ -9,7 +9,6 @@ enum InputStageCopy {
     static let skip = "Skip"
     static let tapHint = "Tap a word you do not know."
     static let showMeaning = "Show meaning"
-    static let machine = "machine translation"
     static let play = "Play the clip"
     static let playNote = "Loads the video from YouTube"
     static let unavailable = "The video did not load. Read along below."
@@ -26,6 +25,8 @@ enum InputConfig {
         InputMode.of(Bundle.main.object(forInfoDictionaryKey: "PolingualInputStage") as? String, debug: false)
         #endif
     }
+
+    static var offered: Bool { Bundle.main.object(forInfoDictionaryKey: "PolingualInputStage") != nil }
 
     static var base: String {
         let v = Bundle.main.object(forInfoDictionaryKey: "PolingualInputBase") as? String ?? ""
@@ -155,6 +156,7 @@ private struct PlayCard: View {
     var body: some View {
         PLCard {
             VStack(alignment: .leading, spacing: PL.Space.s4) {
+                if choice.fallback { Text("Read with help").font(PL.text(15, .semibold)).foregroundStyle(PL.inkDim) }
                 if let m = choice.items.first?.media { video(m) }
                 ForEach(choice.items, id: \.id) { item in
                     SentenceRow(item: item, lang: lang, view: $view)
@@ -212,13 +214,17 @@ private struct SentenceRow: View {
     let item: InputItem
     let lang: String
     @Binding var view: Viewing
+    @State private var meaning: InputWord?
 
     var body: some View {
         VStack(alignment: .leading, spacing: PL.Space.s2) {
             FlowLayout(spacing: 2) {
                 ForEach(Array(item.tokens.enumerated()), id: \.offset) { _, t in
                     let on = view.taps[item.id]?.contains(t.lemma) == true
-                    Button { view = InputStage.toggleTap(view, item: item.id, lemma: t.lemma) } label: {
+                    Button {
+                        view = InputStage.toggleTap(view, item: item.id, lemma: t.lemma)
+                        meaning = InputWord(surface: t.surface, lemma: t.lemma, sentence: item.text, meaning: InputStage.humanMeaning(item))
+                    } label: {
                         Text(t.surface)
                             .font(PL.text(20))
                             .foregroundStyle(PL.ink)
@@ -233,15 +239,16 @@ private struct SentenceRow: View {
                 }
             }
             .environment(\.layoutDirection, Lang.isRTL(lang) ? .rightToLeft : .leftToRight)
-            if let tr = item.translation {
+            if let tr = InputStage.humanMeaning(item) {
                 if view.revealed.contains(item.id) {
-                    Text(tr + (item.translationSource == "machine" ? "  · " + InputStageCopy.machine : "")).font(PL.text(14)).foregroundStyle(PL.inkDim)
+                    Text(tr).font(PL.text(14)).foregroundStyle(PL.inkDim)
                 } else {
                     Button(InputStageCopy.showMeaning) { view = InputStage.reveal(view, item: item.id) }
                         .font(PL.text(13)).foregroundStyle(PL.lapis).buttonStyle(.plain)
                 }
             }
         }
+        .sheet(item: $meaning) { InputMeaningSheet(word: $0, lang: lang) }
     }
 }
 

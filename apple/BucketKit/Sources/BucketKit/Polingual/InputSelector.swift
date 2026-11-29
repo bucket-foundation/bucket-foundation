@@ -20,6 +20,7 @@ public struct InputPlan: Equatable, Sendable {
     public var glossed: [String]
     public var eligible: Bool
     public var score: Double
+    public var rawCoverage: Double? = nil
 }
 
 public struct SelectorWeights: Sendable {
@@ -95,6 +96,7 @@ public enum InputSelector {
         best.glossed = Array(Set(lemmasOf(best.unit))).sorted().filter { l.p($0) < unknownBelow }
         best.newWords = []
         best.coverage = 1
+        best.rawCoverage = bestCov
         return (best, true)
     }
 }
