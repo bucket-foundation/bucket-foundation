@@ -382,11 +382,14 @@ public struct FrozenStreak: Equatable, Sendable {
 
 private func dayNumber(_ key: String) -> Int? {
     let p = key.split(separator: "-").compactMap { Int($0) }
-    guard p.count == 3 else { return nil }
-    var cal = Calendar(identifier: .gregorian)
-    cal.timeZone = TimeZone(identifier: "UTC")!
-    guard let d = cal.date(from: DateComponents(year: p[0], month: p[1], day: p[2])) else { return nil }
-    return Int((d.timeIntervalSince1970 / 86_400).rounded())
+    guard p.count == 3, (1...12).contains(p[1]), (1...31).contains(p[2]) else { return nil }
+    let y = p[1] <= 2 ? p[0] - 1 : p[0]
+    let era = (y >= 0 ? y : y - 399) / 400
+    let yoe = y - era * 400
+    let mp = (p[1] + 9) % 12
+    let doy = (153 * mp + 2) / 5 + p[2] - 1
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy
+    return era * 146_097 + doe - 719_468
 }
 
 public func freezeStreak(days: [String], today: String) -> FrozenStreak {
@@ -423,8 +426,13 @@ let maxCountedStreak = 3650
 func studyDayNumbers(_ state: EngineState) -> Set<Int> {
     var days = Set(state.history.keys.compactMap(dayNumber))
     guard let lastKey = state.lastStudyDay, let last = dayNumber(lastKey) else { return days }
+    let firstLogged = days.min() ?? last
     let run = state.streak.isFinite ? min(max(Int(state.streak), 1), maxCountedStreak) : 1
-    for i in 0..<run { days.insert(last - i) }
+    for i in 0..<run {
+        let d = last - i
+        if d >= firstLogged && d != last && !days.contains(d) { break }
+        days.insert(d)
+    }
     return days
 }
 

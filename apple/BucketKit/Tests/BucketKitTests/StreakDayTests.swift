@@ -70,6 +70,27 @@ import Testing
         #expect(LiveStreak([s], now: now, tz: utc).days == 39)
     }
 
+    @Test func aMergedCounterCannotFillAGapThatHistoryRecords() {
+        var merged = state(39, last: now)
+        merged.history[dayKey(now, tz: utc)] = DayStats(new: 1, reviews: 0)
+        merged.history[dayKey(now - 5 * day, tz: utc)] = DayStats(new: 1, reviews: 0)
+        #expect(LiveStreak([merged], now: now, tz: utc).days == 1)
+    }
+
+    @Test func theUnionUsesTheLearnersDayBoundary() {
+        let ny = TimeZone(identifier: "America/New_York")!
+        let lateEvening = now - 3 * 3_600_000
+        var a = EngineState()
+        a.lastStudyDay = dayKey(lateEvening - day, tz: ny)
+        a.streak = 3
+        var b = EngineState()
+        b.lastStudyDay = dayKey(lateEvening, tz: ny)
+        b.streak = 1
+        b.history[dayKey(lateEvening, tz: ny)] = DayStats(new: 1, reviews: 0)
+        let s = LiveStreak([a, b], now: lateEvening, tz: ny)
+        #expect(s.days == 4 && s.countsToday)
+    }
+
     func studied(_ offsets: [Double]) -> EngineState {
         var s = EngineState()
         for o in offsets { s.history[dayKey(now - o * day, tz: utc)] = DayStats(new: 1, reviews: 0) }

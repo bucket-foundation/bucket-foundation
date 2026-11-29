@@ -33,18 +33,28 @@ struct WidgetCountsTests {
         #expect(snap.changes(after: noon).count == 3)
     }
 
-    @Test func aStreakEndsAfterTheFirstDayWithoutStudy() {
+    @Test func aFrozenDayKeepsTheStreakUntilTomorrow() {
         let yesterday = noon.addingTimeInterval(-86_400)
+        let start = utc.startOfDay(for: noon)
         let plan = WidgetPlan.counts(dueNow: 0, dueLater: [], newToday: 0, newTomorrow: 0, states: [studied(yesterday, streak: 9)], now: noon, calendar: utc)
         #expect(plan.streak == 9)
-        #expect(plan.streakUntil == utc.date(byAdding: .day, value: 1, to: utc.startOfDay(for: noon)))
+        #expect(plan.streakUntil == utc.date(byAdding: .day, value: 1, to: start))
         let today = WidgetPlan.counts(dueNow: 0, dueLater: [], newToday: 0, newTomorrow: 0, states: [studied(noon, streak: 10)], now: noon, calendar: utc)
-        #expect(today.streakUntil == utc.date(byAdding: .day, value: 2, to: utc.startOfDay(for: noon)))
-        let lapsed = WidgetPlan.counts(dueNow: 0, dueLater: [], newToday: 0, newTomorrow: 0, states: [studied(noon.addingTimeInterval(-3 * 86_400), streak: 9)], now: noon, calendar: utc)
+        #expect(today.streakUntil == utc.date(byAdding: .day, value: 2, to: start))
+        let lastFreeze = WidgetPlan.counts(dueNow: 0, dueLater: [], newToday: 0, newTomorrow: 0, states: [studied(noon.addingTimeInterval(-3 * 86_400), streak: 9)], now: noon, calendar: utc)
+        #expect(lastFreeze.streak == 9 && lastFreeze.streakUntil == utc.date(byAdding: .day, value: 1, to: start))
+        let lapsed = WidgetPlan.counts(dueNow: 0, dueLater: [], newToday: 0, newTomorrow: 0, states: [studied(noon.addingTimeInterval(-4 * 86_400), streak: 9)], now: noon, calendar: utc)
         #expect(lapsed.streak == 0 && lapsed.streakUntil == nil)
-        let snap = WidgetSnapshot(streak: plan.streak, due: 0, newToday: 0, words: [], gloss: "", updated: noon, streakUntil: plan.streakUntil)
+        let snap = WidgetSnapshot(streak: lastFreeze.streak, due: 0, newToday: 0, words: [], gloss: "", updated: noon, streakUntil: lastFreeze.streakUntil)
         #expect(snap.counts(at: noon).streak == 9)
         #expect(snap.counts(at: noon.addingTimeInterval(12 * 3600 + 1)).streak == 0)
+    }
+
+    @Test func languagesStudiedOnDifferentDaysKeepTheWidgetStreak() {
+        let a = studied(noon, streak: 1)
+        let b = studied(noon.addingTimeInterval(-86_400), streak: 5)
+        let plan = WidgetPlan.counts(dueNow: 0, dueLater: [], newToday: 0, newTomorrow: 0, states: [a, b], now: noon, calendar: utc)
+        #expect(plan.streak == 6)
     }
 
     @Test func streakWidgetLightsOnlyAfterStudyToday() {
