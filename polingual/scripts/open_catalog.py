@@ -59,9 +59,11 @@ def story(raw):
                 if sep:
                     meta[key.strip().lower()] = value.strip()
             continue
-        body = "\n".join(line for line in lines if not line.startswith("!["))
-        if body.strip():
-            pages.append(body.strip())
+        body = [line for line in lines if line and not line.startswith("![")]
+        if body:
+            pages.append(body)
+    cjk = meta.get("language") in ("zh", "ja")
+    pages = [("" if cjk else " ").join(lines) for lines in pages]
     return {"title": title, "pages": pages, "meta": meta}
 
 
@@ -74,9 +76,8 @@ def same_people(a, b):
     return key(a) == key(b)
 
 
-def related(a, b):
-    words = lambda ns: {w.casefold() for n in ns for w in re.findall(r"\w{3,}", n)}
-    return bool(words(a) & words(b))
+def credited(needed, named):
+    return {n.casefold() for n in needed} <= {n.casefold() for n in named}
 
 
 def plain(fragment):
@@ -95,8 +96,8 @@ def site_page(raw):
     level = re.search(r"(\d)", plain(pick("level")))
     origin = re.search(r"africanstorybook\.org/reader\.php\?id=(\d+)", pick("origin"))
     licences = sorted({f"{n.upper()} {v}" for n, v in CC.findall(tail)})
-    pages = [plain(p) for p in re.findall(r'<div class="[^"]*-txt def">\s*<h\d>(.*?)</h\d>', body, re.S)]
-    title = re.search(r'<h1>\s*<span class="def">(.*?)</span>', body, re.S)
+    pages = [plain(p) for p in re.findall(r'<div class="[^"]*-txt def">\s*<h\d[^>]*>(.*?)</h\d>', body, re.S)]
+    title = re.search(r'<h1[^>]*>\s*<span class="def">(.*?)</span>', body, re.S)
     audio = re.findall(r'<audio id="audio(\d+)"[^>]*src="([^"]+)"', body)
     return {**{r: people(plain(pick(r))) for r in ("authors", "illustrators", "translators", "readers")},
             "level": int(level[1]) if level else None, "asb": origin[1] if origin else None, "licences": licences,
@@ -219,10 +220,12 @@ def check_story(lang, num, current, dated, page, images, audio, asb):
         reasons.append("author or translator differs between source text and item page")
     if any(st.MACHINE.search(n) for n in translators):
         reasons.append("machine translation")
-    if asb and not related(page["authors"], asb["authors"]):
+    if asb and not same_people(page["authors"], asb["authors"]):
         reasons.append("author differs from the African Storybook original")
     if lang == "en" and asb and asb["translators"] and not same_people(asb["translators"], translators):
         reasons.append("English text has a translator credit at African Storybook only")
+    if asb and not credited(asb["translators"], page["authors"] + page["translators"]):
+        reasons.append("the original's translator is not credited on the item page")
     if page["level"] not in LEVELS:
         reasons.append("no source level")
     r = rights(page, images, audio, asb)
@@ -304,10 +307,23 @@ def write_item(item, out):
             "bytes": len(data), "sha256": digest}
 
 
+class Words:
+    def __init__(self, lang, a):
+        self.lex = st.lexicon(lang, a)
+        self.plain = st.Tokenizer(st.NullLex(), lang)
+
+    def tokens(self, text):
+        return ib.tokens_for(text, self.lex) if self.lex else self.plain.tokens(text)
+
+
+def same_words(pages, others):
+    key = lambda t: re.sub(r"[\s\"'“”„‟’‘‚«»]", "", unicodedata.normalize("NFC", t))
+    return [key(p) for p in pages] == [key(p) for p in others]
+
+
 def listen_row(lang, num, page, s, audio, reasons):
     count = len(page["audio"])
-    squash = lambda t: "".join(t.split())
-    same = bool(s) and [squash(p) for p in page["pages"]] == [squash(p) for p in s["pages"]]
+    same = bool(s) and same_words(page["pages"], s["pages"])
     return {"lang": lang, "num": num, "title": page["title"], "readers": page["readers"], "pageLicence": page["licences"],
             "audioLicence": audio, "audioFiles": count, "textPages": len(page["pages"]),
             "titleTrack": bool(page["audio"]) and page["audio"][0][0] == "01" and count == len(page["pages"]) + 1,
@@ -335,7 +351,7 @@ def gsb(a):
                              **({"licences": r} if r else {})})
             continue
         if lang not in tokenizers:
-            tokenizers[lang] = st.Tokenizer(st.lexicon(lang, a) or st.NullLex(), lang)
+            tokenizers[lang] = Words(lang, a)
         ready.append(book_file(lang, num, s, dated[(lang, num)], page, r, tokenizers[lang]))
     add_english(ready)
     return ready, excluded, listen

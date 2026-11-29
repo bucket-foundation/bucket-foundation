@@ -44,7 +44,7 @@ PAGE = """<h1><span class="def">Ein Mann</span></h1>
 <h5><span class="colophon-heading">Level:</span> <a>Level 2</a></h5>
 <h5><span class="colophon-heading">Source:</span> <a href="https://africanstorybook.org/reader.php?id=918">x</a></h5>
 <a href="https://creativecommons.org/licenses/by/4.0/">CC</a></div>"""
-ASB = {"authors": ["A. B. Autor"], "translators": [], "licence": "BY 4.0"}
+ASB = {"authors": ["A. Autor"], "translators": [], "licence": "BY 4.0"}
 
 
 def check(md=MD, dated=MD, page=PAGE, images="BY 4.0", audio="BY 4.0", asb=ASB, lang="de"):
@@ -88,9 +88,18 @@ class Mojibake(unittest.TestCase):
 
 
 class Story(unittest.TestCase):
-    def test_pages_keep_order_punctuation_and_line_breaks(self):
-        s = oc.story(MD.encode())
-        self.assertEqual(s["pages"], ["Sie sagte: „Komm!“\n\nEr kam.", "Ende."])
+    def test_pages_keep_order_and_punctuation_and_join_source_lines(self):
+        self.assertEqual(oc.story(MD.encode())["pages"], ["Sie sagte: „Komm!“ Er kam.", "Ende."])
+        zh = "# 书\n\n##\n他说：\n“来！”\n\n##\n* License: [CC-BY]\n* Language: zh\n"
+        self.assertEqual(oc.story(zh.encode())["pages"], ["他说：“来！”"])
+
+    def test_right_to_left_pages_are_read(self):
+        page = oc.site_page(PAGE.replace("<h3>", '<h3 dir="rtl">').replace("<h1>", '<h1 dir="rtl">').encode())
+        self.assertEqual((page["title"], len(page["pages"])), ("Ein Mann", 2))
+
+    def test_quote_style_is_not_a_word_change(self):
+        self.assertTrue(oc.same_words(['"Komm", said Tom\'s'], ["“Komm”, said Tom’s"]))
+        self.assertFalse(oc.same_words(["plusieurs problèmes"], ["beaucoup de problèmes"]))
 
     def test_last_text_page_is_kept_when_credits_are_missing(self):
         self.assertEqual(oc.story(b"# T\n\n##\na\n\n##\nb\n")["pages"], ["a", "b"])
@@ -147,6 +156,13 @@ class Gate(unittest.TestCase):
         self.assertIn("author or translator differs between source text and item page",
                       self.reasons(page=PAGE.replace("Lisa Birkner", "Someone Else")))
         self.assertIn("author differs from the African Storybook original", self.reasons(asb={**ASB, "authors": ["Zed"]}))
+
+    def test_partial_author_match_and_uncredited_original_translator_are_excluded(self):
+        self.assertIn("author differs from the African Storybook original",
+                      self.reasons(asb={**ASB, "authors": ["A. Autor", "Second Author"]}))
+        self.assertIn("the original's translator is not credited on the item page",
+                      self.reasons(asb={**ASB, "translators": ["Someone"]}))
+        self.assertEqual(self.reasons(asb={**ASB, "translators": ["A. Autor"]}), [])
 
     def test_corrupt_text_is_excluded_and_never_repaired(self):
         s, reasons, _ = check(dated=MD.replace("Ende", "gro" + "ß".encode().decode("latin-1")))
