@@ -477,6 +477,25 @@ func placedSpreadFillsEveryDayToTheCapBeforeOverflowing(count: Int) {
     #expect(stalePlacements(system, st, corpus).isEmpty)
 }
 
+@Test func placementNewerThanLocalStudyWaitsForPlacedCards() {
+    var system = LangSystem(id: "s", name: "R", root: "en", targets: ["fr"], createdAt: 0, placement: ["fr": 99])
+    var st = EngineState()
+    var c = Card(state: "review")
+    c.lastReview = 500
+    st.cards["fr:w1"] = c
+    let corpus = buildLangCorpus(core: try! langFixture("core"), cognates: try! langFixture("cognates"), phrases: try! langFixture("phrases"), layers: try! langFixture("layers"))
+    system.placedAt = ["fr": 900]
+    #expect(stalePlacements(system, st, corpus).isEmpty)
+    system.placedAt = ["fr": 500]
+    #expect(stalePlacements(system, st, corpus) == ["fr"])
+    system.placedAt = ["fr": 100]
+    #expect(stalePlacements(system, st, corpus) == ["fr"])
+    st.cards["fr:w1"] = Card(state: "new")
+    #expect(stalePlacements(system, st, corpus).isEmpty)
+    system.placedAt = nil
+    #expect(stalePlacements(system, st, corpus) == ["fr"])
+}
+
 @Test func longPhrasesShrinkToFitWordTiles() {
     #expect(D8Fit.wraps("einen Moment, bitte"))
     #expect(D8Fit.wraps("もう一度言ってください"))
