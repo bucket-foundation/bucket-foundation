@@ -12,7 +12,7 @@ export default function VideoList({ videos }: { videos: VideoSummary[] }) {
   return (
     <section data-testid="video-list">
       <h1>Watch</h1>
-      <p>Short stories with live captions in up to four languages at once. Tap a word to keep it.</p>
+      {videos.length ? <p>Stories with captions. Tap a word to keep it.</p> : <p data-testid="video-empty">There are no videos right now. We removed three because we could not confirm that people wrote them.</p>}
       <ul className={s.list}>
         {videos.map((v) => {
           const p = progress[v.id];

@@ -7,6 +7,7 @@ import { alignTrack, buildVideo, cuesFrom, hasHumanTrack, indexEntry, isCreative
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(here, "..", "public", "videos");
+const BLOCKED = new Set(JSON.parse(readFileSync(path.join(here, "input_provenance.json"), "utf8")).blockedVideos);
 
 function args(argv) {
   const o = { urls: [], source: "en", langs: VIDEO_LANGS, dir: null, indexOnly: false };
@@ -37,6 +38,7 @@ function humanTrack(dir, meta, lang) {
 
 function ingest(dir, o) {
   const meta = JSON.parse(readFileSync(path.join(dir, "metadata.json"), "utf8"));
+  if (BLOCKED.has(meta.id)) throw new Error(`${meta.id}: human authorship is unproven, refusing`);
   if (!isCreativeCommons(meta)) throw new Error(`${meta.id}: license "${meta.license ?? "unknown"}" is not Creative Commons, refusing`);
   if (!hasHumanTrack(meta, o.source)) throw new Error(`${meta.id}: no human ${o.source} captions, refusing`);
   const chunks = JSON.parse(readFileSync(path.join(dir, "transcript.json"), "utf8"));
