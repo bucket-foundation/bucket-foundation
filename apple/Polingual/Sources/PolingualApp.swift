@@ -18,6 +18,7 @@ struct PolingualApp: App {
 
     init() {
         InterfaceLanguage.restore()
+        EnjoyAsk.noteFirstOpen()
         UNUserNotificationCenter.current().delegate = NotificationPresenter.shared
         #if DEBUG
         let api = BucketAPI(base: BucketAPI.debugBase(arguments: ProcessInfo.processInfo.arguments, environment: ProcessInfo.processInfo.environment) ?? BucketAPI.production)

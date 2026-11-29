@@ -110,6 +110,7 @@ dependencies {
     implementation(libs.media3.session)
     implementation(libs.billing)
     implementation(libs.ads)
+    implementation(libs.play.review)
     implementation(libs.ump)
     debugImplementation(libs.compose.ui.tooling)
     testImplementation(libs.kotlin.test)
