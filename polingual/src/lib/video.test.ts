@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { activeCue, cleanTitle, clock, defaultLangs, markSeen, progressOf, toggleLang, words } from "./video";
+import { activeCue, cleanTitle, clock, defaultLangs, markSeen, missingLangs, progressOf, toggleLang, words } from "./video";
 
 const cues = [
   { start: 1, end: 3, text: { es: "a" } },
@@ -39,4 +39,8 @@ test("progress counts distinct cues seen", () => {
 
 test("titles drop hashtags and dashes", () => {
   assert.equal(cleanTitle("En el parque \u2014 Spanish Mini Story (A2) #Learn #Spanish"), "En el parque: Spanish Mini Story (A2)");
+});
+
+test("languages without a human track are listed as missing", () => {
+  assert.deepEqual(missingLangs({ langs: ["es", "en"] }), ["fr", "de", "pt", "it", "ja"]);
 });

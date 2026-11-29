@@ -65,6 +65,12 @@ export function defaultLangs(video: Pick<Video, "langs" | "source_lang">, wanted
   return picks.slice(0, 4);
 }
 
+export const VIDEO_LANGS = ["en", "es", "fr", "de", "pt", "it", "ja"];
+
+export function missingLangs(video: Pick<Video, "langs">): string[] {
+  return VIDEO_LANGS.filter((l) => !video.langs.includes(l));
+}
+
 export function toggleLang(current: string[], lang: string): string[] {
   if (current.includes(lang)) return current.length > 2 ? current.filter((l) => l !== lang) : current;
   return current.length < 4 ? [...current, lang] : [...current.slice(1), lang];

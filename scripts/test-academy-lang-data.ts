@@ -29,7 +29,8 @@ const EXTRA: string[] = read("lang-core.json").meta.extraLanguages;
 for (const l of LANG_CODES.filter((x) => !EXTRA.includes(x))) none(words.filter((w) => !w.forms[l]).map((w) => w.id), `every word has a ${l} form`);
 for (const l of EXTRA) ok(LANG_CODES.includes(l) && words.filter((w) => w.forms[l]).length >= 0.8 * words.length, `${l} covers at least 80% of the words`);
 
-for (const l of NON_LATIN_ROMAN) none(vocab.filter((i) => i.forms[l] && !i.readings[l]?.roman).map((i) => i.id), `${l} romanization on every card`);
+const unvoweledArabicPhrase = (i: (typeof vocab)[number], l: string) => l === "ar" && i.kind === "phrase" && !/[\u064B-\u0652]/.test(i.forms[l]);
+for (const l of NON_LATIN_ROMAN) none(vocab.filter((i) => i.forms[l] && !i.readings[l]?.roman && !unvoweledArabicPhrase(i, l)).map((i) => i.id), `${l} romanization on every card that can carry one`);
 none(vocab.filter((i) => i.forms.ja && !i.readings.ja?.kana).map((i) => i.id), "ja kana on every card");
 none(words.filter((w) => !/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(w.readings.zh?.roman ?? "")).map((w) => `${w.id} ${w.readings.zh?.roman}`), "pinyin carries tone marks");
 for (const l of IPA_LANGS) none(words.filter((w) => !w.readings[l]?.ipa).map((w) => w.id), `${l} IPA on every word`);

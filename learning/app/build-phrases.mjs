@@ -154,18 +154,21 @@ async function main() {
     for (const [pid, list] of cands) forms.get(pid)[lang] = list;
   }
   const phrases = [];
-  for (const [id, spec, category] of SPEC) {
+  const missing = [];
+  for (const [id, , category] of SPEC) {
     const f = forms.get(id);
     const langs = Object.keys(f);
     if (!langs.length) {
-      phrases.push({ id, en: spec, category, forms: {}, tatoeba: {} });
+      missing.push(id);
       continue;
     }
     const src = pick(langs.flatMap((l) => [...new Set(f[l].map((c) => c.eng))]).map((e) => ({ ...e, text: String(e.id) })));
     src.text = eng.get(src.id).text;
     const chosen = Object.fromEntries(langs.map((l) => {
       const direct = f[l].filter((c) => c.eng.id === src.id);
-      return [l, pick(direct.length ? direct : f[l])];
+      const pool = direct.length ? direct : f[l];
+      const voweled = l === "ar" ? f[l].filter((c) => /[\u064B-\u0652]/.test(c.text)) : [];
+      return [l, pick(voweled.length ? voweled : pool)];
     }));
     const all = { en: src, ...chosen };
     phrases.push({
@@ -188,10 +191,10 @@ async function main() {
       license: "Sentences from Tatoeba (tatoeba.org), CC BY 2.0 FR. Each form credits its Tatoeba sentence id and contributor under phrases[].tatoeba.",
       attribution: "Phrases from Tatoeba (tatoeba.org) contributors, CC BY 2.0 FR.",
       languages: langs,
-      phraseCount: phrases.filter((p) => Object.keys(p.forms).length).length,
+      phraseCount: phrases.length,
       coverage,
       categories: [...new Set(phrases.map((p) => p.category))],
-      missing: phrases.filter((p) => !Object.keys(p.forms).length).map((p) => p.id),
+      missing,
     },
     phrases,
   };

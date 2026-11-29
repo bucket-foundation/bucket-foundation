@@ -10,6 +10,7 @@ const OUT = path.join(here, "..", "public", "watch");
 const BLENDER_SINTEL = "https://download.blender.org/durian/subs/";
 const BLENDER_TOS = "https://download.blender.org/demo/movies/ToS/subtitles/";
 const COMMONS = "https://commons.wikimedia.org/wiki/TimedText:";
+export const WATCH_LANGS = ["en", "es", "fr", "it", "pt", "de", "nl", "sv", "pl", "fi", "ru", "el", "ar", "hi", "ja", "zh", "ko", "he", "fa", "tr", "cs", "id", "vi", "th", "ta"];
 const blender = { license: "CC BY 3.0", credit: "Blender Foundation community translators" };
 const commons = { license: "CC BY-SA 4.0", credit: "Wikimedia Commons contributors" };
 
@@ -109,7 +110,8 @@ function main() {
     for (const f of readdirSync(path.join(OUT, film.id))) {
       if (f.endsWith(".vtt") && !subtitles[f.replace(/\.vtt$/, "")]) unlinkSync(path.join(OUT, film.id, f));
     }
-    film.langs = film.langs.filter((l) => subtitles[l]);
+    film.langs = WATCH_LANGS.filter((l) => subtitles[l]);
+    film.pending = WATCH_LANGS.filter((l) => !subtitles[l]);
     film.translation = "human";
     film.subtitles = subtitles;
     console.log(`${film.id}: ${film.langs.length} human tracks (${film.langs.join(" ")})`);
