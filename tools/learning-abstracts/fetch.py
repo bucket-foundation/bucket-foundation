@@ -23,6 +23,8 @@ WORKS_PATHS = (
 )
 CACHE_REL = "_intake/learning-abstracts"
 OPENALEX_SELECT = "id,doi,title,publication_year,abstract_inverted_index,primary_location,best_oa_location,locations"
+UNCONFIRMED = "unconfirmed"
+COVERED_VERSIONS = frozenset({"vor", "unspecified"})
 OPEN_LICENCES = frozenset({"cc-by", "cc-by-sa", "cc0", "public-domain"})
 MIN_INTERVAL_S = 1.0
 TITLE_MATCH = 0.9
@@ -129,16 +131,25 @@ def openalex_licence(rec: dict) -> tuple[str | None, str | None]:
     return None, None
 
 
-def crossref_licences(msg: dict) -> list[str]:
+def licence_started(lic: dict, today: str) -> bool:
+    start = (lic.get("start") or {}).get("date-time") or ""
+    return not start or start[:10] <= today
+
+
+def crossref_licences(msg: dict, today: str | None = None) -> list[str]:
+    today = today or time.strftime("%Y-%m-%d", time.gmtime())
     found = []
     for lic in msg.get("license") or []:
         url = lic.get("URL") or ""
-        if "creativecommons.org" in url:
-            m = re.search(r"/(licenses|publicdomain)/([a-z0-9-]+)", url)
-            if m:
-                found.append("public-domain" if m.group(1) == "publicdomain" else f"cc-{m.group(2)}")
-            else:
-                found.append("cc")
+        if "creativecommons.org" not in url:
+            continue
+        if (lic.get("content-version") or "unspecified") not in COVERED_VERSIONS or not licence_started(lic, today):
+            continue
+        m = re.search(r"/(licenses|publicdomain)/([a-z0-9-]+)", url)
+        if m:
+            found.append("public-domain" if m.group(1) == "publicdomain" else f"cc-{m.group(2)}")
+        else:
+            found.append("cc")
     return found
 
 
@@ -221,13 +232,16 @@ def apply(work: dict, got: dict, cache: Path) -> dict:
     text_dir.mkdir(parents=True, exist_ok=True)
     (text_dir / f"{sha}.txt").write_text(got["text"], encoding="utf-8")
     open_text = redistributable(got["licence"], got.get("confirmed", False))
+    unconfirmed = got["licence"] in OPEN_LICENCES and not open_text
     fields = {
         "abstract": got["text"] if open_text else None,
         "abstract_sha256": sha,
         "abstract_source": got["source"],
-        "abstract_licence": got["licence"],
+        "abstract_licence": UNCONFIRMED if unconfirmed else got["licence"],
         "abstract_redistributable": open_text,
     }
+    if unconfirmed:
+        fields["abstract_licence_recorded"] = got["licence"]
     out: dict = {}
     for k, v in work.items():
         if k in fields:

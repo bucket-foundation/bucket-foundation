@@ -31,6 +31,35 @@ class RedistributableChecks(unittest.TestCase):
         msg = {"license": [{"URL": "https://creativecommons.org/licenses/by-nc/4.0/"}, {"URL": "https://creativecommons.org/licenses/by/4.0/"}, {"URL": "https://publisher.example/terms"}]}
         self.assertEqual(fetch.crossref_licences(msg), ["cc-by-nc", "cc-by"])
 
+    def test_a_licence_for_the_accepted_manuscript_or_text_mining_does_not_confirm(self):
+        for version in ("am", "tdm", "other"):
+            msg = {"license": [{"URL": "https://creativecommons.org/licenses/by/4.0/", "content-version": version}]}
+            self.assertEqual(fetch.crossref_licences(msg, "2026-11-29"), [], version)
+
+    def test_a_licence_for_the_version_of_record_or_unspecified_confirms(self):
+        for version in ("vor", "unspecified", None):
+            lic = {"URL": "https://creativecommons.org/licenses/by/4.0/"}
+            if version:
+                lic["content-version"] = version
+            self.assertEqual(fetch.crossref_licences({"license": [lic]}, "2026-11-29"), ["cc-by"], version)
+
+    def test_a_licence_that_starts_later_does_not_confirm(self):
+        lic = {"URL": "https://creativecommons.org/licenses/by/4.0/", "content-version": "vor", "start": {"date-time": "2027-01-01T00:00:00Z"}}
+        self.assertEqual(fetch.crossref_licences({"license": [lic]}, "2026-11-29"), [])
+        lic["start"]["date-time"] = "2026-11-29T00:00:00Z"
+        self.assertEqual(fetch.crossref_licences({"license": [lic]}, "2026-11-29"), ["cc-by"])
+
+    def test_apply_marks_an_unconfirmed_open_label_and_keeps_the_recorded_one(self):
+        import tempfile
+
+        got = {"text": "x" * 120, "source": "https://openalex.org/W1", "licence": "cc-by", "confirmed": False}
+        with tempfile.TemporaryDirectory() as tmp:
+            out = fetch.apply({"id": "w", "abstract": None}, got, Path(tmp))
+        self.assertIsNone(out["abstract"])
+        self.assertEqual(out["abstract_licence"], "unconfirmed")
+        self.assertEqual(out["abstract_licence_recorded"], "cc-by")
+        self.assertFalse(out["abstract_redistributable"])
+
 
 if __name__ == "__main__":
     unittest.main()

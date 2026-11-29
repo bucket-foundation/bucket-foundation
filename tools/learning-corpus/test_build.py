@@ -83,6 +83,13 @@ class CorpusChecks(unittest.TestCase):
                 elif "abstract_sha256" in work:
                     self.assertIs(work.get("abstract_redistributable"), False, work["id"])
                     self.assertTrue(work.get("abstract_source"), work["id"])
+                    self.assertNotIn(work.get("abstract_licence"), CONFIRMED_OPEN_LICENCES, work["id"])
+                    if "abstract_licence_recorded" in work:
+                        self.assertEqual(work["abstract_licence"], "unconfirmed", work["id"])
+                        self.assertIn(work["abstract_licence_recorded"], CONFIRMED_OPEN_LICENCES, work["id"])
+                if work.get("abstract_licence") == "unconfirmed":
+                    self.assertIn("abstract_licence_recorded", work, work["id"])
+                    self.assertIsNone(text, work["id"])
 
     def test_every_inventory_and_dataset_has_a_licence_on_record(self):
         self.assertEqual(build.licence_gaps(self.links, build.SOURCES), [])
