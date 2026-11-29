@@ -1356,11 +1356,14 @@ public func applyPlacement(_ state: EngineState, _ system: LangSystem, _ corpus:
 }
 
 public func stalePlacements(_ system: LangSystem, _ state: EngineState, _ corpus: LangCorpus) -> [String] {
-    let langs = state.cards.entries.map { (lang: parseCardId($0.key).lang, placed: $0.value.placed == true) }
+    let langs = state.cards.entries.map { (lang: parseCardId($0.key).lang, placed: $0.value.placed == true, at: $0.value.lastReview) }
     let placedLangs = Set(langs.filter(\.placed).map(\.lang))
     let studied = Set(langs.map(\.lang))
+    var lastStudy: [String: Double] = [:]
+    for c in langs { if let at = c.at { lastStudy[c.lang] = max(lastStudy[c.lang] ?? at, at) } }
     return system.placement.filter { l, tier in
         tier > 0 && studied.contains(l) && !placedLangs.contains(l)
+            && (system.placedAt?[l]).map { stamp in (lastStudy[l] ?? -1) >= stamp } ?? true
             && corpus.items.contains { isVocab($0) && $0.tier < tier && $0.form(l) != nil }
     }.map(\.key).sorted()
 }
