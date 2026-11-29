@@ -173,16 +173,18 @@ public enum InputStage {
             guard !author.isEmpty, !author.contains(where: { $0 == "#" || $0 == "," }), rest.isEmpty || rest.hasPrefix(", ") else { return (nil, nil) }
             found.append((author, url))
         }
-        guard let first = found.first, found.allSatisfy({ $0 == first }) else { return (nil, nil) }
+        guard let first = found.first, found.allSatisfy({ $0.author == first.author && $0.url == first.url }) else { return (nil, nil) }
         return (first.author == "unknown" ? nil : first.author, first.url)
     }
 
     public static func credit(_ item: InputItem, in unit: InputUnitRef) -> InputCredit {
         let source = item.source
-        let sentences = (source?.sentenceIds ?? [:]).sorted { $0.key < $1.key }.map { lang, id in
-            let listed = unit.credits.first { $0.lang == lang && $0.sentenceId == id }
-            let line = listed?.url == nil ? lineCredit(unit.creditLine, id: id) : (nil, nil)
-            return InputSentenceCredit(lang: lang, sentenceId: id, author: source?.authors[lang] ?? listed?.author ?? line.author, url: listed?.url ?? line.url)
+        let ids: [(key: String, value: String)] = (source?.sentenceIds ?? [:]).sorted { $0.key < $1.key }
+        let sentences: [InputSentenceCredit] = ids.map { entry -> InputSentenceCredit in
+            let listed: InputSentenceCredit? = unit.credits.first { $0.lang == entry.key && $0.sentenceId == entry.value }
+            let line: (author: String?, url: URL?) = listed?.url == nil ? lineCredit(unit.creditLine, id: entry.value) : (author: nil, url: nil)
+            let author: String? = source?.authors[entry.key] ?? listed?.author ?? line.author
+            return InputSentenceCredit(lang: entry.key, sentenceId: entry.value, author: author, url: listed?.url ?? line.url)
         }
         return InputCredit(source: source?.name, license: item.license, licenseURL: item.license.flatMap { licenseURLs[$0] }, url: source?.url, sentences: sentences)
     }
