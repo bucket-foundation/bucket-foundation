@@ -55,6 +55,17 @@ final class WordTapUITests: XCTestCase {
         XCTAssertTrue(full.waitForExistence(timeout: 10))
     }
 
+    func testLetterTileExampleWordOpensItsCard() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-polingual.onboarded", "YES", "-polingualOpen", "-polingualOrientation", "portrait", "-startTab", "learn", "-openLang", "en:fr:study", "-forceKind", "letter", "-forceLetter", "gn", "-pickWrong", "-polingual.saveProgress", "NO", "-polingual.knownAskedOwners", "guest"]
+        app.launch()
+        let example = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-example-'")).firstMatch
+        XCTAssertTrue(example.waitForExistence(timeout: 60))
+        let hittable = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-example-'")).allElementsBoundByIndex.first { $0.isHittable }
+        try XCTUnwrap(hittable, "No example word on a tile").tap()
+        XCTAssertTrue(app.buttons["Full detail"].waitForExistence(timeout: 10))
+    }
+
     private func linkWord(_ label: String) -> String {
         let word = label.components(separatedBy: "w=").last ?? label
         return (word.removingPercentEncoding ?? word).lowercased()
