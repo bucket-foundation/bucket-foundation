@@ -13,7 +13,6 @@ enum InputStageCopy {
     static let playNote = "Loads the video from YouTube"
     static let unavailable = "The video did not load. Read along below."
     static let fallback = "No video? Read along below."
-    static let allKnown = "You know every word here."
     static func rest(_ n: Int) -> String { n == 1 ? "1 more word to tap while you read." : "\(n) more words to tap while you read." }
 }
 
@@ -63,7 +62,7 @@ enum InputConfig {
             cards = 1
         }
         #endif
-        guard mode != .off, let corpus = store.corpus else { return nil }
+        guard mode == .demo || mode == .on && !InputStage.lessonKinds.isEmpty, let corpus = store.corpus else { return nil }
         let state = store.state(system.id)
         for lang in system.targets {
             let now = Date().timeIntervalSince1970 * 1000
@@ -92,8 +91,9 @@ struct InputStageView: View {
     @State private var phase = 0
 
     var body: some View {
-        if phase == 0 {
-            GlossCard(choice: choice, gloss: gloss) { phase = 1 }
+        let words = InputStage.preCard(choice.plan, gloss: gloss)
+        if phase == 0, !words.isEmpty {
+            GlossCard(choice: choice, words: words) { phase = 1 }
         } else {
             PlayCard(choice: choice, lang: lang, viewport: viewport, onFinish: onFinish)
         }
@@ -102,23 +102,21 @@ struct InputStageView: View {
 
 private struct GlossCard: View {
     let choice: StageChoice
-    let gloss: (String) -> String?
+    let words: [(word: String, meaning: String)]
     let start: () -> Void
 
     var body: some View {
-        let words = choice.plan.newWords + choice.plan.glossed
-        let shown = words.filter { gloss($0) != nil }
+        let rest = choice.plan.newWords.count + choice.plan.glossed.count - words.count
         PLCard {
             VStack(alignment: .leading, spacing: PL.Space.s3) {
                 Text(InputStageCopy.title).plType(PL.title).foregroundStyle(PL.ink)
-                ForEach(shown, id: \.self) { w in
+                ForEach(words, id: \.word) { w in
                     HStack(alignment: .firstTextBaseline, spacing: PL.Space.s3) {
-                        Text(w).font(PL.text(18, .semibold)).foregroundStyle(choice.plan.newWords.contains(w) ? PL.vermilion : PL.ink)
-                        Text(gloss(w) ?? "").font(PL.text(16)).foregroundStyle(PL.inkDim)
+                        Text(w.word).font(PL.text(18, .semibold)).foregroundStyle(choice.plan.newWords.contains(w.word) ? PL.vermilion : PL.ink)
+                        Text(w.meaning).font(PL.text(16)).foregroundStyle(PL.inkDim)
                     }
                 }
-                if words.count > shown.count { Text(InputStageCopy.rest(words.count - shown.count)).foregroundStyle(PL.inkDim) }
-                if words.isEmpty { Text(InputStageCopy.allKnown).foregroundStyle(PL.inkDim) }
+                if rest > 0 { Text(InputStageCopy.rest(rest)).foregroundStyle(PL.inkDim) }
                 Button(InputStageCopy.start, action: start).buttonStyle(PLButtonStyle()).accessibilityIdentifier("input-start")
             }
         }
@@ -156,7 +154,6 @@ private struct PlayCard: View {
     var body: some View {
         PLCard {
             VStack(alignment: .leading, spacing: PL.Space.s4) {
-                if choice.fallback { Text("Read with help").font(PL.text(15, .semibold)).foregroundStyle(PL.inkDim) }
                 if let m = choice.items.first?.media { video(m) }
                 ForEach(choice.items, id: \.id) { item in
                     SentenceRow(item: InputReadingItem(item, in: choice.unit), lang: lang, attribution: choice.attribution, view: $view)
@@ -219,27 +216,23 @@ private struct SentenceRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: PL.Space.s2) {
-            FlowLayout(spacing: 2) {
-                ForEach(Array(item.words.enumerated()), id: \.offset) { _, t in
-                    let on = view.taps[item.id]?.contains(t.lemma) == true
-                    Button {
-                        view = InputStage.toggleTap(view, item: item.id, lemma: t.lemma)
-                        meaning = InputWord(surface: t.surface, lemma: t.lemma, item: item, attribution: attribution)
-                    } label: {
-                        Text(t.surface)
-                            .font(PL.text(20))
-                            .foregroundStyle(PL.ink)
-                            .padding(.horizontal, 3)
-                            .padding(.vertical, 8)
-                            .frame(minHeight: 44)
-                            .background(on ? PL.ochre : PL.card, in: RoundedRectangle(cornerRadius: PL.Radius.xs))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(t.surface)
-                    .accessibilityValue(on ? "tapped" : "not tapped")
+            InputText(lines: item.lines, lang: lang) { t in
+                let on = view.taps[item.id]?.contains(t.lemma) == true
+                Button {
+                    view = InputStage.toggleTap(view, item: item.id, lemma: t.lemma)
+                    meaning = InputWord(surface: t.surface, lemma: t.lemma, item: item, attribution: attribution)
+                } label: {
+                    Text(t.surface)
+                        .font(PL.text(20))
+                        .foregroundStyle(PL.ink)
+                        .padding(.vertical, 8)
+                        .frame(minHeight: 44)
+                        .background(on ? PL.ochre : PL.card, in: RoundedRectangle(cornerRadius: PL.Radius.xs))
                 }
+                .buttonStyle(.plain)
+                .accessibilityLabel(t.surface)
+                .accessibilityValue(on ? "tapped" : "not tapped")
             }
-            .environment(\.layoutDirection, Lang.isRTL(lang) ? .rightToLeft : .leftToRight)
             if let tr = item.meaning {
                 if view.revealed.contains(item.id) {
                     InputMeaningText(meaning: tr).font(PL.text(14)).foregroundStyle(PL.inkDim)

@@ -16,19 +16,46 @@ struct InputReadingItem: Hashable, Identifiable {
         text = item.text
         meaning = InputStage.meaning(item)
         credit = InputStage.credit(item, in: unit)
-        words = item.tokens.map { InputReadingWord(surface: $0.surface, lemma: $0.lemma) }
+        lines = InputStage.pieces(item.text, item.tokens)
     }
 
     let id: String
     let text: String
     let meaning: InputMeaning?
     let credit: InputCredit
-    let words: [InputReadingWord]
+    let lines: [[InputPiece]]
 }
 
-struct InputReadingWord: Hashable {
-    let surface: String
-    let lemma: String
+struct InputText<Word: View>: View {
+    let lines: [[InputPiece]]
+    let lang: String
+    @ViewBuilder let word: (InputToken) -> Word
+
+    var body: some View {
+        let rtl = Lang.isRTL(lang)
+        VStack(alignment: .leading, spacing: 2) {
+            ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
+                FlowLayout(spacing: 0) {
+                    ForEach(Array(line.enumerated()), id: \.offset) { _, piece in
+                        HStack(spacing: 0) {
+                            gap(piece.before, rtl)
+                            if let w = piece.word { word(w) }
+                            gap(piece.after, rtl)
+                        }
+                        .frame(minHeight: 44)
+                    }
+                }
+            }
+        }
+        .environment(\.layoutDirection, rtl ? .rightToLeft : .leftToRight)
+    }
+
+    @ViewBuilder func gap(_ text: String, _ rtl: Bool) -> some View {
+        if !text.isEmpty {
+            Text(verbatim: InputStage.shown(text, rtl: rtl)).font(PL.text(20)).foregroundStyle(PL.ink)
+                .accessibilityHidden(!text.contains { $0.isLetter || $0.isNumber })
+        }
+    }
 }
 
 struct InputWord: Identifiable {
@@ -319,17 +346,13 @@ struct InputReader: View {
                     Text("Sentence set").font(PL.text(13, .semibold)).foregroundStyle(PL.inkDim)
                     if reading.beta { InputBeta() }
                     ForEach(reading.items) { item in
-                        FlowLayout(spacing: 2) {
-                            ForEach(Array(item.words.enumerated()), id: \.offset) { _, w in
-                                Button { word = InputWord(surface: w.surface, lemma: w.lemma, item: item, attribution: reading.attribution) } label: {
-                                    Text(w.surface).font(PL.text(20)).foregroundStyle(PL.ink)
-                                        .padding(.horizontal, 3).frame(minHeight: 44)
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityIdentifier("input-word")
+                        InputText(lines: item.lines, lang: reading.lang) { w in
+                            Button { word = InputWord(surface: w.surface, lemma: w.lemma, item: item, attribution: reading.attribution) } label: {
+                                Text(w.surface).font(PL.text(20)).foregroundStyle(PL.ink).frame(minHeight: 44)
                             }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("input-word")
                         }
-                        .environment(\.layoutDirection, Lang.isRTL(reading.lang) ? .rightToLeft : .leftToRight)
                     }
                     InputSourceRow(items: reading.items, attribution: reading.attribution)
                 }

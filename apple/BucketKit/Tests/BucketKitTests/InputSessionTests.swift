@@ -61,9 +61,9 @@ private func knowsAllBut(_ b: InputBundle, _ unknown: Set<String>) -> EngineStat
     return s
 }
 
-private func plan(_ mode: InputMode, _ b: InputBundle, _ state: EngineState, clock: @escaping () -> Double = { now }) -> InputPlanState? {
+private func plan(_ mode: InputMode, _ b: InputBundle, _ state: EngineState, kinds: Set<String> = ["sentence_set"], clock: @escaping () -> Double = { now }) -> InputPlanState? {
     var n = 0
-    return InputPlanState.plan(mode: mode, lang: "es", bundle: b, resolve: resolve, state: state, cards: 20, tier: 2, systemId: "sys", device: "d-0", now: now, clock: clock, ids: { n += 1; return "id-\(n)" }, tz: "UTC")
+    return InputPlanState.plan(mode: mode, lang: "es", bundle: b, resolve: resolve, state: state, cards: 20, tier: 2, systemId: "sys", device: "d-0", now: now, clock: clock, ids: { n += 1; return "id-\(n)" }, tz: "UTC", lessonKinds: kinds)
 }
 
 @Test func theDemoFlagOnlyWorksInDebugBuilds() {
@@ -74,18 +74,37 @@ private func plan(_ mode: InputMode, _ b: InputBundle, _ state: EngineState, clo
     #expect(InputMode.of("1", debug: false) == .on)
 }
 
-@Test func aBeginnerGetsTheClosestGlossedUnitUnlessOff() throws {
+@Test func aBeginnerGetsNoIneligibleSetOutsideTheDebugDemo() throws {
     let b = try fixture()
-    #expect(plan(.on, b, EngineState()) != nil)
+    #expect(plan(.on, b, EngineState()) == nil)
+    #expect(plan(.on, b, knowsAllBut(b, ["mi", "casa"])) == nil)
+    let ready = knowsAllBut(b, ["casa"])
+    let lesson = try #require(plan(.on, b, ready))
+    let at = lesson.mix.positions[0]
+    lesson.prepare(answered: at, state: EngineState())
+    #expect(lesson.due(answered: at) == nil)
+    #expect(InputMode.of("demo", debug: false) == .off)
     #expect(plan(.off, b, knowsAllBut(b, ["mi"])) == nil)
     let demo = try #require(plan(.demo, b, EngineState()))
     #expect(demo.mix.units == 1)
 }
 
+@Test func anEligibleTatoebaSetReservesNoLessonSlot() throws {
+    let b = try fixture()
+    let state = knowsAllBut(b, ["casa"])
+    #expect(b.items.allSatisfy { $0.source?.name == "tatoeba" })
+    #expect(plan(.on, b, state) != nil)
+    #expect(InputStage.lessonKinds.isEmpty)
+    #expect(plan(.on, b, state, kinds: InputStage.lessonKinds) == nil)
+    #expect(InputPlanState.plan(mode: .on, lang: "es", bundle: b, resolve: resolve, state: state, cards: 20, tier: 2, systemId: "sys", device: "d-0", now: now) == nil)
+    #expect(plan(.on, b, EngineState(), kinds: ["sentence_set"]) == nil)
+    #expect(!InputStage.sentenceSets(b).units.isEmpty)
+}
+
 @Test func theStageRunsAtItsPlacedCardAndFillsTheSessionRow() throws {
     let b = try fixture()
     var clock = now
-    let state = knowsAllBut(b, ["mi", "casa"])
+    let state = knowsAllBut(b, ["casa"])
     let s = try #require(plan(.on, b, state, clock: { clock }))
     #expect(s.mix.units >= 1 && s.mix.share > 0)
     #expect(s.itemId("casa") == "casa")
@@ -116,12 +135,12 @@ private func plan(_ mode: InputMode, _ b: InputBundle, _ state: EngineState, clo
 @Test func theExperimentFlagLogsTheStableArmOnTheSessionRow() throws {
     let b = try fixture()
     var n = 0
-    let s = try #require(InputPlanState.plan(mode: .on, lang: "es", bundle: b, resolve: resolve, state: knowsAllBut(b, ["mi", "casa"]), cards: 0, tier: 2, systemId: "sys", device: "d-0", now: now, clock: { now }, ids: { n += 1; return "id-\(n)" }, tz: "UTC", consent: InputExperiment.Consent(flag: true, uploadOpen: true, disclosed: true, optedOut: false), key: "dev:d-0"))
+    let s = try #require(InputPlanState.plan(mode: .on, lang: "es", bundle: b, resolve: resolve, state: knowsAllBut(b, ["casa"]), cards: 0, tier: 2, systemId: "sys", device: "d-0", now: now, clock: { now }, ids: { n += 1; return "id-\(n)" }, tz: "UTC", consent: InputExperiment.Consent(flag: true, uploadOpen: true, disclosed: true, optedOut: false), key: "dev:d-0", lessonKinds: ["sentence_set"]))
     let arm = try #require(s.arm)
     #expect(arm == InputExperiment.assignArm("dev:d-0"))
     #expect(s.enrolment?.arm == arm)
     #expect(s.mix.target == InputExperiment.armShares[arm])
-    let blocked = try #require(InputPlanState.plan(mode: .on, lang: "es", bundle: b, resolve: resolve, state: knowsAllBut(b, ["mi", "casa"]), cards: 0, tier: 2, systemId: "sys", device: "d-0", now: now, consent: InputExperiment.Consent(flag: true, uploadOpen: true, disclosed: false, optedOut: false), key: "dev:d-0"))
+    let blocked = try #require(InputPlanState.plan(mode: .on, lang: "es", bundle: b, resolve: resolve, state: knowsAllBut(b, ["casa"]), cards: 0, tier: 2, systemId: "sys", device: "d-0", now: now, consent: InputExperiment.Consent(flag: true, uploadOpen: true, disclosed: false, optedOut: false), key: "dev:d-0", lessonKinds: ["sentence_set"]))
     #expect(blocked.arm == nil)
     guard case .session(let row) = try #require(s.end(answered: 20)) else { Issue.record("not a session"); return }
     #expect(row.arm == arm)

@@ -1,6 +1,6 @@
 import Foundation
 
-public struct InputToken: Equatable, Sendable {
+public struct InputToken: Equatable, Hashable, Sendable {
     public var surface: String
     public var lemma: String
     public init(surface: String, lemma: String) { self.surface = surface; self.lemma = lemma }

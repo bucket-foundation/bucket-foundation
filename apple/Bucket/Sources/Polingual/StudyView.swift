@@ -258,10 +258,11 @@ struct StudyView: View {
         makeExercise()
     }
 
-    func sessionProgress(_ queue: [QueueEntry]) -> some View {
+    func progressBar(_ total: Int) -> some View {
         HStack(spacing: 10) {
-            ProgressView(value: Double(i), total: Double(queue.count)).tint(PL.malachite)
-            Text("\(i + 1)/\(queue.count)").font(PL.text(12, .semibold)).foregroundStyle(PL.inkDim).monospacedDigit()
+            ProgressView(value: Double(i), total: Double(total)).tint(PL.malachite)
+                .accessibilityIdentifier("lesson-progress")
+            Text("\(i + 1)/\(total)").font(PL.text(12, .semibold)).foregroundStyle(PL.inkDim).monospacedDigit()
         }
     }
 
@@ -289,10 +290,10 @@ struct StudyView: View {
             .padding(PL.Space.s5)
         } else if let input, i < queue.count, let choice = input.due(answered: i) {
             VStack(spacing: 0) {
-                sessionProgress(queue)
-                    .padding(.horizontal, 16)
-                    .padding(.top, 4)
-                    .accessibilityIdentifier("input-session-progress")
+                progressBar(queue.count)
+                    .padding(.horizontal, PL.Space.s4)
+                    .padding(.vertical, PL.Space.s1)
+                    .frame(maxWidth: 640)
                 GeometryReader { outer in
                     ScrollView {
                         InputStageView(choice: choice, lang: input.lang, viewport: outer.size, gloss: { input.itemId($0).flatMap { corpus.byId[$0]?.gloss } }) { rows, seconds in
@@ -380,7 +381,7 @@ struct StudyView: View {
         } else if let ex = current {
             let maps = readingMaps(ex, corpus)
             let page = VStack(alignment: .leading, spacing: 12) {
-                sessionProgress(queue)
+                progressBar(queue.count)
                 ExerciseView(ex: ex, readings: readings, reading: { form, lang in maps[lang]?[form] }, onDone: done,
                              flagNamed: { store.showsFlagName(systemId, lang: $0) },
                              onSlip: { store.recordFlagMiss(systemId, lang: $0) },
