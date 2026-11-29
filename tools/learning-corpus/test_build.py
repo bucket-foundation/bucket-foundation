@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import sys
@@ -9,6 +10,14 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import build
+
+CONFIRMED_OPEN_LICENCES = {"cc-by", "cc-by-sa", "cc0", "public-domain"}
+ABSTRACT_WORK_FILES = (
+    "learning/corpus/works.jsonl",
+    "learning/research/language/sla/works.jsonl",
+    "learning/research/language/multilingual/works.jsonl",
+    "learning/research/polymath/works.jsonl",
+)
 
 
 class CorpusChecks(unittest.TestCase):
@@ -63,8 +72,17 @@ class CorpusChecks(unittest.TestCase):
             self.assertFalse(held & set(ids))
         for row in build.read_jsonl(build.SOURCES / "literature-enriched.jsonl"):
             self.assertNotIn("abstract", row.get("openalex") or {})
-        for work in self.works:
-            self.assertFalse(isinstance(work["abstract"], str))
+        for path in ABSTRACT_WORK_FILES:
+            for work in build.read_jsonl(build.ROOT / path):
+                text = work.get("abstract")
+                self.assertTrue(text is None or isinstance(text, (str, dict)), work["id"])
+                if isinstance(text, str):
+                    self.assertIn(work.get("abstract_licence"), CONFIRMED_OPEN_LICENCES, work["id"])
+                    self.assertIs(work.get("abstract_redistributable"), True, work["id"])
+                    self.assertEqual(hashlib.sha256(text.encode("utf-8")).hexdigest(), work.get("abstract_sha256"), work["id"])
+                elif "abstract_sha256" in work:
+                    self.assertIs(work.get("abstract_redistributable"), False, work["id"])
+                    self.assertTrue(work.get("abstract_source"), work["id"])
 
     def test_every_inventory_and_dataset_has_a_licence_on_record(self):
         self.assertEqual(build.licence_gaps(self.links, build.SOURCES), [])
