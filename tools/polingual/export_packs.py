@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 import datetime
+import gzip
 import hashlib
 import json
 import os
@@ -26,7 +27,7 @@ LICENCE = "CC-BY-SA 4.0"
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 ADAPTATION = (
     "Adapted by Bucket Foundation from Wiktionary entries extracted by Kaikki: each entry is cut down to the word, "
-    "its IPA, its part of speech and its English senses, and the words are put in order with the common ones first. "
+    "its IPA, its part of speech, its English senses and the source words its etymology names, and the words are put in order with the common ones first. "
     "This pack is shared under the same licence."
 )
 SENSE_JOIN = " · "
@@ -40,6 +41,10 @@ CORE_POS = {"noun", "verb", "adj", "adv", "num", "pron", "prep", "det", "conj", 
 TRANSLATION_PREDICATES = {"translates", "translation", "translation_of", "translated_as"}
 ETYMOLOGY_WORDS = ("deriv", "etym", "inherit", "borrow", "cognate", "descend", "root")
 PHOTON_PREFIX = "photon:word:"
+ETYMOLOGY_TEMPLATES = {
+    "inh", "inh+", "inh-lite", "inherited", "bor", "bor+", "borrowed", "lbor", "lbor+", "learned borrowing",
+    "slbor", "slbor+", "ubor", "obor", "der", "der+", "der-lite", "derived", "uder", "cal", "cal+", "calque", "clq",
+}
 LINKS_KEPT = 40
 
 LANGUAGE_NAMES = {
@@ -184,6 +189,96 @@ def relation_links(relations):
     return translations[:LINKS_KEPT], etymology[:LINKS_KEPT]
 
 
+ETYMOLOGY_RULE = (
+    "Kaikki etymology links are keyed by word and part of speech. When one word and part of speech carry several "
+    "etymology sections, the lowest-numbered section is kept and every case is listed in <lang>/etymology-conflicts.json. "
+    "A word whose part of speech has no entry takes links only when the word has a single etymology section."
+)
+LANG_CODE = re.compile(r"^[a-z]{2,3}(?:-[a-z]{2,5}){0,3}$")
+
+
+def template_target(t):
+    if not isinstance(t, dict) or t.get("name") not in ETYMOLOGY_TEMPLATES:
+        return None
+    args = t.get("args") or {}
+    lang = str(args.get("2") or "").strip()
+    form = str(args.get("3") or "").strip() or str(args.get("4") or "").strip()
+    form = form.split(",")[0].strip()
+    if not LANG_CODE.match(lang) or not form or form == "-":
+        return None
+    return f"{lang}:{form}"
+
+
+def section_of(entry):
+    try:
+        return float(entry.get("etymology_number") or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def kaikki_etymology(entry):
+    out = []
+    for t in entry.get("etymology_templates") or ():
+        target = template_target(t)
+        if target and target not in out:
+            out.append(target)
+    return out
+
+
+class KaikkiEtymology:
+    def __init__(self, path, index_path, languages=None):
+        self.db = sqlite3.connect(index_path)
+        self.db.executescript("pragma journal_mode=off; pragma synchronous=off; create table if not exists ety(lang text, word text, pos text, section real, links text);")
+        wanted = set(languages) if languages else None
+        batch = []
+        opener = gzip.open if str(path).endswith(".gz") else open
+        with opener(path, "rt", encoding="utf-8") as fh:
+            for line in fh:
+                if '"etymology_templates"' not in line:
+                    continue
+                entry = json.loads(line)
+                lang, word = entry.get("lang_code"), (entry.get("word") or "").strip()
+                if not lang or not word or (wanted and lang not in wanted):
+                    continue
+                links = kaikki_etymology(entry)
+                if links:
+                    batch.append((lang, word, (entry.get("pos") or "").strip(), section_of(entry), json.dumps(links, ensure_ascii=False)))
+                if len(batch) >= INSERT_ROWS:
+                    self.db.executemany("insert into ety values(?,?,?,?,?)", batch)
+                    batch = []
+        self.db.executemany("insert into ety values(?,?,?,?,?)", batch)
+        self.db.execute("create index if not exists ety_lw on ety(lang, word)")
+        self.db.commit()
+
+    def for_language(self, lang):
+        by_pos = {}
+        sections = {}
+        pos_sections = {}
+        for word, pos, section, links in self.db.execute("select word, pos, section, links from ety where lang = ? order by section, rowid", (lang,)):
+            sections.setdefault(word, set()).add(section)
+            pos_sections.setdefault((word, pos), {}).setdefault(section, json.loads(links)[:LINKS_KEPT])
+            by_pos.setdefault((word, pos), json.loads(links)[:LINKS_KEPT])
+        self.pos_conflicts = [
+            {"word": w, "pos": p, "kept_section": min(secs), "sections": {str(k): v for k, v in sorted(secs.items())}}
+            for (w, p), secs in sorted(pos_sections.items()) if len(secs) > 1
+        ]
+        single = {}
+        for (word, pos), links in by_pos.items():
+            if len(sections[word]) == 1:
+                single.setdefault(word, links)
+        self.conflicts = sum(1 for secs in sections.values() if len(secs) > 1)
+        return EtymologyLookup(by_pos, single)
+
+
+class EtymologyLookup:
+    def __init__(self, by_pos, single):
+        self.by_pos = by_pos
+        self.single = single
+
+    def get(self, surface, pos=""):
+        return self.by_pos.get((surface, pos)) or self.single.get(surface) or []
+
+
 def links_text(links):
     return json.dumps(links, ensure_ascii=False, separators=(",", ":")) if links else ""
 
@@ -316,7 +411,7 @@ def pack_file(lang):
     return f"{deck_id(lang)}.sqlite.zst"
 
 
-def build_pack(lang, rows, out_dir, *, concepts=frozenset(), shared_db=None, built=None, commit="unknown", work_dir=None, level=ZSTD_LEVEL):
+def build_pack(lang, rows, out_dir, *, concepts=frozenset(), shared_db=None, built=None, commit="unknown", work_dir=None, level=ZSTD_LEVEL, etymology_of=None):
     out = Path(out_dir) / lang
     out.mkdir(parents=True, exist_ok=True)
     name = LANGUAGE_NAMES.get(lang, lang)
@@ -342,6 +437,7 @@ def build_pack(lang, rows, out_dir, *, concepts=frozenset(), shared_db=None, bui
             ipa = (ipa or "").strip()
             pos = (pos or "").strip()
             translations, etymology = relation_links(relations)
+            etymology = etymology or (etymology_of.get(surface, pos) if etymology_of else [])
             counts["with_translations"] += 1 if translations else 0
             counts["with_etymology"] += 1 if etymology else 0
             counts["with_ipa"] += 1 if ipa else 0
@@ -434,7 +530,7 @@ def build_pack(lang, rows, out_dir, *, concepts=frozenset(), shared_db=None, bui
     return manifest
 
 
-def export_all(source, out_dir, *, languages=None, concepts=frozenset(), max_bytes=DEFAULT_MAX_BYTES, built=None, commit="unknown", log=print, level=ZSTD_LEVEL):
+def export_all(source, out_dir, *, languages=None, concepts=frozenset(), max_bytes=DEFAULT_MAX_BYTES, built=None, commit="unknown", log=print, level=ZSTD_LEVEL, etymology=None):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     wanted = list(languages) if languages else source.languages()
@@ -447,8 +543,14 @@ def export_all(source, out_dir, *, languages=None, concepts=frozenset(), max_byt
         shared_db = Path(tmp) / "shared.sqlite"
         shared_forms(source, shared_db)
         for lang in wanted:
-            m = build_pack(lang, source.rows(lang), out_dir, concepts=concepts, shared_db=shared_db, built=built, commit=commit, work_dir=tmp, level=level)
+            etymology_of = etymology.for_language(lang) if etymology else None
+            m = build_pack(lang, source.rows(lang), out_dir, concepts=concepts, shared_db=shared_db, built=built, commit=commit, work_dir=tmp, level=level, etymology_of=etymology_of)
             report["packs"].append({**{k: m[k] for k in ("id", "language", "language_name", "rows", "bytes", "db_bytes", "sha256", "dropped")}, "with_translations": m["counts"]["with_translations"], "with_etymology": m["counts"]["with_etymology"]})
+            if etymology:
+                report["packs"][-1]["etymology_homographs"] = etymology.conflicts
+                report["packs"][-1]["etymology_pos_conflicts"] = len(etymology.pos_conflicts)
+                report["etymology_rule"] = ETYMOLOGY_RULE
+                (out_dir / lang / "etymology-conflicts.json").write_text(json.dumps(etymology.pos_conflicts, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             report["total_rows"] += m["rows"]
             report["total_bytes"] += m["bytes"]
             for k in report["dropped"]:
@@ -503,6 +605,7 @@ def main(argv=None):
     p.add_argument("--concepts", default=str(repo / "learning/app/polingual/subset.json"), help="word list whose concepts rank first")
     p.add_argument("--max-total-bytes", type=int, default=DEFAULT_MAX_BYTES)
     p.add_argument("--level", type=int, default=ZSTD_LEVEL)
+    p.add_argument("--kaikki", help="Kaikki raw wiktextract jsonl or jsonl.gz whose etymology templates fill the etymology field")
     a = p.parse_args(argv)
     conn = connect(os.environ)
     try:
@@ -511,7 +614,10 @@ def main(argv=None):
             for lang in a.lang or source.languages():
                 print(json.dumps(inspect_relations(source, lang)))
             return 0
-        report = export_all(source, a.out, languages=a.lang, concepts=load_concepts(a.concepts), max_bytes=a.max_total_bytes, commit=repo_commit(repo), level=a.level)
+        Path(a.out).mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=a.out) as tmp:
+            etymology = KaikkiEtymology(a.kaikki, Path(tmp) / "etymology.sqlite", a.lang) if a.kaikki else None
+            report = export_all(source, a.out, languages=a.lang, concepts=load_concepts(a.concepts), max_bytes=a.max_total_bytes, commit=repo_commit(repo), level=a.level, etymology=etymology)
     finally:
         conn.close()
     print(f"total: {report['total_rows']} rows, {report['total_bytes']} bytes in {len(report['packs'])} packs")

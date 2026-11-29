@@ -17,19 +17,21 @@ class RemindersTest {
     private fun at(h: Int, m: Int = 0, day: Int = 1) = LocalDateTime.of(2026, 3, day, h, m).toInstant(utc).toEpochMilli()
 
     @Test
-    fun riskTimeClampsBetweenEightAndTen() {
-        assertEquals(20 * 60, ReminderPlan.riskTime(8 * 60))
-        assertEquals(21 * 60, ReminderPlan.riskTime(20 * 60))
-        assertEquals(22 * 60, ReminderPlan.riskTime(23 * 60))
+    fun saverFiresAtTenTonightOrTomorrow() {
+        assertEquals(at(22), ReminderPlan.riskFire(at(10), 3, false, utc))
+        assertEquals(at(22, day = 2), ReminderPlan.riskFire(at(10), 3, true, utc))
+        assertEquals(at(22, day = 2), ReminderPlan.riskFire(at(22), 3, false, utc))
+        assertNull(ReminderPlan.riskFire(at(10), 0, false, utc))
     }
 
     @Test
-    fun riskFiresTonightOrTomorrow() {
-        assertEquals(at(20), ReminderPlan.riskFire(at(10), 8 * 60, 3, false, utc))
-        assertEquals(at(20, day = 2), ReminderPlan.riskFire(at(10), 8 * 60, 3, true, utc))
-        assertEquals(at(20, day = 2), ReminderPlan.riskFire(at(21), 8 * 60, 3, false, utc))
-        assertEquals(at(20, day = 2), ReminderPlan.riskFire(at(20), 8 * 60, 3, false, utc))
-        assertNull(ReminderPlan.riskFire(at(10), 8 * 60, 0, false, utc))
+    fun returnFiresTwentyThreeAndAHalfHoursAfterLastSession() {
+        assertEquals(at(9, 30, day = 2), ReminderPlan.returnFire(at(10), at(11), 3, utc))
+        assertEquals(at(8, day = 2), ReminderPlan.returnFire(at(8), at(9), 3, utc))
+        assertEquals(at(8, day = 3), ReminderPlan.returnFire(at(22), at(23), 3, utc))
+        assertEquals(at(21, 29, day = 2), ReminderPlan.returnFire(at(21, 59), at(23), 3, utc))
+        assertNull(ReminderPlan.returnFire(at(10), at(10, day = 3), 3, utc))
+        assertNull(ReminderPlan.returnFire(at(10), at(11), 0, utc))
     }
 
     @Test

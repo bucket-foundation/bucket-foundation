@@ -1,0 +1,80 @@
+{
+ "certId": "gcp-cloud-database-engineer",
+ "name": "Google Cloud Professional Cloud Database Engineer",
+ "body": "Google Cloud",
+ "sourceUrl": "https://services.google.com/fh/files/misc/professional_cloud_database_engineer_exam_guide_english.pdf",
+ "fetchedAt": "2026-11-27",
+ "format": "pdf",
+ "domains": [
+  {
+   "name": "Design innovative, scalable, and highly available cloud database solutions",
+   "topics": [
+    {
+     "name": "Analyze relevant variables to perform database capacity and usage planning"
+    },
+    {
+     "name": "Evaluate database high availability and disaster recovery options given the requirements"
+    },
+    {
+     "name": "Determine how applications will connect to the database"
+    },
+    {
+     "name": "Evaluate appropriate database solutions on Google Cloud"
+    }
+   ],
+   "weightPct": 32.0
+  },
+  {
+   "name": "Manage a solution that can span multiple database technologies",
+   "topics": [
+    {
+     "name": "Determine database connectivity and access management considerations"
+    },
+    {
+     "name": "Configure database monitoring and troubleshooting options"
+    },
+    {
+     "name": "Design database backup and recovery solutions"
+    },
+    {
+     "name": "Optimize database cost and performance in Google Cloud"
+    },
+    {
+     "name": "Automate common database tasks"
+    }
+   ],
+   "weightPct": 25.0
+  },
+  {
+   "name": "Migrate data solutions",
+   "topics": [
+    {
+     "name": "Design and implement data migration and replication"
+    }
+   ],
+   "weightPct": 23.0
+  },
+  {
+   "name": "Deploy scalable and highly available databases in Google Cloud",
+   "topics": [
+    {
+     "name": "Apply concepts to implement scalable and highly available databases in Google Cloud"
+    }
+   ],
+   "weightPct": 20.0
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 4,
+  "linkRatio": 0.0,
+  "names": 15,
+  "badNames": 1,
+  "strong": 5,
+  "badDomains": 0,
+  "badExamples": [
+   "Apply concepts to implement scalable and highly available databases in Google Cloud"
+  ]
+ }
+}

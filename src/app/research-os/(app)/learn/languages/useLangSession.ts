@@ -35,7 +35,7 @@ export interface LangSession {
   inputShown: Readonly<Record<string, number>>;
 }
 
-export function useLangSession(h: LangSystemHandle, heritage = false): LangSession {
+export function useLangSession(h: LangSystemHandle, heritage = false, limit?: number): LangSession {
   const { system, corpus, state } = h;
   const [queue, setQueue] = useState<QueueEntry[] | null>(null);
   const [i, setI] = useState(0);
@@ -83,9 +83,10 @@ export function useLangSession(h: LangSystemHandle, heritage = false): LangSessi
     if (h.status === "ready" && system && studyCorpus && freq && queue === null) {
       xpStart.current = state.stats.xp;
       tally.current = new SoundTally();
-      setQueue(mixSession(system, studyCorpus, state, Date.now(), freq, { heritage }));
+      const mixed = mixSession(system, studyCorpus, state, Date.now(), freq, { heritage });
+      setQueue(limit && limit > 0 ? mixed.slice(0, limit) : mixed);
     }
-  }, [h.status, system, studyCorpus, state, queue, heritage, freq]);
+  }, [h.status, system, studyCorpus, state, queue, heritage, freq, limit]);
 
   const [round, setRound] = useState(0);
   const mixState = useInputMix(h, queue ? queue.length : null, round);
@@ -176,7 +177,8 @@ export function useLangSession(h: LangSystemHandle, heritage = false): LangSessi
   const restart = useCallback(() => {
     if (!system || !studyCorpus || !freq) return;
     tally.current = new SoundTally();
-    setQueue(mixSession(system, studyCorpus, state, Date.now(), freq, { heritage }));
+    const mixed = mixSession(system, studyCorpus, state, Date.now(), freq, { heritage });
+    setQueue(limit && limit > 0 ? mixed.slice(0, limit) : mixed);
     started.current = Date.now();
     ended.current = false;
     sessionId.current = "";
@@ -185,7 +187,7 @@ export function useLangSession(h: LangSystemHandle, heritage = false): LangSessi
     setGraded(0);
     setCorrect(0);
     xpStart.current = state.stats.xp;
-  }, [system, studyCorpus, state, heritage, freq]);
+  }, [system, studyCorpus, state, heritage, freq, limit]);
   const showReadings = useCallback((on: boolean) => {
     setReadings(on);
     writeReadingsPref(on);

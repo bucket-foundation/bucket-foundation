@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { accessFrom, fetchAccess, PLANS, upsellDue, WINBACK } from "./plans";
+import { accessFrom, cancelOfferDue, fetchAccess, PLANS, upsellDue, WINBACK } from "./plans";
 
 test("plans list the five prices", () => {
   assert.deepEqual(PLANS.map((p) => `${p.name} ${p.price}`), ["Monthly $9.99", "Yearly $59.99", "Family $89.99", "Lifetime $149.99", "Student $29.99"]);
@@ -35,3 +35,12 @@ test("fetchAccess survives a network failure", async () => {
   const ok = (async () => new Response(JSON.stringify({ active: true, trial: true }))) as typeof fetch;
   assert.deepEqual(await fetchAccess(ok), { status: "open", productId: null, expiresAt: null, trial: true });
 });
+
+test("the cancel offer shows once after a trial cancel, again from the email link", () => {
+  assert.equal(cancelOfferDue("", null, false), false);
+  assert.equal(cancelOfferDue("", "cancel50", false), true);
+  assert.equal(cancelOfferDue("", "cancel50", true), false);
+  assert.equal(cancelOfferDue("?offer=cancel50", "cancel50", true), true);
+  assert.equal(cancelOfferDue("?offer=cancel50", null, false), false);
+});
+

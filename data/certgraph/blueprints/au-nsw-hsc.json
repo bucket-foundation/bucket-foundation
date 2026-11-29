@@ -1,0 +1,25 @@
+{
+ "certId": "au-nsw-hsc",
+ "name": "NSW Higher School Certificate",
+ "body": "NSW Education Standards Authority",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [],
+ "sourceUrl": "https://educationstandards.nsw.edu.au/",
+ "provenance": "unverified",
+ "reason": "page text is mostly links",
+ "evidence": {
+  "markers": 9,
+  "linkRatio": 0.76,
+  "names": 15,
+  "badNames": 13,
+  "strong": 9,
+  "badDomains": 0,
+  "badExamples": [
+   "NSW Curriculum",
+   "Log into eTAMS",
+   "Schools Online"
+  ]
+ },
+ "method": "browser"
+}

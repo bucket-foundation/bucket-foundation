@@ -11,16 +11,31 @@ import java.time.ZonedDateTime
 
 object ReminderPlan {
     const val WORD_HOUR = 9
-    const val RISK_MINUTE = 20 * 60
-    const val RISK_LATEST = 22 * 60
+    const val SAVER_MINUTE = 22 * 60
+    const val RETURN_MS = 23L * 3_600_000L + 30L * 60_000L
     const val FALLBACK_MINUTE = 19 * 60
     const val DAY_MS = 86_400_000L
 
-    fun riskTime(dailyMinute: Int) = maxOf(RISK_MINUTE, minOf(dailyMinute + 60, RISK_LATEST))
+    const val QUIET_START = 21 * 60 + 30
+    const val QUIET_END = 8 * 60
 
-    fun riskFire(nowMs: Long, dailyMinute: Int, streak: Int, studiedToday: Boolean, zone: ZoneId = ZoneId.systemDefault()): Long? {
+    fun outOfQuiet(atMs: Long, zone: ZoneId = ZoneId.systemDefault()): Long {
+        val t = ZonedDateTime.ofInstant(java.time.Instant.ofEpochMilli(atMs), zone)
+        val m = t.hour * 60 + t.minute
+        val day = when {
+            m >= QUIET_START -> t.toLocalDate().plusDays(1)
+            m < QUIET_END -> t.toLocalDate()
+            else -> return atMs
+        }
+        return day.atTime(QUIET_END / 60, QUIET_END % 60).atZone(zone).toInstant().toEpochMilli()
+    }
+
+    fun returnFire(lastStudyMs: Long, nowMs: Long, streak: Int, zone: ZoneId = ZoneId.systemDefault()): Long? =
+        if (streak <= 0) null else outOfQuiet(lastStudyMs + RETURN_MS, zone).takeIf { it > nowMs }
+
+    fun riskFire(nowMs: Long, streak: Int, studiedToday: Boolean, zone: ZoneId = ZoneId.systemDefault()): Long? {
         if (streak <= 0) return null
-        val m = riskTime(dailyMinute)
+        val m = SAVER_MINUTE
         val now = ZonedDateTime.ofInstant(java.time.Instant.ofEpochMilli(nowMs), zone)
         fun fireOn(day: LocalDate) = day.atTime(m / 60, m % 60).atZone(zone).toInstant().toEpochMilli()
         val tonight = fireOn(now.toLocalDate())

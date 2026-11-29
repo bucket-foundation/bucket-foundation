@@ -1,0 +1,25 @@
+{
+ "certId": "isc2-sscp",
+ "name": "SSCP",
+ "body": "ISC2",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [],
+ "sourceUrl": "https://www.isc2.org/certifications/sscp/sscp-certification-exam-outline",
+ "provenance": "unverified",
+ "reason": "domain names read as sentences",
+ "evidence": {
+  "markers": 41,
+  "linkRatio": 0.02,
+  "names": 128,
+  "badNames": 3,
+  "strong": 23,
+  "badDomains": 0,
+  "badExamples": [
+   "Administrative controls (e.g., security policies, standards, procedures, baselines)",
+   "Organization Security Policy Compliance",
+   "Testing and drills (e.g., playbook, tabletop, disaster recovery exercises, scheduling)"
+  ]
+ },
+ "method": "browser"
+}

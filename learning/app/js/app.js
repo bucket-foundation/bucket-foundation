@@ -2960,6 +2960,24 @@
   }
   function allPhrases() { return (_phrases && _phrases.phrases) || []; }
 
+  let _tracks = [], _tracksPromise = null;
+  function loadTracks() {
+    if (_tracksPromise) return _tracksPromise;
+    _tracksPromise = fetch("corpus/index.json", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((m) => Promise.all(((m && m.tracks) || []).map((t) =>
+        fetch(t.file, { cache: "force-cache" })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => (d && d.phrases ? Object.assign({}, t, {
+            phrases: d.phrases.map((p) => Object.assign({}, p, { id: t.id + ":" + p.id, track: t.id })),
+          }) : null))
+          .catch(() => null))))
+      .then((list) => { _tracks = (list || []).filter(Boolean); return _tracks; })
+      .catch(() => { _tracks = []; return _tracks; });
+    return _tracksPromise;
+  }
+  function allTracks() { return _tracks; }
+
   window.__DuoBridge = {
     E,
     isLang,
@@ -2982,6 +3000,8 @@
     flag: (l) => l,
     loadCognates,
     loadPhrases,
+    loadTracks,
+    allTracks,
     cognateFor,
     allPhrases,
   };
@@ -3000,7 +3020,7 @@
     currentScreen = where;
     if (where === "home" && duoActive()) {
       syncLangNamespace();
-      loadCognates(); loadPhrases();
+      loadCognates(); loadPhrases(); loadTracks();
       if (window.DuoLang.shouldOnboard()) return mount(window.DuoLang.onboarding(() => go("home")));
       return mount(window.DuoLang.path(go));
     }

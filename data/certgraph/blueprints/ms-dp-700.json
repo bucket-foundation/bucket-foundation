@@ -1,0 +1,227 @@
+{
+ "certId": "ms-dp-700",
+ "name": "Microsoft Certified: Fabric Data Engineer Associate",
+ "body": "Microsoft",
+ "sourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [
+  {
+   "name": "Configure Microsoft Fabric workspace settings",
+   "topics": [
+    {
+     "name": "Configure Spark workspace settings"
+    },
+    {
+     "name": "Configure domain workspace settings"
+    },
+    {
+     "name": "Configure OneLake workspace settings"
+    },
+    {
+     "name": "Configure data workflow workspace settings"
+    }
+   ]
+  },
+  {
+   "name": "Implement lifecycle management in Fabric",
+   "topics": [
+    {
+     "name": "Configure version control"
+    },
+    {
+     "name": "Implement database projects"
+    },
+    {
+     "name": "Create and configure deployment pipelines"
+    }
+   ]
+  },
+  {
+   "name": "Configure security and governance",
+   "topics": [
+    {
+     "name": "Implement workspace-level access controls"
+    },
+    {
+     "name": "Implement item-level access controls"
+    },
+    {
+     "name": "Implement row-level, column-level, object-level, and file-level access controls"
+    },
+    {
+     "name": "Implement dynamic data masking"
+    },
+    {
+     "name": "Apply sensitivity labels to items"
+    },
+    {
+     "name": "Endorse items"
+    }
+   ]
+  },
+  {
+   "name": "Orchestrate processes",
+   "topics": [
+    {
+     "name": "Choose between a pipeline and a notebook"
+    },
+    {
+     "name": "Design and implement schedules and event-based triggers"
+    }
+   ]
+  },
+  {
+   "name": "Design and implement loading patterns",
+   "topics": [
+    {
+     "name": "Design and implement full and incremental data loads"
+    },
+    {
+     "name": "Prepare data for loading into a dimensional model"
+    },
+    {
+     "name": "Design and implement a loading pattern for streaming data"
+    }
+   ]
+  },
+  {
+   "name": "Ingest and transform batch data",
+   "topics": [
+    {
+     "name": "Choose an appropriate data store"
+    },
+    {
+     "name": "Choose between dataflows, notebooks, and T-SQL for data transformation"
+    },
+    {
+     "name": "Create and manage shortcuts to data"
+    },
+    {
+     "name": "Implement mirroring"
+    },
+    {
+     "name": "Ingest data by using pipelines"
+    },
+    {
+     "name": "Transform data by using PySpark, SQL, and KQL"
+    },
+    {
+     "name": "Denormalize data"
+    },
+    {
+     "name": "Group and aggregate data"
+    },
+    {
+     "name": "Handle duplicate, missing, and late-arriving data"
+    }
+   ]
+  },
+  {
+   "name": "Ingest and transform streaming data",
+   "topics": [
+    {
+     "name": "Choose an appropriate streaming engine"
+    },
+    {
+     "name": "Process data by using eventstreams"
+    },
+    {
+     "name": "Process data by using Spark structured streaming"
+    },
+    {
+     "name": "Process data by using KQL"
+    },
+    {
+     "name": "Create windowing functions"
+    }
+   ]
+  },
+  {
+   "name": "Monitor Fabric items",
+   "topics": [
+    {
+     "name": "Monitor data ingestion"
+    },
+    {
+     "name": "Monitor data transformation"
+    },
+    {
+     "name": "Monitor semantic model refresh"
+    },
+    {
+     "name": "Configure alerts"
+    }
+   ]
+  },
+  {
+   "name": "Identify and resolve errors",
+   "topics": [
+    {
+     "name": "Identify and resolve pipeline errors"
+    },
+    {
+     "name": "Identify and resolve dataflow errors"
+    },
+    {
+     "name": "Identify and resolve notebook errors"
+    },
+    {
+     "name": "Identify and resolve eventhouse errors"
+    },
+    {
+     "name": "Identify and resolve eventstream errors"
+    },
+    {
+     "name": "Identify and resolve T-SQL errors"
+    }
+   ]
+  },
+  {
+   "name": "Optimize performance",
+   "topics": [
+    {
+     "name": "Optimize a lakehouse table"
+    },
+    {
+     "name": "Optimize a pipeline"
+    },
+    {
+     "name": "Optimize a data warehouse"
+    },
+    {
+     "name": "Optimize eventstreams and eventhouses"
+    },
+    {
+     "name": "Optimize Spark performance"
+    },
+    {
+     "name": "Optimize query performance"
+    }
+   ]
+  },
+  {
+   "name": "Additional resources",
+   "topics": [
+    {
+     "name": "Last updated on 2026-10-30"
+    }
+   ]
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 7,
+  "linkRatio": 0.13,
+  "names": 60,
+  "badNames": 3,
+  "strong": 9,
+  "badDomains": 0,
+  "badExamples": [
+   "Apply sensitivity labels to items",
+   "Design and implement schedules and event-based triggers",
+   "Last updated on 2026-10-30"
+  ]
+ }
+}

@@ -28,6 +28,9 @@ export interface Atom {
   resources?: { label: string; url: string }[];
   quiz?: QuizItem[];
   gloss?: string;
+  domain?: string;
+  level?: string;
+  outcomes?: string[];
 }
 
 import { mergeFlagTables } from "./flag-misses";

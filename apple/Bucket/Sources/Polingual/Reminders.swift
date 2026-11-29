@@ -53,6 +53,7 @@ final class Reminders {
     static let customKey = ReminderConsent.customKey
     static let studyKey = "reminders.studyMinutes"
     static let lastStudyKey = "reminders.lastStudy"
+    static let lastSessionKey = "reminders.lastSession"
     static let wordKey = ReminderConsent.wordKey
     static let streakKey = "reminders.streakRisk"
     static let cheersKey = "reminders.cheers"
@@ -136,7 +137,11 @@ final class Reminders {
     var minute: Int { customMinute ?? usualMinute }
 
     func noteStudy(at date: Date = .now) {
-        if let last = lastStudy, Calendar.current.isDate(last, inSameDayAs: date) { return }
+        defaults.set(date.timeIntervalSince1970, forKey: Self.lastSessionKey)
+        if let last = lastStudy, Calendar.current.isDate(last, inSameDayAs: date) {
+            Task { await replan?() }
+            return
+        }
         let c = Calendar.current.dateComponents([.hour, .minute], from: date)
         let m = (c.hour ?? 0) * 60 + (c.minute ?? 0)
         defaults.set(Array((studyMinutes + [m]).suffix(14)), forKey: Self.studyKey)
@@ -146,8 +151,13 @@ final class Reminders {
 
     func reset() {
         disable()
-        for k in [Self.studyKey, Self.lastStudyKey, Self.customKey] { defaults.removeObject(forKey: k) }
+        for k in [Self.studyKey, Self.lastStudyKey, Self.lastSessionKey, Self.customKey] { defaults.removeObject(forKey: k) }
         customMinute = nil
+    }
+
+    var lastSession: Date? {
+        let t = defaults.double(forKey: Self.lastSessionKey)
+        return t > 0 ? Date(timeIntervalSince1970: t) : lastStudy
     }
 
     var lastStudy: Date? {
@@ -221,15 +231,22 @@ final class Reminders {
         center.removePendingNotificationRequests(withIdentifiers: old)
         if f.studiedToday { center.removeDeliveredNotifications(withIdentifiers: [Self.riskId(.now)]) }
         guard streakRisk else { return }
-        for alert in ReminderPlan.riskAlerts(now: .now, dailyMinute: minute, streak: f.streak, studiedToday: f.studiedToday) {
-            let content = UNMutableNotificationContent()
-            content.title = String(localized: "Your \(alert.streak)-day streak ends at midnight")
-            content.body = String(localized: "One card saves it.")
-            content.sound = .default
-            content.userInfo = ["study": true]
-            let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: alert.date)
-            try? await center.add(UNNotificationRequest(identifier: Self.riskId(alert.date), content: content, trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)))
+        for alert in ReminderPlan.riskAlerts(now: .now, streak: f.streak, studiedToday: f.studiedToday) {
+            await addAlert(alert, id: Self.riskId(alert.date), title: String(localized: "Your \(alert.streak)-day streak ends at midnight"), center: center)
         }
+        if !f.studiedToday, let alert = ReminderPlan.returnAlert(now: .now, lastStudy: lastSession, streak: f.streak) {
+            await addAlert(alert, id: Self.riskPrefix + "return", title: String(localized: "Day \(alert.streak) is waiting. One card keeps your streak."), center: center)
+        }
+    }
+
+    private func addAlert(_ alert: RiskAlert, id: String, title: String, center: UNUserNotificationCenter) async {
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = String(localized: "One card saves it.")
+        content.sound = .default
+        content.userInfo = ["study": true]
+        let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: alert.date)
+        try? await center.add(UNNotificationRequest(identifier: id, content: content, trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)))
     }
 
     private func plan(title: String, forecast: @MainActor (Date) -> ReviewForecast) async {

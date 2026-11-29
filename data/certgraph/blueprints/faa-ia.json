@@ -1,0 +1,25 @@
+{
+ "certId": "faa-ia",
+ "name": "Inspection Authorization",
+ "body": "Federal Aviation Administration",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [],
+ "sourceUrl": "https://www.faa.gov/mechanics/become",
+ "provenance": "unverified",
+ "reason": "names read as links, navigation, news or questions: Airmen Knowledge Test Centers; Mechanic Examiners; Practical Test Standards",
+ "evidence": {
+  "markers": 2,
+  "linkRatio": 0.27,
+  "names": 20,
+  "badNames": 10,
+  "strong": 2,
+  "badDomains": 0,
+  "badExamples": [
+   "Airmen Knowledge Test Centers",
+   "Mechanic Examiners",
+   "Practical Test Standards"
+  ]
+ },
+ "method": "browser"
+}

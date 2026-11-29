@@ -69,6 +69,14 @@ public enum VTT {
     }
 }
 
+public struct WatchTrack: Codable, Sendable, Equatable, Hashable {
+    public let license: String
+    public let credit: String
+    public let url: URL?
+
+    public var shareAlike: Bool { license.contains("BY-SA") }
+}
+
 public struct WatchFilm: Codable, Sendable, Equatable, Hashable, Identifiable {
     public let id: String
     public let title: [String: String]
@@ -83,6 +91,14 @@ public struct WatchFilm: Codable, Sendable, Equatable, Hashable, Identifiable {
     public let cues: Int
     public let translation: String
     public let updated: String
+    public let subtitles: [String: WatchTrack]?
+    public let pending: [String]?
+
+    public func track(_ lang: String) -> WatchTrack? { langs.contains(lang) ? subtitles?[lang] : nil }
+
+    public func missingLangs(for learner: [String]) -> [String] {
+        learner.filter { !langs.contains($0) }
+    }
 
     public func title(_ lang: String) -> String {
         title[lang] ?? title["en"] ?? id

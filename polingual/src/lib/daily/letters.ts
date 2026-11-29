@@ -11,7 +11,7 @@ interface LetterPrompt {
   choices: string[];
 }
 
-function letterLang(day: string, targets: readonly string[]): string {
+export function letterLang(day: string, targets: readonly string[]): string {
   const own = [...targets].sort().filter((l) => alphabetUnit(l));
   const pool = own.length ? own : HERITAGE_LANGS.filter((l) => alphabetUnit(l)).sort();
   return pool[Number(fnv(`letters-lang|${day}`) % BigInt(pool.length))];

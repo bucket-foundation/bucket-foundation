@@ -1,0 +1,196 @@
+{
+ "certId": "ms-az-204",
+ "name": "Microsoft Certified: Azure Developer Associate",
+ "body": "Microsoft",
+ "sourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-204",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [
+  {
+   "name": "Implement containerized solutions",
+   "topics": [
+    {
+     "name": "Create and manage container images for solutions"
+    },
+    {
+     "name": "Publish an image to Azure Container Registry"
+    },
+    {
+     "name": "Run containers by using Azure Container Instances"
+    },
+    {
+     "name": "Create solutions by using Azure Container Apps"
+    }
+   ]
+  },
+  {
+   "name": "Implement Azure App Service Web Apps",
+   "topics": [
+    {
+     "name": "Create an Azure App Service Web App"
+    },
+    {
+     "name": "Configure and implement diagnostics and logging"
+    },
+    {
+     "name": "Deploy code and containerized solutions"
+    },
+    {
+     "name": "Implement autoscaling"
+    },
+    {
+     "name": "Configure deployment slots"
+    }
+   ]
+  },
+  {
+   "name": "Implement Azure Functions",
+   "topics": [
+    {
+     "name": "Create and configure an Azure Functions app"
+    },
+    {
+     "name": "Implement input and output bindings"
+    },
+    {
+     "name": "Implement function triggers by using data operations, timers, and webhooks"
+    }
+   ]
+  },
+  {
+   "name": "Develop solutions that use Azure Cosmos DB",
+   "topics": [
+    {
+     "name": "Perform operations on containers and items by using the SDK"
+    },
+    {
+     "name": "Set the appropriate consistency level for operations"
+    },
+    {
+     "name": "Implement change feed notifications"
+    }
+   ]
+  },
+  {
+   "name": "Develop solutions that use Azure Blob Storage",
+   "topics": [
+    {
+     "name": "Set and retrieve properties and metadata"
+    },
+    {
+     "name": "Perform operations on data by using the appropriate SDK"
+    },
+    {
+     "name": "Implement storage policies and data lifecycle management"
+    }
+   ]
+  },
+  {
+   "name": "Implement user authentication and authorization",
+   "topics": [
+    {
+     "name": "Authenticate and authorize users by using the Microsoft Identity platform"
+    },
+    {
+     "name": "Authenticate and authorize users and apps by using Microsoft Entra ID"
+    },
+    {
+     "name": "Create and implement shared access signatures"
+    },
+    {
+     "name": "Implement solutions that interact with Microsoft Graph"
+    }
+   ]
+  },
+  {
+   "name": "Implement secure Azure solutions",
+   "topics": [
+    {
+     "name": "Secure app configuration data by using Azure App Configuration or Azure Key Vault"
+    },
+    {
+     "name": "Develop code that uses keys, secrets, and certificates stored in Azure Key Vault"
+    },
+    {
+     "name": "Implement Managed Identities for Azure resources"
+    }
+   ]
+  },
+  {
+   "name": "Monitor and troubleshoot solutions by using Azure Monitor Application Insights",
+   "topics": [
+    {
+     "name": "Monitor and analyze metrics, logs, and traces"
+    },
+    {
+     "name": "Implement availability tests and alerts"
+    },
+    {
+     "name": "Instrument an app or service to use Application Insights"
+    }
+   ]
+  },
+  {
+   "name": "Implement Azure API Management",
+   "topics": [
+    {
+     "name": "Create an Azure API Management instance"
+    },
+    {
+     "name": "Create and document APIs"
+    },
+    {
+     "name": "Configure access to APIs"
+    },
+    {
+     "name": "Implement policies for APIs"
+    }
+   ]
+  },
+  {
+   "name": "Develop event-based solutions",
+   "topics": [
+    {
+     "name": "Implement solutions that use Azure Event Grid"
+    },
+    {
+     "name": "Implement solutions that use Azure Event Hubs"
+    }
+   ]
+  },
+  {
+   "name": "Develop message-based solutions",
+   "topics": [
+    {
+     "name": "Implement solutions that use Azure Service Bus"
+    },
+    {
+     "name": "Implement solutions that use Azure Queue Storage"
+    }
+   ]
+  },
+  {
+   "name": "Additional resources",
+   "topics": [
+    {
+     "name": "Last updated on 2025-12-16"
+    }
+   ]
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 10,
+  "linkRatio": 0.12,
+  "names": 49,
+  "badNames": 4,
+  "strong": 13,
+  "badDomains": 0,
+  "badExamples": [
+   "Implement storage policies and data lifecycle management",
+   "Implement policies for APIs",
+   "Last updated on 2025-12-16"
+  ]
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "certId": "faa-atp",
+ "name": "Airline Transport Pilot Certificate",
+ "body": "Federal Aviation Administration",
+ "sourceUrl": "https://www.faa.gov/training_testing/testing/acs/atp_airplane_acs_11.pdf",
+ "fetchedAt": "2026-11-27",
+ "format": "pdf",
+ "domains": [
+  {
+   "name": "Preflight Preparation",
+   "topics": [
+    {
+     "name": "Operation of Systems"
+    },
+    {
+     "name": "Performance and Limitations"
+    },
+    {
+     "name": "Weather Information (ATP)"
+    },
+    {
+     "name": "High-Altitude Aerodynamics (ATP) (AMEL, AMES)"
+    },
+    {
+     "name": "Air Carrier Operations (ATP) (AMEL, AMES)"
+    },
+    {
+     "name": "Human Factors (ATP)"
+    },
+    {
+     "name": "The Code of Federal Regulations (CFR) (ATP)"
+    },
+    {
+     "name": "Water and Seaplane Characteristics, Seaplane Bases, Maritime Rules, and Aids to Marine"
+    }
+   ]
+  },
+  {
+   "name": "Preflight Procedures",
+   "topics": [
+    {
+     "name": "Preflight Assessment"
+    },
+    {
+     "name": "Powerplant Start"
+    },
+    {
+     "name": "Taxiing (ASEL, AMEL)"
+    },
+    {
+     "name": "Taxiing and Sailing (ASES, AMES)"
+    },
+    {
+     "name": "Before Takeoff Checks"
+    }
+   ]
+  },
+  {
+   "name": "Takeoffs and Landings",
+   "topics": [
+    {
+     "name": "Normal Takeoff and Climb"
+    },
+    {
+     "name": "Normal Approach and Landing"
+    },
+    {
+     "name": "Glassy Water Takeoff and Climb (ASES, AMES)"
+    },
+    {
+     "name": "Glassy Water Approach and Landing (ASES, AMES)"
+    },
+    {
+     "name": "Rough Water Takeoff and Climb (ASES, AMES)"
+    },
+    {
+     "name": "Rough Water Approach and Landing (ASES, AMES)"
+    },
+    {
+     "name": "Confined Area Takeoff and Maximum Performance Climb (ASES, AMES)"
+    },
+    {
+     "name": "Confined Area Approach and Landing (ASES, AMES)"
+    },
+    {
+     "name": "Rejected Takeoff"
+    },
+    {
+     "name": "Go-Around/Rejected Landing"
+    }
+   ]
+  },
+  {
+   "name": "In-flight Maneuvers",
+   "topics": [
+    {
+     "name": "Steep Turns"
+    },
+    {
+     "name": "Recovery from Unusual Flight Attitudes"
+    },
+    {
+     "name": "Specific Flight Characteristics"
+    }
+   ]
+  },
+  {
+   "name": "Stall Prevention",
+   "topics": [
+    {
+     "name": "Partial Flap Configuration Stall Prevention"
+    },
+    {
+     "name": "Clean Configuration Stall Prevention"
+    },
+    {
+     "name": "Landing Configuration Stall Prevention"
+    }
+   ]
+  },
+  {
+   "name": "Instrument Procedures",
+   "topics": [
+    {
+     "name": "Instrument Takeoff"
+    },
+    {
+     "name": "Departure Procedures"
+    },
+    {
+     "name": "Arrival Procedures"
+    },
+    {
+     "name": "Non-precision Approaches"
+    },
+    {
+     "name": "Precision Approaches"
+    },
+    {
+     "name": "Landing from a Precision Approach"
+    },
+    {
+     "name": "Circling Approach"
+    },
+    {
+     "name": "Landing from a Circling Approach"
+    },
+    {
+     "name": "Missed Approaches"
+    },
+    {
+     "name": "Holding Procedures"
+    }
+   ]
+  },
+  {
+   "name": "Emergency Operations",
+   "topics": [
+    {
+     "name": "Emergency Procedures"
+    },
+    {
+     "name": "Powerplant Failure During Takeoff"
+    },
+    {
+     "name": "Powerplant Failure (Simulated) (ASEL, ASES)"
+    },
+    {
+     "name": "Inflight Powerplant(s) Failure and Restart (AMEL, AMES)"
+    },
+    {
+     "name": "Approach and Landing with a Powerplant Failure (Simulated) (AMEL, AMES)"
+    },
+    {
+     "name": "Precision Approach (Manually Flown) with a Powerplant Failure (Simulated) (AMEL, AMES)"
+    },
+    {
+     "name": "Landing from a No Flap or a Nonstandard Flap Approach"
+    }
+   ]
+  },
+  {
+   "name": "Postflight Procedures",
+   "topics": [
+    {
+     "name": "After Landing, Parking, and Securing (ASEL, AMEL)"
+    },
+    {
+     "name": "Seaplane Post-Landing Procedures (ASES, AMES)"
+    }
+   ]
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 81,
+  "linkRatio": 0.0,
+  "names": 56,
+  "badNames": 0,
+  "strong": 78,
+  "badDomains": 0,
+  "badExamples": []
+ }
+}

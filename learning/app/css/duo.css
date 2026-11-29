@@ -451,6 +451,7 @@
 
 /* phrase exercises reuse the word mechanics; word-tiles are wider than letter-tiles */
 .duo-ex-phrase .duo-ex-q b { color: var(--duo-blue); }
+.duo-situation { margin: 4px 0 12px; font-size: 0.9rem; font-style: italic; opacity: 0.75; }
 .duo-bank-word { font-size: 16px; }
 .duo-unit-banner.cat-phrases { background: linear-gradient(135deg, #2e6b6b, #3e5a2a); }
 
@@ -458,3 +459,10 @@
   .duo-course-row, .dcr-bar i, .duo-add-lang { transition: none !important; }
   .duo-radiate { transition: none !important; }
 }
+.duo-outcome { margin: 10px 16px 0; font-size: 13px; }
+.duo-outcome-q { font-weight: 600; margin-bottom: 4px; }
+.duo-outcome-sel { width: 100%; padding: 4px; }
+.duo-outcome-ready { margin-top: 6px; }
+.duo-outcome-skills { margin: 2px 0 0 18px; font-size: 12px; color: var(--ink-dim); }
+.duo-outcome-err { margin-top: 6px; color: #b3261e; }
+.duo-outcome-ladder { margin: 6px 0 0 18px; font-size: 12px; color: var(--ink-dim); }

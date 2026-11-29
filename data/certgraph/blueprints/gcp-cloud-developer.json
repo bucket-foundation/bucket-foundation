@@ -1,0 +1,80 @@
+{
+ "certId": "gcp-cloud-developer",
+ "name": "Google Cloud Professional Cloud Developer",
+ "body": "Google Cloud",
+ "sourceUrl": "https://services.google.com/fh/files/misc/professional_cloud_developer_exam_guide_english.pdf",
+ "fetchedAt": "2026-11-27",
+ "format": "pdf",
+ "domains": [
+  {
+   "name": "Designing highly scalable, secure, and reliable cloud-native applications",
+   "topics": [
+    {
+     "name": "Designing high-performing applications and APIs. Considerations include"
+    },
+    {
+     "name": "Designing secure applications. Considerations include"
+    },
+    {
+     "name": "Storing and accessing data. Considerations include"
+    }
+   ],
+   "weightPct": 32.0
+  },
+  {
+   "name": "Building and testing applications",
+   "topics": [
+    {
+     "name": "Setting up your development environment. Considerations include"
+    },
+    {
+     "name": "Building. Considerations include"
+    },
+    {
+     "name": "Testing. Considerations include"
+    }
+   ],
+   "weightPct": 23.0
+  },
+  {
+   "name": "Configuring cloud-native applications for deployment",
+   "topics": [
+    {
+     "name": "Deploying applications to Cloud Run. Considerations include"
+    },
+    {
+     "name": "Deploying containers to GKE. Considerations include"
+    }
+   ],
+   "weightPct": 24.0
+  },
+  {
+   "name": "Integrating applications with Google Cloud services",
+   "topics": [
+    {
+     "name": "Integrating applications with data and storage services. Considerations include"
+    },
+    {
+     "name": "Consuming Google Cloud APIs. Considerations include"
+    },
+    {
+     "name": "Troubleshooting and observability. Considerations include"
+    }
+   ],
+   "weightPct": 21.0
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 4,
+  "linkRatio": 0.0,
+  "names": 15,
+  "badNames": 1,
+  "strong": 5,
+  "badDomains": 0,
+  "badExamples": [
+   "Setting up your development environment. Considerations include"
+  ]
+ }
+}

@@ -38,20 +38,35 @@ public enum ReminderPlan {
         }
     }
 
-    public static let riskMinute = 20 * 60
-    public static let riskLatest = 22 * 60
+    public static let saverMinute = 22 * 60
+    public static let returnAfter: TimeInterval = 23.5 * 3600
 
-    public static func riskTime(dailyMinute: Int) -> Int {
-        max(riskMinute, min(dailyMinute + 60, riskLatest))
-    }
-
-    public static func riskAlerts(now: Date, dailyMinute: Int, streak: Int, studiedToday: Bool, calendar cal: Calendar = .current) -> [RiskAlert] {
+    public static func riskAlerts(now: Date, streak: Int, studiedToday: Bool, calendar cal: Calendar = .current) -> [RiskAlert] {
         guard streak > 0 else { return [] }
-        let minute = riskTime(dailyMinute: dailyMinute)
         guard let day = cal.date(byAdding: .day, value: studiedToday ? 1 : 0, to: cal.startOfDay(for: now)),
-              let fire = cal.date(bySettingHour: minute / 60, minute: minute % 60, second: 0, of: day),
+              let fire = cal.date(bySettingHour: saverMinute / 60, minute: saverMinute % 60, second: 0, of: day),
               fire > now else { return [] }
         return [RiskAlert(date: fire, streak: streak)]
+    }
+
+    public static let quietStart = 21 * 60 + 30
+    public static let quietEnd = 8 * 60
+
+    public static func outOfQuiet(_ date: Date, calendar cal: Calendar = .current) -> Date {
+        let c = cal.dateComponents([.hour, .minute], from: date)
+        let m = (c.hour ?? 0) * 60 + (c.minute ?? 0)
+        let start = cal.startOfDay(for: date)
+        let day: Date
+        if m >= quietStart { day = cal.date(byAdding: .day, value: 1, to: start) ?? start }
+        else if m < quietEnd { day = start }
+        else { return date }
+        return cal.date(bySettingHour: quietEnd / 60, minute: quietEnd % 60, second: 0, of: day) ?? date
+    }
+
+    public static func returnAlert(now: Date, lastStudy: Date?, streak: Int, calendar cal: Calendar = .current) -> RiskAlert? {
+        guard streak > 0, let lastStudy else { return nil }
+        let fire = outOfQuiet(lastStudy.addingTimeInterval(returnAfter), calendar: cal)
+        return fire > now ? RiskAlert(date: fire, streak: streak) : nil
     }
 
     public static func studied(_ states: [EngineState], at date: Date, tz: TimeZone = .current) -> Bool {

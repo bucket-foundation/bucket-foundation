@@ -1,0 +1,126 @@
+{
+ "certId": "gcp-cloud-network-engineer",
+ "name": "Google Cloud Professional Cloud Network Engineer",
+ "body": "Google Cloud",
+ "sourceUrl": "https://services.google.com/fh/files/misc/042426_professional_cloud_network_engineer_exam_guide_english.pdf",
+ "fetchedAt": "2026-11-27",
+ "format": "pdf",
+ "domains": [
+  {
+   "name": "Designing and planning a Google Cloud VPC network",
+   "topics": [
+    {
+     "name": "Designing an overall network architecture. Considerations include"
+    },
+    {
+     "name": "Designing VPC networks. Considerations include"
+    },
+    {
+     "name": "Designing a resilient and performant hybrid and multi-cloud network. Considerations"
+    },
+    {
+     "name": "Designing for Google Kubernetes Engine (GKE). Considerations include"
+    }
+   ],
+   "weightPct": 21.0
+  },
+  {
+   "name": "Implementing a VPC network",
+   "topics": [
+    {
+     "name": "Configuring VPCs. Considerations include"
+    },
+    {
+     "name": "Configuring VPC routing. Considerations include"
+    },
+    {
+     "name": "Configuring Network Connectivity Center. Considerations include"
+    },
+    {
+     "name": "Configuring and maintaining GKE clusters. Considerations include"
+    }
+   ],
+   "weightPct": 20.0
+  },
+  {
+   "name": "Configuring managed network services",
+   "topics": [
+    {
+     "name": "Configuring load balancing. Considerations include"
+    },
+    {
+     "name": "Configuring Cloud CDN. Considerations include"
+    },
+    {
+     "name": "Configuring Cloud DNS. Considerations include"
+    }
+   ],
+   "weightPct": 16.0
+  },
+  {
+   "name": "Configuring and implementing hybrid and multicloud network interconnectivity",
+   "topics": [
+    {
+     "name": "Configuring Cloud Interconnect. Considerations include"
+    },
+    {
+     "name": "Configuring a site-to-site IPSec VPN. Considerations include"
+    },
+    {
+     "name": "Configuring Cloud Router. Considerations include"
+    },
+    {
+     "name": "Configuring Network Connectivity Center. Considerations include"
+    }
+   ],
+   "weightPct": 16.0
+  },
+  {
+   "name": "Managing, monitoring, and troubleshooting network operations",
+   "topics": [
+    {
+     "name": "Logging and monitoring with Google Cloud Observability. Considerations include"
+    },
+    {
+     "name": "Maintaining and troubleshooting connectivity issues. Considerations include"
+    },
+    {
+     "name": "Using Network Intelligence Center to monitor and troubleshoot common networking issues"
+    }
+   ],
+   "weightPct": 14.0
+  },
+  {
+   "name": "Configuring, implementing and managing a cloud network security solution",
+   "topics": [
+    {
+     "name": "Configuring Google Cloud Armor policies. Considerations include"
+    },
+    {
+     "name": "Configuring and managing NGFW policies and VPC Firewall rules. Considerations include"
+    },
+    {
+     "name": "Configuring and securing internet egress traffic using Public Cloud NAT and Secure Web"
+    },
+    {
+     "name": "Configuring self-managed network virtual appliance and Packet Mirroring. Considerations"
+    }
+   ],
+   "weightPct": 13.0
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 8,
+  "linkRatio": 0.0,
+  "names": 28,
+  "badNames": 2,
+  "strong": 9,
+  "badDomains": 0,
+  "badExamples": [
+   "Configuring Google Cloud Armor policies. Considerations include",
+   "Configuring and managing NGFW policies and VPC Firewall rules. Considerations include"
+  ]
+ }
+}

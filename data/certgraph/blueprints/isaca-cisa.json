@@ -1,0 +1,230 @@
+{
+ "certId": "isaca-cisa",
+ "name": "CISA",
+ "body": "ISACA",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [
+  {
+   "name": "DOMAIN 1 – INFORMATION SYSTEMS AUDITING PROCESS",
+   "topics": [
+    {
+     "name": "IS Audit Standards, Guidelines, and Codes of Ethics"
+    },
+    {
+     "name": "Types of Audits, Assessments, and Reviews"
+    },
+    {
+     "name": "Risk-Based Audit Planning"
+    },
+    {
+     "name": "Types of Controls and Considerations"
+    },
+    {
+     "name": "Audit Project Management"
+    },
+    {
+     "name": "Audit Evidence Collection Techniques"
+    },
+    {
+     "name": "Audit Data Analytics"
+    },
+    {
+     "name": "Reporting and Communication Techniques"
+    },
+    {
+     "name": "Quality Assurance and Improvement of Audit Process"
+    }
+   ],
+   "weightPct": 18.0
+  },
+  {
+   "name": "DOMAIN 2 – GOVERNANCE & MANAGEMENT OF IT",
+   "topics": [
+    {
+     "name": "Laws, Regulations, and Industry Standards"
+    },
+    {
+     "name": "Organizational Structure, IT Governance, and IT Strategy"
+    },
+    {
+     "name": "IT Policies, Standards, Procedures and Practices"
+    },
+    {
+     "name": "Enterprise Architecture and Considerations"
+    },
+    {
+     "name": "Enterprise Risk Management"
+    },
+    {
+     "name": "Data Governance and Classification"
+    },
+    {
+     "name": "IT Resource Management"
+    },
+    {
+     "name": "IT Vendor Management"
+    },
+    {
+     "name": "IT Performance Monitoring and Reporting"
+    },
+    {
+     "name": "Quality Assurance and Quality Management of IT"
+    }
+   ],
+   "weightPct": 18.0
+  },
+  {
+   "name": "DOMAIN 3 – INFORMATION SYSTEMS ACQUISITION, DEVELOPMENT & IMPLEMENTATION",
+   "topics": [
+    {
+     "name": "Project Governance and Management"
+    },
+    {
+     "name": "Business Case and Feasibility Analysis"
+    },
+    {
+     "name": "System Development Methodologies"
+    },
+    {
+     "name": "Control Identification and Design"
+    },
+    {
+     "name": "System Readiness and Implementation Testing"
+    },
+    {
+     "name": "Implementation Configuration and Release Management"
+    },
+    {
+     "name": "System Migration, Infrastructure Deployment, and Data Conversion"
+    },
+    {
+     "name": "Post-implementation Review"
+    }
+   ],
+   "weightPct": 12.0
+  },
+  {
+   "name": "DOMAIN 4 – INFORMATION SYSTEMS OPERATIONS & BUSINESS RESILIENCE",
+   "topics": [
+    {
+     "name": "IT Components"
+    },
+    {
+     "name": "IT Asset Management"
+    },
+    {
+     "name": "Job Scheduling and Production Process Automation"
+    },
+    {
+     "name": "System Interfaces"
+    },
+    {
+     "name": "Shadow IT and End-User Computing"
+    },
+    {
+     "name": "Systems Availability and Capacity Management"
+    },
+    {
+     "name": "Problem and Incident Management"
+    },
+    {
+     "name": "IT Change, Configuration, and Patch Management"
+    },
+    {
+     "name": "Operational Log Management"
+    },
+    {
+     "name": "IT Service Level Management"
+    },
+    {
+     "name": "Database Management"
+    },
+    {
+     "name": "Business Impact Analysis"
+    },
+    {
+     "name": "System and Operational Resilience"
+    },
+    {
+     "name": "Data Backup, Storage, and Restoration"
+    },
+    {
+     "name": "Business Continuity Plan"
+    },
+    {
+     "name": "Disaster Recovery Plans"
+    }
+   ],
+   "weightPct": 26.0
+  },
+  {
+   "name": "DOMAIN 5 – PROTECTION OF INFORMATION ASSETS",
+   "topics": [
+    {
+     "name": "Information Asset Security Frameworks, Standards, and Guidelines"
+    },
+    {
+     "name": "Physical and Environmental Controls"
+    },
+    {
+     "name": "Identity and Access Management"
+    },
+    {
+     "name": "Network and End-Point Security"
+    },
+    {
+     "name": "Data Loss Prevention"
+    },
+    {
+     "name": "Data Encryption"
+    },
+    {
+     "name": "Public Key Infrastructure"
+    },
+    {
+     "name": "Cloud and Virtualized Environments"
+    },
+    {
+     "name": "Mobile, Wireless, and Internet-of-Things Devices"
+    },
+    {
+     "name": "Security Awareness Training and Programs"
+    },
+    {
+     "name": "Information System Attack Methods and Techniques"
+    },
+    {
+     "name": "Security Testing Tools and Techniques"
+    },
+    {
+     "name": "Security Monitoring Tools and Techniques"
+    },
+    {
+     "name": "Security Incident Response Management"
+    },
+    {
+     "name": "Evidence Collection and Forensics"
+    }
+   ],
+   "weightPct": 26.0
+  }
+ ],
+ "sourceUrl": "https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline#1",
+ "evidence": {
+  "markers": 26,
+  "linkRatio": 0.39,
+  "names": 63,
+  "badNames": 4,
+  "strong": 18,
+  "badDomains": 0,
+  "badExamples": [
+   "IS Audit Standards, Guidelines, and Codes of Ethics",
+   "IT Policies, Standards, Procedures and Practices",
+   "Job Scheduling and Production Process Automation"
+  ]
+ },
+ "method": "browser",
+ "provenance": "fetched",
+ "reason": null
+}

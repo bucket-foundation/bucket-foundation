@@ -1,0 +1,25 @@
+{
+ "certId": "in-neet-ug",
+ "name": "NEET-UG",
+ "body": "National Testing Agency, India",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [],
+ "sourceUrl": "https://neet.nta.nic.in/",
+ "provenance": "unverified",
+ "reason": "page text is mostly links",
+ "evidence": {
+  "markers": 2,
+  "linkRatio": 0.85,
+  "names": 26,
+  "badNames": 23,
+  "strong": 1,
+  "badDomains": 1,
+  "badExamples": [
+   "Public Notices",
+   "Claims regarding OMR answer sheets of NEET (UG) 2026 being circulated on social media.",
+   "Notice on Fake, Altered, or AI-Generated NEET (UG) 2026 Documents"
+  ]
+ },
+ "method": "browser"
+}

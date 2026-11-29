@@ -23,7 +23,7 @@ test("the stage is on in dev, off in production unless the flag says 1, and 0 tu
   assert.equal(inputStageOn("0", "development"), false);
 });
 
-test("demo mode is opt-in and the only path that counts a fallback unit as eligible", () => {
+test("a beginner gets the closest glossed unit in on and demo modes, never in off", () => {
   assert.equal(inputMode("demo", "production"), "off", "demo is ignored in production");
   assert.equal(inputMode("demo", "development", "production"), "off", "demo is ignored on a Vercel production deploy");
   assert.equal(inputMode("demo", "development", "preview"), "demo");
@@ -34,7 +34,8 @@ test("demo mode is opt-in and the only path that counts a fallback unit as eligi
   assert.deepEqual(eligibleUnitSeconds(short, nothing, "on"), []);
   assert.equal(eligibleUnitSeconds(short, nothing, "demo").length, 0);
   assert.equal(chooseUnit(short, nothing, false), null);
-  assert.deepEqual(eligibleUnitSeconds(bundle, nothing, "on"), [], "a beginner passes the gloss budget nowhere");
+  assert.equal(eligibleUnitSeconds(bundle, nothing, "on").length, 1, "a beginner gets the closest glossed unit");
+  assert.deepEqual(eligibleUnitSeconds(bundle, nothing, "off"), []);
   assert.equal(eligibleUnitSeconds(bundle, nothing, "demo").length, 1);
 });
 

@@ -4,6 +4,8 @@ import { internalPaths } from "@/lib/routes";
 import { TOOLS } from "@/lib/tools";
 import { listPapers } from "@/lib/papers";
 import { listDatasets, datasetSlug } from "@/lib/research-atlas";
+import { certIds } from "@/lib/academy/certgraph/pages";
+import { DATA_DATE, indexableFieldIds, jobIds } from "@/lib/academy/certgraph/occupations";
 
 const BASE = "https://www.bucket.foundation";
 
@@ -53,6 +55,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: pri,
   }));
 
+  const certRoutes = [
+    { url: `${BASE}/academy/certifications`, lastModified: new Date(DATA_DATE), changeFrequency: "weekly" as const, priority: 0.75 },
+    ...certIds().map((id) => ({
+      url: `${BASE}/academy/certifications/${id}`,
+      lastModified: new Date(DATA_DATE),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+    ...jobIds().map((id) => ({ url: `${BASE}/academy/jobs/${id}`, lastModified: new Date(DATA_DATE), changeFrequency: "monthly" as const, priority: 0.55 })),
+    ...indexableFieldIds().map((id) => ({ url: `${BASE}/academy/fields/${id}`, lastModified: new Date(DATA_DATE), changeFrequency: "monthly" as const, priority: 0.5 })),
+  ];
+
   const branchRoutes = BRANCHES.map((b) => ({
     url: `${BASE}/canon/${b.slug}`,
     lastModified: now,
@@ -92,6 +106,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...top,
+    ...certRoutes,
     ...branchRoutes,
     ...figureRoutes,
     ...toolRoutes,

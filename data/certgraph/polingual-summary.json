@@ -1,0 +1,7849 @@
+{
+ "source": {
+  "pgvector": "bucket-pgvector polingual.photons_full, counts per language",
+  "roots": "Polingual roots.sqlite built by scripts/photon/roots_extract.py from Wiktionary via Kaikki",
+  "license": "CC BY-SA 4.0 and GFDL, inherited from Wiktionary",
+  "aggregation": "counts only; etymology pairs with fewer than 50 words dropped; top 40 root families by linked words"
+ },
+ "languages": [
+  {
+   "lang": "akk",
+   "photons": 1133,
+   "words": 1321,
+   "roots": 0
+  },
+  {
+   "lang": "ang",
+   "photons": 55969,
+   "words": 65553,
+   "roots": 0
+  },
+  {
+   "lang": "ar",
+   "photons": 24278,
+   "words": 72844,
+   "roots": 0
+  },
+  {
+   "lang": "cop",
+   "photons": 2283,
+   "words": 3259,
+   "roots": 0
+  },
+  {
+   "lang": "cs",
+   "photons": 65266,
+   "words": 70816,
+   "roots": 0
+  },
+  {
+   "lang": "de",
+   "photons": 333622,
+   "words": 353916,
+   "roots": 0
+  },
+  {
+   "lang": "egy",
+   "photons": 3665,
+   "words": 4940,
+   "roots": 0
+  },
+  {
+   "lang": "el",
+   "photons": 78087,
+   "words": 84933,
+   "roots": 0
+  },
+  {
+   "lang": "en",
+   "photons": 1199990,
+   "words": 1463811,
+   "roots": 0
+  },
+  {
+   "lang": "es",
+   "photons": 755090,
+   "words": 799785,
+   "roots": 0
+  },
+  {
+   "lang": "fa",
+   "photons": 15434,
+   "words": 19537,
+   "roots": 0
+  },
+  {
+   "lang": "fi",
+   "photons": 236638,
+   "words": 262882,
+   "roots": 0
+  },
+  {
+   "lang": "fr",
+   "photons": 378499,
+   "words": 399261,
+   "roots": 0
+  },
+  {
+   "lang": "got",
+   "photons": 22286,
+   "words": 22964,
+   "roots": 0
+  },
+  {
+   "lang": "grc",
+   "photons": 59040,
+   "words": 63845,
+   "roots": 0
+  },
+  {
+   "lang": "he",
+   "photons": 13108,
+   "words": 16437,
+   "roots": 293
+  },
+  {
+   "lang": "hi",
+   "photons": 32308,
+   "words": 37447,
+   "roots": 0
+  },
+  {
+   "lang": "id",
+   "photons": 30611,
+   "words": 37715,
+   "roots": 70
+  },
+  {
+   "lang": "it",
+   "photons": 574346,
+   "words": 620110,
+   "roots": 0
+  },
+  {
+   "lang": "ja",
+   "photons": 113923,
+   "words": 193898,
+   "roots": 49
+  },
+  {
+   "lang": "ko",
+   "photons": 46088,
+   "words": 60582,
+   "roots": 210
+  },
+  {
+   "lang": "la",
+   "photons": 825329,
+   "words": 850108,
+   "roots": 0
+  },
+  {
+   "lang": "nl",
+   "photons": 132744,
+   "words": 143427,
+   "roots": 0
+  },
+  {
+   "lang": "non",
+   "photons": 9255,
+   "words": 11066,
+   "roots": 0
+  },
+  {
+   "lang": "pl",
+   "photons": 156252,
+   "words": 176634,
+   "roots": 0
+  },
+  {
+   "lang": "pt",
+   "photons": 399783,
+   "words": 426220,
+   "roots": 0
+  },
+  {
+   "lang": "ru",
+   "photons": 422697,
+   "words": 436891,
+   "roots": 0
+  },
+  {
+   "lang": "sa",
+   "photons": 10677,
+   "words": 13775,
+   "roots": 826
+  },
+  {
+   "lang": "sux",
+   "photons": 1836,
+   "words": 2473,
+   "roots": 0
+  },
+  {
+   "lang": "sv",
+   "photons": 297795,
+   "words": 310441,
+   "roots": 0
+  },
+  {
+   "lang": "ta",
+   "photons": 9893,
+   "words": 13401,
+   "roots": 0
+  },
+  {
+   "lang": "th",
+   "photons": 15963,
+   "words": 20508,
+   "roots": 0
+  },
+  {
+   "lang": "tr",
+   "photons": 38083,
+   "words": 44138,
+   "roots": 0
+  },
+  {
+   "lang": "vi",
+   "photons": 35806,
+   "words": 50232,
+   "roots": 324
+  },
+  {
+   "lang": "zh",
+   "photons": 167165,
+   "words": 318349,
+   "roots": 604
+  }
+ ],
+ "rootFamilies": [
+  {
+   "rootLang": "ine-pro",
+   "roots": 3402,
+   "words": 46619,
+   "byLang": {
+    "en": 16386,
+    "grc": 4532,
+    "la": 4288,
+    "sa": 3321,
+    "it": 2109,
+    "non": 1424,
+    "ru": 1390,
+    "hi": 1342,
+    "pl": 1321,
+    "ang": 1255,
+    "pt": 1191,
+    "de": 1140,
+    "nl": 997,
+    "sv": 952,
+    "fr": 898,
+    "es": 870,
+    "fa": 782,
+    "got": 699,
+    "cs": 392,
+    "id": 387,
+    "el": 362,
+    "fi": 181,
+    "ta": 165,
+    "tr": 101,
+    "ar": 60
+   }
+  },
+  {
+   "rootLang": "gem-pro",
+   "roots": 3710,
+   "words": 14642,
+   "byLang": {
+    "ang": 2756,
+    "en": 2075,
+    "nl": 1912,
+    "non": 1831,
+    "de": 1545,
+    "got": 1481,
+    "sv": 1285,
+    "fi": 552,
+    "fr": 255,
+    "it": 204,
+    "la": 147,
+    "pl": 131,
+    "id": 128,
+    "es": 119,
+    "pt": 108,
+    "ru": 46,
+    "cs": 28,
+    "el": 10,
+    "tr": 8,
+    "grc": 6,
+    "he": 4,
+    "ar": 3,
+    "ja": 3,
+    "vi": 2,
+    "fa": 1
+   }
+  },
+  {
+   "rootLang": "zh",
+   "roots": 604,
+   "words": 12709,
+   "byLang": {
+    "zh": 12709
+   }
+  },
+  {
+   "rootLang": "ar",
+   "roots": 0,
+   "words": 12195,
+   "byLang": {
+    "ar": 4856,
+    "tr": 2743,
+    "fa": 2021,
+    "en": 1396,
+    "hi": 483,
+    "id": 483,
+    "he": 95,
+    "es": 25,
+    "pt": 15,
+    "grc": 11,
+    "ru": 9,
+    "fr": 7,
+    "de": 6,
+    "el": 6,
+    "ta": 6,
+    "it": 5,
+    "pl": 5,
+    "sv": 5,
+    "la": 4,
+    "sa": 4,
+    "zh": 4,
+    "ja": 2,
+    "nl": 2,
+    "akk": 1,
+    "cs": 1
+   }
+  },
+  {
+   "rootLang": "sla-pro",
+   "roots": 702,
+   "words": 10340,
+   "byLang": {
+    "ru": 3541,
+    "pl": 3375,
+    "cs": 2931,
+    "en": 239,
+    "de": 83,
+    "fi": 62,
+    "el": 20,
+    "la": 18,
+    "sv": 12,
+    "tr": 11,
+    "grc": 7,
+    "it": 7,
+    "nl": 7,
+    "fr": 5,
+    "ar": 4,
+    "pt": 4,
+    "es": 3,
+    "ko": 2,
+    "non": 2,
+    "zh": 2,
+    "ang": 1,
+    "fa": 1,
+    "got": 1,
+    "he": 1,
+    "ja": 1
+   }
+  },
+  {
+   "rootLang": "gmw-pro",
+   "roots": 1368,
+   "words": 5284,
+   "byLang": {
+    "ang": 2276,
+    "de": 1309,
+    "nl": 650,
+    "en": 642,
+    "sv": 163,
+    "fr": 45,
+    "it": 43,
+    "la": 31,
+    "pl": 26,
+    "id": 23,
+    "non": 19,
+    "fi": 18,
+    "es": 15,
+    "pt": 10,
+    "cs": 4,
+    "ru": 4,
+    "tr": 3,
+    "ar": 1,
+    "el": 1,
+    "grc": 1
+   }
+  },
+  {
+   "rootLang": "sa",
+   "roots": 826,
+   "words": 2690,
+   "byLang": {
+    "sa": 1299,
+    "hi": 1148,
+    "en": 175,
+    "ta": 52,
+    "th": 6,
+    "ko": 5,
+    "ja": 2,
+    "de": 1,
+    "id": 1,
+    "pt": 1
+   }
+  },
+  {
+   "rootLang": "he",
+   "roots": 293,
+   "words": 2306,
+   "byLang": {
+    "he": 2264,
+    "en": 32,
+    "es": 3,
+    "ar": 2,
+    "cs": 1,
+    "de": 1,
+    "el": 1,
+    "it": 1,
+    "pt": 1
+   }
+  },
+  {
+   "rootLang": "vi",
+   "roots": 324,
+   "words": 2210,
+   "byLang": {
+    "vi": 2210
+   }
+  },
+  {
+   "rootLang": "trk-pro",
+   "roots": 1050,
+   "words": 1941,
+   "byLang": {
+    "tr": 1737,
+    "fa": 56,
+    "ru": 49,
+    "en": 44,
+    "pl": 11,
+    "ar": 9,
+    "hi": 7,
+    "zh": 6,
+    "id": 5,
+    "de": 3,
+    "fr": 3,
+    "fi": 2,
+    "sv": 2,
+    "ta": 2,
+    "cs": 1,
+    "es": 1,
+    "grc": 1,
+    "it": 1,
+    "nl": 1
+   }
+  },
+  {
+   "rootLang": "urj-fin-pro",
+   "roots": 97,
+   "words": 1913,
+   "byLang": {
+    "fi": 1883,
+    "en": 14,
+    "ru": 6,
+    "pl": 2,
+    "sv": 2,
+    "cs": 1,
+    "id": 1,
+    "non": 1,
+    "tr": 1,
+    "vi": 1,
+    "zh": 1
+   }
+  },
+  {
+   "rootLang": "itc-pro",
+   "roots": 386,
+   "words": 1355,
+   "byLang": {
+    "la": 691,
+    "en": 509,
+    "it": 39,
+    "es": 35,
+    "pt": 28,
+    "fr": 18,
+    "pl": 16,
+    "grc": 4,
+    "hi": 3,
+    "id": 3,
+    "tr": 3,
+    "ang": 2,
+    "el": 2,
+    "nl": 1,
+    "sv": 1
+   }
+  },
+  {
+   "rootLang": "iir-pro",
+   "roots": 623,
+   "words": 1028,
+   "byLang": {
+    "sa": 558,
+    "hi": 214,
+    "fa": 128,
+    "ta": 24,
+    "fi": 22,
+    "en": 20,
+    "id": 15,
+    "ar": 8,
+    "grc": 7,
+    "zh": 5,
+    "tr": 4,
+    "la": 3,
+    "th": 3,
+    "pl": 2,
+    "pt": 2,
+    "ru": 2,
+    "ang": 1,
+    "de": 1,
+    "egy": 1,
+    "el": 1,
+    "es": 1,
+    "fr": 1,
+    "he": 1,
+    "it": 1,
+    "ko": 1
+   }
+  },
+  {
+   "rootLang": "sem-pro",
+   "roots": 293,
+   "words": 986,
+   "byLang": {
+    "he": 313,
+    "ar": 305,
+    "akk": 205,
+    "en": 67,
+    "grc": 14,
+    "tr": 14,
+    "id": 10,
+    "cop": 9,
+    "fa": 9,
+    "egy": 7,
+    "la": 7,
+    "it": 4,
+    "pl": 4,
+    "pt": 4,
+    "de": 3,
+    "es": 2,
+    "hi": 2,
+    "cs": 1,
+    "el": 1,
+    "fi": 1,
+    "fr": 1,
+    "nl": 1,
+    "non": 1,
+    "sv": 1
+   }
+  },
+  {
+   "rootLang": "sit-pro",
+   "roots": 553,
+   "words": 795,
+   "byLang": {
+    "zh": 777,
+    "th": 3,
+    "en": 2,
+    "sa": 2,
+    "cs": 1,
+    "es": 1,
+    "fi": 1,
+    "fr": 1,
+    "it": 1,
+    "nl": 1,
+    "pl": 1,
+    "pt": 1,
+    "ru": 1,
+    "sv": 1,
+    "tr": 1
+   }
+  },
+  {
+   "rootLang": "dra-pro",
+   "roots": 208,
+   "words": 761,
+   "byLang": {
+    "ta": 620,
+    "sa": 55,
+    "en": 35,
+    "hi": 16,
+    "pt": 5,
+    "fa": 4,
+    "id": 3,
+    "ar": 2,
+    "es": 2,
+    "fr": 2,
+    "nl": 2,
+    "pl": 2,
+    "ru": 2,
+    "akk": 1,
+    "cs": 1,
+    "de": 1,
+    "el": 1,
+    "grc": 1,
+    "it": 1,
+    "ja": 1,
+    "la": 1,
+    "sux": 1,
+    "th": 1,
+    "tr": 1
+   }
+  },
+  {
+   "rootLang": "tai-pro",
+   "roots": 667,
+   "words": 733,
+   "byLang": {
+    "th": 726,
+    "zh": 6,
+    "vi": 1
+   }
+  },
+  {
+   "rootLang": "poz-pro",
+   "roots": 319,
+   "words": 641,
+   "byLang": {
+    "id": 593,
+    "en": 18,
+    "nl": 4,
+    "es": 3,
+    "th": 3,
+    "fr": 2,
+    "pt": 2,
+    "sa": 2,
+    "ta": 2,
+    "cs": 1,
+    "de": 1,
+    "fi": 1,
+    "he": 1,
+    "it": 1,
+    "ja": 1,
+    "ko": 1,
+    "pl": 1,
+    "ru": 1,
+    "sv": 1,
+    "tr": 1,
+    "zh": 1
+   }
+  },
+  {
+   "rootLang": "cel-pro",
+   "roots": 302,
+   "words": 562,
+   "byLang": {
+    "en": 167,
+    "la": 166,
+    "fr": 56,
+    "es": 37,
+    "pt": 27,
+    "it": 26,
+    "de": 17,
+    "nl": 14,
+    "ang": 13,
+    "grc": 10,
+    "pl": 7,
+    "non": 4,
+    "sv": 4,
+    "ar": 3,
+    "fi": 3,
+    "id": 3,
+    "ru": 2,
+    "tr": 2,
+    "cs": 1
+   }
+  },
+  {
+   "rootLang": "grk-pro",
+   "roots": 90,
+   "words": 515,
+   "byLang": {
+    "en": 295,
+    "grc": 180,
+    "pl": 12,
+    "pt": 7,
+    "el": 6,
+    "cop": 3,
+    "es": 3,
+    "la": 3,
+    "it": 2,
+    "ar": 1,
+    "cs": 1,
+    "fr": 1,
+    "id": 1
+   }
+  },
+  {
+   "rootLang": "mkh-vie-pro",
+   "roots": 259,
+   "words": 493,
+   "byLang": {
+    "vi": 492,
+    "zh": 1
+   }
+  },
+  {
+   "rootLang": "jpx-pro",
+   "roots": 21,
+   "words": 465,
+   "byLang": {
+    "ja": 459,
+    "en": 2,
+    "zh": 2,
+    "hi": 1,
+    "it": 1
+   }
+  },
+  {
+   "rootLang": "urj-pro",
+   "roots": 63,
+   "words": 371,
+   "byLang": {
+    "fi": 363,
+    "en": 3,
+    "sv": 2,
+    "la": 1,
+    "pl": 1,
+    "ru": 1
+   }
+  },
+  {
+   "rootLang": "map-pro",
+   "roots": 118,
+   "words": 342,
+   "byLang": {
+    "id": 329,
+    "en": 10,
+    "nl": 1,
+    "sa": 1,
+    "th": 1
+   }
+  },
+  {
+   "rootLang": "ira-pro",
+   "roots": 327,
+   "words": 336,
+   "byLang": {
+    "fa": 226,
+    "hi": 30,
+    "grc": 21,
+    "ar": 12,
+    "en": 10,
+    "fi": 5,
+    "id": 5,
+    "he": 4,
+    "tr": 4,
+    "es": 2,
+    "fr": 2,
+    "nl": 2,
+    "pt": 2,
+    "sa": 2,
+    "akk": 1,
+    "ang": 1,
+    "el": 1,
+    "it": 1,
+    "la": 1,
+    "pl": 1,
+    "sv": 1,
+    "ta": 1,
+    "zh": 1
+   }
+  },
+  {
+   "rootLang": "mkh-pro",
+   "roots": 153,
+   "words": 270,
+   "byLang": {
+    "vi": 151,
+    "id": 77,
+    "th": 28,
+    "zh": 6,
+    "en": 4,
+    "sa": 2,
+    "it": 1,
+    "ja": 1
+   }
+  },
+  {
+   "rootLang": "inc-pro",
+   "roots": 45,
+   "words": 177,
+   "byLang": {
+    "hi": 104,
+    "sa": 65,
+    "id": 3,
+    "ta": 3,
+    "en": 1,
+    "fi": 1
+   }
+  },
+  {
+   "rootLang": "aav-pro",
+   "roots": 135,
+   "words": 176,
+   "byLang": {
+    "vi": 158,
+    "id": 4,
+    "zh": 4,
+    "sa": 2,
+    "th": 2,
+    "ar": 1,
+    "es": 1,
+    "fa": 1,
+    "hi": 1,
+    "la": 1,
+    "pt": 1
+   }
+  },
+  {
+   "rootLang": "urj-fpr-pro",
+   "roots": 27,
+   "words": 166,
+   "byLang": {
+    "fi": 164,
+    "en": 1,
+    "ru": 1
+   }
+  },
+  {
+   "rootLang": "fiu-pro",
+   "roots": 33,
+   "words": 164,
+   "byLang": {
+    "fi": 163,
+    "grc": 1
+   }
+  },
+  {
+   "rootLang": "afa-pro",
+   "roots": 55,
+   "words": 141,
+   "byLang": {
+    "egy": 73,
+    "ar": 22,
+    "he": 11,
+    "akk": 7,
+    "en": 5,
+    "fa": 4,
+    "cop": 3,
+    "hi": 3,
+    "pl": 3,
+    "tr": 3,
+    "la": 2,
+    "pt": 2,
+    "fr": 1,
+    "id": 1,
+    "nl": 1
+   }
+  },
+  {
+   "rootLang": "ine-bsl-pro",
+   "roots": 45,
+   "words": 140,
+   "byLang": {
+    "ru": 44,
+    "pl": 42,
+    "cs": 27,
+    "fi": 11,
+    "sv": 5,
+    "en": 4,
+    "de": 2,
+    "es": 1,
+    "fr": 1,
+    "id": 1,
+    "nl": 1,
+    "pt": 1
+   }
+  },
+  {
+   "rootLang": "ja",
+   "roots": 49,
+   "words": 131,
+   "byLang": {
+    "ja": 131
+   }
+  },
+  {
+   "rootLang": "tai-swe-pro",
+   "roots": 203,
+   "words": 130,
+   "byLang": {
+    "th": 130
+   }
+  },
+  {
+   "rootLang": "trk-cmn-pro",
+   "roots": 49,
+   "words": 96,
+   "byLang": {
+    "tr": 78,
+    "fa": 5,
+    "en": 4,
+    "ru": 3,
+    "ar": 1,
+    "el": 1,
+    "fr": 1,
+    "pl": 1,
+    "pt": 1,
+    "zh": 1
+   }
+  },
+  {
+   "rootLang": "smi-pro",
+   "roots": 12,
+   "words": 90,
+   "byLang": {
+    "fi": 78,
+    "en": 4,
+    "ru": 4,
+    "sv": 4
+   }
+  },
+  {
+   "rootLang": "dra-sou-pro",
+   "roots": 32,
+   "words": 86,
+   "byLang": {
+    "ta": 71,
+    "sa": 4,
+    "en": 3,
+    "grc": 2,
+    "hi": 2,
+    "akk": 1,
+    "ar": 1,
+    "he": 1,
+    "pt": 1
+   }
+  },
+  {
+   "rootLang": "sem-wes-pro",
+   "roots": 19,
+   "words": 79,
+   "byLang": {
+    "ar": 34,
+    "he": 24,
+    "en": 5,
+    "grc": 5,
+    "cop": 3,
+    "id": 3,
+    "akk": 2,
+    "la": 1,
+    "pl": 1,
+    "tr": 1
+   }
+  },
+  {
+   "rootLang": "gmq-pro",
+   "roots": 18,
+   "words": 74,
+   "byLang": {
+    "non": 39,
+    "en": 17,
+    "fi": 11,
+    "sv": 7
+   }
+  },
+  {
+   "rootLang": "pra-pro",
+   "roots": 29,
+   "words": 71,
+   "byLang": {
+    "hi": 70,
+    "en": 1
+   }
+  }
+ ],
+ "etymology": [
+  {
+   "lang": "en",
+   "ancLang": "enm",
+   "rel": "inh",
+   "words": 21190
+  },
+  {
+   "lang": "en",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 20070
+  },
+  {
+   "lang": "en",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 10942
+  },
+  {
+   "lang": "tr",
+   "ancLang": "ota",
+   "rel": "inh",
+   "words": 10101
+  },
+  {
+   "lang": "nl",
+   "ancLang": "dum",
+   "rel": "inh",
+   "words": 8696
+  },
+  {
+   "lang": "en",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 7794
+  },
+  {
+   "lang": "en",
+   "ancLang": "la",
+   "rel": "bor",
+   "words": 7630
+  },
+  {
+   "lang": "en",
+   "ancLang": "ang",
+   "rel": "inh",
+   "words": 7406
+  },
+  {
+   "lang": "ja",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 6675
+  },
+  {
+   "lang": "it",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 6645
+  },
+  {
+   "lang": "en",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 6353
+  },
+  {
+   "lang": "de",
+   "ancLang": "gmh",
+   "rel": "inh",
+   "words": 6331
+  },
+  {
+   "lang": "en",
+   "ancLang": "fro",
+   "rel": "der",
+   "words": 6259
+  },
+  {
+   "lang": "id",
+   "ancLang": "ms",
+   "rel": "inh",
+   "words": 5060
+  },
+  {
+   "lang": "id",
+   "ancLang": "nl",
+   "rel": "bor",
+   "words": 4995
+  },
+  {
+   "lang": "es",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 4870
+  },
+  {
+   "lang": "pt",
+   "ancLang": "la",
+   "rel": "bor",
+   "words": 4805
+  },
+  {
+   "lang": "en",
+   "ancLang": "la",
+   "rel": "af",
+   "words": 4634
+  },
+  {
+   "lang": "de",
+   "ancLang": "goh",
+   "rel": "inh",
+   "words": 4579
+  },
+  {
+   "lang": "hi",
+   "ancLang": "sa",
+   "rel": "bor",
+   "words": 4508
+  },
+  {
+   "lang": "la",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 4409
+  },
+  {
+   "lang": "en",
+   "ancLang": "de",
+   "rel": "bor",
+   "words": 4314
+  },
+  {
+   "lang": "es",
+   "ancLang": "la",
+   "rel": "bor",
+   "words": 4277
+  },
+  {
+   "lang": "ang",
+   "ancLang": "gmw-pro",
+   "rel": "inh",
+   "words": 4203
+  },
+  {
+   "lang": "en",
+   "ancLang": "it",
+   "rel": "bor",
+   "words": 3962
+  },
+  {
+   "lang": "en",
+   "ancLang": "es",
+   "rel": "bor",
+   "words": 3953
+  },
+  {
+   "lang": "fr",
+   "ancLang": "la",
+   "rel": "bor",
+   "words": 3929
+  },
+  {
+   "lang": "pl",
+   "ancLang": "sla-pro",
+   "rel": "inh",
+   "words": 3915
+  },
+  {
+   "lang": "fr",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 3830
+  },
+  {
+   "lang": "fr",
+   "ancLang": "fro",
+   "rel": "inh",
+   "words": 3818
+  },
+  {
+   "lang": "en",
+   "ancLang": "fr",
+   "rel": "der",
+   "words": 3741
+  },
+  {
+   "lang": "tr",
+   "ancLang": "ar",
+   "rel": "der",
+   "words": 3633
+  },
+  {
+   "lang": "it",
+   "ancLang": "la",
+   "rel": "bor",
+   "words": 3587
+  },
+  {
+   "lang": "fa",
+   "ancLang": "ar",
+   "rel": "bor",
+   "words": 3549
+  },
+  {
+   "lang": "ru",
+   "ancLang": "sla-pro",
+   "rel": "inh",
+   "words": 3511
+  },
+  {
+   "lang": "nl",
+   "ancLang": "odt",
+   "rel": "inh",
+   "words": 3440
+  },
+  {
+   "lang": "cs",
+   "ancLang": "zlw-ocs",
+   "rel": "inh",
+   "words": 3413
+  },
+  {
+   "lang": "it",
+   "ancLang": "la",
+   "rel": "inh",
+   "words": 3400
+  },
+  {
+   "lang": "el",
+   "ancLang": "grc",
+   "rel": "inh",
+   "words": 3380
+  },
+  {
+   "lang": "ang",
+   "ancLang": "gem-pro",
+   "rel": "inh",
+   "words": 3296
+  },
+  {
+   "lang": "pl",
+   "ancLang": "zlw-opl",
+   "rel": "inh",
+   "words": 3292
+  },
+  {
+   "lang": "en",
+   "ancLang": "grc",
+   "rel": "af",
+   "words": 3258
+  },
+  {
+   "lang": "en",
+   "ancLang": "gem-pro",
+   "rel": "inh",
+   "words": 3202
+  },
+  {
+   "lang": "cs",
+   "ancLang": "sla-pro",
+   "rel": "inh",
+   "words": 3168
+  },
+  {
+   "lang": "en",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 2967
+  },
+  {
+   "lang": "fi",
+   "ancLang": "urj-fin-pro",
+   "rel": "inh",
+   "words": 2966
+  },
+  {
+   "lang": "en",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 2933
+  },
+  {
+   "lang": "en",
+   "ancLang": "cmn",
+   "rel": "bor",
+   "words": 2931
+  },
+  {
+   "lang": "pt",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 2862
+  },
+  {
+   "lang": "ko",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 2858
+  },
+  {
+   "lang": "pt",
+   "ancLang": "roa-opt",
+   "rel": "inh",
+   "words": 2784
+  },
+  {
+   "lang": "it",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 2774
+  },
+  {
+   "lang": "sv",
+   "ancLang": "gmq-osw",
+   "rel": "inh",
+   "words": 2742
+  },
+  {
+   "lang": "es",
+   "ancLang": "la",
+   "rel": "inh",
+   "words": 2723
+  },
+  {
+   "lang": "nl",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 2625
+  },
+  {
+   "lang": "en",
+   "ancLang": "gmw-pro",
+   "rel": "inh",
+   "words": 2580
+  },
+  {
+   "lang": "hi",
+   "ancLang": "fa-cls",
+   "rel": "bor",
+   "words": 2569
+  },
+  {
+   "lang": "en",
+   "ancLang": "itc-pro",
+   "rel": "inh",
+   "words": 2514
+  },
+  {
+   "lang": "la",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 2485
+  },
+  {
+   "lang": "fr",
+   "ancLang": "frm",
+   "rel": "inh",
+   "words": 2418
+  },
+  {
+   "lang": "en",
+   "ancLang": "ja",
+   "rel": "bor",
+   "words": 2399
+  },
+  {
+   "lang": "nl",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 2396
+  },
+  {
+   "lang": "en",
+   "ancLang": "frm",
+   "rel": "der",
+   "words": 2385
+  },
+  {
+   "lang": "en",
+   "ancLang": "ang",
+   "rel": "der",
+   "words": 2367
+  },
+  {
+   "lang": "id",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 2349
+  },
+  {
+   "lang": "pt",
+   "ancLang": "la",
+   "rel": "inh",
+   "words": 2342
+  },
+  {
+   "lang": "pl",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 2338
+  },
+  {
+   "lang": "non",
+   "ancLang": "gem-pro",
+   "rel": "inh",
+   "words": 2311
+  },
+  {
+   "lang": "fi",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 2285
+  },
+  {
+   "lang": "fi",
+   "ancLang": "sv",
+   "rel": "bor",
+   "words": 2217
+  },
+  {
+   "lang": "zh",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 2156
+  },
+  {
+   "lang": "de",
+   "ancLang": "gmw-pro",
+   "rel": "inh",
+   "words": 2133
+  },
+  {
+   "lang": "pl",
+   "ancLang": "la",
+   "rel": "bor",
+   "words": 2094
+  },
+  {
+   "lang": "nl",
+   "ancLang": "gem-pro",
+   "rel": "inh",
+   "words": 2082
+  },
+  {
+   "lang": "tr",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 2076
+  },
+  {
+   "lang": "hi",
+   "ancLang": "sa",
+   "rel": "inh",
+   "words": 2072
+  },
+  {
+   "lang": "la",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 2072
+  },
+  {
+   "lang": "sa",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 2069
+  },
+  {
+   "lang": "fr",
+   "ancLang": "la",
+   "rel": "inh",
+   "words": 2067
+  },
+  {
+   "lang": "en",
+   "ancLang": "la-lat",
+   "rel": "der",
+   "words": 1967
+  },
+  {
+   "lang": "en",
+   "ancLang": "gem-pro",
+   "rel": "der",
+   "words": 1956
+  },
+  {
+   "lang": "es",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 1920
+  },
+  {
+   "lang": "el",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 1912
+  },
+  {
+   "lang": "pl",
+   "ancLang": "de",
+   "rel": "bor",
+   "words": 1862
+  },
+  {
+   "lang": "nl",
+   "ancLang": "gmw-pro",
+   "rel": "inh",
+   "words": 1816
+  },
+  {
+   "lang": "grc",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 1798
+  },
+  {
+   "lang": "pl",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 1777
+  },
+  {
+   "lang": "fr",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 1765
+  },
+  {
+   "lang": "es",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 1711
+  },
+  {
+   "lang": "de",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 1691
+  },
+  {
+   "lang": "sa",
+   "ancLang": "iir-pro",
+   "rel": "inh",
+   "words": 1686
+  },
+  {
+   "lang": "sv",
+   "ancLang": "non",
+   "rel": "inh",
+   "words": 1660
+  },
+  {
+   "lang": "de",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 1659
+  },
+  {
+   "lang": "es",
+   "ancLang": "osp",
+   "rel": "inh",
+   "words": 1656
+  },
+  {
+   "lang": "nl",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 1651
+  },
+  {
+   "lang": "en",
+   "ancLang": "la-med",
+   "rel": "der",
+   "words": 1650
+  },
+  {
+   "lang": "en",
+   "ancLang": "de",
+   "rel": "der",
+   "words": 1643
+  },
+  {
+   "lang": "de",
+   "ancLang": "gem-pro",
+   "rel": "inh",
+   "words": 1632
+  },
+  {
+   "lang": "en",
+   "ancLang": "ar",
+   "rel": "bor",
+   "words": 1607
+  },
+  {
+   "lang": "de",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 1599
+  },
+  {
+   "lang": "pt",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 1593
+  },
+  {
+   "lang": "pt",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 1568
+  },
+  {
+   "lang": "fi",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 1537
+  },
+  {
+   "lang": "la",
+   "ancLang": "itc-pro",
+   "rel": "inh",
+   "words": 1526
+  },
+  {
+   "lang": "pt",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 1524
+  },
+  {
+   "lang": "got",
+   "ancLang": "gem-pro",
+   "rel": "inh",
+   "words": 1509
+  },
+  {
+   "lang": "tr",
+   "ancLang": "trk-pro",
+   "rel": "inh",
+   "words": 1504
+  },
+  {
+   "lang": "ru",
+   "ancLang": "orv",
+   "rel": "inh",
+   "words": 1471
+  },
+  {
+   "lang": "de",
+   "ancLang": "la",
+   "rel": "bor",
+   "words": 1455
+  },
+  {
+   "lang": "th",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 1454
+  },
+  {
+   "lang": "en",
+   "ancLang": "non",
+   "rel": "der",
+   "words": 1436
+  },
+  {
+   "lang": "en",
+   "ancLang": "la",
+   "rel": "from",
+   "words": 1421
+  },
+  {
+   "lang": "en",
+   "ancLang": "ru",
+   "rel": "bor",
+   "words": 1410
+  },
+  {
+   "lang": "en",
+   "ancLang": "enm",
+   "rel": "der",
+   "words": 1403
+  },
+  {
+   "lang": "pl",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 1390
+  },
+  {
+   "lang": "id",
+   "ancLang": "jv",
+   "rel": "bor",
+   "words": 1381
+  },
+  {
+   "lang": "ru",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 1376
+  },
+  {
+   "lang": "id",
+   "ancLang": "fr",
+   "rel": "der",
+   "words": 1361
+  },
+  {
+   "lang": "ru",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 1357
+  },
+  {
+   "lang": "en",
+   "ancLang": "pl",
+   "rel": "bor",
+   "words": 1347
+  },
+  {
+   "lang": "ta",
+   "ancLang": "sa",
+   "rel": "bor",
+   "words": 1345
+  },
+  {
+   "lang": "en",
+   "ancLang": "xno",
+   "rel": "der",
+   "words": 1324
+  },
+  {
+   "lang": "en",
+   "ancLang": "grk-pro",
+   "rel": "inh",
+   "words": 1323
+  },
+  {
+   "lang": "en",
+   "ancLang": "fro",
+   "rel": "bor",
+   "words": 1316
+  },
+  {
+   "lang": "fr",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 1307
+  },
+  {
+   "lang": "en",
+   "ancLang": "frm",
+   "rel": "bor",
+   "words": 1306
+  },
+  {
+   "lang": "es",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 1304
+  },
+  {
+   "lang": "en",
+   "ancLang": "ine-pro",
+   "rel": "af",
+   "words": 1294
+  },
+  {
+   "lang": "id",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 1273
+  },
+  {
+   "lang": "el",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 1257
+  },
+  {
+   "lang": "pl",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 1227
+  },
+  {
+   "lang": "en",
+   "ancLang": "ar",
+   "rel": "der",
+   "words": 1201
+  },
+  {
+   "lang": "sv",
+   "ancLang": "gem-pro",
+   "rel": "inh",
+   "words": 1190
+  },
+  {
+   "lang": "vi",
+   "ancLang": "zh",
+   "rel": "der",
+   "words": 1184
+  },
+  {
+   "lang": "en",
+   "ancLang": "sa",
+   "rel": "bor",
+   "words": 1148
+  },
+  {
+   "lang": "cop",
+   "ancLang": "egy",
+   "rel": "inh",
+   "words": 1114
+  },
+  {
+   "lang": "fi",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 1109
+  },
+  {
+   "lang": "sv",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 1100
+  },
+  {
+   "lang": "el",
+   "ancLang": "gkm",
+   "rel": "inh",
+   "words": 1077
+  },
+  {
+   "lang": "nl",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 1071
+  },
+  {
+   "lang": "id",
+   "ancLang": "sa",
+   "rel": "der",
+   "words": 1062
+  },
+  {
+   "lang": "it",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 1036
+  },
+  {
+   "lang": "en",
+   "ancLang": "ro",
+   "rel": "bor",
+   "words": 1035
+  },
+  {
+   "lang": "en",
+   "ancLang": "la-new",
+   "rel": "bor",
+   "words": 1024
+  },
+  {
+   "lang": "en",
+   "ancLang": "hi",
+   "rel": "bor",
+   "words": 1003
+  },
+  {
+   "lang": "hi",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 998
+  },
+  {
+   "lang": "id",
+   "ancLang": "ar",
+   "rel": "der",
+   "words": 984
+  },
+  {
+   "lang": "sv",
+   "ancLang": "non",
+   "rel": "der",
+   "words": 982
+  },
+  {
+   "lang": "it",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 965
+  },
+  {
+   "lang": "en",
+   "ancLang": "nl",
+   "rel": "bor",
+   "words": 958
+  },
+  {
+   "lang": "en",
+   "ancLang": "ga",
+   "rel": "der",
+   "words": 947
+  },
+  {
+   "lang": "hi",
+   "ancLang": "ar",
+   "rel": "der",
+   "words": 947
+  },
+  {
+   "lang": "en",
+   "ancLang": "ine-pro",
+   "rel": "from",
+   "words": 942
+  },
+  {
+   "lang": "sv",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 931
+  },
+  {
+   "lang": "en",
+   "ancLang": "it",
+   "rel": "der",
+   "words": 925
+  },
+  {
+   "lang": "zh",
+   "ancLang": "ja",
+   "rel": "bor",
+   "words": 925
+  },
+  {
+   "lang": "hi",
+   "ancLang": "pra",
+   "rel": "inh",
+   "words": 919
+  },
+  {
+   "lang": "ru",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 918
+  },
+  {
+   "lang": "en",
+   "ancLang": "ro",
+   "rel": "der",
+   "words": 904
+  },
+  {
+   "lang": "nl",
+   "ancLang": "la",
+   "rel": "bor",
+   "words": 898
+  },
+  {
+   "lang": "vi",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 897
+  },
+  {
+   "lang": "de",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 888
+  },
+  {
+   "lang": "nl",
+   "ancLang": "fro",
+   "rel": "der",
+   "words": 883
+  },
+  {
+   "lang": "en",
+   "ancLang": "sa",
+   "rel": "der",
+   "words": 871
+  },
+  {
+   "lang": "id",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 869
+  },
+  {
+   "lang": "sv",
+   "ancLang": "gem-pro",
+   "rel": "der",
+   "words": 862
+  },
+  {
+   "lang": "pl",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 856
+  },
+  {
+   "lang": "fi",
+   "ancLang": "sv",
+   "rel": "der",
+   "words": 854
+  },
+  {
+   "lang": "ru",
+   "ancLang": "de",
+   "rel": "bor",
+   "words": 854
+  },
+  {
+   "lang": "grc",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 847
+  },
+  {
+   "lang": "fr",
+   "ancLang": "fro",
+   "rel": "der",
+   "words": 846
+  },
+  {
+   "lang": "ru",
+   "ancLang": "cu",
+   "rel": "bor",
+   "words": 808
+  },
+  {
+   "lang": "it",
+   "ancLang": "la-vul",
+   "rel": "inh",
+   "words": 801
+  },
+  {
+   "lang": "cop",
+   "ancLang": "egx-dem",
+   "rel": "inh",
+   "words": 799
+  },
+  {
+   "lang": "nl",
+   "ancLang": "de",
+   "rel": "bor",
+   "words": 793
+  },
+  {
+   "lang": "th",
+   "ancLang": "sa",
+   "rel": "bor",
+   "words": 793
+  },
+  {
+   "lang": "en",
+   "ancLang": "he",
+   "rel": "bor",
+   "words": 791
+  },
+  {
+   "lang": "la",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 785
+  },
+  {
+   "lang": "id",
+   "ancLang": "ms-cla",
+   "rel": "inh",
+   "words": 783
+  },
+  {
+   "lang": "el",
+   "ancLang": "fr",
+   "rel": "calque",
+   "words": 777
+  },
+  {
+   "lang": "zh",
+   "ancLang": "sit-pro",
+   "rel": "inh",
+   "words": 775
+  },
+  {
+   "lang": "id",
+   "ancLang": "poz-pro",
+   "rel": "inh",
+   "words": 774
+  },
+  {
+   "lang": "th",
+   "ancLang": "pi",
+   "rel": "bor",
+   "words": 774
+  },
+  {
+   "lang": "sv",
+   "ancLang": "gml",
+   "rel": "der",
+   "words": 773
+  },
+  {
+   "lang": "ang",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 767
+  },
+  {
+   "lang": "es",
+   "ancLang": "la-vul",
+   "rel": "inh",
+   "words": 762
+  },
+  {
+   "lang": "en",
+   "ancLang": "la-med",
+   "rel": "bor",
+   "words": 758
+  },
+  {
+   "lang": "en",
+   "ancLang": "es",
+   "rel": "der",
+   "words": 757
+  },
+  {
+   "lang": "sa",
+   "ancLang": "inc-pro",
+   "rel": "inh",
+   "words": 746
+  },
+  {
+   "lang": "grc",
+   "ancLang": "grk-pro",
+   "rel": "inh",
+   "words": 741
+  },
+  {
+   "lang": "id",
+   "ancLang": "kaw",
+   "rel": "der",
+   "words": 739
+  },
+  {
+   "lang": "th",
+   "ancLang": "tai-pro",
+   "rel": "inh",
+   "words": 736
+  },
+  {
+   "lang": "vi",
+   "ancLang": "mkh-vie-pro",
+   "rel": "inh",
+   "words": 736
+  },
+  {
+   "lang": "hi",
+   "ancLang": "sa",
+   "rel": "der",
+   "words": 730
+  },
+  {
+   "lang": "en",
+   "ancLang": "uk",
+   "rel": "bor",
+   "words": 724
+  },
+  {
+   "lang": "sv",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 721
+  },
+  {
+   "lang": "hi",
+   "ancLang": "pra-sau",
+   "rel": "inh",
+   "words": 710
+  },
+  {
+   "lang": "pt",
+   "ancLang": "es",
+   "rel": "bor",
+   "words": 691
+  },
+  {
+   "lang": "ru",
+   "ancLang": "sla-pro",
+   "rel": "der",
+   "words": 683
+  },
+  {
+   "lang": "cs",
+   "ancLang": "de",
+   "rel": "bor",
+   "words": 678
+  },
+  {
+   "lang": "de",
+   "ancLang": "gml",
+   "rel": "der",
+   "words": 674
+  },
+  {
+   "lang": "pt",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 649
+  },
+  {
+   "lang": "fa",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 648
+  },
+  {
+   "lang": "id",
+   "ancLang": "fro",
+   "rel": "der",
+   "words": 645
+  },
+  {
+   "lang": "el",
+   "ancLang": "grc-koi",
+   "rel": "inh",
+   "words": 641
+  },
+  {
+   "lang": "fr",
+   "ancLang": "la-vul",
+   "rel": "inh",
+   "words": 641
+  },
+  {
+   "lang": "en",
+   "ancLang": "pt",
+   "rel": "bor",
+   "words": 637
+  },
+  {
+   "lang": "it",
+   "ancLang": "la-lat",
+   "rel": "der",
+   "words": 633
+  },
+  {
+   "lang": "sa",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 630
+  },
+  {
+   "lang": "de",
+   "ancLang": "gem-pro",
+   "rel": "der",
+   "words": 620
+  },
+  {
+   "lang": "nl",
+   "ancLang": "ofs",
+   "rel": "der",
+   "words": 616
+  },
+  {
+   "lang": "fi",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 611
+  },
+  {
+   "lang": "fa",
+   "ancLang": "pal",
+   "rel": "inh",
+   "words": 605
+  },
+  {
+   "lang": "fi",
+   "ancLang": "gem-pro",
+   "rel": "der",
+   "words": 602
+  },
+  {
+   "lang": "pt",
+   "ancLang": "la-vul",
+   "rel": "inh",
+   "words": 600
+  },
+  {
+   "lang": "th",
+   "ancLang": "sa",
+   "rel": "der",
+   "words": 600
+  },
+  {
+   "lang": "id",
+   "ancLang": "dum",
+   "rel": "der",
+   "words": 597
+  },
+  {
+   "lang": "it",
+   "ancLang": "la-lat",
+   "rel": "inh",
+   "words": 597
+  },
+  {
+   "lang": "en",
+   "ancLang": "la-lat",
+   "rel": "bor",
+   "words": 596
+  },
+  {
+   "lang": "de",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 595
+  },
+  {
+   "lang": "sv",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 595
+  },
+  {
+   "lang": "fi",
+   "ancLang": "fr",
+   "rel": "der",
+   "words": 594
+  },
+  {
+   "lang": "fr",
+   "ancLang": "it",
+   "rel": "bor",
+   "words": 591
+  },
+  {
+   "lang": "es",
+   "ancLang": "la-lat",
+   "rel": "bor",
+   "words": 589
+  },
+  {
+   "lang": "fi",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 583
+  },
+  {
+   "lang": "ru",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 578
+  },
+  {
+   "lang": "en",
+   "ancLang": "he",
+   "rel": "der",
+   "words": 562
+  },
+  {
+   "lang": "sv",
+   "ancLang": "de",
+   "rel": "bor",
+   "words": 555
+  },
+  {
+   "lang": "en",
+   "ancLang": "nl",
+   "rel": "der",
+   "words": 553
+  },
+  {
+   "lang": "it",
+   "ancLang": "la-lat",
+   "rel": "bor",
+   "words": 552
+  },
+  {
+   "lang": "en",
+   "ancLang": "gmw-pro",
+   "rel": "der",
+   "words": 546
+  },
+  {
+   "lang": "es",
+   "ancLang": "it",
+   "rel": "bor",
+   "words": 539
+  },
+  {
+   "lang": "fr",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 539
+  },
+  {
+   "lang": "non",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 533
+  },
+  {
+   "lang": "fr",
+   "ancLang": "oc",
+   "rel": "bor",
+   "words": 530
+  },
+  {
+   "lang": "en",
+   "ancLang": "mul",
+   "rel": "bor",
+   "words": 524
+  },
+  {
+   "lang": "fr",
+   "ancLang": "gem-pro",
+   "rel": "der",
+   "words": 524
+  },
+  {
+   "lang": "fr",
+   "ancLang": "frk",
+   "rel": "der",
+   "words": 521
+  },
+  {
+   "lang": "tr",
+   "ancLang": "fr",
+   "rel": "der",
+   "words": 520
+  },
+  {
+   "lang": "de",
+   "ancLang": "goh",
+   "rel": "der",
+   "words": 516
+  },
+  {
+   "lang": "el",
+   "ancLang": "grc-koi",
+   "rel": "bor",
+   "words": 516
+  },
+  {
+   "lang": "pl",
+   "ancLang": "ru",
+   "rel": "bor",
+   "words": 512
+  },
+  {
+   "lang": "en",
+   "ancLang": "ko",
+   "rel": "bor",
+   "words": 508
+  },
+  {
+   "lang": "cop",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 503
+  },
+  {
+   "lang": "en",
+   "ancLang": "uk",
+   "rel": "der",
+   "words": 499
+  },
+  {
+   "lang": "pt",
+   "ancLang": "it",
+   "rel": "bor",
+   "words": 499
+  },
+  {
+   "lang": "fr",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 496
+  },
+  {
+   "lang": "fa",
+   "ancLang": "ira-pro",
+   "rel": "inh",
+   "words": 490
+  },
+  {
+   "lang": "nl",
+   "ancLang": "frm",
+   "rel": "bor",
+   "words": 487
+  },
+  {
+   "lang": "sv",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 481
+  },
+  {
+   "lang": "id",
+   "ancLang": "poz-mly-pro",
+   "rel": "inh",
+   "words": 478
+  },
+  {
+   "lang": "ang",
+   "ancLang": "gem-pro",
+   "rel": "der",
+   "words": 477
+  },
+  {
+   "lang": "en",
+   "ancLang": "grc",
+   "rel": "from",
+   "words": 476
+  },
+  {
+   "lang": "fi",
+   "ancLang": "en",
+   "rel": "calque",
+   "words": 476
+  },
+  {
+   "lang": "nl",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 475
+  },
+  {
+   "lang": "tr",
+   "ancLang": "fa",
+   "rel": "der",
+   "words": 474
+  },
+  {
+   "lang": "nl",
+   "ancLang": "de",
+   "rel": "calque",
+   "words": 470
+  },
+  {
+   "lang": "en",
+   "ancLang": "la-vul",
+   "rel": "der",
+   "words": 468
+  },
+  {
+   "lang": "ja",
+   "ancLang": "jpx-pro",
+   "rel": "inh",
+   "words": 466
+  },
+  {
+   "lang": "fr",
+   "ancLang": "la-lat",
+   "rel": "bor",
+   "words": 465
+  },
+  {
+   "lang": "sv",
+   "ancLang": "gmq-osw",
+   "rel": "der",
+   "words": 464
+  },
+  {
+   "lang": "cs",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 463
+  },
+  {
+   "lang": "it",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 463
+  },
+  {
+   "lang": "ta",
+   "ancLang": "dra-pro",
+   "rel": "inh",
+   "words": 462
+  },
+  {
+   "lang": "es",
+   "ancLang": "ar",
+   "rel": "der",
+   "words": 461
+  },
+  {
+   "lang": "ru",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 459
+  },
+  {
+   "lang": "grc",
+   "ancLang": "la",
+   "rel": "bor",
+   "words": 457
+  },
+  {
+   "lang": "id",
+   "ancLang": "frm",
+   "rel": "der",
+   "words": 457
+  },
+  {
+   "lang": "tr",
+   "ancLang": "fa-cls",
+   "rel": "der",
+   "words": 456
+  },
+  {
+   "lang": "el",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 454
+  },
+  {
+   "lang": "akk",
+   "ancLang": "sux",
+   "rel": "bor",
+   "words": 450
+  },
+  {
+   "lang": "fa",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 450
+  },
+  {
+   "lang": "zh",
+   "ancLang": "en",
+   "rel": "calque",
+   "words": 450
+  },
+  {
+   "lang": "pl",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 448
+  },
+  {
+   "lang": "en",
+   "ancLang": "la-lat",
+   "rel": "af",
+   "words": 441
+  },
+  {
+   "lang": "zh",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 440
+  },
+  {
+   "lang": "fi",
+   "ancLang": "ru",
+   "rel": "der",
+   "words": 436
+  },
+  {
+   "lang": "en",
+   "ancLang": "frk",
+   "rel": "der",
+   "words": 435
+  },
+  {
+   "lang": "es",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 435
+  },
+  {
+   "lang": "ja",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 433
+  },
+  {
+   "lang": "hi",
+   "ancLang": "ar",
+   "rel": "bor",
+   "words": 432
+  },
+  {
+   "lang": "en",
+   "ancLang": "pl",
+   "rel": "der",
+   "words": 431
+  },
+  {
+   "lang": "ru",
+   "ancLang": "la",
+   "rel": "bor",
+   "words": 431
+  },
+  {
+   "lang": "en",
+   "ancLang": "dum",
+   "rel": "der",
+   "words": 429
+  },
+  {
+   "lang": "nl",
+   "ancLang": "en",
+   "rel": "calque",
+   "words": 427
+  },
+  {
+   "lang": "nl",
+   "ancLang": "gem-pro",
+   "rel": "der",
+   "words": 425
+  },
+  {
+   "lang": "th",
+   "ancLang": "okz",
+   "rel": "bor",
+   "words": 422
+  },
+  {
+   "lang": "en",
+   "ancLang": "ru",
+   "rel": "der",
+   "words": 420
+  },
+  {
+   "lang": "fi",
+   "ancLang": "ru",
+   "rel": "bor",
+   "words": 420
+  },
+  {
+   "lang": "de",
+   "ancLang": "gmh",
+   "rel": "der",
+   "words": 419
+  },
+  {
+   "lang": "pl",
+   "ancLang": "sla-pro",
+   "rel": "af",
+   "words": 418
+  },
+  {
+   "lang": "tr",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 416
+  },
+  {
+   "lang": "ar",
+   "ancLang": "arc",
+   "rel": "bor",
+   "words": 415
+  },
+  {
+   "lang": "en",
+   "ancLang": "la",
+   "rel": "lbor",
+   "words": 409
+  },
+  {
+   "lang": "pl",
+   "ancLang": "it",
+   "rel": "bor",
+   "words": 409
+  },
+  {
+   "lang": "de",
+   "ancLang": "gmw-pro",
+   "rel": "der",
+   "words": 408
+  },
+  {
+   "lang": "en",
+   "ancLang": "hy",
+   "rel": "bor",
+   "words": 404
+  },
+  {
+   "lang": "pt",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 403
+  },
+  {
+   "lang": "es",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 396
+  },
+  {
+   "lang": "nl",
+   "ancLang": "frm",
+   "rel": "der",
+   "words": 395
+  },
+  {
+   "lang": "pt",
+   "ancLang": "la-lat",
+   "rel": "bor",
+   "words": 394
+  },
+  {
+   "lang": "pl",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 393
+  },
+  {
+   "lang": "en",
+   "ancLang": "sv",
+   "rel": "bor",
+   "words": 392
+  },
+  {
+   "lang": "es",
+   "ancLang": "la-lat",
+   "rel": "inh",
+   "words": 391
+  },
+  {
+   "lang": "pt",
+   "ancLang": "tpw",
+   "rel": "bor",
+   "words": 391
+  },
+  {
+   "lang": "en",
+   "ancLang": "gd",
+   "rel": "der",
+   "words": 390
+  },
+  {
+   "lang": "en",
+   "ancLang": "mul",
+   "rel": "der",
+   "words": 390
+  },
+  {
+   "lang": "ko",
+   "ancLang": "ja",
+   "rel": "bor",
+   "words": 387
+  },
+  {
+   "lang": "fi",
+   "ancLang": "de",
+   "rel": "der",
+   "words": 384
+  },
+  {
+   "lang": "fr",
+   "ancLang": "la-lat",
+   "rel": "inh",
+   "words": 384
+  },
+  {
+   "lang": "en",
+   "ancLang": "de",
+   "rel": "calque",
+   "words": 378
+  },
+  {
+   "lang": "pl",
+   "ancLang": "sla-pro",
+   "rel": "der",
+   "words": 377
+  },
+  {
+   "lang": "de",
+   "ancLang": "fr",
+   "rel": "der",
+   "words": 375
+  },
+  {
+   "lang": "en",
+   "ancLang": "ga",
+   "rel": "bor",
+   "words": 375
+  },
+  {
+   "lang": "nl",
+   "ancLang": "fy",
+   "rel": "bor",
+   "words": 374
+  },
+  {
+   "lang": "vi",
+   "ancLang": "zh",
+   "rel": "calque",
+   "words": 371
+  },
+  {
+   "lang": "en",
+   "ancLang": "cs",
+   "rel": "bor",
+   "words": 369
+  },
+  {
+   "lang": "en",
+   "ancLang": "la-new",
+   "rel": "der",
+   "words": 368
+  },
+  {
+   "lang": "pl",
+   "ancLang": "en",
+   "rel": "calque",
+   "words": 364
+  },
+  {
+   "lang": "tr",
+   "ancLang": "trk-pro",
+   "rel": "der",
+   "words": 364
+  },
+  {
+   "lang": "fa",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 361
+  },
+  {
+   "lang": "ru",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 361
+  },
+  {
+   "lang": "de",
+   "ancLang": "it",
+   "rel": "bor",
+   "words": 359
+  },
+  {
+   "lang": "it",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 358
+  },
+  {
+   "lang": "ja",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 358
+  },
+  {
+   "lang": "cs",
+   "ancLang": "la",
+   "rel": "bor",
+   "words": 357
+  },
+  {
+   "lang": "en",
+   "ancLang": "fr",
+   "rel": "af",
+   "words": 357
+  },
+  {
+   "lang": "en",
+   "ancLang": "mni",
+   "rel": "bor",
+   "words": 354
+  },
+  {
+   "lang": "ta",
+   "ancLang": "sa",
+   "rel": "der",
+   "words": 353
+  },
+  {
+   "lang": "sv",
+   "ancLang": "la",
+   "rel": "bor",
+   "words": 350
+  },
+  {
+   "lang": "id",
+   "ancLang": "la",
+   "rel": "bor",
+   "words": 347
+  },
+  {
+   "lang": "en",
+   "ancLang": "el",
+   "rel": "bor",
+   "words": 345
+  },
+  {
+   "lang": "fr",
+   "ancLang": "la-lat",
+   "rel": "der",
+   "words": 344
+  },
+  {
+   "lang": "id",
+   "ancLang": "jv",
+   "rel": "der",
+   "words": 342
+  },
+  {
+   "lang": "en",
+   "ancLang": "ms",
+   "rel": "bor",
+   "words": 341
+  },
+  {
+   "lang": "tr",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 340
+  },
+  {
+   "lang": "nl",
+   "ancLang": "fr",
+   "rel": "der",
+   "words": 338
+  },
+  {
+   "lang": "pl",
+   "ancLang": "uk",
+   "rel": "bor",
+   "words": 338
+  },
+  {
+   "lang": "hi",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 337
+  },
+  {
+   "lang": "en",
+   "ancLang": "yi",
+   "rel": "bor",
+   "words": 335
+  },
+  {
+   "lang": "ja",
+   "ancLang": "en",
+   "rel": "calque",
+   "words": 335
+  },
+  {
+   "lang": "en",
+   "ancLang": "fa",
+   "rel": "bor",
+   "words": 332
+  },
+  {
+   "lang": "tr",
+   "ancLang": "trk-oat",
+   "rel": "inh",
+   "words": 332
+  },
+  {
+   "lang": "id",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 329
+  },
+  {
+   "lang": "fa",
+   "ancLang": "iir-pro",
+   "rel": "inh",
+   "words": 324
+  },
+  {
+   "lang": "fi",
+   "ancLang": "de",
+   "rel": "bor",
+   "words": 324
+  },
+  {
+   "lang": "cs",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 323
+  },
+  {
+   "lang": "it",
+   "ancLang": "ar",
+   "rel": "der",
+   "words": 323
+  },
+  {
+   "lang": "sv",
+   "ancLang": "osx",
+   "rel": "der",
+   "words": 315
+  },
+  {
+   "lang": "en",
+   "ancLang": "cy",
+   "rel": "der",
+   "words": 314
+  },
+  {
+   "lang": "fa",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 314
+  },
+  {
+   "lang": "ja",
+   "ancLang": "de",
+   "rel": "bor",
+   "words": 314
+  },
+  {
+   "lang": "en",
+   "ancLang": "la",
+   "rel": "inh",
+   "words": 313
+  },
+  {
+   "lang": "el",
+   "ancLang": "ota",
+   "rel": "bor",
+   "words": 312
+  },
+  {
+   "lang": "fr",
+   "ancLang": "la-med",
+   "rel": "bor",
+   "words": 309
+  },
+  {
+   "lang": "id",
+   "ancLang": "nl",
+   "rel": "calque",
+   "words": 308
+  },
+  {
+   "lang": "ru",
+   "ancLang": "pl",
+   "rel": "bor",
+   "words": 305
+  },
+  {
+   "lang": "ja",
+   "ancLang": "ltc",
+   "rel": "der",
+   "words": 303
+  },
+  {
+   "lang": "th",
+   "ancLang": "en",
+   "rel": "calque",
+   "words": 303
+  },
+  {
+   "lang": "pl",
+   "ancLang": "zlw-opl",
+   "rel": "af",
+   "words": 302
+  },
+  {
+   "lang": "pt",
+   "ancLang": "la-lat",
+   "rel": "inh",
+   "words": 299
+  },
+  {
+   "lang": "en",
+   "ancLang": "fa-cls",
+   "rel": "der",
+   "words": 298
+  },
+  {
+   "lang": "pl",
+   "ancLang": "ine-bsl-pro",
+   "rel": "inh",
+   "words": 298
+  },
+  {
+   "lang": "el",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 296
+  },
+  {
+   "lang": "en",
+   "ancLang": "cel-pro",
+   "rel": "der",
+   "words": 296
+  },
+  {
+   "lang": "cs",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 294
+  },
+  {
+   "lang": "en",
+   "ancLang": "sla-pro",
+   "rel": "der",
+   "words": 294
+  },
+  {
+   "lang": "fr",
+   "ancLang": "la-med",
+   "rel": "der",
+   "words": 294
+  },
+  {
+   "lang": "ar",
+   "ancLang": "sem-pro",
+   "rel": "inh",
+   "words": 293
+  },
+  {
+   "lang": "es",
+   "ancLang": "la-lat",
+   "rel": "der",
+   "words": 293
+  },
+  {
+   "lang": "fi",
+   "ancLang": "urj-pro",
+   "rel": "inh",
+   "words": 293
+  },
+  {
+   "lang": "es",
+   "ancLang": "la-med",
+   "rel": "bor",
+   "words": 292
+  },
+  {
+   "lang": "he",
+   "ancLang": "sem-pro",
+   "rel": "inh",
+   "words": 292
+  },
+  {
+   "lang": "fa",
+   "ancLang": "ira-pro",
+   "rel": "der",
+   "words": 291
+  },
+  {
+   "lang": "es",
+   "ancLang": "ar",
+   "rel": "bor",
+   "words": 290
+  },
+  {
+   "lang": "fi",
+   "ancLang": "en",
+   "rel": "af",
+   "words": 290
+  },
+  {
+   "lang": "fi",
+   "ancLang": "la-lat",
+   "rel": "der",
+   "words": 290
+  },
+  {
+   "lang": "id",
+   "ancLang": "map-pro",
+   "rel": "inh",
+   "words": 287
+  },
+  {
+   "lang": "sv",
+   "ancLang": "fr",
+   "rel": "der",
+   "words": 287
+  },
+  {
+   "lang": "en",
+   "ancLang": "pt",
+   "rel": "der",
+   "words": 286
+  },
+  {
+   "lang": "he",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 286
+  },
+  {
+   "lang": "fr",
+   "ancLang": "ar",
+   "rel": "bor",
+   "words": 285
+  },
+  {
+   "lang": "en",
+   "ancLang": "grc",
+   "rel": "lbor",
+   "words": 284
+  },
+  {
+   "lang": "sv",
+   "ancLang": "de",
+   "rel": "der",
+   "words": 282
+  },
+  {
+   "lang": "sv",
+   "ancLang": "gml",
+   "rel": "bor",
+   "words": 281
+  },
+  {
+   "lang": "en",
+   "ancLang": "yue",
+   "rel": "bor",
+   "words": 280
+  },
+  {
+   "lang": "fi",
+   "ancLang": "it",
+   "rel": "der",
+   "words": 278
+  },
+  {
+   "lang": "fi",
+   "ancLang": "la",
+   "rel": "bor",
+   "words": 278
+  },
+  {
+   "lang": "hi",
+   "ancLang": "iir-pro",
+   "rel": "inh",
+   "words": 278
+  },
+  {
+   "lang": "id",
+   "ancLang": "en",
+   "rel": "calque",
+   "words": 277
+  },
+  {
+   "lang": "ja",
+   "ancLang": "la-new",
+   "rel": "calque",
+   "words": 277
+  },
+  {
+   "lang": "la",
+   "ancLang": "itc-pro",
+   "rel": "der",
+   "words": 277
+  },
+  {
+   "lang": "it",
+   "ancLang": "gem-pro",
+   "rel": "der",
+   "words": 276
+  },
+  {
+   "lang": "id",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 275
+  },
+  {
+   "lang": "ja",
+   "ancLang": "zh",
+   "rel": "bor",
+   "words": 275
+  },
+  {
+   "lang": "en",
+   "ancLang": "gml",
+   "rel": "der",
+   "words": 273
+  },
+  {
+   "lang": "tr",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 273
+  },
+  {
+   "lang": "en",
+   "ancLang": "mi",
+   "rel": "bor",
+   "words": 272
+  },
+  {
+   "lang": "en",
+   "ancLang": "af",
+   "rel": "bor",
+   "words": 271
+  },
+  {
+   "lang": "vi",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 270
+  },
+  {
+   "lang": "el",
+   "ancLang": "it",
+   "rel": "bor",
+   "words": 268
+  },
+  {
+   "lang": "fr",
+   "ancLang": "es",
+   "rel": "bor",
+   "words": 268
+  },
+  {
+   "lang": "cs",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 266
+  },
+  {
+   "lang": "it",
+   "ancLang": "la-med",
+   "rel": "der",
+   "words": 265
+  },
+  {
+   "lang": "pt",
+   "ancLang": "ja",
+   "rel": "bor",
+   "words": 265
+  },
+  {
+   "lang": "pl",
+   "ancLang": "fro",
+   "rel": "der",
+   "words": 264
+  },
+  {
+   "lang": "en",
+   "ancLang": "no",
+   "rel": "bor",
+   "words": 263
+  },
+  {
+   "lang": "el",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 262
+  },
+  {
+   "lang": "el",
+   "ancLang": "en",
+   "rel": "calque",
+   "words": 262
+  },
+  {
+   "lang": "pt",
+   "ancLang": "ar",
+   "rel": "bor",
+   "words": 261
+  },
+  {
+   "lang": "fr",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 260
+  },
+  {
+   "lang": "non",
+   "ancLang": "gem-pro",
+   "rel": "der",
+   "words": 259
+  },
+  {
+   "lang": "en",
+   "ancLang": "fa",
+   "rel": "der",
+   "words": 258
+  },
+  {
+   "lang": "it",
+   "ancLang": "es",
+   "rel": "bor",
+   "words": 257
+  },
+  {
+   "lang": "en",
+   "ancLang": "fro",
+   "rel": "inh",
+   "words": 253
+  },
+  {
+   "lang": "de",
+   "ancLang": "fro",
+   "rel": "der",
+   "words": 252
+  },
+  {
+   "lang": "en",
+   "ancLang": "itc-pro",
+   "rel": "der",
+   "words": 251
+  },
+  {
+   "lang": "id",
+   "ancLang": "la-lat",
+   "rel": "der",
+   "words": 251
+  },
+  {
+   "lang": "id",
+   "ancLang": "ar",
+   "rel": "bor",
+   "words": 250
+  },
+  {
+   "lang": "ja",
+   "ancLang": "zh",
+   "rel": "der",
+   "words": 248
+  },
+  {
+   "lang": "de",
+   "ancLang": "osx",
+   "rel": "der",
+   "words": 247
+  },
+  {
+   "lang": "fr",
+   "ancLang": "la-vul",
+   "rel": "der",
+   "words": 246
+  },
+  {
+   "lang": "ja",
+   "ancLang": "ar",
+   "rel": "bor",
+   "words": 246
+  },
+  {
+   "lang": "pt",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 246
+  },
+  {
+   "lang": "pt",
+   "ancLang": "la-med",
+   "rel": "bor",
+   "words": 246
+  },
+  {
+   "lang": "vi",
+   "ancLang": "ja",
+   "rel": "bor",
+   "words": 245
+  },
+  {
+   "lang": "fi",
+   "ancLang": "la-med",
+   "rel": "der",
+   "words": 244
+  },
+  {
+   "lang": "sv",
+   "ancLang": "gmw-pro",
+   "rel": "der",
+   "words": 244
+  },
+  {
+   "lang": "zh",
+   "ancLang": "sa",
+   "rel": "bor",
+   "words": 242
+  },
+  {
+   "lang": "en",
+   "ancLang": "ja",
+   "rel": "der",
+   "words": 240
+  },
+  {
+   "lang": "hi",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 240
+  },
+  {
+   "lang": "la",
+   "ancLang": "cel-pro",
+   "rel": "der",
+   "words": 240
+  },
+  {
+   "lang": "fr",
+   "ancLang": "frm",
+   "rel": "der",
+   "words": 239
+  },
+  {
+   "lang": "ja",
+   "ancLang": "ojp",
+   "rel": "inh",
+   "words": 239
+  },
+  {
+   "lang": "el",
+   "ancLang": "grc-koi",
+   "rel": "der",
+   "words": 238
+  },
+  {
+   "lang": "pl",
+   "ancLang": "gmh",
+   "rel": "der",
+   "words": 237
+  },
+  {
+   "lang": "es",
+   "ancLang": "ca",
+   "rel": "bor",
+   "words": 236
+  },
+  {
+   "lang": "fr",
+   "ancLang": "it",
+   "rel": "der",
+   "words": 236
+  },
+  {
+   "lang": "pt",
+   "ancLang": "ar",
+   "rel": "der",
+   "words": 236
+  },
+  {
+   "lang": "es",
+   "ancLang": "nci",
+   "rel": "bor",
+   "words": 234
+  },
+  {
+   "lang": "id",
+   "ancLang": "gem-pro",
+   "rel": "der",
+   "words": 234
+  },
+  {
+   "lang": "ar",
+   "ancLang": "syc",
+   "rel": "bor",
+   "words": 233
+  },
+  {
+   "lang": "it",
+   "ancLang": "la-med",
+   "rel": "bor",
+   "words": 232
+  },
+  {
+   "lang": "en",
+   "ancLang": "ta",
+   "rel": "bor",
+   "words": 229
+  },
+  {
+   "lang": "es",
+   "ancLang": "eu",
+   "rel": "bor",
+   "words": 229
+  },
+  {
+   "lang": "ru",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 229
+  },
+  {
+   "lang": "en",
+   "ancLang": "nan-hbl",
+   "rel": "bor",
+   "words": 228
+  },
+  {
+   "lang": "en",
+   "ancLang": "fr",
+   "rel": "calque",
+   "words": 227
+  },
+  {
+   "lang": "en",
+   "ancLang": "tl",
+   "rel": "bor",
+   "words": 225
+  },
+  {
+   "lang": "ru",
+   "ancLang": "ja",
+   "rel": "bor",
+   "words": 225
+  },
+  {
+   "lang": "en",
+   "ancLang": "sco",
+   "rel": "bor",
+   "words": 224
+  },
+  {
+   "lang": "es",
+   "ancLang": "la-vul",
+   "rel": "der",
+   "words": 223
+  },
+  {
+   "lang": "th",
+   "ancLang": "tai-swe-pro",
+   "rel": "inh",
+   "words": 223
+  },
+  {
+   "lang": "got",
+   "ancLang": "gem-pro",
+   "rel": "der",
+   "words": 219
+  },
+  {
+   "lang": "pl",
+   "ancLang": "gem-pro",
+   "rel": "der",
+   "words": 219
+  },
+  {
+   "lang": "de",
+   "ancLang": "en",
+   "rel": "calque",
+   "words": 218
+  },
+  {
+   "lang": "pt",
+   "ancLang": "la-lat",
+   "rel": "der",
+   "words": 217
+  },
+  {
+   "lang": "th",
+   "ancLang": "pi",
+   "rel": "der",
+   "words": 217
+  },
+  {
+   "lang": "ang",
+   "ancLang": "la",
+   "rel": "bor",
+   "words": 215
+  },
+  {
+   "lang": "en",
+   "ancLang": "gmh",
+   "rel": "der",
+   "words": 215
+  },
+  {
+   "lang": "en",
+   "ancLang": "goh",
+   "rel": "der",
+   "words": 215
+  },
+  {
+   "lang": "en",
+   "ancLang": "tr",
+   "rel": "bor",
+   "words": 214
+  },
+  {
+   "lang": "it",
+   "ancLang": "fr",
+   "rel": "der",
+   "words": 214
+  },
+  {
+   "lang": "ar",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 212
+  },
+  {
+   "lang": "en",
+   "ancLang": "cmn",
+   "rel": "der",
+   "words": 212
+  },
+  {
+   "lang": "fa",
+   "ancLang": "ar",
+   "rel": "der",
+   "words": 212
+  },
+  {
+   "lang": "nl",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 211
+  },
+  {
+   "lang": "non",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 210
+  },
+  {
+   "lang": "en",
+   "ancLang": "haw",
+   "rel": "bor",
+   "words": 209
+  },
+  {
+   "lang": "it",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 209
+  },
+  {
+   "lang": "pt",
+   "ancLang": "en",
+   "rel": "calque",
+   "words": 209
+  },
+  {
+   "lang": "ar",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 207
+  },
+  {
+   "lang": "en",
+   "ancLang": "gkm",
+   "rel": "der",
+   "words": 207
+  },
+  {
+   "lang": "en",
+   "ancLang": "xno",
+   "rel": "bor",
+   "words": 207
+  },
+  {
+   "lang": "en",
+   "ancLang": "sh",
+   "rel": "bor",
+   "words": 206
+  },
+  {
+   "lang": "en",
+   "ancLang": "vi",
+   "rel": "bor",
+   "words": 206
+  },
+  {
+   "lang": "es",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 206
+  },
+  {
+   "lang": "de",
+   "ancLang": "gml",
+   "rel": "bor",
+   "words": 205
+  },
+  {
+   "lang": "it",
+   "ancLang": "fro",
+   "rel": "bor",
+   "words": 205
+  },
+  {
+   "lang": "akk",
+   "ancLang": "sem-pro",
+   "rel": "inh",
+   "words": 204
+  },
+  {
+   "lang": "non",
+   "ancLang": "gmq-pro",
+   "rel": "inh",
+   "words": 203
+  },
+  {
+   "lang": "zh",
+   "ancLang": "ug",
+   "rel": "bor",
+   "words": 203
+  },
+  {
+   "lang": "ar",
+   "ancLang": "akk",
+   "rel": "der",
+   "words": 202
+  },
+  {
+   "lang": "fr",
+   "ancLang": "de",
+   "rel": "bor",
+   "words": 202
+  },
+  {
+   "lang": "id",
+   "ancLang": "nl",
+   "rel": "der",
+   "words": 202
+  },
+  {
+   "lang": "zh",
+   "ancLang": "bo",
+   "rel": "bor",
+   "words": 202
+  },
+  {
+   "lang": "zh",
+   "ancLang": "ms",
+   "rel": "bor",
+   "words": 202
+  },
+  {
+   "lang": "en",
+   "ancLang": "ur",
+   "rel": "bor",
+   "words": 201
+  },
+  {
+   "lang": "ta",
+   "ancLang": "en",
+   "rel": "bor",
+   "words": 201
+  },
+  {
+   "lang": "cs",
+   "ancLang": "sla-pro",
+   "rel": "der",
+   "words": 200
+  },
+  {
+   "lang": "fi",
+   "ancLang": "sv",
+   "rel": "calque",
+   "words": 200
+  },
+  {
+   "lang": "id",
+   "ancLang": "la-med",
+   "rel": "der",
+   "words": 200
+  },
+  {
+   "lang": "nl",
+   "ancLang": "it",
+   "rel": "der",
+   "words": 200
+  },
+  {
+   "lang": "ru",
+   "ancLang": "mul",
+   "rel": "bor",
+   "words": 200
+  },
+  {
+   "lang": "ang",
+   "ancLang": "gmw-pro",
+   "rel": "der",
+   "words": 199
+  },
+  {
+   "lang": "it",
+   "ancLang": "la-vul",
+   "rel": "der",
+   "words": 199
+  },
+  {
+   "lang": "en",
+   "ancLang": "la-vul",
+   "rel": "inh",
+   "words": 198
+  },
+  {
+   "lang": "pt",
+   "ancLang": "itc-pro",
+   "rel": "inh",
+   "words": 197
+  },
+  {
+   "lang": "ang",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 196
+  },
+  {
+   "lang": "ko",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 196
+  },
+  {
+   "lang": "cs",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 195
+  },
+  {
+   "lang": "de",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 195
+  },
+  {
+   "lang": "fr",
+   "ancLang": "en",
+   "rel": "calque",
+   "words": 193
+  },
+  {
+   "lang": "ja",
+   "ancLang": "ko",
+   "rel": "bor",
+   "words": 193
+  },
+  {
+   "lang": "es",
+   "ancLang": "la-new",
+   "rel": "bor",
+   "words": 192
+  },
+  {
+   "lang": "pl",
+   "ancLang": "goh",
+   "rel": "der",
+   "words": 192
+  },
+  {
+   "lang": "en",
+   "ancLang": "itc-ola",
+   "rel": "from",
+   "words": 191
+  },
+  {
+   "lang": "tr",
+   "ancLang": "el",
+   "rel": "der",
+   "words": 190
+  },
+  {
+   "lang": "tr",
+   "ancLang": "it",
+   "rel": "der",
+   "words": 190
+  },
+  {
+   "lang": "ar",
+   "ancLang": "fa",
+   "rel": "bor",
+   "words": 189
+  },
+  {
+   "lang": "ru",
+   "ancLang": "ine-bsl-pro",
+   "rel": "inh",
+   "words": 189
+  },
+  {
+   "lang": "de",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 187
+  },
+  {
+   "lang": "de",
+   "ancLang": "la-med",
+   "rel": "der",
+   "words": 186
+  },
+  {
+   "lang": "sv",
+   "ancLang": "de",
+   "rel": "calque",
+   "words": 186
+  },
+  {
+   "lang": "en",
+   "ancLang": "ota",
+   "rel": "der",
+   "words": 185
+  },
+  {
+   "lang": "fr",
+   "ancLang": "ar",
+   "rel": "der",
+   "words": 185
+  },
+  {
+   "lang": "grc",
+   "ancLang": "peo",
+   "rel": "bor",
+   "words": 185
+  },
+  {
+   "lang": "en",
+   "ancLang": "hu",
+   "rel": "bor",
+   "words": 184
+  },
+  {
+   "lang": "fa",
+   "ancLang": "peo",
+   "rel": "inh",
+   "words": 184
+  },
+  {
+   "lang": "es",
+   "ancLang": "itc-pro",
+   "rel": "inh",
+   "words": 182
+  },
+  {
+   "lang": "got",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 182
+  },
+  {
+   "lang": "sv",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 182
+  },
+  {
+   "lang": "en",
+   "ancLang": "hi",
+   "rel": "der",
+   "words": 181
+  },
+  {
+   "lang": "en",
+   "ancLang": "la",
+   "rel": "calque",
+   "words": 181
+  },
+  {
+   "lang": "ar",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 179
+  },
+  {
+   "lang": "it",
+   "ancLang": "mul",
+   "rel": "bor",
+   "words": 179
+  },
+  {
+   "lang": "es",
+   "ancLang": "en",
+   "rel": "calque",
+   "words": 178
+  },
+  {
+   "lang": "fi",
+   "ancLang": "gmq-osw",
+   "rel": "bor",
+   "words": 178
+  },
+  {
+   "lang": "hi",
+   "ancLang": "inc-ohi",
+   "rel": "inh",
+   "words": 176
+  },
+  {
+   "lang": "pl",
+   "ancLang": "it",
+   "rel": "der",
+   "words": 176
+  },
+  {
+   "lang": "en",
+   "ancLang": "zh",
+   "rel": "der",
+   "words": 175
+  },
+  {
+   "lang": "id",
+   "ancLang": "odt",
+   "rel": "der",
+   "words": 175
+  },
+  {
+   "lang": "ja",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 175
+  },
+  {
+   "lang": "pl",
+   "ancLang": "de",
+   "rel": "calque",
+   "words": 175
+  },
+  {
+   "lang": "pl",
+   "ancLang": "ine-pro",
+   "rel": "from",
+   "words": 175
+  },
+  {
+   "lang": "en",
+   "ancLang": "bn",
+   "rel": "bor",
+   "words": 174
+  },
+  {
+   "lang": "en",
+   "ancLang": "mul",
+   "rel": "af",
+   "words": 174
+  },
+  {
+   "lang": "id",
+   "ancLang": "it",
+   "rel": "der",
+   "words": 174
+  },
+  {
+   "lang": "ang",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 173
+  },
+  {
+   "lang": "en",
+   "ancLang": "akk",
+   "rel": "bor",
+   "words": 173
+  },
+  {
+   "lang": "es",
+   "ancLang": "pt",
+   "rel": "bor",
+   "words": 173
+  },
+  {
+   "lang": "id",
+   "ancLang": "enm",
+   "rel": "der",
+   "words": 173
+  },
+  {
+   "lang": "nl",
+   "ancLang": "la-med",
+   "rel": "der",
+   "words": 173
+  },
+  {
+   "lang": "ar",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 172
+  },
+  {
+   "lang": "pt",
+   "ancLang": "la-vul",
+   "rel": "der",
+   "words": 172
+  },
+  {
+   "lang": "de",
+   "ancLang": "it",
+   "rel": "der",
+   "words": 171
+  },
+  {
+   "lang": "en",
+   "ancLang": "sk",
+   "rel": "bor",
+   "words": 171
+  },
+  {
+   "lang": "de",
+   "ancLang": "la",
+   "rel": "af",
+   "words": 169
+  },
+  {
+   "lang": "en",
+   "ancLang": "eu",
+   "rel": "der",
+   "words": 169
+  },
+  {
+   "lang": "cs",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 167
+  },
+  {
+   "lang": "en",
+   "ancLang": "arc",
+   "rel": "bor",
+   "words": 167
+  },
+  {
+   "lang": "id",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 167
+  },
+  {
+   "lang": "ja",
+   "ancLang": "it",
+   "rel": "bor",
+   "words": 167
+  },
+  {
+   "lang": "en",
+   "ancLang": "cy",
+   "rel": "bor",
+   "words": 166
+  },
+  {
+   "lang": "en",
+   "ancLang": "th",
+   "rel": "bor",
+   "words": 166
+  },
+  {
+   "lang": "id",
+   "ancLang": "de",
+   "rel": "der",
+   "words": 166
+  },
+  {
+   "lang": "nl",
+   "ancLang": "gmw-pro",
+   "rel": "der",
+   "words": 166
+  },
+  {
+   "lang": "pl",
+   "ancLang": "la-lat",
+   "rel": "der",
+   "words": 166
+  },
+  {
+   "lang": "ru",
+   "ancLang": "de",
+   "rel": "der",
+   "words": 166
+  },
+  {
+   "lang": "fi",
+   "ancLang": "gml",
+   "rel": "der",
+   "words": 165
+  },
+  {
+   "lang": "pl",
+   "ancLang": "es",
+   "rel": "bor",
+   "words": 165
+  },
+  {
+   "lang": "pl",
+   "ancLang": "gmh",
+   "rel": "bor",
+   "words": 165
+  },
+  {
+   "lang": "pt",
+   "ancLang": "fr",
+   "rel": "der",
+   "words": 165
+  },
+  {
+   "lang": "he",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 164
+  },
+  {
+   "lang": "it",
+   "ancLang": "itc-pro",
+   "rel": "inh",
+   "words": 164
+  },
+  {
+   "lang": "ru",
+   "ancLang": "it",
+   "rel": "bor",
+   "words": 164
+  },
+  {
+   "lang": "es",
+   "ancLang": "gem-pro",
+   "rel": "der",
+   "words": 163
+  },
+  {
+   "lang": "fi",
+   "ancLang": "it",
+   "rel": "bor",
+   "words": 163
+  },
+  {
+   "lang": "pt",
+   "ancLang": "gem-pro",
+   "rel": "der",
+   "words": 163
+  },
+  {
+   "lang": "sv",
+   "ancLang": "en",
+   "rel": "calque",
+   "words": 163
+  },
+  {
+   "lang": "ta",
+   "ancLang": "dra-pro",
+   "rel": "der",
+   "words": 163
+  },
+  {
+   "lang": "en",
+   "ancLang": "ota",
+   "rel": "bor",
+   "words": 162
+  },
+  {
+   "lang": "es",
+   "ancLang": "fro",
+   "rel": "der",
+   "words": 162
+  },
+  {
+   "lang": "id",
+   "ancLang": "poz-pro",
+   "rel": "der",
+   "words": 162
+  },
+  {
+   "lang": "pl",
+   "ancLang": "la-med",
+   "rel": "der",
+   "words": 161
+  },
+  {
+   "lang": "vi",
+   "ancLang": "aav-pro",
+   "rel": "inh",
+   "words": 161
+  },
+  {
+   "lang": "ru",
+   "ancLang": "nl",
+   "rel": "bor",
+   "words": 160
+  },
+  {
+   "lang": "en",
+   "ancLang": "la-vul",
+   "rel": "af",
+   "words": 159
+  },
+  {
+   "lang": "pl",
+   "ancLang": "frm",
+   "rel": "der",
+   "words": 159
+  },
+  {
+   "lang": "fr",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 158
+  },
+  {
+   "lang": "la",
+   "ancLang": "hbo",
+   "rel": "der",
+   "words": 158
+  },
+  {
+   "lang": "nl",
+   "ancLang": "la-lat",
+   "rel": "der",
+   "words": 158
+  },
+  {
+   "lang": "pl",
+   "ancLang": "la-med",
+   "rel": "bor",
+   "words": 158
+  },
+  {
+   "lang": "es",
+   "ancLang": "de",
+   "rel": "bor",
+   "words": 157
+  },
+  {
+   "lang": "pl",
+   "ancLang": "fr",
+   "rel": "der",
+   "words": 157
+  },
+  {
+   "lang": "pt",
+   "ancLang": "de",
+   "rel": "bor",
+   "words": 156
+  },
+  {
+   "lang": "en",
+   "ancLang": "ca",
+   "rel": "bor",
+   "words": 155
+  },
+  {
+   "lang": "en",
+   "ancLang": "gd",
+   "rel": "bor",
+   "words": 155
+  },
+  {
+   "lang": "fr",
+   "ancLang": "la",
+   "rel": "af",
+   "words": 155
+  },
+  {
+   "lang": "hi",
+   "ancLang": "sa",
+   "rel": "af",
+   "words": 154
+  },
+  {
+   "lang": "vi",
+   "ancLang": "mkh-pro",
+   "rel": "inh",
+   "words": 154
+  },
+  {
+   "lang": "en",
+   "ancLang": "grc-koi",
+   "rel": "der",
+   "words": 153
+  },
+  {
+   "lang": "en",
+   "ancLang": "ms",
+   "rel": "der",
+   "words": 153
+  },
+  {
+   "lang": "en",
+   "ancLang": "non",
+   "rel": "bor",
+   "words": 153
+  },
+  {
+   "lang": "zh",
+   "ancLang": "ru",
+   "rel": "bor",
+   "words": 153
+  },
+  {
+   "lang": "de",
+   "ancLang": "la-lat",
+   "rel": "der",
+   "words": 152
+  },
+  {
+   "lang": "fa",
+   "ancLang": "pal",
+   "rel": "der",
+   "words": 152
+  },
+  {
+   "lang": "la",
+   "ancLang": "gem-pro",
+   "rel": "der",
+   "words": 152
+  },
+  {
+   "lang": "es",
+   "ancLang": "xaa",
+   "rel": "der",
+   "words": 151
+  },
+  {
+   "lang": "ko",
+   "ancLang": "ru",
+   "rel": "bor",
+   "words": 151
+  },
+  {
+   "lang": "nl",
+   "ancLang": "de",
+   "rel": "der",
+   "words": 151
+  },
+  {
+   "lang": "ru",
+   "ancLang": "fr",
+   "rel": "der",
+   "words": 151
+  },
+  {
+   "lang": "ar",
+   "ancLang": "ota",
+   "rel": "bor",
+   "words": 150
+  },
+  {
+   "lang": "en",
+   "ancLang": "la",
+   "rel": "uder",
+   "words": 150
+  },
+  {
+   "lang": "es",
+   "ancLang": "la",
+   "rel": "af",
+   "words": 148
+  },
+  {
+   "lang": "id",
+   "ancLang": "ms",
+   "rel": "der",
+   "words": 148
+  },
+  {
+   "lang": "es",
+   "ancLang": "qu",
+   "rel": "bor",
+   "words": 147
+  },
+  {
+   "lang": "ko",
+   "ancLang": "oko",
+   "rel": "inh",
+   "words": 147
+  },
+  {
+   "lang": "nl",
+   "ancLang": "dum",
+   "rel": "der",
+   "words": 147
+  },
+  {
+   "lang": "pl",
+   "ancLang": "de",
+   "rel": "der",
+   "words": 147
+  },
+  {
+   "lang": "pl",
+   "ancLang": "ine-pro",
+   "rel": "af",
+   "words": 147
+  },
+  {
+   "lang": "pt",
+   "ancLang": "roa-opt",
+   "rel": "der",
+   "words": 147
+  },
+  {
+   "lang": "en",
+   "ancLang": "cs",
+   "rel": "der",
+   "words": 146
+  },
+  {
+   "lang": "en",
+   "ancLang": "fro",
+   "rel": "from",
+   "words": 145
+  },
+  {
+   "lang": "fa",
+   "ancLang": "iir-pro",
+   "rel": "der",
+   "words": 145
+  },
+  {
+   "lang": "it",
+   "ancLang": "fro",
+   "rel": "der",
+   "words": 145
+  },
+  {
+   "lang": "it",
+   "ancLang": "scn",
+   "rel": "bor",
+   "words": 145
+  },
+  {
+   "lang": "pt",
+   "ancLang": "fro",
+   "rel": "der",
+   "words": 145
+  },
+  {
+   "lang": "th",
+   "ancLang": "nan-tws",
+   "rel": "bor",
+   "words": 145
+  },
+  {
+   "lang": "cs",
+   "ancLang": "de",
+   "rel": "der",
+   "words": 144
+  },
+  {
+   "lang": "en",
+   "ancLang": "my",
+   "rel": "bor",
+   "words": 143
+  },
+  {
+   "lang": "en",
+   "ancLang": "pa",
+   "rel": "bor",
+   "words": 142
+  },
+  {
+   "lang": "el",
+   "ancLang": "fr",
+   "rel": "der",
+   "words": 141
+  },
+  {
+   "lang": "el",
+   "ancLang": "it",
+   "rel": "der",
+   "words": 141
+  },
+  {
+   "lang": "de",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 140
+  },
+  {
+   "lang": "he",
+   "ancLang": "ar",
+   "rel": "bor",
+   "words": 140
+  },
+  {
+   "lang": "it",
+   "ancLang": "ar",
+   "rel": "bor",
+   "words": 140
+  },
+  {
+   "lang": "it",
+   "ancLang": "fr",
+   "rel": "calque",
+   "words": 140
+  },
+  {
+   "lang": "en",
+   "ancLang": "hbo",
+   "rel": "der",
+   "words": 139
+  },
+  {
+   "lang": "en",
+   "ancLang": "sga",
+   "rel": "der",
+   "words": 139
+  },
+  {
+   "lang": "id",
+   "ancLang": "nan-hbl",
+   "rel": "bor",
+   "words": 139
+  },
+  {
+   "lang": "it",
+   "ancLang": "frk",
+   "rel": "der",
+   "words": 139
+  },
+  {
+   "lang": "la",
+   "ancLang": "grc",
+   "rel": "af",
+   "words": 139
+  },
+  {
+   "lang": "pl",
+   "ancLang": "la",
+   "rel": "calque",
+   "words": 139
+  },
+  {
+   "lang": "pl",
+   "ancLang": "la-lat",
+   "rel": "bor",
+   "words": 139
+  },
+  {
+   "lang": "ko",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 138
+  },
+  {
+   "lang": "pl",
+   "ancLang": "grc",
+   "rel": "af",
+   "words": 138
+  },
+  {
+   "lang": "fa",
+   "ancLang": "ar",
+   "rel": "root",
+   "words": 137
+  },
+  {
+   "lang": "nl",
+   "ancLang": "es",
+   "rel": "bor",
+   "words": 137
+  },
+  {
+   "lang": "en",
+   "ancLang": "da",
+   "rel": "bor",
+   "words": 136
+  },
+  {
+   "lang": "en",
+   "ancLang": "enm",
+   "rel": "af",
+   "words": 136
+  },
+  {
+   "lang": "de",
+   "ancLang": "dum",
+   "rel": "der",
+   "words": 135
+  },
+  {
+   "lang": "id",
+   "ancLang": "pt",
+   "rel": "der",
+   "words": 135
+  },
+  {
+   "lang": "pt",
+   "ancLang": "la",
+   "rel": "af",
+   "words": 135
+  },
+  {
+   "lang": "cs",
+   "ancLang": "ine-bsl-pro",
+   "rel": "inh",
+   "words": 133
+  },
+  {
+   "lang": "el",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 133
+  },
+  {
+   "lang": "en",
+   "ancLang": "ar",
+   "rel": "inh",
+   "words": 133
+  },
+  {
+   "lang": "fi",
+   "ancLang": "de",
+   "rel": "calque",
+   "words": 133
+  },
+  {
+   "lang": "he",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 133
+  },
+  {
+   "lang": "ar",
+   "ancLang": "fa-cls",
+   "rel": "bor",
+   "words": 132
+  },
+  {
+   "lang": "hi",
+   "ancLang": "en",
+   "rel": "calque",
+   "words": 132
+  },
+  {
+   "lang": "nl",
+   "ancLang": "it",
+   "rel": "bor",
+   "words": 132
+  },
+  {
+   "lang": "pt",
+   "ancLang": "la-new",
+   "rel": "bor",
+   "words": 132
+  },
+  {
+   "lang": "ta",
+   "ancLang": "oty",
+   "rel": "inh",
+   "words": 132
+  },
+  {
+   "lang": "en",
+   "ancLang": "sco",
+   "rel": "der",
+   "words": 131
+  },
+  {
+   "lang": "en",
+   "ancLang": "xaa",
+   "rel": "bor",
+   "words": 131
+  },
+  {
+   "lang": "got",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 131
+  },
+  {
+   "lang": "pl",
+   "ancLang": "la",
+   "rel": "af",
+   "words": 131
+  },
+  {
+   "lang": "fi",
+   "ancLang": "non",
+   "rel": "der",
+   "words": 130
+  },
+  {
+   "lang": "id",
+   "ancLang": "bew",
+   "rel": "bor",
+   "words": 130
+  },
+  {
+   "lang": "en",
+   "ancLang": "yi",
+   "rel": "der",
+   "words": 129
+  },
+  {
+   "lang": "en",
+   "ancLang": "zh",
+   "rel": "bor",
+   "words": 129
+  },
+  {
+   "lang": "fi",
+   "ancLang": "es",
+   "rel": "der",
+   "words": 129
+  },
+  {
+   "lang": "fi",
+   "ancLang": "la-new",
+   "rel": "der",
+   "words": 129
+  },
+  {
+   "lang": "it",
+   "ancLang": "en",
+   "rel": "calque",
+   "words": 129
+  },
+  {
+   "lang": "ru",
+   "ancLang": "cu",
+   "rel": "der",
+   "words": 129
+  },
+  {
+   "lang": "fi",
+   "ancLang": "urj-fpr-pro",
+   "rel": "inh",
+   "words": 128
+  },
+  {
+   "lang": "fr",
+   "ancLang": "ja",
+   "rel": "bor",
+   "words": 128
+  },
+  {
+   "lang": "zh",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 128
+  },
+  {
+   "lang": "de",
+   "ancLang": "la",
+   "rel": "calque",
+   "words": 127
+  },
+  {
+   "lang": "en",
+   "ancLang": "iir-pro",
+   "rel": "inh",
+   "words": 127
+  },
+  {
+   "lang": "en",
+   "ancLang": "sv",
+   "rel": "der",
+   "words": 127
+  },
+  {
+   "lang": "es",
+   "ancLang": "la-med",
+   "rel": "der",
+   "words": 127
+  },
+  {
+   "lang": "fi",
+   "ancLang": "fiu-pro",
+   "rel": "inh",
+   "words": 127
+  },
+  {
+   "lang": "fi",
+   "ancLang": "gmq-osw",
+   "rel": "der",
+   "words": 127
+  },
+  {
+   "lang": "fi",
+   "ancLang": "hbo",
+   "rel": "der",
+   "words": 127
+  },
+  {
+   "lang": "pl",
+   "ancLang": "la-new",
+   "rel": "bor",
+   "words": 127
+  },
+  {
+   "lang": "pt",
+   "ancLang": "ru",
+   "rel": "bor",
+   "words": 127
+  },
+  {
+   "lang": "ta",
+   "ancLang": "sa",
+   "rel": "af",
+   "words": 126
+  },
+  {
+   "lang": "cs",
+   "ancLang": "ru",
+   "rel": "bor",
+   "words": 125
+  },
+  {
+   "lang": "en",
+   "ancLang": "dz",
+   "rel": "bor",
+   "words": 125
+  },
+  {
+   "lang": "en",
+   "ancLang": "egy",
+   "rel": "der",
+   "words": 125
+  },
+  {
+   "lang": "en",
+   "ancLang": "ug",
+   "rel": "bor",
+   "words": 125
+  },
+  {
+   "lang": "fa",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 125
+  },
+  {
+   "lang": "cs",
+   "ancLang": "gmh",
+   "rel": "der",
+   "words": 124
+  },
+  {
+   "lang": "ja",
+   "ancLang": "sa",
+   "rel": "der",
+   "words": 124
+  },
+  {
+   "lang": "sv",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 124
+  },
+  {
+   "lang": "en",
+   "ancLang": "fa-cls",
+   "rel": "bor",
+   "words": 123
+  },
+  {
+   "lang": "fi",
+   "ancLang": "urj-fin-pro",
+   "rel": "der",
+   "words": 123
+  },
+  {
+   "lang": "fr",
+   "ancLang": "ru",
+   "rel": "bor",
+   "words": 123
+  },
+  {
+   "lang": "ja",
+   "ancLang": "es",
+   "rel": "bor",
+   "words": 123
+  },
+  {
+   "lang": "nl",
+   "ancLang": "he",
+   "rel": "der",
+   "words": 123
+  },
+  {
+   "lang": "pt",
+   "ancLang": "la-med",
+   "rel": "der",
+   "words": 122
+  },
+  {
+   "lang": "vi",
+   "ancLang": "en",
+   "rel": "calque",
+   "words": 122
+  },
+  {
+   "lang": "en",
+   "ancLang": "el",
+   "rel": "der",
+   "words": 121
+  },
+  {
+   "lang": "es",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 120
+  },
+  {
+   "lang": "pl",
+   "ancLang": "la",
+   "rel": "lbor",
+   "words": 120
+  },
+  {
+   "lang": "zh",
+   "ancLang": "mnc",
+   "rel": "bor",
+   "words": 120
+  },
+  {
+   "lang": "en",
+   "ancLang": "egy",
+   "rel": "bor",
+   "words": 119
+  },
+  {
+   "lang": "en",
+   "ancLang": "zh",
+   "rel": "calque",
+   "words": 119
+  },
+  {
+   "lang": "id",
+   "ancLang": "fa",
+   "rel": "der",
+   "words": 119
+  },
+  {
+   "lang": "pl",
+   "ancLang": "cs",
+   "rel": "bor",
+   "words": 119
+  },
+  {
+   "lang": "zh",
+   "ancLang": "sa",
+   "rel": "calque",
+   "words": 119
+  },
+  {
+   "lang": "pt",
+   "ancLang": "it",
+   "rel": "der",
+   "words": 118
+  },
+  {
+   "lang": "he",
+   "ancLang": "arc",
+   "rel": "bor",
+   "words": 117
+  },
+  {
+   "lang": "id",
+   "ancLang": "su",
+   "rel": "bor",
+   "words": 117
+  },
+  {
+   "lang": "la",
+   "ancLang": "frk",
+   "rel": "bor",
+   "words": 117
+  },
+  {
+   "lang": "pl",
+   "ancLang": "ar",
+   "rel": "bor",
+   "words": 117
+  },
+  {
+   "lang": "pl",
+   "ancLang": "ar",
+   "rel": "der",
+   "words": 117
+  },
+  {
+   "lang": "th",
+   "ancLang": "okz",
+   "rel": "der",
+   "words": 117
+  },
+  {
+   "lang": "el",
+   "ancLang": "gkm",
+   "rel": "der",
+   "words": 116
+  },
+  {
+   "lang": "en",
+   "ancLang": "fro",
+   "rel": "af",
+   "words": 116
+  },
+  {
+   "lang": "fr",
+   "ancLang": "itc-pro",
+   "rel": "inh",
+   "words": 116
+  },
+  {
+   "lang": "it",
+   "ancLang": "la",
+   "rel": "af",
+   "words": 116
+  },
+  {
+   "lang": "el",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 115
+  },
+  {
+   "lang": "en",
+   "ancLang": "bo",
+   "rel": "bor",
+   "words": 115
+  },
+  {
+   "lang": "en",
+   "ancLang": "mul-tax",
+   "rel": "bor",
+   "words": 114
+  },
+  {
+   "lang": "en",
+   "ancLang": "pt-BR",
+   "rel": "bor",
+   "words": 114
+  },
+  {
+   "lang": "fi",
+   "ancLang": "es",
+   "rel": "bor",
+   "words": 114
+  },
+  {
+   "lang": "it",
+   "ancLang": "grc",
+   "rel": "af",
+   "words": 114
+  },
+  {
+   "lang": "hi",
+   "ancLang": "iir-pro",
+   "rel": "der",
+   "words": 113
+  },
+  {
+   "lang": "ru",
+   "ancLang": "fr",
+   "rel": "af",
+   "words": 113
+  },
+  {
+   "lang": "sv",
+   "ancLang": "it",
+   "rel": "der",
+   "words": 113
+  },
+  {
+   "lang": "ang",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 112
+  },
+  {
+   "lang": "en",
+   "ancLang": "la-new",
+   "rel": "af",
+   "words": 112
+  },
+  {
+   "lang": "el",
+   "ancLang": "ar",
+   "rel": "der",
+   "words": 111
+  },
+  {
+   "lang": "got",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 111
+  },
+  {
+   "lang": "nl",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 111
+  },
+  {
+   "lang": "ja",
+   "ancLang": "cmn",
+   "rel": "bor",
+   "words": 110
+  },
+  {
+   "lang": "pt",
+   "ancLang": "kmb",
+   "rel": "bor",
+   "words": 110
+  },
+  {
+   "lang": "ar",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 109
+  },
+  {
+   "lang": "cop",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 109
+  },
+  {
+   "lang": "en",
+   "ancLang": "odt",
+   "rel": "der",
+   "words": 109
+  },
+  {
+   "lang": "id",
+   "ancLang": "ta",
+   "rel": "der",
+   "words": 109
+  },
+  {
+   "lang": "ru",
+   "ancLang": "de",
+   "rel": "calque",
+   "words": 109
+  },
+  {
+   "lang": "de",
+   "ancLang": "cs",
+   "rel": "bor",
+   "words": 108
+  },
+  {
+   "lang": "ru",
+   "ancLang": "de",
+   "rel": "af",
+   "words": 108
+  },
+  {
+   "lang": "tr",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 108
+  },
+  {
+   "lang": "tr",
+   "ancLang": "ota",
+   "rel": "der",
+   "words": 108
+  },
+  {
+   "lang": "nl",
+   "ancLang": "ar",
+   "rel": "der",
+   "words": 107
+  },
+  {
+   "lang": "en",
+   "ancLang": "fr",
+   "rel": "uder",
+   "words": 106
+  },
+  {
+   "lang": "hi",
+   "ancLang": "pal",
+   "rel": "der",
+   "words": 106
+  },
+  {
+   "lang": "ko",
+   "ancLang": "okm",
+   "rel": "inh",
+   "words": 106
+  },
+  {
+   "lang": "en",
+   "ancLang": "ru",
+   "rel": "calque",
+   "words": 105
+  },
+  {
+   "lang": "es",
+   "ancLang": "fr",
+   "rel": "der",
+   "words": 105
+  },
+  {
+   "lang": "la",
+   "ancLang": "grc",
+   "rel": "calque",
+   "words": 105
+  },
+  {
+   "lang": "nl",
+   "ancLang": "la",
+   "rel": "calque",
+   "words": 105
+  },
+  {
+   "lang": "ru",
+   "ancLang": "ar",
+   "rel": "der",
+   "words": 105
+  },
+  {
+   "lang": "en",
+   "ancLang": "ka",
+   "rel": "bor",
+   "words": 104
+  },
+  {
+   "lang": "ja",
+   "ancLang": "ru",
+   "rel": "bor",
+   "words": 104
+  },
+  {
+   "lang": "en",
+   "ancLang": "fi",
+   "rel": "bor",
+   "words": 103
+  },
+  {
+   "lang": "en",
+   "ancLang": "la-lat",
+   "rel": "from",
+   "words": 103
+  },
+  {
+   "lang": "en",
+   "ancLang": "sw",
+   "rel": "bor",
+   "words": 103
+  },
+  {
+   "lang": "fr",
+   "ancLang": "la-new",
+   "rel": "bor",
+   "words": 103
+  },
+  {
+   "lang": "it",
+   "ancLang": "la-cla",
+   "rel": "der",
+   "words": 103
+  },
+  {
+   "lang": "de",
+   "ancLang": "he",
+   "rel": "der",
+   "words": 102
+  },
+  {
+   "lang": "de",
+   "ancLang": "nds",
+   "rel": "bor",
+   "words": 102
+  },
+  {
+   "lang": "en",
+   "ancLang": "ar",
+   "rel": "af",
+   "words": 102
+  },
+  {
+   "lang": "fr",
+   "ancLang": "grc",
+   "rel": "af",
+   "words": 102
+  },
+  {
+   "lang": "en",
+   "ancLang": "tr",
+   "rel": "der",
+   "words": 101
+  },
+  {
+   "lang": "fi",
+   "ancLang": "ar",
+   "rel": "der",
+   "words": 101
+  },
+  {
+   "lang": "ja",
+   "ancLang": "nl",
+   "rel": "bor",
+   "words": 101
+  },
+  {
+   "lang": "ru",
+   "ancLang": "hy",
+   "rel": "bor",
+   "words": 101
+  },
+  {
+   "lang": "ru",
+   "ancLang": "uk",
+   "rel": "bor",
+   "words": 101
+  },
+  {
+   "lang": "de",
+   "ancLang": "ar",
+   "rel": "der",
+   "words": 100
+  },
+  {
+   "lang": "en",
+   "ancLang": "arc",
+   "rel": "der",
+   "words": 100
+  },
+  {
+   "lang": "grc",
+   "ancLang": "hbo",
+   "rel": "bor",
+   "words": 100
+  },
+  {
+   "lang": "hi",
+   "ancLang": "inc-ash",
+   "rel": "inh",
+   "words": 100
+  },
+  {
+   "lang": "it",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 100
+  },
+  {
+   "lang": "ko",
+   "ancLang": "cmn",
+   "rel": "bor",
+   "words": 100
+  },
+  {
+   "lang": "pl",
+   "ancLang": "gmw-pro",
+   "rel": "der",
+   "words": 100
+  },
+  {
+   "lang": "pt",
+   "ancLang": "grc",
+   "rel": "af",
+   "words": 100
+  },
+  {
+   "lang": "ru",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 100
+  },
+  {
+   "lang": "de",
+   "ancLang": "fr",
+   "rel": "af",
+   "words": 99
+  },
+  {
+   "lang": "de",
+   "ancLang": "nl",
+   "rel": "bor",
+   "words": 99
+  },
+  {
+   "lang": "en",
+   "ancLang": "grk-pro",
+   "rel": "from",
+   "words": 99
+  },
+  {
+   "lang": "fi",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 99
+  },
+  {
+   "lang": "fr",
+   "ancLang": "non",
+   "rel": "der",
+   "words": 99
+  },
+  {
+   "lang": "en",
+   "ancLang": "ang",
+   "rel": "af",
+   "words": 98
+  },
+  {
+   "lang": "it",
+   "ancLang": "de",
+   "rel": "bor",
+   "words": 98
+  },
+  {
+   "lang": "nl",
+   "ancLang": "yi",
+   "rel": "bor",
+   "words": 98
+  },
+  {
+   "lang": "pl",
+   "ancLang": "fr",
+   "rel": "calque",
+   "words": 98
+  },
+  {
+   "lang": "vi",
+   "ancLang": "lzh-lit",
+   "rel": "der",
+   "words": 98
+  },
+  {
+   "lang": "de",
+   "ancLang": "ru",
+   "rel": "bor",
+   "words": 97
+  },
+  {
+   "lang": "fr",
+   "ancLang": "cel-pro",
+   "rel": "der",
+   "words": 97
+  },
+  {
+   "lang": "nl",
+   "ancLang": "gmh",
+   "rel": "der",
+   "words": 97
+  },
+  {
+   "lang": "sv",
+   "ancLang": "fro",
+   "rel": "der",
+   "words": 97
+  },
+  {
+   "lang": "zh",
+   "ancLang": "ar",
+   "rel": "bor",
+   "words": 97
+  },
+  {
+   "lang": "fr",
+   "ancLang": "cel-gau",
+   "rel": "der",
+   "words": 96
+  },
+  {
+   "lang": "it",
+   "ancLang": "la-new",
+   "rel": "bor",
+   "words": 96
+  },
+  {
+   "lang": "nl",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 96
+  },
+  {
+   "lang": "pl",
+   "ancLang": "ine-bsl-pro",
+   "rel": "der",
+   "words": 96
+  },
+  {
+   "lang": "zh",
+   "ancLang": "sa",
+   "rel": "der",
+   "words": 96
+  },
+  {
+   "lang": "de",
+   "ancLang": "sla-pro",
+   "rel": "der",
+   "words": 95
+  },
+  {
+   "lang": "en",
+   "ancLang": "fro-nor",
+   "rel": "der",
+   "words": 95
+  },
+  {
+   "lang": "es",
+   "ancLang": "it",
+   "rel": "der",
+   "words": 95
+  },
+  {
+   "lang": "en",
+   "ancLang": "cel-bry-pro",
+   "rel": "der",
+   "words": 94
+  },
+  {
+   "lang": "fi",
+   "ancLang": "mul-tax",
+   "rel": "der",
+   "words": 94
+  },
+  {
+   "lang": "fr",
+   "ancLang": "es",
+   "rel": "der",
+   "words": 94
+  },
+  {
+   "lang": "nl",
+   "ancLang": "pap",
+   "rel": "bor",
+   "words": 94
+  },
+  {
+   "lang": "ru",
+   "ancLang": "it",
+   "rel": "der",
+   "words": 94
+  },
+  {
+   "lang": "en",
+   "ancLang": "mr",
+   "rel": "bor",
+   "words": 93
+  },
+  {
+   "lang": "en",
+   "ancLang": "sk",
+   "rel": "der",
+   "words": 93
+  },
+  {
+   "lang": "ar",
+   "ancLang": "pal",
+   "rel": "bor",
+   "words": 92
+  },
+  {
+   "lang": "en",
+   "ancLang": "lt",
+   "rel": "bor",
+   "words": 92
+  },
+  {
+   "lang": "en",
+   "ancLang": "oc",
+   "rel": "der",
+   "words": 92
+  },
+  {
+   "lang": "fr",
+   "ancLang": "dum",
+   "rel": "der",
+   "words": 92
+  },
+  {
+   "lang": "en",
+   "ancLang": "nci",
+   "rel": "der",
+   "words": 91
+  },
+  {
+   "lang": "fa",
+   "ancLang": "ar",
+   "rel": "from",
+   "words": 91
+  },
+  {
+   "lang": "ja",
+   "ancLang": "la",
+   "rel": "bor",
+   "words": 91
+  },
+  {
+   "lang": "nl",
+   "ancLang": "ms",
+   "rel": "bor",
+   "words": 91
+  },
+  {
+   "lang": "pl",
+   "ancLang": "enm",
+   "rel": "der",
+   "words": 91
+  },
+  {
+   "lang": "cs",
+   "ancLang": "fr",
+   "rel": "der",
+   "words": 90
+  },
+  {
+   "lang": "el",
+   "ancLang": "de",
+   "rel": "calque",
+   "words": 90
+  },
+  {
+   "lang": "en",
+   "ancLang": "af",
+   "rel": "der",
+   "words": 90
+  },
+  {
+   "lang": "en",
+   "ancLang": "ang",
+   "rel": "bor",
+   "words": 90
+  },
+  {
+   "lang": "en",
+   "ancLang": "yo",
+   "rel": "bor",
+   "words": 90
+  },
+  {
+   "lang": "es",
+   "ancLang": "xaa",
+   "rel": "bor",
+   "words": 90
+  },
+  {
+   "lang": "fr",
+   "ancLang": "la-eme",
+   "rel": "inh",
+   "words": 90
+  },
+  {
+   "lang": "he",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 90
+  },
+  {
+   "lang": "it",
+   "ancLang": "itc-pro",
+   "rel": "der",
+   "words": 90
+  },
+  {
+   "lang": "ru",
+   "ancLang": "ar",
+   "rel": "bor",
+   "words": 90
+  },
+  {
+   "lang": "de",
+   "ancLang": "es",
+   "rel": "bor",
+   "words": 89
+  },
+  {
+   "lang": "el",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 89
+  },
+  {
+   "lang": "en",
+   "ancLang": "te",
+   "rel": "bor",
+   "words": 89
+  },
+  {
+   "lang": "fi",
+   "ancLang": "urj-pro",
+   "rel": "der",
+   "words": 89
+  },
+  {
+   "lang": "de",
+   "ancLang": "la-med",
+   "rel": "bor",
+   "words": 88
+  },
+  {
+   "lang": "en",
+   "ancLang": "ml",
+   "rel": "bor",
+   "words": 88
+  },
+  {
+   "lang": "en",
+   "ancLang": "osx",
+   "rel": "der",
+   "words": 88
+  },
+  {
+   "lang": "es",
+   "ancLang": "grc",
+   "rel": "af",
+   "words": 88
+  },
+  {
+   "lang": "id",
+   "ancLang": "fa-cls",
+   "rel": "der",
+   "words": 88
+  },
+  {
+   "lang": "tr",
+   "ancLang": "trk-cmn-pro",
+   "rel": "inh",
+   "words": 88
+  },
+  {
+   "lang": "zh",
+   "ancLang": "mn",
+   "rel": "bor",
+   "words": 88
+  },
+  {
+   "lang": "en",
+   "ancLang": "cel-gau",
+   "rel": "der",
+   "words": 87
+  },
+  {
+   "lang": "ja",
+   "ancLang": "fr",
+   "rel": "der",
+   "words": 87
+  },
+  {
+   "lang": "pt",
+   "ancLang": "fr",
+   "rel": "calque",
+   "words": 87
+  },
+  {
+   "lang": "ta",
+   "ancLang": "ine-pro",
+   "rel": "inh",
+   "words": 87
+  },
+  {
+   "lang": "el",
+   "ancLang": "mul",
+   "rel": "bor",
+   "words": 86
+  },
+  {
+   "lang": "fr",
+   "ancLang": "nl",
+   "rel": "bor",
+   "words": 86
+  },
+  {
+   "lang": "ja",
+   "ancLang": "pt",
+   "rel": "bor",
+   "words": 86
+  },
+  {
+   "lang": "pl",
+   "ancLang": "grk-pro",
+   "rel": "inh",
+   "words": 86
+  },
+  {
+   "lang": "pl",
+   "ancLang": "itc-pro",
+   "rel": "inh",
+   "words": 86
+  },
+  {
+   "lang": "sv",
+   "ancLang": "nds",
+   "rel": "bor",
+   "words": 86
+  },
+  {
+   "lang": "en",
+   "ancLang": "ca",
+   "rel": "der",
+   "words": 85
+  },
+  {
+   "lang": "en",
+   "ancLang": "it",
+   "rel": "af",
+   "words": 85
+  },
+  {
+   "lang": "fi",
+   "ancLang": "smi-pro",
+   "rel": "der",
+   "words": 85
+  },
+  {
+   "lang": "hi",
+   "ancLang": "inc-pro",
+   "rel": "inh",
+   "words": 85
+  },
+  {
+   "lang": "hi",
+   "ancLang": "pra-pro",
+   "rel": "inh",
+   "words": 85
+  },
+  {
+   "lang": "sa",
+   "ancLang": "iir-pro",
+   "rel": "der",
+   "words": 85
+  },
+  {
+   "lang": "sv",
+   "ancLang": "la-med",
+   "rel": "der",
+   "words": 85
+  },
+  {
+   "lang": "ta",
+   "ancLang": "ur",
+   "rel": "bor",
+   "words": 85
+  },
+  {
+   "lang": "el",
+   "ancLang": "fa-cls",
+   "rel": "der",
+   "words": 84
+  },
+  {
+   "lang": "el",
+   "ancLang": "grk-pro",
+   "rel": "inh",
+   "words": 84
+  },
+  {
+   "lang": "en",
+   "ancLang": "sh",
+   "rel": "der",
+   "words": 84
+  },
+  {
+   "lang": "en",
+   "ancLang": "syc",
+   "rel": "der",
+   "words": 84
+  },
+  {
+   "lang": "id",
+   "ancLang": "it",
+   "rel": "bor",
+   "words": 84
+  },
+  {
+   "lang": "id",
+   "ancLang": "la-new",
+   "rel": "der",
+   "words": 84
+  },
+  {
+   "lang": "id",
+   "ancLang": "mkh-pro",
+   "rel": "der",
+   "words": 84
+  },
+  {
+   "lang": "en",
+   "ancLang": "gu",
+   "rel": "bor",
+   "words": 83
+  },
+  {
+   "lang": "en",
+   "ancLang": "hy",
+   "rel": "der",
+   "words": 83
+  },
+  {
+   "lang": "fa",
+   "ancLang": "sa",
+   "rel": "der",
+   "words": 83
+  },
+  {
+   "lang": "fi",
+   "ancLang": "fr",
+   "rel": "af",
+   "words": 83
+  },
+  {
+   "lang": "hi",
+   "ancLang": "pra",
+   "rel": "der",
+   "words": 83
+  },
+  {
+   "lang": "it",
+   "ancLang": "la-new",
+   "rel": "der",
+   "words": 83
+  },
+  {
+   "lang": "ru",
+   "ancLang": "es",
+   "rel": "bor",
+   "words": 83
+  },
+  {
+   "lang": "ru",
+   "ancLang": "orv",
+   "rel": "der",
+   "words": 83
+  },
+  {
+   "lang": "de",
+   "ancLang": "nl",
+   "rel": "der",
+   "words": 82
+  },
+  {
+   "lang": "fr",
+   "ancLang": "gmw-pro",
+   "rel": "der",
+   "words": 82
+  },
+  {
+   "lang": "it",
+   "ancLang": "lng",
+   "rel": "bor",
+   "words": 82
+  },
+  {
+   "lang": "cs",
+   "ancLang": "pl",
+   "rel": "bor",
+   "words": 81
+  },
+  {
+   "lang": "en",
+   "ancLang": "be",
+   "rel": "der",
+   "words": 81
+  },
+  {
+   "lang": "en",
+   "ancLang": "gem-pro",
+   "rel": "af",
+   "words": 81
+  },
+  {
+   "lang": "en",
+   "ancLang": "ne",
+   "rel": "bor",
+   "words": 81
+  },
+  {
+   "lang": "it",
+   "ancLang": "he",
+   "rel": "der",
+   "words": 81
+  },
+  {
+   "lang": "la",
+   "ancLang": "itc-ola",
+   "rel": "der",
+   "words": 81
+  },
+  {
+   "lang": "nl",
+   "ancLang": "odt",
+   "rel": "der",
+   "words": 81
+  },
+  {
+   "lang": "nl",
+   "ancLang": "srn",
+   "rel": "bor",
+   "words": 81
+  },
+  {
+   "lang": "sv",
+   "ancLang": "la-lat",
+   "rel": "der",
+   "words": 81
+  },
+  {
+   "lang": "de",
+   "ancLang": "la-lat",
+   "rel": "bor",
+   "words": 80
+  },
+  {
+   "lang": "es",
+   "ancLang": "frk",
+   "rel": "der",
+   "words": 80
+  },
+  {
+   "lang": "it",
+   "ancLang": "pro",
+   "rel": "bor",
+   "words": 80
+  },
+  {
+   "lang": "ko",
+   "ancLang": "de",
+   "rel": "bor",
+   "words": 80
+  },
+  {
+   "lang": "pl",
+   "ancLang": "he",
+   "rel": "bor",
+   "words": 80
+  },
+  {
+   "lang": "th",
+   "ancLang": "ms",
+   "rel": "bor",
+   "words": 80
+  },
+  {
+   "lang": "en",
+   "ancLang": "la-new",
+   "rel": "from",
+   "words": 79
+  },
+  {
+   "lang": "en",
+   "ancLang": "no",
+   "rel": "der",
+   "words": 79
+  },
+  {
+   "lang": "fi",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 79
+  },
+  {
+   "lang": "fr",
+   "ancLang": "br",
+   "rel": "bor",
+   "words": 79
+  },
+  {
+   "lang": "fr",
+   "ancLang": "pro",
+   "rel": "der",
+   "words": 79
+  },
+  {
+   "lang": "it",
+   "ancLang": "scn",
+   "rel": "der",
+   "words": 79
+  },
+  {
+   "lang": "tr",
+   "ancLang": "ar",
+   "rel": "bor",
+   "words": 79
+  },
+  {
+   "lang": "de",
+   "ancLang": "fr",
+   "rel": "calque",
+   "words": 78
+  },
+  {
+   "lang": "en",
+   "ancLang": "fr",
+   "rel": "from",
+   "words": 78
+  },
+  {
+   "lang": "en",
+   "ancLang": "id",
+   "rel": "bor",
+   "words": 78
+  },
+  {
+   "lang": "en",
+   "ancLang": "id",
+   "rel": "der",
+   "words": 78
+  },
+  {
+   "lang": "en",
+   "ancLang": "sl",
+   "rel": "bor",
+   "words": 78
+  },
+  {
+   "lang": "es",
+   "ancLang": "ja",
+   "rel": "bor",
+   "words": 78
+  },
+  {
+   "lang": "fr",
+   "ancLang": "la-ecc",
+   "rel": "bor",
+   "words": 78
+  },
+  {
+   "lang": "ru",
+   "ancLang": "fa",
+   "rel": "der",
+   "words": 78
+  },
+  {
+   "lang": "pt",
+   "ancLang": "he",
+   "rel": "der",
+   "words": 77
+  },
+  {
+   "lang": "ru",
+   "ancLang": "gem-pro",
+   "rel": "der",
+   "words": 77
+  },
+  {
+   "lang": "it",
+   "ancLang": "ru",
+   "rel": "bor",
+   "words": 76
+  },
+  {
+   "lang": "ko",
+   "ancLang": "it",
+   "rel": "bor",
+   "words": 76
+  },
+  {
+   "lang": "pt",
+   "ancLang": "tpw",
+   "rel": "der",
+   "words": 76
+  },
+  {
+   "lang": "tr",
+   "ancLang": "gkm",
+   "rel": "der",
+   "words": 76
+  },
+  {
+   "lang": "vi",
+   "ancLang": "la-new",
+   "rel": "der",
+   "words": 76
+  },
+  {
+   "lang": "ar",
+   "ancLang": "la",
+   "rel": "bor",
+   "words": 75
+  },
+  {
+   "lang": "de",
+   "ancLang": "pl",
+   "rel": "bor",
+   "words": 75
+  },
+  {
+   "lang": "en",
+   "ancLang": "akk",
+   "rel": "der",
+   "words": 75
+  },
+  {
+   "lang": "en",
+   "ancLang": "grc",
+   "rel": "uder",
+   "words": 75
+  },
+  {
+   "lang": "fr",
+   "ancLang": "mul",
+   "rel": "calque",
+   "words": 75
+  },
+  {
+   "lang": "zh",
+   "ancLang": "de",
+   "rel": "bor",
+   "words": 75
+  },
+  {
+   "lang": "cs",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 74
+  },
+  {
+   "lang": "de",
+   "ancLang": "nds",
+   "rel": "der",
+   "words": 74
+  },
+  {
+   "lang": "en",
+   "ancLang": "am",
+   "rel": "bor",
+   "words": 74
+  },
+  {
+   "lang": "en",
+   "ancLang": "itc-pro",
+   "rel": "af",
+   "words": 74
+  },
+  {
+   "lang": "en",
+   "ancLang": "ja",
+   "rel": "calque",
+   "words": 74
+  },
+  {
+   "lang": "fr",
+   "ancLang": "pt",
+   "rel": "bor",
+   "words": 74
+  },
+  {
+   "lang": "pt",
+   "ancLang": "fro",
+   "rel": "bor",
+   "words": 74
+  },
+  {
+   "lang": "vi",
+   "ancLang": "zh",
+   "rel": "bor",
+   "words": 74
+  },
+  {
+   "lang": "zh",
+   "ancLang": "es",
+   "rel": "bor",
+   "words": 74
+  },
+  {
+   "lang": "en",
+   "ancLang": "pal",
+   "rel": "der",
+   "words": 73
+  },
+  {
+   "lang": "en",
+   "ancLang": "sq",
+   "rel": "bor",
+   "words": 73
+  },
+  {
+   "lang": "en",
+   "ancLang": "xcb",
+   "rel": "der",
+   "words": 73
+  },
+  {
+   "lang": "pl",
+   "ancLang": "zlw-opl",
+   "rel": "from",
+   "words": 73
+  },
+  {
+   "lang": "egy",
+   "ancLang": "afa-pro",
+   "rel": "inh",
+   "words": 72
+  },
+  {
+   "lang": "en",
+   "ancLang": "da",
+   "rel": "der",
+   "words": 72
+  },
+  {
+   "lang": "en",
+   "ancLang": "es",
+   "rel": "calque",
+   "words": 72
+  },
+  {
+   "lang": "he",
+   "ancLang": "de",
+   "rel": "bor",
+   "words": 72
+  },
+  {
+   "lang": "pt",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 72
+  },
+  {
+   "lang": "sv",
+   "ancLang": "it",
+   "rel": "bor",
+   "words": 72
+  },
+  {
+   "lang": "en",
+   "ancLang": "peo",
+   "rel": "der",
+   "words": 71
+  },
+  {
+   "lang": "fa",
+   "ancLang": "ae",
+   "rel": "der",
+   "words": 71
+  },
+  {
+   "lang": "fr",
+   "ancLang": "oc",
+   "rel": "der",
+   "words": 71
+  },
+  {
+   "lang": "got",
+   "ancLang": "grc",
+   "rel": "calque",
+   "words": 71
+  },
+  {
+   "lang": "id",
+   "ancLang": "sa",
+   "rel": "bor",
+   "words": 71
+  },
+  {
+   "lang": "it",
+   "ancLang": "gmw-pro",
+   "rel": "der",
+   "words": 71
+  },
+  {
+   "lang": "pl",
+   "ancLang": "be",
+   "rel": "bor",
+   "words": 71
+  },
+  {
+   "lang": "pl",
+   "ancLang": "es",
+   "rel": "der",
+   "words": 71
+  },
+  {
+   "lang": "tr",
+   "ancLang": "it",
+   "rel": "bor",
+   "words": 71
+  },
+  {
+   "lang": "en",
+   "ancLang": "bg",
+   "rel": "bor",
+   "words": 70
+  },
+  {
+   "lang": "en",
+   "ancLang": "gem-pro",
+   "rel": "from",
+   "words": 70
+  },
+  {
+   "lang": "en",
+   "ancLang": "jv",
+   "rel": "der",
+   "words": 70
+  },
+  {
+   "lang": "es",
+   "ancLang": "osp",
+   "rel": "der",
+   "words": 70
+  },
+  {
+   "lang": "fi",
+   "ancLang": "la",
+   "rel": "af",
+   "words": 70
+  },
+  {
+   "lang": "nl",
+   "ancLang": "la-new",
+   "rel": "bor",
+   "words": 70
+  },
+  {
+   "lang": "pl",
+   "ancLang": "nl",
+   "rel": "bor",
+   "words": 70
+  },
+  {
+   "lang": "pt",
+   "ancLang": "la",
+   "rel": "lbor",
+   "words": 70
+  },
+  {
+   "lang": "tr",
+   "ancLang": "en",
+   "rel": "calque",
+   "words": 70
+  },
+  {
+   "lang": "de",
+   "ancLang": "yi",
+   "rel": "bor",
+   "words": 69
+  },
+  {
+   "lang": "en",
+   "ancLang": "grc",
+   "rel": "calque",
+   "words": 69
+  },
+  {
+   "lang": "en",
+   "ancLang": "nan-hbl",
+   "rel": "der",
+   "words": 69
+  },
+  {
+   "lang": "en",
+   "ancLang": "tpw",
+   "rel": "der",
+   "words": 69
+  },
+  {
+   "lang": "es",
+   "ancLang": "arn",
+   "rel": "bor",
+   "words": 69
+  },
+  {
+   "lang": "it",
+   "ancLang": "es",
+   "rel": "der",
+   "words": 69
+  },
+  {
+   "lang": "ja",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 69
+  },
+  {
+   "lang": "pl",
+   "ancLang": "zlw-opl",
+   "rel": "der",
+   "words": 69
+  },
+  {
+   "lang": "ru",
+   "ancLang": "fr",
+   "rel": "calque",
+   "words": 69
+  },
+  {
+   "lang": "vi",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 69
+  },
+  {
+   "lang": "de",
+   "ancLang": "la-new",
+   "rel": "bor",
+   "words": 68
+  },
+  {
+   "lang": "de",
+   "ancLang": "nds-de",
+   "rel": "bor",
+   "words": 68
+  },
+  {
+   "lang": "el",
+   "ancLang": "gkm",
+   "rel": "bor",
+   "words": 68
+  },
+  {
+   "lang": "en",
+   "ancLang": "hbo",
+   "rel": "bor",
+   "words": 68
+  },
+  {
+   "lang": "fi",
+   "ancLang": "sla-pro",
+   "rel": "der",
+   "words": 68
+  },
+  {
+   "lang": "en",
+   "ancLang": "km",
+   "rel": "bor",
+   "words": 67
+  },
+  {
+   "lang": "pl",
+   "ancLang": "ru",
+   "rel": "calque",
+   "words": 67
+  },
+  {
+   "lang": "th",
+   "ancLang": "ja",
+   "rel": "bor",
+   "words": 67
+  },
+  {
+   "lang": "th",
+   "ancLang": "okz-ang",
+   "rel": "bor",
+   "words": 67
+  },
+  {
+   "lang": "tr",
+   "ancLang": "hy",
+   "rel": "der",
+   "words": 67
+  },
+  {
+   "lang": "vi",
+   "ancLang": "sa",
+   "rel": "der",
+   "words": 67
+  },
+  {
+   "lang": "en",
+   "ancLang": "hu",
+   "rel": "der",
+   "words": 66
+  },
+  {
+   "lang": "en",
+   "ancLang": "itc-pro",
+   "rel": "from",
+   "words": 66
+  },
+  {
+   "lang": "en",
+   "ancLang": "pro",
+   "rel": "der",
+   "words": 66
+  },
+  {
+   "lang": "en",
+   "ancLang": "sa",
+   "rel": "inh",
+   "words": 66
+  },
+  {
+   "lang": "fi",
+   "ancLang": "sv",
+   "rel": "af",
+   "words": 66
+  },
+  {
+   "lang": "hi",
+   "ancLang": "pt",
+   "rel": "bor",
+   "words": 66
+  },
+  {
+   "lang": "id",
+   "ancLang": "iir-pro",
+   "rel": "der",
+   "words": 66
+  },
+  {
+   "lang": "id",
+   "ancLang": "pi",
+   "rel": "der",
+   "words": 66
+  },
+  {
+   "lang": "ko",
+   "ancLang": "s:동국정운",
+   "rel": "bor",
+   "words": 66
+  },
+  {
+   "lang": "ar",
+   "ancLang": "sa",
+   "rel": "der",
+   "words": 65
+  },
+  {
+   "lang": "en",
+   "ancLang": "la-ecc",
+   "rel": "der",
+   "words": 65
+  },
+  {
+   "lang": "en",
+   "ancLang": "nl",
+   "rel": "calque",
+   "words": 65
+  },
+  {
+   "lang": "he",
+   "ancLang": "yi",
+   "rel": "bor",
+   "words": 65
+  },
+  {
+   "lang": "id",
+   "ancLang": "ms",
+   "rel": "bor",
+   "words": 65
+  },
+  {
+   "lang": "ja",
+   "ancLang": "ain",
+   "rel": "bor",
+   "words": 65
+  },
+  {
+   "lang": "pl",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 65
+  },
+  {
+   "lang": "pl",
+   "ancLang": "hu",
+   "rel": "bor",
+   "words": 65
+  },
+  {
+   "lang": "ru",
+   "ancLang": "la",
+   "rel": "calque",
+   "words": 65
+  },
+  {
+   "lang": "ta",
+   "ancLang": "dra-sou-pro",
+   "rel": "inh",
+   "words": 65
+  },
+  {
+   "lang": "es",
+   "ancLang": "fro",
+   "rel": "bor",
+   "words": 64
+  },
+  {
+   "lang": "es",
+   "ancLang": "got",
+   "rel": "der",
+   "words": 64
+  },
+  {
+   "lang": "es",
+   "ancLang": "tl",
+   "rel": "bor",
+   "words": 64
+  },
+  {
+   "lang": "fi",
+   "ancLang": "urj-fin-pro",
+   "rel": "af",
+   "words": 64
+  },
+  {
+   "lang": "fr",
+   "ancLang": "de",
+   "rel": "der",
+   "words": 64
+  },
+  {
+   "lang": "grc",
+   "ancLang": "egy",
+   "rel": "bor",
+   "words": 64
+  },
+  {
+   "lang": "grc",
+   "ancLang": "grk-pro",
+   "rel": "der",
+   "words": 64
+  },
+  {
+   "lang": "id",
+   "ancLang": "es",
+   "rel": "der",
+   "words": 64
+  },
+  {
+   "lang": "id",
+   "ancLang": "gmw-pro",
+   "rel": "der",
+   "words": 64
+  },
+  {
+   "lang": "id",
+   "ancLang": "la-vul",
+   "rel": "der",
+   "words": 64
+  },
+  {
+   "lang": "it",
+   "ancLang": "hbo",
+   "rel": "der",
+   "words": 64
+  },
+  {
+   "lang": "ja",
+   "ancLang": "lzh-lit",
+   "rel": "der",
+   "words": 64
+  },
+  {
+   "lang": "pl",
+   "ancLang": "zlw-ocs",
+   "rel": "bor",
+   "words": 64
+  },
+  {
+   "lang": "ru",
+   "ancLang": "ota",
+   "rel": "bor",
+   "words": 64
+  },
+  {
+   "lang": "tr",
+   "ancLang": "ine-pro",
+   "rel": "der",
+   "words": 64
+  },
+  {
+   "lang": "zh",
+   "ancLang": "ko",
+   "rel": "bor",
+   "words": 64
+  },
+  {
+   "lang": "cs",
+   "ancLang": "it",
+   "rel": "bor",
+   "words": 63
+  },
+  {
+   "lang": "en",
+   "ancLang": "kw",
+   "rel": "der",
+   "words": 63
+  },
+  {
+   "lang": "en",
+   "ancLang": "ur",
+   "rel": "der",
+   "words": 63
+  },
+  {
+   "lang": "es",
+   "ancLang": "gl",
+   "rel": "bor",
+   "words": 63
+  },
+  {
+   "lang": "es",
+   "ancLang": "he",
+   "rel": "der",
+   "words": 63
+  },
+  {
+   "lang": "nl",
+   "ancLang": "goh",
+   "rel": "der",
+   "words": 63
+  },
+  {
+   "lang": "en",
+   "ancLang": "inc-pro",
+   "rel": "inh",
+   "words": 62
+  },
+  {
+   "lang": "fr",
+   "ancLang": "goh",
+   "rel": "der",
+   "words": 62
+  },
+  {
+   "lang": "fr",
+   "ancLang": "pro",
+   "rel": "bor",
+   "words": 62
+  },
+  {
+   "lang": "he",
+   "ancLang": "akk",
+   "rel": "der",
+   "words": 62
+  },
+  {
+   "lang": "hi",
+   "ancLang": "fa-cls",
+   "rel": "der",
+   "words": 62
+  },
+  {
+   "lang": "hi",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 62
+  },
+  {
+   "lang": "id",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 62
+  },
+  {
+   "lang": "id",
+   "ancLang": "jv",
+   "rel": "calque",
+   "words": 62
+  },
+  {
+   "lang": "it",
+   "ancLang": "goh",
+   "rel": "der",
+   "words": 62
+  },
+  {
+   "lang": "la",
+   "ancLang": "cel-gau",
+   "rel": "der",
+   "words": 62
+  },
+  {
+   "lang": "nl",
+   "ancLang": "fr",
+   "rel": "calque",
+   "words": 62
+  },
+  {
+   "lang": "ru",
+   "ancLang": "pl",
+   "rel": "der",
+   "words": 62
+  },
+  {
+   "lang": "sv",
+   "ancLang": "nl",
+   "rel": "bor",
+   "words": 62
+  },
+  {
+   "lang": "ta",
+   "ancLang": "iir-pro",
+   "rel": "inh",
+   "words": 62
+  },
+  {
+   "lang": "cs",
+   "ancLang": "zlw-ocs",
+   "rel": "der",
+   "words": 61
+  },
+  {
+   "lang": "en",
+   "ancLang": "ar",
+   "rel": "root",
+   "words": 61
+  },
+  {
+   "lang": "en",
+   "ancLang": "fa-ira",
+   "rel": "bor",
+   "words": 61
+  },
+  {
+   "lang": "es",
+   "ancLang": "nci",
+   "rel": "der",
+   "words": 61
+  },
+  {
+   "lang": "id",
+   "ancLang": "ban",
+   "rel": "bor",
+   "words": 61
+  },
+  {
+   "lang": "pt",
+   "ancLang": "got",
+   "rel": "der",
+   "words": 61
+  },
+  {
+   "lang": "pt",
+   "ancLang": "ine-pro",
+   "rel": "af",
+   "words": 61
+  },
+  {
+   "lang": "tr",
+   "ancLang": "hy",
+   "rel": "bor",
+   "words": 61
+  },
+  {
+   "lang": "zh",
+   "ancLang": "th",
+   "rel": "bor",
+   "words": 61
+  },
+  {
+   "lang": "cs",
+   "ancLang": "goh",
+   "rel": "der",
+   "words": 60
+  },
+  {
+   "lang": "de",
+   "ancLang": "non",
+   "rel": "der",
+   "words": 60
+  },
+  {
+   "lang": "en",
+   "ancLang": "de",
+   "rel": "af",
+   "words": 60
+  },
+  {
+   "lang": "en",
+   "ancLang": "qu",
+   "rel": "der",
+   "words": 60
+  },
+  {
+   "lang": "fa",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 60
+  },
+  {
+   "lang": "it",
+   "ancLang": "vec",
+   "rel": "bor",
+   "words": 60
+  },
+  {
+   "lang": "ja",
+   "ancLang": "la",
+   "rel": "der",
+   "words": 60
+  },
+  {
+   "lang": "la",
+   "ancLang": "cel-gau",
+   "rel": "bor",
+   "words": 60
+  },
+  {
+   "lang": "pl",
+   "ancLang": "ja",
+   "rel": "bor",
+   "words": 60
+  },
+  {
+   "lang": "sv",
+   "ancLang": "grc",
+   "rel": "bor",
+   "words": 60
+  },
+  {
+   "lang": "de",
+   "ancLang": "la-vul",
+   "rel": "der",
+   "words": 59
+  },
+  {
+   "lang": "en",
+   "ancLang": "la-cla",
+   "rel": "der",
+   "words": 59
+  },
+  {
+   "lang": "en",
+   "ancLang": "sl",
+   "rel": "der",
+   "words": 59
+  },
+  {
+   "lang": "en",
+   "ancLang": "tl",
+   "rel": "der",
+   "words": 59
+  },
+  {
+   "lang": "fa",
+   "ancLang": "trk-pro",
+   "rel": "der",
+   "words": 59
+  },
+  {
+   "lang": "fr",
+   "ancLang": "ca",
+   "rel": "bor",
+   "words": 59
+  },
+  {
+   "lang": "id",
+   "ancLang": "map-pro",
+   "rel": "der",
+   "words": 59
+  },
+  {
+   "lang": "ru",
+   "ancLang": "en",
+   "rel": "calque",
+   "words": 59
+  },
+  {
+   "lang": "ru",
+   "ancLang": "trk-pro",
+   "rel": "der",
+   "words": 59
+  },
+  {
+   "lang": "ar",
+   "ancLang": "he",
+   "rel": "bor",
+   "words": 58
+  },
+  {
+   "lang": "en",
+   "ancLang": "ka",
+   "rel": "der",
+   "words": 58
+  },
+  {
+   "lang": "es",
+   "ancLang": "cel-pro",
+   "rel": "der",
+   "words": 58
+  },
+  {
+   "lang": "id",
+   "ancLang": "ja",
+   "rel": "bor",
+   "words": 58
+  },
+  {
+   "lang": "id",
+   "ancLang": "pt",
+   "rel": "bor",
+   "words": 58
+  },
+  {
+   "lang": "la",
+   "ancLang": "ar",
+   "rel": "bor",
+   "words": 58
+  },
+  {
+   "lang": "la",
+   "ancLang": "ine-pro",
+   "rel": "af",
+   "words": 58
+  },
+  {
+   "lang": "pt",
+   "ancLang": "es",
+   "rel": "der",
+   "words": 58
+  },
+  {
+   "lang": "pt",
+   "ancLang": "pro",
+   "rel": "der",
+   "words": 58
+  },
+  {
+   "lang": "ru",
+   "ancLang": "zle-mru",
+   "rel": "inh",
+   "words": 58
+  },
+  {
+   "lang": "vi",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 58
+  },
+  {
+   "lang": "en",
+   "ancLang": "ta",
+   "rel": "der",
+   "words": 57
+  },
+  {
+   "lang": "fi",
+   "ancLang": "ja",
+   "rel": "bor",
+   "words": 57
+  },
+  {
+   "lang": "id",
+   "ancLang": "kaw",
+   "rel": "bor",
+   "words": 57
+  },
+  {
+   "lang": "it",
+   "ancLang": "sc",
+   "rel": "der",
+   "words": 57
+  },
+  {
+   "lang": "pl",
+   "ancLang": "la-vul",
+   "rel": "der",
+   "words": 57
+  },
+  {
+   "lang": "pt",
+   "ancLang": "frk",
+   "rel": "der",
+   "words": 57
+  },
+  {
+   "lang": "pt",
+   "ancLang": "pl",
+   "rel": "bor",
+   "words": 57
+  },
+  {
+   "lang": "hi",
+   "ancLang": "inc-apa",
+   "rel": "inh",
+   "words": 56
+  },
+  {
+   "lang": "id",
+   "ancLang": "btx",
+   "rel": "bor",
+   "words": 56
+  },
+  {
+   "lang": "nl",
+   "ancLang": "es",
+   "rel": "der",
+   "words": 56
+  },
+  {
+   "lang": "nl",
+   "ancLang": "nds-nl",
+   "rel": "der",
+   "words": 56
+  },
+  {
+   "lang": "pl",
+   "ancLang": "gem-pro",
+   "rel": "inh",
+   "words": 56
+  },
+  {
+   "lang": "pl",
+   "ancLang": "ota",
+   "rel": "bor",
+   "words": 56
+  },
+  {
+   "lang": "ru",
+   "ancLang": "gmh",
+   "rel": "der",
+   "words": 56
+  },
+  {
+   "lang": "sa",
+   "ancLang": "dra-pro",
+   "rel": "der",
+   "words": 56
+  },
+  {
+   "lang": "ar",
+   "ancLang": "sux",
+   "rel": "der",
+   "words": 55
+  },
+  {
+   "lang": "de",
+   "ancLang": "ar",
+   "rel": "bor",
+   "words": 55
+  },
+  {
+   "lang": "en",
+   "ancLang": "ar",
+   "rel": "calque",
+   "words": 55
+  },
+  {
+   "lang": "en",
+   "ancLang": "scn",
+   "rel": "der",
+   "words": 55
+  },
+  {
+   "lang": "it",
+   "ancLang": "la-eme",
+   "rel": "inh",
+   "words": 55
+  },
+  {
+   "lang": "it",
+   "ancLang": "lng",
+   "rel": "der",
+   "words": 55
+  },
+  {
+   "lang": "ja",
+   "ancLang": "sa",
+   "rel": "bor",
+   "words": 55
+  },
+  {
+   "lang": "la",
+   "ancLang": "grc-koi",
+   "rel": "bor",
+   "words": 55
+  },
+  {
+   "lang": "sv",
+   "ancLang": "en",
+   "rel": "af",
+   "words": 55
+  },
+  {
+   "lang": "ta",
+   "ancLang": "fa-cls",
+   "rel": "der",
+   "words": 55
+  },
+  {
+   "lang": "th",
+   "ancLang": "km",
+   "rel": "bor",
+   "words": 55
+  },
+  {
+   "lang": "ar",
+   "ancLang": "arc",
+   "rel": "der",
+   "words": 54
+  },
+  {
+   "lang": "de",
+   "ancLang": "frm",
+   "rel": "der",
+   "words": 54
+  },
+  {
+   "lang": "en",
+   "ancLang": "ceb",
+   "rel": "bor",
+   "words": 54
+  },
+  {
+   "lang": "en",
+   "ancLang": "pal",
+   "rel": "bor",
+   "words": 54
+  },
+  {
+   "lang": "en",
+   "ancLang": "yue",
+   "rel": "der",
+   "words": 54
+  },
+  {
+   "lang": "es",
+   "ancLang": "eu",
+   "rel": "der",
+   "words": 54
+  },
+  {
+   "lang": "es",
+   "ancLang": "fr",
+   "rel": "calque",
+   "words": 54
+  },
+  {
+   "lang": "fa",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 54
+  },
+  {
+   "lang": "fi",
+   "ancLang": "urj-fpr-pro",
+   "rel": "der",
+   "words": 54
+  },
+  {
+   "lang": "grc",
+   "ancLang": "he",
+   "rel": "bor",
+   "words": 54
+  },
+  {
+   "lang": "hi",
+   "ancLang": "ar",
+   "rel": "root",
+   "words": 54
+  },
+  {
+   "lang": "hi",
+   "ancLang": "ine-pro",
+   "rel": "af",
+   "words": 54
+  },
+  {
+   "lang": "hi",
+   "ancLang": "zh",
+   "rel": "bor",
+   "words": 54
+  },
+  {
+   "lang": "pl",
+   "ancLang": "la",
+   "rel": "from",
+   "words": 54
+  },
+  {
+   "lang": "ar",
+   "ancLang": "sem-pro",
+   "rel": "der",
+   "words": 53
+  },
+  {
+   "lang": "de",
+   "ancLang": "bar",
+   "rel": "bor",
+   "words": 53
+  },
+  {
+   "lang": "de",
+   "ancLang": "es",
+   "rel": "der",
+   "words": 53
+  },
+  {
+   "lang": "en",
+   "ancLang": "mn",
+   "rel": "bor",
+   "words": 53
+  },
+  {
+   "lang": "en",
+   "ancLang": "nrf",
+   "rel": "der",
+   "words": 53
+  },
+  {
+   "lang": "fa",
+   "ancLang": "fr",
+   "rel": "der",
+   "words": 53
+  },
+  {
+   "lang": "fa",
+   "ancLang": "ota",
+   "rel": "bor",
+   "words": 53
+  },
+  {
+   "lang": "ko",
+   "ancLang": "de",
+   "rel": "der",
+   "words": 53
+  },
+  {
+   "lang": "nl",
+   "ancLang": "gml",
+   "rel": "der",
+   "words": 53
+  },
+  {
+   "lang": "pt",
+   "ancLang": "mul-tax",
+   "rel": "bor",
+   "words": 53
+  },
+  {
+   "lang": "zh",
+   "ancLang": "grc",
+   "rel": "der",
+   "words": 53
+  },
+  {
+   "lang": "cs",
+   "ancLang": "en",
+   "rel": "der",
+   "words": 52
+  },
+  {
+   "lang": "el",
+   "ancLang": "vec",
+   "rel": "bor",
+   "words": 52
+  },
+  {
+   "lang": "en",
+   "ancLang": "mn",
+   "rel": "der",
+   "words": 52
+  },
+  {
+   "lang": "fa",
+   "ancLang": "fa-cls",
+   "rel": "af",
+   "words": 52
+  },
+  {
+   "lang": "fi",
+   "ancLang": "fiu-pro",
+   "rel": "der",
+   "words": 52
+  },
+  {
+   "lang": "fi",
+   "ancLang": "goh",
+   "rel": "der",
+   "words": 52
+  },
+  {
+   "lang": "hi",
+   "ancLang": "pra-sau",
+   "rel": "der",
+   "words": 52
+  },
+  {
+   "lang": "hi",
+   "ancLang": "sa",
+   "rel": "from",
+   "words": 52
+  },
+  {
+   "lang": "nl",
+   "ancLang": "pt",
+   "rel": "bor",
+   "words": 52
+  },
+  {
+   "lang": "pl",
+   "ancLang": "sla-pro",
+   "rel": "from",
+   "words": 52
+  },
+  {
+   "lang": "pt",
+   "ancLang": "sa",
+   "rel": "der",
+   "words": 52
+  },
+  {
+   "lang": "pt",
+   "ancLang": "tpw",
+   "rel": "af",
+   "words": 52
+  },
+  {
+   "lang": "ar",
+   "ancLang": "it",
+   "rel": "bor",
+   "words": 51
+  },
+  {
+   "lang": "es",
+   "ancLang": "pro",
+   "rel": "der",
+   "words": 51
+  },
+  {
+   "lang": "fi",
+   "ancLang": "fro",
+   "rel": "der",
+   "words": 51
+  },
+  {
+   "lang": "hi",
+   "ancLang": "hi-mid",
+   "rel": "inh",
+   "words": 51
+  },
+  {
+   "lang": "pl",
+   "ancLang": "he",
+   "rel": "der",
+   "words": 51
+  },
+  {
+   "lang": "vi",
+   "ancLang": "fr",
+   "rel": "der",
+   "words": 51
+  },
+  {
+   "lang": "en",
+   "ancLang": "frm",
+   "rel": "from",
+   "words": 50
+  },
+  {
+   "lang": "en",
+   "ancLang": "frm",
+   "rel": "inh",
+   "words": 50
+  },
+  {
+   "lang": "en",
+   "ancLang": "la-new",
+   "rel": "lbor",
+   "words": 50
+  },
+  {
+   "lang": "fi",
+   "ancLang": "bat-pro",
+   "rel": "der",
+   "words": 50
+  },
+  {
+   "lang": "grc",
+   "ancLang": "phn",
+   "rel": "bor",
+   "words": 50
+  },
+  {
+   "lang": "hi",
+   "ancLang": "mr",
+   "rel": "bor",
+   "words": 50
+  },
+  {
+   "lang": "id",
+   "ancLang": "ang",
+   "rel": "der",
+   "words": 50
+  },
+  {
+   "lang": "ja",
+   "ancLang": "de",
+   "rel": "calque",
+   "words": 50
+  },
+  {
+   "lang": "ja",
+   "ancLang": "de",
+   "rel": "der",
+   "words": 50
+  },
+  {
+   "lang": "la",
+   "ancLang": "ett",
+   "rel": "der",
+   "words": 50
+  },
+  {
+   "lang": "nl",
+   "ancLang": "la-vul",
+   "rel": "der",
+   "words": 50
+  },
+  {
+   "lang": "pl",
+   "ancLang": "fa",
+   "rel": "der",
+   "words": 50
+  },
+  {
+   "lang": "th",
+   "ancLang": "fr",
+   "rel": "bor",
+   "words": 50
+  }
+ ]
+}

@@ -365,7 +365,60 @@ func dayTime(_ d: String) -> Double {
     return (Calendar(identifier: .gregorian).date(from: c)?.timeIntervalSince1970 ?? .nan) * 1000
 }
 
+public let freeStreakFreezes = 2
+public let streakFreezeMilestone = 7
+
+public struct FrozenStreak: Equatable, Sendable {
+    public let streak: Int
+    public let studiedToday: Bool
+    public let freezes: Int
+
+    public init(streak: Int, studiedToday: Bool, freezes: Int) {
+        self.streak = streak
+        self.studiedToday = studiedToday
+        self.freezes = freezes
+    }
+}
+
+private func dayNumber(_ key: String) -> Int? {
+    let p = key.split(separator: "-").compactMap { Int($0) }
+    guard p.count == 3 else { return nil }
+    var cal = Calendar(identifier: .gregorian)
+    cal.timeZone = TimeZone(identifier: "UTC")!
+    guard let d = cal.date(from: DateComponents(year: p[0], month: p[1], day: p[2])) else { return nil }
+    return Int((d.timeIntervalSince1970 / 86_400).rounded())
+}
+
+public func freezeStreak(days: [String], today: String) -> FrozenStreak {
+    guard let t = dayNumber(today) else { return FrozenStreak(streak: 0, studiedToday: false, freezes: freeStreakFreezes) }
+    let sorted = Set(days.compactMap(dayNumber).filter { $0 <= t }).sorted()
+    var streak = 0
+    var freezes = freeStreakFreezes
+    var prev = 0
+    for d in sorted {
+        let missed = d - prev - 1
+        if streak > 0 && missed <= freezes {
+            freezes -= missed
+            streak += 1
+            if streak % streakFreezeMilestone == 0 { freezes = freeStreakFreezes }
+        } else {
+            streak = 1
+            freezes = freeStreakFreezes
+        }
+        prev = d
+    }
+    guard streak > 0 else { return FrozenStreak(streak: 0, studiedToday: false, freezes: freeStreakFreezes) }
+    let studiedToday = prev == t
+    let missedNow = studiedToday ? 0 : t - prev - 1
+    guard missedNow <= freezes else { return FrozenStreak(streak: 0, studiedToday: false, freezes: freeStreakFreezes) }
+    return FrozenStreak(streak: streak, studiedToday: studiedToday, freezes: freezes - missedNow)
+}
+
 public func liveStreak(_ state: EngineState, now: Double, tz: TimeZone = .current) -> Double {
+    if !state.history.keys.isEmpty {
+        let days = state.history.keys + (state.lastStudyDay.map { [$0] } ?? [])
+        return Double(freezeStreak(days: days, today: dayKey(now, tz: tz)).streak)
+    }
     guard let last = state.lastStudyDay else { return 0 }
     var cal = Calendar(identifier: .gregorian)
     cal.timeZone = tz

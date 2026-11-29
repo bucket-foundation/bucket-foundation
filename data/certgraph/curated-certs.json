@@ -1,0 +1,1303 @@
+{
+ "levels": [
+  {
+   "id": "isced-0",
+   "framework": "ISCED 2011",
+   "code": "0",
+   "name": "Early childhood education",
+   "stage": "k12"
+  },
+  {
+   "id": "isced-1",
+   "framework": "ISCED 2011",
+   "code": "1",
+   "name": "Primary education",
+   "stage": "k12"
+  },
+  {
+   "id": "isced-2",
+   "framework": "ISCED 2011",
+   "code": "2",
+   "name": "Lower secondary education",
+   "stage": "k12"
+  },
+  {
+   "id": "isced-3",
+   "framework": "ISCED 2011",
+   "code": "3",
+   "name": "Upper secondary education",
+   "stage": "k12"
+  },
+  {
+   "id": "isced-4",
+   "framework": "ISCED 2011",
+   "code": "4",
+   "name": "Post-secondary non-tertiary education",
+   "stage": "vocational"
+  },
+  {
+   "id": "isced-5",
+   "framework": "ISCED 2011",
+   "code": "5",
+   "name": "Short-cycle tertiary education",
+   "stage": "vocational"
+  },
+  {
+   "id": "isced-6",
+   "framework": "ISCED 2011",
+   "code": "6",
+   "name": "Bachelor's or equivalent level",
+   "stage": "undergrad"
+  },
+  {
+   "id": "isced-7",
+   "framework": "ISCED 2011",
+   "code": "7",
+   "name": "Master's or equivalent level",
+   "stage": "grad"
+  },
+  {
+   "id": "isced-8",
+   "framework": "ISCED 2011",
+   "code": "8",
+   "name": "Doctoral or equivalent level",
+   "stage": "grad"
+  },
+  {
+   "id": "cefr-a1",
+   "framework": "CEFR",
+   "code": "A1",
+   "name": "Breakthrough",
+   "stage": "language"
+  },
+  {
+   "id": "cefr-a2",
+   "framework": "CEFR",
+   "code": "A2",
+   "name": "Waystage",
+   "stage": "language"
+  },
+  {
+   "id": "cefr-b1",
+   "framework": "CEFR",
+   "code": "B1",
+   "name": "Threshold",
+   "stage": "language"
+  },
+  {
+   "id": "cefr-b2",
+   "framework": "CEFR",
+   "code": "B2",
+   "name": "Vantage",
+   "stage": "language"
+  },
+  {
+   "id": "cefr-c1",
+   "framework": "CEFR",
+   "code": "C1",
+   "name": "Effective operational proficiency",
+   "stage": "language"
+  },
+  {
+   "id": "cefr-c2",
+   "framework": "CEFR",
+   "code": "C2",
+   "name": "Mastery",
+   "stage": "language"
+  }
+ ],
+ "levelSources": {
+  "ISCED 2011": "https://uis.unesco.org/en/topic/international-standard-classification-education-isced",
+  "CEFR": "https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale"
+ },
+ "onetEducationToIsced": {
+  "provenance": "editorial",
+  "editorialNote": "Bucket editorial mapping. O*NET publishes the RL category; ISCED 2011 publishes the levels; neither publishes this crosswalk. Category 4, some college with no degree, maps to ISCED 3, the highest completed level.",
+  "basis": "O*NET Education, Training, and Experience RL category matched by Bucket to the ISCED 2011 level of the highest completed qualification",
+  "map": {
+   "1": "isced-2",
+   "2": "isced-3",
+   "3": "isced-4",
+   "4": "isced-3",
+   "5": "isced-5",
+   "6": "isced-6",
+   "7": "isced-6",
+   "8": "isced-7",
+   "9": "isced-7",
+   "10": "isced-7",
+   "11": "isced-8",
+   "12": "isced-8"
+  }
+ },
+ "knowledgeToBranch": {
+  "basis": "O*NET Knowledge element matched by Bucket to a canon branch or Polingual deck; a job links when importance is at least the editorial threshold",
+  "threshold": 3.5,
+  "map": {
+   "2.C.4.a": "01-mathematics",
+   "2.C.4.b": "02-physics",
+   "2.C.4.c": "03-chemistry",
+   "2.C.4.d": "05-biophysics",
+   "2.C.4.e": "07-mind",
+   "2.C.3.a": "04-information",
+   "2.C.6": "00-learning-to-learn",
+   "2.C.7.a": "lang-en",
+   "2.C.7.b": "lang-foreign"
+  },
+  "provenance": "editorial",
+  "editorialNote": "Bucket editorial mapping and threshold. O*NET publishes importance scores; the element-to-branch match and the 3.5 cutoff are Bucket choices."
+ },
+ "certs": [
+  {
+   "id": "ged",
+   "kind": "exam",
+   "stage": "k12",
+   "level": "isced-3",
+   "name": "GED test",
+   "body": "GED Testing Service",
+   "branches": [
+    "01-mathematics",
+    "lang-en"
+   ],
+   "socs": [],
+   "sources": [
+    "https://www.ged.com/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "hiset",
+   "kind": "exam",
+   "stage": "k12",
+   "level": "isced-3",
+   "name": "HiSET exam",
+   "body": "ETS",
+   "branches": [
+    "01-mathematics",
+    "lang-en"
+   ],
+   "socs": [],
+   "sources": [
+    "https://hiset.org/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "ap-calculus-ab",
+   "kind": "exam",
+   "stage": "k12",
+   "level": "isced-3",
+   "name": "AP Calculus AB",
+   "body": "College Board",
+   "branches": [
+    "01-mathematics"
+   ],
+   "socs": [],
+   "sources": [
+    "https://apstudents.collegeboard.org/courses/ap-calculus-ab"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "ap-calculus-bc",
+   "kind": "exam",
+   "stage": "k12",
+   "level": "isced-3",
+   "name": "AP Calculus BC",
+   "body": "College Board",
+   "branches": [
+    "01-mathematics"
+   ],
+   "socs": [],
+   "sources": [
+    "https://apstudents.collegeboard.org/courses/ap-calculus-bc"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "ap-statistics",
+   "kind": "exam",
+   "stage": "k12",
+   "level": "isced-3",
+   "name": "AP Statistics",
+   "body": "College Board",
+   "branches": [
+    "01-mathematics"
+   ],
+   "socs": [],
+   "sources": [
+    "https://apstudents.collegeboard.org/courses/ap-statistics"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "ap-physics-1",
+   "kind": "exam",
+   "stage": "k12",
+   "level": "isced-3",
+   "name": "AP Physics 1",
+   "body": "College Board",
+   "branches": [
+    "02-physics"
+   ],
+   "socs": [],
+   "sources": [
+    "https://apstudents.collegeboard.org/courses/ap-physics-1-algebra-based"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "ap-physics-c-mechanics",
+   "kind": "exam",
+   "stage": "k12",
+   "level": "isced-3",
+   "name": "AP Physics C: Mechanics",
+   "body": "College Board",
+   "branches": [
+    "02-physics"
+   ],
+   "socs": [],
+   "sources": [
+    "https://apstudents.collegeboard.org/courses/ap-physics-c-mechanics"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "ap-chemistry",
+   "kind": "exam",
+   "stage": "k12",
+   "level": "isced-3",
+   "name": "AP Chemistry",
+   "body": "College Board",
+   "branches": [
+    "03-chemistry"
+   ],
+   "socs": [],
+   "sources": [
+    "https://apstudents.collegeboard.org/courses/ap-chemistry"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "ap-biology",
+   "kind": "exam",
+   "stage": "k12",
+   "level": "isced-3",
+   "name": "AP Biology",
+   "body": "College Board",
+   "branches": [
+    "05-biophysics"
+   ],
+   "socs": [],
+   "sources": [
+    "https://apstudents.collegeboard.org/courses/ap-biology"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "ap-psychology",
+   "kind": "exam",
+   "stage": "k12",
+   "level": "isced-3",
+   "name": "AP Psychology",
+   "body": "College Board",
+   "branches": [
+    "07-mind"
+   ],
+   "socs": [],
+   "sources": [
+    "https://apstudents.collegeboard.org/courses/ap-psychology"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "ap-computer-science-a",
+   "kind": "exam",
+   "stage": "k12",
+   "level": "isced-3",
+   "name": "AP Computer Science A",
+   "body": "College Board",
+   "branches": [
+    "04-information"
+   ],
+   "socs": [],
+   "sources": [
+    "https://apstudents.collegeboard.org/courses/ap-computer-science-a"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "comptia-a-plus",
+   "kind": "certification",
+   "stage": "vocational",
+   "level": "isced-4",
+   "name": "CompTIA A+",
+   "body": "CompTIA",
+   "branches": [
+    "04-information"
+   ],
+   "socs": [
+    "15-1232"
+   ],
+   "sources": [
+    "https://www.comptia.org/certifications/a"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "comptia-security-plus",
+   "kind": "certification",
+   "stage": "vocational",
+   "level": "isced-4",
+   "name": "CompTIA Security+",
+   "body": "CompTIA",
+   "branches": [
+    "04-information"
+   ],
+   "socs": [
+    "15-1212"
+   ],
+   "sources": [
+    "https://www.comptia.org/certifications/security"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "cdl",
+   "kind": "license",
+   "stage": "vocational",
+   "level": "isced-3",
+   "name": "Commercial Driver's License",
+   "body": "FMCSA and state licensing agencies",
+   "branches": [],
+   "socs": [
+    "53-3032"
+   ],
+   "sources": [
+    "https://www.fmcsa.dot.gov/registration/commercial-drivers-license"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "nremt-emt",
+   "kind": "certification",
+   "stage": "vocational",
+   "level": "isced-4",
+   "name": "National EMT Certification",
+   "body": "NREMT",
+   "branches": [
+    "05-biophysics"
+   ],
+   "socs": [
+    "29-2042"
+   ],
+   "sources": [
+    "https://www.nremt.org/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "nclex-pn",
+   "kind": "license",
+   "stage": "vocational",
+   "level": "isced-4",
+   "name": "NCLEX-PN",
+   "body": "NCSBN and state boards of nursing",
+   "branches": [
+    "05-biophysics"
+   ],
+   "socs": [
+    "29-2061"
+   ],
+   "sources": [
+    "https://www.ncsbn.org/exams.page"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "arrt-radiography",
+   "kind": "certification",
+   "stage": "vocational",
+   "level": "isced-5",
+   "name": "ARRT Radiography",
+   "body": "ARRT",
+   "branches": [
+    "02-physics",
+    "05-biophysics"
+   ],
+   "socs": [
+    "29-2034"
+   ],
+   "sources": [
+    "https://www.arrt.org/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "nic-cosmetology",
+   "kind": "license",
+   "stage": "vocational",
+   "level": "isced-4",
+   "name": "NIC Cosmetology exam",
+   "body": "NIC and state boards",
+   "branches": [],
+   "socs": [
+    "39-5012"
+   ],
+   "sources": [
+    "https://nictesting.org/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "aws-cwi",
+   "kind": "certification",
+   "stage": "vocational",
+   "level": "isced-4",
+   "name": "AWS Certified Welding Inspector",
+   "body": "American Welding Society",
+   "branches": [
+    "03-chemistry"
+   ],
+   "socs": [
+    "51-4121"
+   ],
+   "sources": [
+    "https://www.aws.org/certification-and-education/professional-certification/certified-welding-inspector/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "faa-private-pilot",
+   "kind": "license",
+   "stage": "vocational",
+   "level": "isced-4",
+   "name": "FAA Private Pilot Certificate",
+   "body": "FAA",
+   "branches": [
+    "02-physics"
+   ],
+   "socs": [
+    "53-2011",
+    "53-2012"
+   ],
+   "sources": [
+    "https://www.faa.gov/pilots/become"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "finra-series-7",
+   "kind": "license",
+   "stage": "professional",
+   "level": "isced-6",
+   "name": "FINRA Series 7",
+   "body": "FINRA",
+   "branches": [
+    "01-mathematics"
+   ],
+   "socs": [
+    "41-3031"
+   ],
+   "sources": [
+    "https://www.finra.org/registration-exams-ce/qualification-exams/series7"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "nclex-rn",
+   "kind": "license",
+   "stage": "professional",
+   "level": "isced-6",
+   "name": "NCLEX-RN",
+   "body": "NCSBN and state boards of nursing",
+   "branches": [
+    "05-biophysics",
+    "03-chemistry"
+   ],
+   "socs": [
+    "29-1141"
+   ],
+   "sources": [
+    "https://www.ncsbn.org/exams.page"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "ncees-fe",
+   "kind": "license",
+   "stage": "professional",
+   "level": "isced-6",
+   "name": "NCEES Fundamentals of Engineering",
+   "body": "NCEES and state engineering boards",
+   "branches": [
+    "01-mathematics",
+    "02-physics"
+   ],
+   "socs": [
+    "17-2051",
+    "17-2071",
+    "17-2141",
+    "17-2041",
+    "17-2081"
+   ],
+   "sources": [
+    "https://ncees.org/exams/fe-exam/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "ncees-pe",
+   "kind": "license",
+   "stage": "professional",
+   "level": "isced-6",
+   "name": "NCEES Principles and Practice of Engineering",
+   "body": "NCEES and state engineering boards",
+   "branches": [
+    "01-mathematics",
+    "02-physics"
+   ],
+   "socs": [
+    "17-2051",
+    "17-2071",
+    "17-2141",
+    "17-2041",
+    "17-2081"
+   ],
+   "sources": [
+    "https://ncees.org/exams/pe-exam/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "ncarb-are",
+   "kind": "license",
+   "stage": "professional",
+   "level": "isced-7",
+   "name": "Architect Registration Examination",
+   "body": "NCARB and state architecture boards",
+   "branches": [
+    "02-physics"
+   ],
+   "socs": [
+    "17-1011"
+   ],
+   "sources": [
+    "https://www.ncarb.org/pass-the-are"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "cpa-exam",
+   "kind": "license",
+   "stage": "professional",
+   "level": "isced-6",
+   "name": "Uniform CPA Examination",
+   "body": "AICPA, NASBA and state boards of accountancy",
+   "branches": [
+    "01-mathematics"
+   ],
+   "socs": [
+    "13-2011"
+   ],
+   "sources": [
+    "https://nasba.org/exams/cpaexam/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "praxis",
+   "kind": "license",
+   "stage": "professional",
+   "level": "isced-6",
+   "name": "Praxis tests",
+   "body": "ETS and state education agencies",
+   "branches": [
+    "00-learning-to-learn"
+   ],
+   "socs": [
+    "25-2021",
+    "25-2031"
+   ],
+   "sources": [
+    "https://www.ets.org/praxis.html"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "pmp",
+   "kind": "certification",
+   "stage": "professional",
+   "level": "isced-6",
+   "name": "Project Management Professional",
+   "body": "PMI",
+   "branches": [],
+   "socs": [
+    "13-1082"
+   ],
+   "sources": [
+    "https://www.pmi.org/certifications/project-management-pmp"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "ube",
+   "kind": "license",
+   "stage": "professional",
+   "level": "isced-7",
+   "name": "Uniform Bar Examination",
+   "body": "NCBE and state bar admission authorities",
+   "branches": [
+    "lang-en"
+   ],
+   "socs": [
+    "23-1011"
+   ],
+   "sources": [
+    "https://www.ncbex.org/exams/ube"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "usmle",
+   "kind": "license",
+   "stage": "professional",
+   "level": "isced-7",
+   "name": "USMLE",
+   "body": "FSMB and NBME",
+   "branches": [
+    "05-biophysics",
+    "03-chemistry"
+   ],
+   "socs": [
+    "29-1211",
+    "29-1212",
+    "29-1213",
+    "29-1214",
+    "29-1215",
+    "29-1216",
+    "29-1217",
+    "29-1218",
+    "29-1221",
+    "29-1222",
+    "29-1223",
+    "29-1224",
+    "29-1229"
+   ],
+   "sources": [
+    "https://www.usmle.org/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "naplex",
+   "kind": "license",
+   "stage": "professional",
+   "level": "isced-7",
+   "name": "NAPLEX",
+   "body": "NABP and state boards of pharmacy",
+   "branches": [
+    "03-chemistry",
+    "05-biophysics"
+   ],
+   "socs": [
+    "29-1051"
+   ],
+   "sources": [
+    "https://nabp.pharmacy/programs/examinations/naplex/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "inbde",
+   "kind": "license",
+   "stage": "professional",
+   "level": "isced-7",
+   "name": "Integrated National Board Dental Examination",
+   "body": "JCNDE",
+   "branches": [
+    "05-biophysics"
+   ],
+   "socs": [
+    "29-1021"
+   ],
+   "sources": [
+    "https://jcnde.ada.org/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "npte",
+   "kind": "license",
+   "stage": "professional",
+   "level": "isced-8",
+   "name": "National Physical Therapy Examination",
+   "body": "FSBPT",
+   "branches": [
+    "05-biophysics",
+    "02-physics"
+   ],
+   "socs": [
+    "29-1123"
+   ],
+   "sources": [
+    "https://www.fsbpt.org/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "pance",
+   "kind": "certification",
+   "stage": "professional",
+   "level": "isced-7",
+   "name": "PANCE",
+   "body": "NCCPA",
+   "branches": [
+    "05-biophysics"
+   ],
+   "socs": [
+    "29-1071"
+   ],
+   "sources": [
+    "https://www.nccpa.net/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "aswb",
+   "kind": "license",
+   "stage": "professional",
+   "level": "isced-7",
+   "name": "ASWB social work exams",
+   "body": "ASWB",
+   "branches": [
+    "07-mind"
+   ],
+   "socs": [
+    "21-1021",
+    "21-1022",
+    "21-1023"
+   ],
+   "sources": [
+    "https://www.aswb.org/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "eppp",
+   "kind": "license",
+   "stage": "professional",
+   "level": "isced-8",
+   "name": "Examination for Professional Practice in Psychology",
+   "body": "ASPPB",
+   "branches": [
+    "07-mind"
+   ],
+   "socs": [
+    "19-3033"
+   ],
+   "sources": [
+    "https://www.asppb.net/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "dele",
+   "kind": "exam",
+   "stage": "language",
+   "level": "cefr-a1",
+   "levels": [
+    "cefr-a1",
+    "cefr-a2",
+    "cefr-b1",
+    "cefr-b2",
+    "cefr-c1",
+    "cefr-c2"
+   ],
+   "language": "es",
+   "name": "DELE",
+   "body": "Instituto Cervantes",
+   "branches": [
+    "lang-foreign"
+   ],
+   "socs": [],
+   "sources": [
+    "https://examenes.cervantes.es/en/dele/what-is-dele"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "delf-dalf",
+   "kind": "exam",
+   "stage": "language",
+   "level": "cefr-a1",
+   "levels": [
+    "cefr-a1",
+    "cefr-a2",
+    "cefr-b1",
+    "cefr-b2",
+    "cefr-c1",
+    "cefr-c2"
+   ],
+   "language": "fr",
+   "name": "DELF and DALF",
+   "body": "France Education International",
+   "branches": [
+    "lang-foreign"
+   ],
+   "socs": [],
+   "sources": [
+    "https://www.france-education-international.fr/en/diplome/delf-tout-public"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "goethe",
+   "kind": "exam",
+   "stage": "language",
+   "level": "cefr-a1",
+   "levels": [
+    "cefr-a1",
+    "cefr-a2",
+    "cefr-b1",
+    "cefr-b2",
+    "cefr-c1",
+    "cefr-c2"
+   ],
+   "language": "de",
+   "name": "Goethe-Zertifikat",
+   "body": "Goethe-Institut",
+   "branches": [
+    "lang-foreign"
+   ],
+   "socs": [],
+   "sources": [
+    "https://www.goethe.de/ins/de/en/m/prf/pre.html"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "cils",
+   "kind": "exam",
+   "stage": "language",
+   "level": "cefr-a1",
+   "levels": [
+    "cefr-a1",
+    "cefr-a2",
+    "cefr-b1",
+    "cefr-b2",
+    "cefr-c1",
+    "cefr-c2"
+   ],
+   "language": "it",
+   "name": "CILS",
+   "body": "Università per Stranieri di Siena",
+   "branches": [
+    "lang-foreign"
+   ],
+   "socs": [],
+   "sources": [
+    "https://cils.unistrasi.it/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "celpe-bras",
+   "kind": "exam",
+   "stage": "language",
+   "level": "cefr-b1",
+   "levels": [],
+   "language": "pt",
+   "name": "Celpe-Bras",
+   "body": "INEP",
+   "branches": [
+    "lang-foreign"
+   ],
+   "socs": [],
+   "sources": [
+    "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/celpe-bras"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "jlpt",
+   "kind": "exam",
+   "stage": "language",
+   "level": "cefr-unpublished",
+   "levels": [],
+   "language": "ja",
+   "name": "JLPT",
+   "body": "Japan Foundation and JEES",
+   "branches": [
+    "lang-foreign"
+   ],
+   "socs": [],
+   "sources": [
+    "https://www.jlpt.jp/e/about/merit.html"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial",
+   "levelProvenance": "unpublished"
+  },
+  {
+   "id": "topik",
+   "kind": "exam",
+   "stage": "language",
+   "level": "cefr-unpublished",
+   "levels": [],
+   "language": "ko",
+   "name": "TOPIK",
+   "body": "National Institute for International Education",
+   "branches": [
+    "lang-foreign"
+   ],
+   "socs": [],
+   "sources": [
+    "https://www.topik.go.kr/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial",
+   "levelProvenance": "unpublished"
+  },
+  {
+   "id": "hsk",
+   "kind": "exam",
+   "stage": "language",
+   "level": "cefr-unpublished",
+   "levels": [],
+   "language": "zh",
+   "name": "HSK",
+   "body": "Center for Language Education and Cooperation",
+   "branches": [
+    "lang-foreign"
+   ],
+   "socs": [],
+   "sources": [
+    "https://www.chinesetest.cn/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial",
+   "levelProvenance": "unpublished"
+  },
+  {
+   "id": "ielts",
+   "kind": "exam",
+   "stage": "language",
+   "level": "cefr-a2",
+   "levels": [
+    "cefr-b1",
+    "cefr-b2",
+    "cefr-c1",
+    "cefr-c2"
+   ],
+   "language": "en",
+   "name": "IELTS",
+   "body": "British Council, IDP and Cambridge",
+   "branches": [
+    "lang-en"
+   ],
+   "socs": [],
+   "sources": [
+    "https://ielts.org/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "toefl-ibt",
+   "kind": "exam",
+   "stage": "language",
+   "level": "cefr-a2",
+   "levels": [
+    "cefr-b1",
+    "cefr-b2",
+    "cefr-c1"
+   ],
+   "language": "en",
+   "name": "TOEFL iBT",
+   "body": "ETS",
+   "branches": [
+    "lang-en"
+   ],
+   "socs": [],
+   "sources": [
+    "https://www.ets.org/toefl/test-takers/ibt/about.html"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "cambridge-english",
+   "kind": "exam",
+   "stage": "language",
+   "level": "cefr-a2",
+   "levels": [
+    "cefr-a2",
+    "cefr-b1",
+    "cefr-b2",
+    "cefr-c1",
+    "cefr-c2"
+   ],
+   "language": "en",
+   "name": "Cambridge English Qualifications",
+   "body": "Cambridge University Press and Assessment",
+   "branches": [
+    "lang-en"
+   ],
+   "socs": [],
+   "sources": [
+    "https://www.cambridgeenglish.org/exams-and-tests/qualifications/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "torfl",
+   "kind": "exam",
+   "stage": "language",
+   "level": "cefr-unpublished",
+   "levels": [],
+   "language": "ru",
+   "name": "TORFL",
+   "body": "Russian state testing system",
+   "branches": [
+    "lang-foreign"
+   ],
+   "socs": [],
+   "sources": [
+    "https://www.russian-test.com/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial",
+   "levelProvenance": "unpublished"
+  },
+  {
+   "id": "cnavt",
+   "kind": "exam",
+   "stage": "language",
+   "level": "cefr-a1",
+   "levels": [
+    "cefr-a1",
+    "cefr-a2",
+    "cefr-b1",
+    "cefr-b2",
+    "cefr-c1",
+    "cefr-c2"
+   ],
+   "language": "nl",
+   "name": "CNaVT",
+   "body": "CNaVT",
+   "branches": [
+    "lang-foreign"
+   ],
+   "socs": [],
+   "sources": [
+    "https://cnavt.org/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "swedex",
+   "kind": "exam",
+   "stage": "language",
+   "level": "cefr-a2",
+   "levels": [
+    "cefr-a2",
+    "cefr-b1",
+    "cefr-b2"
+   ],
+   "language": "sv",
+   "name": "Swedex",
+   "body": "Folkuniversitetet",
+   "branches": [
+    "lang-foreign"
+   ],
+   "socs": [],
+   "sources": [
+    "https://www.folkuniversitetet.se/in-english/swedex/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "certyfikat-polski",
+   "kind": "exam",
+   "stage": "language",
+   "level": "cefr-b1",
+   "levels": [
+    "cefr-b1",
+    "cefr-b2",
+    "cefr-c1",
+    "cefr-c2"
+   ],
+   "language": "pl",
+   "name": "Polish state certificate exams",
+   "body": "Państwowa Komisja do spraw Poświadczania Znajomości Języka Polskiego jako Obcego",
+   "branches": [
+    "lang-foreign"
+   ],
+   "socs": [],
+   "sources": [
+    "https://certyfikatpolski.pl/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "ellinomatheia",
+   "kind": "exam",
+   "stage": "language",
+   "level": "cefr-a1",
+   "levels": [
+    "cefr-a1",
+    "cefr-a2",
+    "cefr-b1",
+    "cefr-b2",
+    "cefr-c1",
+    "cefr-c2"
+   ],
+   "language": "el",
+   "name": "Certificate of Attainment in Greek",
+   "body": "Centre for the Greek Language",
+   "branches": [
+    "lang-foreign"
+   ],
+   "socs": [],
+   "sources": [
+    "https://www.greek-language.gr/certification/"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial"
+  },
+  {
+   "id": "yki",
+   "kind": "exam",
+   "stage": "language",
+   "level": "cefr-unpublished",
+   "levels": [],
+   "language": "fi",
+   "name": "YKI National Certificates of Language Proficiency",
+   "body": "Finnish National Agency for Education",
+   "branches": [
+    "lang-foreign"
+   ],
+   "socs": [],
+   "sources": [
+    "https://www.oph.fi/en/national-certificates-language-proficiency-yki"
+   ],
+   "socProvenance": "editorial",
+   "branchProvenance": "editorial",
+   "levelProvenance": "unpublished"
+  }
+ ],
+ "ipedsAwardToIsced": {
+  "provenance": "editorial",
+  "editorialNote": "Bucket editorial mapping of IPEDS award levels to ISCED 2011 levels and stages.",
+  "map": {
+   "20": [
+    "isced-4",
+    "vocational"
+   ],
+   "21": [
+    "isced-4",
+    "vocational"
+   ],
+   "2": [
+    "isced-4",
+    "vocational"
+   ],
+   "3": [
+    "isced-5",
+    "vocational"
+   ],
+   "4": [
+    "isced-5",
+    "vocational"
+   ],
+   "5": [
+    "isced-6",
+    "undergrad"
+   ],
+   "6": [
+    "isced-6",
+    "grad"
+   ],
+   "7": [
+    "isced-7",
+    "grad"
+   ],
+   "8": [
+    "isced-7",
+    "grad"
+   ],
+   "17": [
+    "isced-8",
+    "grad"
+   ],
+   "18": [
+    "isced-7",
+    "grad"
+   ],
+   "19": [
+    "isced-8",
+    "grad"
+   ]
+  },
+  "names": {
+   "20": "Certificate under 12 weeks",
+   "21": "Certificate 12 weeks to 1 year",
+   "2": "Certificate 1 to 2 years",
+   "3": "Associate's degree",
+   "4": "Certificate 2 to 4 years",
+   "5": "Bachelor's degree",
+   "6": "Postbaccalaureate certificate",
+   "7": "Master's degree",
+   "8": "Post-master's certificate",
+   "17": "Doctor's degree, research or scholarship",
+   "18": "Doctor's degree, professional practice",
+   "19": "Doctor's degree, other"
+  }
+ },
+ "certLinkNote": "Cert-to-SOC and cert-to-branch links are Bucket editorial judgments. Each cert source names the exam; it does not publish the SOC or branch link."
+}

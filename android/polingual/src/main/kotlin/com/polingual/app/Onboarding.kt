@@ -50,46 +50,132 @@ object Interface {
     val deviceRoot: String get() = Locale.getDefault().language.takeIf { it in Lang.info } ?: "en"
 }
 
+private const val QUIZ_FIRST = 2
+private val LANGUAGES_STEP = QUIZ_FIRST + Quiz.QUESTIONS.size
+private val PLAN_STEP = LANGUAGES_STEP + 1
+private val LESSON_STEP = PLAN_STEP + 1
+
+private fun isQuizStep(step: Int, pause: Boolean) = step in QUIZ_FIRST until LANGUAGES_STEP && !pause
+
+private fun buttonText(step: Int, pause: Boolean, busy: Boolean) = when { step == 0 -> "Get started"; step == 1 -> "Skip"; pause -> "Keep going"; step == PLAN_STEP -> "Commit to my goal"; busy -> "Setting up"; else -> "Continue" }
+
+private fun screenFor(step: Int, pause: Boolean): String = when {
+    step == 0 -> "welcome"
+    step == 1 -> "heard_about"
+    pause -> "motivation"
+    step < LANGUAGES_STEP -> Quiz.screen(Quiz.QUESTIONS[step - QUIZ_FIRST].id)
+    step == LANGUAGES_STEP -> "languages"
+    step == PLAN_STEP -> "plan"
+    else -> "micro_lesson"
+}
+
 @Composable
 fun Onboarding(graph: Graph) {
     var step by remember { mutableStateOf(0) }
+    var pause by remember { mutableStateOf(false) }
+    var answers by remember { mutableStateOf(Quiz.read(graph.kv)) }
     val root = remember { Interface.deviceRoot }
     var targets by remember { mutableStateOf(listOf("fr", "es", "it", "de").filter { it != root }.take(3)) }
     var busy by remember { mutableStateOf(false) }
+    var word by remember { mutableStateOf<Pair<String, String>?>(null) }
     val scope = rememberCoroutineScope()
-    LaunchedEffect(step) { graph.track("onboarding_view", Funnel.SCREENS[step]) }
+    LaunchedEffect(step, pause) { graph.track("onboarding_view", screenFor(step, pause)) }
     fun next() { step += 1 }
+    fun finish(lessonDone: Boolean) = scope.launch {
+        if (lessonDone) { graph.kv.set(FirstLesson.KEY, "1"); graph.track("first_lesson") }
+        graph.store.update { it.copy(onboarded = true) }
+    }
+    val quizStep = isQuizStep(step, pause)
     GroundBox(Ground.Diagonal, Modifier.fillMaxSize()) { Column(Modifier.fillMaxSize()) { Box(Modifier.weight(1f).fillMaxWidth().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = 560.dp).fillMaxSize().padding(PLSpace.s4)) {
-            AnimatedContent(step, modifier = Modifier.weight(1f), label = "step") { s ->
+            AnimatedContent(step to pause, modifier = Modifier.weight(1f), label = "step") { (s, paused) ->
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                    when (s) {
-                        0 -> Welcome()
-                        1 -> HeardAbout { key -> graph.track("heard_about", key); next() }
-                        else -> Languages(root, targets) { targets = it }
+                    when {
+                        s == 0 -> Welcome()
+                        s == 1 -> HeardAbout { key -> graph.track("heard_about", key); next() }
+                        paused -> Motivation(answers["minutes"] ?: "10")
+                        s < LANGUAGES_STEP -> QuizStep(s - QUIZ_FIRST, answers[Quiz.QUESTIONS[s - QUIZ_FIRST].id]) { id, v ->
+                            Quiz.save(graph.kv, id, v)
+                            answers = answers + (id to v)
+                            if (s - QUIZ_FIRST + 1 == Quiz.MOTIVATION_AFTER) pause = true
+                            next()
+                        }
+                        s == LANGUAGES_STEP -> Languages(root, targets) { targets = it }
+                        s == PLAN_STEP -> PlanScreen(Quiz.plan(answers, targets.map { Lang.name(it) }))
+                        else -> word?.let { (w, m) -> MicroLesson(graph, w, m, targets.first()) { finish(true) } }
                     }
                 }
             }
-            Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.Center) {
-                repeat(3) { i ->
-                    Box(Modifier.padding(4.dp).size(if (i == step) 22.dp else 8.dp, 8.dp).plSurface(if (i == step) PL.Vermilion else PL.Hairline2, foundation.bucket.core.ui.pl.PLRadius.pill))
-                }
-            }
-            PrimaryButton(
-                text = if (step == 0) "Get started" else if (step == 1) "Skip" else if (busy) "Setting up" else "Continue",
-                enabled = !(step == 2 && targets.isEmpty()) && !busy,
+            if (!quizStep && step != LESSON_STEP) PrimaryButton(
+                text = buttonText(step, pause, busy),
+                enabled = !(step == LANGUAGES_STEP && targets.isEmpty()) && !busy,
             ) {
-                if (step < 2) next() else scope.launch {
-                    busy = true
-                    graph.createSystem(root, targets)
-                    graph.store.update { it.copy(onboarded = true) }
-                    busy = false
+                when {
+                    pause -> pause = false
+                    step < LANGUAGES_STEP -> next()
+                    step == LANGUAGES_STEP -> scope.launch {
+                        busy = true
+                        graph.createSystem(root, targets)
+                        val corpus = graph.corpus.load()
+                        word = Quiz.firstWord(corpus.items.map { Triple(it.tier, it.form(targets.first()), it.form(root)) })
+                        busy = false
+                        next()
+                    }
+                    else -> if (word != null) next() else finish(false)
                 }
             }
-            if (step == 2) PlainLink("Skip for now", Modifier.align(Alignment.CenterHorizontally), onDark = true) { scope.launch { graph.store.update { it.copy(onboarded = true) } } }
+            if (step == LANGUAGES_STEP || step == LESSON_STEP) PlainLink("Skip for now", Modifier.align(Alignment.CenterHorizontally), onDark = true) { finish(step == LESSON_STEP) }
         }
     }
     FlagBand() } }
+}
+
+@Composable
+private fun QuizStep(index: Int, picked: String?, pick: (String, String) -> Unit) {
+    val q = Quiz.QUESTIONS[index]
+    Text("Question ${index + 1} of ${Quiz.QUESTIONS.size}", style = Type.caps, color = PL.Paper)
+    Text(q.title, style = Type.display, color = PL.Paper)
+    q.options.forEach { (v, label) -> PrimaryButton(label, color = if (picked == v) PL.Vermilion else PL.Lapis) { pick(q.id, v) } }
+}
+
+@Composable
+private fun Motivation(minutes: String) {
+    Text("Halfway", style = Type.caps, color = PL.Paper)
+    Text("$minutes minutes a day adds up", style = Type.display, color = PL.Paper)
+    Text("Learners who say words out loud from day one remember more of them. Four more questions and your plan is ready.", color = PL.Paper)
+}
+
+@Composable
+private fun PlanScreen(plan: QuizPlan) {
+    Text("Your plan", style = Type.caps, color = PL.Paper)
+    Text(plan.goal, style = Type.display, color = PL.Paper)
+    PLCard {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Why: ${plan.reason}")
+            Text("Daily: ${plan.schedule}")
+            Text("First focus: ${plan.focus}")
+            Text(if (plan.weeks != null) "About ${plan.words} words by your date" else "About ${plan.words} words in 12 weeks")
+        }
+    }
+}
+
+@Composable
+private fun MicroLesson(graph: Graph, word: String, meaning: String, lang: String, done: () -> Unit) {
+    var typed by remember { mutableStateOf("") }
+    var verdict by remember { mutableStateOf<foundation.bucket.core.engine.Verdict?>(null) }
+    LaunchedEffect(word) { graph.voice.speak(word, lang) }
+    Text("Your first word · ${Lang.name(lang)}", style = Type.caps, color = PL.Paper)
+    Text(word, style = Type.display, color = PL.Paper)
+    Text("It means $meaning. Listen, then type it.", color = PL.Paper)
+    PrimaryButton("Hear it", color = PL.Lapis) { graph.voice.speak(word, lang) }
+    androidx.compose.material3.OutlinedTextField(typed, { typed = it }, Modifier.fillMaxWidth(), singleLine = true)
+    if (verdict == null || verdict == foundation.bucket.core.engine.Verdict.Wrong) {
+        PrimaryButton("Check", enabled = typed.isNotBlank()) { verdict = foundation.bucket.core.engine.Typed.judge(typed, listOf(word), lang) }
+        if (verdict == foundation.bucket.core.engine.Verdict.Wrong) Text("Close. Hear it once more and try again.", color = PL.Paper)
+    } else {
+        Text("You got it. That is word one of your plan.", color = PL.Paper)
+        PrimaryButton("Continue") { done() }
+    }
 }
 
 @Composable

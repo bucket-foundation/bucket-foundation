@@ -101,5 +101,15 @@ class Hosting(unittest.TestCase):
             self.assertIn(("bands", f), list(up.band_files(m)))
 
 
+
+class HeldLemmas(unittest.TestCase):
+    def test_a_language_without_a_rank_table_ranks_lemmas_from_its_bundle(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            bundle = {"items": [{"tokens": [{"lemma": "deva"}, {"lemma": "deva"}, {"lemma": "agni"}, {"lemma": "x", "unmapped": True}]}]}
+            (d / "sa.json").write_text(json.dumps(bundle))
+            (d / "manifest.json").write_text(json.dumps({"langs": {"sa": {"file": "sa.json"}}}))
+            self.assertEqual(bc.held_lemmas(d, "sa", manifest=d / "manifest.json"), {"deva": 1, "agni": 2})
+
 if __name__ == "__main__":
     unittest.main()

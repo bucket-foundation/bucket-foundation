@@ -1,0 +1,1563 @@
+{
+ "certId": "lpic-1",
+ "name": "LPIC-1 Linux Administrator",
+ "body": "Linux Professional Institute",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [
+  {
+   "name": "101.1 Determine and configure hardware settings",
+   "topics": [
+    {
+     "name": "Enable and disable integrated peripherals."
+    },
+    {
+     "name": "Differentiate between the various types of mass storage devices."
+    },
+    {
+     "name": "Determine hardware resources for devices."
+    },
+    {
+     "name": "Tools and utilities to list various hardware information (e.g. lsusb, lspci, etc.)."
+    },
+    {
+     "name": "Tools and utilities to manipulate USB devices."
+    },
+    {
+     "name": "Conceptual understanding of sysfs, udev and dbus."
+    },
+    {
+     "name": "/sys/"
+    },
+    {
+     "name": "/proc/"
+    },
+    {
+     "name": "/dev/"
+    },
+    {
+     "name": "modprobe"
+    },
+    {
+     "name": "lsmod"
+    },
+    {
+     "name": "lspci"
+    },
+    {
+     "name": "lsusb"
+    }
+   ]
+  },
+  {
+   "name": "101.2 Boot the system",
+   "topics": [
+    {
+     "name": "Demonstrate knowledge of the boot sequence from BIOS/UEFI to boot completion."
+    },
+    {
+     "name": "Understanding of SysVinit and systemd."
+    },
+    {
+     "name": "Awareness of Upstart."
+    },
+    {
+     "name": "Check boot events in the log files."
+    },
+    {
+     "name": "dmesg"
+    },
+    {
+     "name": "journalctl"
+    },
+    {
+     "name": "BIOS"
+    },
+    {
+     "name": "UEFI"
+    },
+    {
+     "name": "bootloader"
+    },
+    {
+     "name": "kernel"
+    },
+    {
+     "name": "initramfs"
+    },
+    {
+     "name": "init"
+    },
+    {
+     "name": "SysVinit"
+    },
+    {
+     "name": "systemd"
+    }
+   ]
+  },
+  {
+   "name": "101.3 Change runlevels / boot targets and shutdown or reboot system",
+   "topics": [
+    {
+     "name": "Set the default runlevel or boot target."
+    },
+    {
+     "name": "Change between runlevels / boot targets including single user mode."
+    },
+    {
+     "name": "Shutdown and reboot from the command line."
+    },
+    {
+     "name": "Alert users before switching runlevels / boot targets or other major system events."
+    },
+    {
+     "name": "Properly terminate processes."
+    },
+    {
+     "name": "Awareness of acpid."
+    },
+    {
+     "name": "/etc/inittab"
+    },
+    {
+     "name": "shutdown"
+    },
+    {
+     "name": "init"
+    },
+    {
+     "name": "/etc/init.d/"
+    },
+    {
+     "name": "telinit"
+    },
+    {
+     "name": "systemd"
+    },
+    {
+     "name": "systemctl"
+    },
+    {
+     "name": "/etc/systemd/"
+    },
+    {
+     "name": "/usr/lib/systemd/"
+    },
+    {
+     "name": "wall"
+    }
+   ]
+  },
+  {
+   "name": "102.1 Design hard disk layout",
+   "topics": [
+    {
+     "name": "Allocate filesystems and swap space to separate partitions or disks."
+    },
+    {
+     "name": "Tailor the design to the intended use of the system."
+    },
+    {
+     "name": "Ensure the /boot partition conforms to the hardware architecture requirements for booting."
+    },
+    {
+     "name": "Knowledge of basic features of LVM."
+    },
+    {
+     "name": "/ (root) filesystem"
+    },
+    {
+     "name": "/var filesystem"
+    },
+    {
+     "name": "/boot filesystem"
+    },
+    {
+     "name": "EFI System Partition (ESP)"
+    },
+    {
+     "name": "swap space"
+    },
+    {
+     "name": "mount points"
+    },
+    {
+     "name": "partitions"
+    }
+   ]
+  },
+  {
+   "name": "102.2 Install a boot manager",
+   "topics": [
+    {
+     "name": "Providing alternative boot locations and backup boot options."
+    },
+    {
+     "name": "Install and configure a boot loader such as GRUB Legacy."
+    },
+    {
+     "name": "Perform basic configuration changes for GRUB 2."
+    },
+    {
+     "name": "Interact with the boot loader."
+    },
+    {
+     "name": "grub-install"
+    },
+    {
+     "name": "grub-mkconfig"
+    },
+    {
+     "name": "MBR"
+    }
+   ]
+  },
+  {
+   "name": "102.3 Manage shared libraries",
+   "topics": [
+    {
+     "name": "Identify shared libraries."
+    },
+    {
+     "name": "Identify the typical locations of system libraries."
+    },
+    {
+     "name": "Load shared libraries."
+    },
+    {
+     "name": "ldd"
+    },
+    {
+     "name": "ldconfig"
+    },
+    {
+     "name": "/etc/ld.so.conf"
+    },
+    {
+     "name": "LD_LIBRARY_PATH"
+    }
+   ]
+  },
+  {
+   "name": "102.4 Use Debian package management",
+   "topics": [
+    {
+     "name": "Install, upgrade and uninstall Debian binary packages."
+    },
+    {
+     "name": "Find packages containing specific files or libraries which may or may not be installed."
+    },
+    {
+     "name": "Awareness of apt."
+    },
+    {
+     "name": "/etc/apt/sources.list"
+    },
+    {
+     "name": "dpkg"
+    },
+    {
+     "name": "dpkg-reconfigure"
+    },
+    {
+     "name": "apt-get"
+    },
+    {
+     "name": "apt-cache"
+    }
+   ]
+  },
+  {
+   "name": "102.5 Use RPM and YUM package management",
+   "topics": [
+    {
+     "name": "Install, re-install, upgrade and remove packages using RPM, YUM and Zypper."
+    },
+    {
+     "name": "Awareness of dnf."
+    },
+    {
+     "name": "rpm"
+    },
+    {
+     "name": "rpm2cpio"
+    },
+    {
+     "name": "/etc/yum.conf"
+    },
+    {
+     "name": "/etc/yum.repos.d/"
+    },
+    {
+     "name": "yum"
+    },
+    {
+     "name": "zypper"
+    }
+   ]
+  },
+  {
+   "name": "102.6 Linux as a virtualization guest",
+   "topics": [
+    {
+     "name": "Understand the general concept of virtual machines and containers"
+    },
+    {
+     "name": "Understand Linux extensions which integrate Linux with a virtualization product"
+    },
+    {
+     "name": "Awareness of cloud-init"
+    },
+    {
+     "name": "Virtual machine"
+    },
+    {
+     "name": "Linux container"
+    },
+    {
+     "name": "Application container"
+    },
+    {
+     "name": "Guest drivers"
+    },
+    {
+     "name": "SSH host keys"
+    },
+    {
+     "name": "D-Bus machine id"
+    }
+   ]
+  },
+  {
+   "name": "103.1 Work on the command line",
+   "topics": [
+    {
+     "name": "Use and edit command history."
+    },
+    {
+     "name": "Invoke commands inside and outside the defined path."
+    },
+    {
+     "name": "bash"
+    },
+    {
+     "name": "echo"
+    },
+    {
+     "name": "env"
+    },
+    {
+     "name": "export"
+    },
+    {
+     "name": "pwd"
+    },
+    {
+     "name": "set"
+    },
+    {
+     "name": "unset"
+    },
+    {
+     "name": "type"
+    },
+    {
+     "name": "which"
+    },
+    {
+     "name": "man"
+    },
+    {
+     "name": "uname"
+    },
+    {
+     "name": "history"
+    },
+    {
+     "name": ".bash_history"
+    },
+    {
+     "name": "Quoting"
+    }
+   ]
+  },
+  {
+   "name": "103.2 Process text streams using filters",
+   "topics": [
+    {
+     "name": "bzcat"
+    },
+    {
+     "name": "cat"
+    },
+    {
+     "name": "cut"
+    },
+    {
+     "name": "head"
+    },
+    {
+     "name": "less"
+    },
+    {
+     "name": "md5sum"
+    },
+    {
+     "name": "paste"
+    },
+    {
+     "name": "sed"
+    },
+    {
+     "name": "sha256sum"
+    },
+    {
+     "name": "sha512sum"
+    },
+    {
+     "name": "sort"
+    },
+    {
+     "name": "split"
+    },
+    {
+     "name": "tail"
+    },
+    {
+     "name": "uniq"
+    },
+    {
+     "name": "xzcat"
+    },
+    {
+     "name": "zcat"
+    }
+   ]
+  },
+  {
+   "name": "103.3 Perform basic file management",
+   "topics": [
+    {
+     "name": "Copy, move and remove files and directories individually."
+    },
+    {
+     "name": "Copy multiple files and directories recursively."
+    },
+    {
+     "name": "Remove files and directories recursively."
+    },
+    {
+     "name": "Use simple and advanced wildcard specifications in commands."
+    },
+    {
+     "name": "Using find to locate and act on files based on type, size, or time."
+    },
+    {
+     "name": "Usage of tar, cpio and dd."
+    },
+    {
+     "name": "find"
+    },
+    {
+     "name": "mkdir"
+    },
+    {
+     "name": "rmdir"
+    },
+    {
+     "name": "touch"
+    },
+    {
+     "name": "tar"
+    },
+    {
+     "name": "cpio"
+    },
+    {
+     "name": "file"
+    },
+    {
+     "name": "gzip"
+    },
+    {
+     "name": "gunzip"
+    },
+    {
+     "name": "bzip2"
+    },
+    {
+     "name": "bunzip2"
+    },
+    {
+     "name": "unxz"
+    },
+    {
+     "name": "file globbing"
+    }
+   ]
+  },
+  {
+   "name": "103.4 Use streams, pipes and redirects",
+   "topics": [
+    {
+     "name": "Redirecting standard input, standard output and standard error."
+    },
+    {
+     "name": "Pipe the output of one command to the input of another command."
+    },
+    {
+     "name": "Use the output of one command as arguments to another command."
+    },
+    {
+     "name": "Send output to both stdout and a file."
+    },
+    {
+     "name": "tee"
+    },
+    {
+     "name": "xargs"
+    }
+   ]
+  },
+  {
+   "name": "103.5 Create, monitor and kill processes",
+   "topics": [
+    {
+     "name": "Run jobs in the foreground and background."
+    },
+    {
+     "name": "Signal a program to continue running after logout."
+    },
+    {
+     "name": "Monitor active processes."
+    },
+    {
+     "name": "Select and sort processes for display."
+    },
+    {
+     "name": "Send signals to processes."
+    },
+    {
+     "name": "jobs"
+    },
+    {
+     "name": "kill"
+    },
+    {
+     "name": "nohup"
+    },
+    {
+     "name": "top"
+    },
+    {
+     "name": "free"
+    },
+    {
+     "name": "uptime"
+    },
+    {
+     "name": "pgrep"
+    },
+    {
+     "name": "pkill"
+    },
+    {
+     "name": "killall"
+    },
+    {
+     "name": "watch"
+    },
+    {
+     "name": "screen"
+    },
+    {
+     "name": "tmux"
+    }
+   ]
+  },
+  {
+   "name": "103.6 Modify process execution priorities",
+   "topics": [
+    {
+     "name": "Know the default priority of a job that is created."
+    },
+    {
+     "name": "Run a program with higher or lower priority than the default."
+    },
+    {
+     "name": "Change the priority of a running process."
+    },
+    {
+     "name": "nice"
+    },
+    {
+     "name": "renice"
+    },
+    {
+     "name": "top"
+    }
+   ]
+  },
+  {
+   "name": "103.7 Search text files using regular expressions",
+   "topics": [
+    {
+     "name": "Create simple regular expressions containing several notational elements."
+    },
+    {
+     "name": "Understand the differences between basic and extended regular expressions."
+    },
+    {
+     "name": "Understand the concepts of special characters, character classes, quantifiers and anchors."
+    },
+    {
+     "name": "Use regular expression tools to perform searches through a filesystem or file content."
+    },
+    {
+     "name": "Use regular expressions to delete, change and substitute text."
+    },
+    {
+     "name": "grep"
+    },
+    {
+     "name": "egrep"
+    },
+    {
+     "name": "fgrep"
+    },
+    {
+     "name": "sed"
+    },
+    {
+     "name": "regex(7)"
+    }
+   ]
+  },
+  {
+   "name": "103.8 Basic file editing",
+   "topics": [
+    {
+     "name": "Navigate a document using vi."
+    },
+    {
+     "name": "Understand and use vi modes."
+    },
+    {
+     "name": "Insert, edit, delete, copy and find text in vi."
+    },
+    {
+     "name": "Awareness of Emacs, nano and vim."
+    },
+    {
+     "name": "Configure the standard editor."
+    },
+    {
+     "name": "EDITOR"
+    }
+   ]
+  },
+  {
+   "name": "104.1 Create partitions and filesystems",
+   "topics": [
+    {
+     "name": "Manage MBR and GPT partition tables"
+    },
+    {
+     "name": "ext2/ext3/ext4"
+    },
+    {
+     "name": "XFS"
+    },
+    {
+     "name": "VFAT"
+    },
+    {
+     "name": "exFAT"
+    },
+    {
+     "name": "fdisk"
+    },
+    {
+     "name": "gdisk"
+    },
+    {
+     "name": "parted"
+    },
+    {
+     "name": "mkfs"
+    },
+    {
+     "name": "mkswap"
+    }
+   ]
+  },
+  {
+   "name": "104.2 Maintain the integrity of filesystems",
+   "topics": [
+    {
+     "name": "Verify the integrity of filesystems."
+    },
+    {
+     "name": "Monitor free space and inodes."
+    },
+    {
+     "name": "Repair simple filesystem problems."
+    },
+    {
+     "name": "fsck"
+    },
+    {
+     "name": "e2fsck"
+    },
+    {
+     "name": "mke2fs"
+    },
+    {
+     "name": "tune2fs"
+    },
+    {
+     "name": "xfs_repair"
+    },
+    {
+     "name": "xfs_fsr"
+    },
+    {
+     "name": "xfs_db"
+    }
+   ]
+  },
+  {
+   "name": "104.3 Control mounting and unmounting of filesystems",
+   "topics": [
+    {
+     "name": "Manually mount and unmount filesystems."
+    },
+    {
+     "name": "Configure filesystem mounting on bootup."
+    },
+    {
+     "name": "Configure user mountable removable filesystems."
+    },
+    {
+     "name": "Use of labels and UUIDs for identifying and mounting file systems."
+    },
+    {
+     "name": "Awareness of systemd mount units."
+    },
+    {
+     "name": "/etc/fstab"
+    },
+    {
+     "name": "/media/"
+    },
+    {
+     "name": "mount"
+    },
+    {
+     "name": "umount"
+    },
+    {
+     "name": "blkid"
+    },
+    {
+     "name": "lsblk"
+    }
+   ]
+  },
+  {
+   "name": "104.5 Manage file permissions and ownership",
+   "topics": [
+    {
+     "name": "Manage access permissions on regular and special files as well as directories."
+    },
+    {
+     "name": "Use access modes such as suid, sgid and the sticky bit to maintain security."
+    },
+    {
+     "name": "Know how to change the file creation mask."
+    },
+    {
+     "name": "Use the group field to grant file access to group members."
+    },
+    {
+     "name": "chmod"
+    },
+    {
+     "name": "umask"
+    },
+    {
+     "name": "chown"
+    },
+    {
+     "name": "chgrp"
+    }
+   ]
+  },
+  {
+   "name": "104.6 Create and change hard and symbolic links",
+   "topics": [
+    {
+     "name": "Create links."
+    },
+    {
+     "name": "Identify hard and/or soft links."
+    },
+    {
+     "name": "Copying versus linking files."
+    }
+   ]
+  },
+  {
+   "name": "104.7 Find system files and place files in the correct location",
+   "topics": [
+    {
+     "name": "Understand the correct locations of files under the FHS."
+    },
+    {
+     "name": "Find files and commands on a Linux system."
+    },
+    {
+     "name": "find"
+    },
+    {
+     "name": "locate"
+    },
+    {
+     "name": "updatedb"
+    },
+    {
+     "name": "whereis"
+    },
+    {
+     "name": "which"
+    },
+    {
+     "name": "type"
+    },
+    {
+     "name": "/etc/updatedb.conf"
+    }
+   ]
+  },
+  {
+   "name": "105.1 Customize and use the shell environment",
+   "topics": [
+    {
+     "name": "Write Bash functions for frequently used sequences of commands."
+    },
+    {
+     "name": "Maintain skeleton directories for new user accounts."
+    },
+    {
+     "name": "Set command search path with the proper directory."
+    },
+    {
+     "name": "source"
+    },
+    {
+     "name": "/etc/bash.bashrc"
+    },
+    {
+     "name": "/etc/profile"
+    },
+    {
+     "name": "env"
+    },
+    {
+     "name": "export"
+    },
+    {
+     "name": "set"
+    },
+    {
+     "name": "unset"
+    },
+    {
+     "name": "~/.bash_profile"
+    },
+    {
+     "name": "~/.bash_login"
+    },
+    {
+     "name": "~/.profile"
+    },
+    {
+     "name": "~/.bashrc"
+    },
+    {
+     "name": "~/.bash_logout"
+    },
+    {
+     "name": "function"
+    },
+    {
+     "name": "alias"
+    }
+   ]
+  },
+  {
+   "name": "105.2 Customize or write simple scripts",
+   "topics": [
+    {
+     "name": "Use standard sh syntax (loops, tests)."
+    },
+    {
+     "name": "Use command substitution."
+    },
+    {
+     "name": "Test return values for success or failure or other information provided by a command."
+    },
+    {
+     "name": "Execute chained commands."
+    },
+    {
+     "name": "Perform conditional mailing to the superuser."
+    },
+    {
+     "name": "Correctly select the script interpreter through the shebang (#!) line."
+    },
+    {
+     "name": "Manage the location, ownership, execution and suid-rights of scripts."
+    },
+    {
+     "name": "for"
+    },
+    {
+     "name": "while"
+    },
+    {
+     "name": "test"
+    },
+    {
+     "name": "read"
+    },
+    {
+     "name": "seq"
+    },
+    {
+     "name": "exec"
+    }
+   ]
+  },
+  {
+   "name": "106.1 Install and configure X11",
+   "topics": [
+    {
+     "name": "Understanding of the X11 architecture."
+    },
+    {
+     "name": "Basic understanding and knowledge of the X Window configuration file."
+    },
+    {
+     "name": "Overwrite specific aspects of Xorg configuration, such as keyboard layout."
+    },
+    {
+     "name": "Manage access to the X server and display applications on remote X servers."
+    },
+    {
+     "name": "Awareness of Wayland."
+    },
+    {
+     "name": "/etc/X11/xorg.conf"
+    },
+    {
+     "name": "/etc/X11/xorg.conf.d/"
+    },
+    {
+     "name": "~/.xsession-errors"
+    },
+    {
+     "name": "xhost"
+    },
+    {
+     "name": "xauth"
+    },
+    {
+     "name": "DISPLAY"
+    }
+   ]
+  },
+  {
+   "name": "106.2 Graphical Desktops",
+   "topics": [
+    {
+     "name": "Awareness of major desktop environments"
+    },
+    {
+     "name": "Awareness of protocols to access remote desktop sessions"
+    },
+    {
+     "name": "KDE"
+    },
+    {
+     "name": "Gnome"
+    },
+    {
+     "name": "Xfce"
+    },
+    {
+     "name": "XDMCP"
+    },
+    {
+     "name": "VNC"
+    },
+    {
+     "name": "Spice"
+    },
+    {
+     "name": "RDP"
+    }
+   ]
+  },
+  {
+   "name": "106.3 Accessibility",
+   "topics": [
+    {
+     "name": "Basic knowledge of visual settings and themes."
+    },
+    {
+     "name": "Basic knowledge of assistive technology."
+    },
+    {
+     "name": "High Contrast/Large Print Desktop Themes."
+    },
+    {
+     "name": "Screen Reader."
+    },
+    {
+     "name": "Braille Display."
+    },
+    {
+     "name": "Screen Magnifier."
+    },
+    {
+     "name": "On-Screen Keyboard."
+    },
+    {
+     "name": "Sticky/Repeat keys."
+    },
+    {
+     "name": "Slow/Bounce/Toggle keys."
+    },
+    {
+     "name": "Mouse keys."
+    },
+    {
+     "name": "Gestures."
+    },
+    {
+     "name": "Voice recognition."
+    }
+   ]
+  },
+  {
+   "name": "107.1 Manage user and group accounts and related system files",
+   "topics": [
+    {
+     "name": "Add, modify and remove users and groups."
+    },
+    {
+     "name": "Manage user/group info in password/group databases."
+    },
+    {
+     "name": "Create and manage special purpose and limited accounts."
+    },
+    {
+     "name": "/etc/passwd"
+    },
+    {
+     "name": "/etc/shadow"
+    },
+    {
+     "name": "/etc/group"
+    },
+    {
+     "name": "/etc/skel/"
+    },
+    {
+     "name": "chage"
+    },
+    {
+     "name": "getent"
+    },
+    {
+     "name": "groupadd"
+    },
+    {
+     "name": "groupdel"
+    },
+    {
+     "name": "groupmod"
+    },
+    {
+     "name": "passwd"
+    },
+    {
+     "name": "useradd"
+    },
+    {
+     "name": "userdel"
+    },
+    {
+     "name": "usermod"
+    },
+    {
+     "name": "Manage cron and at jobs."
+    },
+    {
+     "name": "Configure user access to cron and at services."
+    },
+    {
+     "name": "Understand systemd timer units."
+    },
+    {
+     "name": "/etc/cron.{d,daily,hourly,monthly,weekly}/"
+    },
+    {
+     "name": "/etc/at.deny"
+    },
+    {
+     "name": "/etc/at.allow"
+    },
+    {
+     "name": "/etc/crontab"
+    },
+    {
+     "name": "/etc/cron.allow"
+    },
+    {
+     "name": "/etc/cron.deny"
+    },
+    {
+     "name": "/var/spool/cron/"
+    },
+    {
+     "name": "crontab"
+    },
+    {
+     "name": "atq"
+    },
+    {
+     "name": "atrm"
+    },
+    {
+     "name": "systemctl"
+    },
+    {
+     "name": "systemd-run"
+    }
+   ]
+  },
+  {
+   "name": "107.3 Localisation and internationalisation",
+   "topics": [
+    {
+     "name": "Configure locale settings and environment variables."
+    },
+    {
+     "name": "Configure timezone settings and environment variables."
+    },
+    {
+     "name": "/etc/timezone"
+    },
+    {
+     "name": "/etc/localtime"
+    },
+    {
+     "name": "/usr/share/zoneinfo/"
+    },
+    {
+     "name": "LC_ALL"
+    },
+    {
+     "name": "LANG"
+    },
+    {
+     "name": "/usr/bin/locale"
+    },
+    {
+     "name": "tzselect"
+    },
+    {
+     "name": "timedatectl"
+    },
+    {
+     "name": "date"
+    },
+    {
+     "name": "iconv"
+    },
+    {
+     "name": "UTF-8"
+    },
+    {
+     "name": "ISO-8859"
+    },
+    {
+     "name": "ASCII"
+    },
+    {
+     "name": "Unicode"
+    }
+   ]
+  },
+  {
+   "name": "108.1 Maintain system time",
+   "topics": [
+    {
+     "name": "Set the system date and time."
+    },
+    {
+     "name": "Set the hardware clock to the correct time in UTC."
+    },
+    {
+     "name": "Configure the correct timezone."
+    },
+    {
+     "name": "Basic NTP configuration using ntpd and chrony."
+    },
+    {
+     "name": "Knowledge of using the pool.ntp.org service."
+    },
+    {
+     "name": "Awareness of the ntpq command."
+    },
+    {
+     "name": "/usr/share/zoneinfo/"
+    },
+    {
+     "name": "/etc/timezone"
+    },
+    {
+     "name": "/etc/localtime"
+    },
+    {
+     "name": "/etc/ntp.conf"
+    },
+    {
+     "name": "/etc/chrony.conf"
+    },
+    {
+     "name": "date"
+    },
+    {
+     "name": "hwclock"
+    },
+    {
+     "name": "timedatectl"
+    },
+    {
+     "name": "ntpd"
+    },
+    {
+     "name": "ntpdate"
+    },
+    {
+     "name": "chronyc"
+    },
+    {
+     "name": "pool.ntp.org"
+    }
+   ]
+  },
+  {
+   "name": "108.2 System logging",
+   "topics": [
+    {
+     "name": "Basic configuration of rsyslog."
+    },
+    {
+     "name": "Understanding of standard facilities, priorities and actions."
+    },
+    {
+     "name": "Query the systemd journal."
+    },
+    {
+     "name": "Filter systemd journal data by criteria such as date, service or priority"
+    },
+    {
+     "name": "Configure persistent systemd journal storage and journal size"
+    },
+    {
+     "name": "Delete old systemd journal data"
+    },
+    {
+     "name": "Retrieve systemd journal data from a rescue system or file system copy"
+    },
+    {
+     "name": "Understand interaction of rsyslog with systemd-journald"
+    },
+    {
+     "name": "Configuration of logrotate."
+    },
+    {
+     "name": "Awareness of syslog and syslog-ng."
+    },
+    {
+     "name": "/etc/rsyslog.conf"
+    },
+    {
+     "name": "/var/log/"
+    },
+    {
+     "name": "logger"
+    },
+    {
+     "name": "logrotate"
+    },
+    {
+     "name": "/etc/logrotate.conf"
+    },
+    {
+     "name": "/etc/logrotate.d/"
+    },
+    {
+     "name": "journalctl"
+    },
+    {
+     "name": "systemd-cat"
+    },
+    {
+     "name": "/etc/systemd/journald.conf"
+    },
+    {
+     "name": "/var/log/journal/"
+    }
+   ]
+  },
+  {
+   "name": "108.3 Mail Transfer Agent (MTA) basics",
+   "topics": [
+    {
+     "name": "Create e-mail aliases."
+    },
+    {
+     "name": "Configure e-mail forwarding."
+    },
+    {
+     "name": "Knowledge of commonly available MTA programs (postfix, sendmail, exim) (no configuration)"
+    },
+    {
+     "name": "~/.forward"
+    },
+    {
+     "name": "sendmail emulation layer commands"
+    },
+    {
+     "name": "newaliases"
+    },
+    {
+     "name": "mail"
+    },
+    {
+     "name": "mailq"
+    },
+    {
+     "name": "postfix"
+    },
+    {
+     "name": "sendmail"
+    },
+    {
+     "name": "exim"
+    }
+   ]
+  },
+  {
+   "name": "108.4 Manage printers and printing",
+   "topics": [
+    {
+     "name": "Basic CUPS configuration (for local and remote printers)."
+    },
+    {
+     "name": "Manage user print queues."
+    },
+    {
+     "name": "Troubleshoot general printing problems."
+    },
+    {
+     "name": "Add and remove jobs from configured printer queues."
+    },
+    {
+     "name": "CUPS configuration files, tools and utilities"
+    },
+    {
+     "name": "/etc/cups/"
+    },
+    {
+     "name": "lpd legacy interface (lpr, lprm, lpq)"
+    }
+   ]
+  },
+  {
+   "name": "109.1 Fundamentals of internet protocols",
+   "topics": [
+    {
+     "name": "Demonstrate an understanding of network masks and CIDR notation."
+    },
+    {
+     "name": "Knowledge of the differences between private and public \"dotted quad\" IP addresses."
+    },
+    {
+     "name": "Knowledge about the differences and major features of UDP, TCP and ICMP."
+    },
+    {
+     "name": "Knowledge of the major differences between IPv4 and IPv6."
+    },
+    {
+     "name": "Knowledge of the basic features of IPv6."
+    },
+    {
+     "name": "/etc/services"
+    },
+    {
+     "name": "IPv4, IPv6"
+    },
+    {
+     "name": "Subnetting"
+    },
+    {
+     "name": "TCP, UDP, ICMP"
+    }
+   ]
+  },
+  {
+   "name": "109.2 Persistent network configuration",
+   "topics": [
+    {
+     "name": "Understand basic TCP/IP host configuration"
+    },
+    {
+     "name": "Configure ethernet and wi-fi network configuration using NetworkManager"
+    },
+    {
+     "name": "Awareness of systemd-networkd"
+    },
+    {
+     "name": "/etc/hostname"
+    },
+    {
+     "name": "/etc/hosts"
+    },
+    {
+     "name": "/etc/nsswitch.conf"
+    },
+    {
+     "name": "/etc/resolv.conf"
+    },
+    {
+     "name": "nmcli"
+    },
+    {
+     "name": "hostnamectl"
+    },
+    {
+     "name": "ifup"
+    },
+    {
+     "name": "ifdown"
+    }
+   ]
+  },
+  {
+   "name": "109.3 Basic network troubleshooting",
+   "topics": [
+    {
+     "name": "Debug problems associated with the network configuration."
+    },
+    {
+     "name": "Awareness of legacy net-tools commands."
+    },
+    {
+     "name": "hostname"
+    },
+    {
+     "name": "ping"
+    },
+    {
+     "name": "ping6"
+    },
+    {
+     "name": "traceroute"
+    },
+    {
+     "name": "traceroute6"
+    },
+    {
+     "name": "tracepath"
+    },
+    {
+     "name": "tracepath6"
+    },
+    {
+     "name": "netcat"
+    },
+    {
+     "name": "ifconfig"
+    },
+    {
+     "name": "netstat"
+    },
+    {
+     "name": "route"
+    }
+   ]
+  },
+  {
+   "name": "109.4 Configure client side DNS",
+   "topics": [
+    {
+     "name": "Query remote DNS servers."
+    },
+    {
+     "name": "Configure local name resolution and use remote DNS servers."
+    },
+    {
+     "name": "Modify the order in which name resolution is done."
+    },
+    {
+     "name": "Debug errors related to name resolution."
+    },
+    {
+     "name": "Awareness of systemd-resolved"
+    },
+    {
+     "name": "/etc/hosts"
+    },
+    {
+     "name": "/etc/resolv.conf"
+    },
+    {
+     "name": "/etc/nsswitch.conf"
+    },
+    {
+     "name": "host"
+    },
+    {
+     "name": "dig"
+    },
+    {
+     "name": "getent"
+    }
+   ]
+  }
+ ],
+ "sourceUrl": "https://www.lpi.org/?page_id=12764",
+ "evidence": {
+  "markers": 89,
+  "linkRatio": 0.14,
+  "names": 487,
+  "badNames": 53,
+  "strong": 43,
+  "badDomains": 0,
+  "badExamples": [
+   "1 Introduction",
+   "2 Version Information",
+   "3 Exams"
+  ]
+ },
+ "method": "browser",
+ "provenance": "fetched",
+ "reason": null
+}

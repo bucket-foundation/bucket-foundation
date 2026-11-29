@@ -40,7 +40,14 @@
       "th",
       "tr",
       "vi"
-    ]
+    ],
+    "cefrSource": {
+      "name": "Swedish Kelly list",
+      "url": "https://spraakbanken.gu.se/en/resources/kelly",
+      "license": "CC BY 4.0 per the Sprakbanken download table; the page text also states CC BY-SA 3.0 and LGPL 3.0",
+      "match": "exact lemma match of the Swedish word form to a Swedish Kelly entry; an atom with no match carries no level",
+      "excluded": "Kelly lists for other languages are CC BY-NC-SA 2.0 and stay out of shipped files"
+    }
   },
   "atoms": [
     {
@@ -147,7 +154,11 @@
           "label": "Wiktionary: eight",
           "url": "https://en.wiktionary.org/wiki/eight"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "five",
@@ -259,7 +270,11 @@
         "en": "Five days a week.",
         "es": "Cinco días a la semana.",
         "fr": "Cinq jours par semaine."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "four",
@@ -371,7 +386,11 @@
         "en": "Four books on the table.",
         "es": "Cuatro libros en la mesa.",
         "it": "Quattro libri sul tavolo."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "half",
@@ -474,7 +493,11 @@
           "label": "Wiktionary: half",
           "url": "https://en.wiktionary.org/wiki/half"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "hundred",
@@ -580,7 +603,11 @@
           "label": "Wiktionary: hundred",
           "url": "https://en.wiktionary.org/wiki/hundred"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "nine",
@@ -686,7 +713,11 @@
           "label": "Wiktionary: nine",
           "url": "https://en.wiktionary.org/wiki/nine"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "number",
@@ -798,7 +829,11 @@
         "en": "Seven is my number.",
         "es": "El siete es mi número.",
         "it": "Il sette è il mio numero."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "one",
@@ -909,7 +944,11 @@
       "example": {
         "en": "I have one dog.",
         "fr": "J'ai un chien."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "seven",
@@ -1015,7 +1054,11 @@
           "label": "Wiktionary: seven",
           "url": "https://en.wiktionary.org/wiki/seven"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "six",
@@ -1121,7 +1164,11 @@
           "label": "Wiktionary: six",
           "url": "https://en.wiktionary.org/wiki/six"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "ten",
@@ -1233,7 +1280,11 @@
         "en": "Ten fingers, two hands.",
         "es": "Diez dedos, dos manos.",
         "it": "Dieci dita, due mani."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "thousand",
@@ -1339,7 +1390,11 @@
           "label": "Wiktionary: thousand",
           "url": "https://en.wiktionary.org/wiki/thousand"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "three",
@@ -1451,7 +1506,11 @@
         "en": "Three friends arrive.",
         "es": "Tres amigos llegan.",
         "fr": "Trois amis arrivent."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "two",
@@ -1563,7 +1622,11 @@
         "en": "I see two cats.",
         "es": "Veo dos gatos.",
         "it": "Vedo due gatti."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "zero",
@@ -1663,7 +1726,11 @@
           "label": "Wiktionary: zero",
           "url": "https://en.wiktionary.org/wiki/zero"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "black",
@@ -1775,7 +1842,11 @@
         "en": "The dog is black.",
         "es": "El perro es negro.",
         "it": "Il cane è nero."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "blue",
@@ -1887,7 +1958,11 @@
         "en": "The sky is blue.",
         "es": "El cielo es azul.",
         "fr": "Le ciel est bleu."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "brown",
@@ -1994,7 +2069,11 @@
         "es": "El perro es marrón.",
         "fr": "Le chien est brun.",
         "it": "Il cane è marrone."
-      }
+      },
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "color",
@@ -2100,7 +2179,11 @@
           "label": "Wiktionary: color",
           "url": "https://en.wiktionary.org/wiki/color"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "green",
@@ -2209,7 +2292,11 @@
         "en": "The house is green.",
         "es": "La casa es verde.",
         "it": "La casa è verde."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "orange",
@@ -2315,7 +2402,11 @@
           "label": "Wiktionary: orange",
           "url": "https://en.wiktionary.org/wiki/orange"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "C2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "pink",
@@ -2415,7 +2506,11 @@
           "label": "Wiktionary: pink",
           "url": "https://en.wiktionary.org/wiki/pink"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "C1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "red",
@@ -2527,7 +2622,11 @@
         "en": "The book is red.",
         "es": "El libro es rojo.",
         "it": "Il libro è rosso."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "white",
@@ -2639,7 +2738,11 @@
         "en": "The bread is white.",
         "es": "El pan es blanco.",
         "it": "Il pane è bianco."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "yellow",
@@ -2751,7 +2854,11 @@
         "en": "The sun is yellow.",
         "es": "El sol es amarillo.",
         "it": "Il sole è giallo."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "baby",
@@ -2857,7 +2964,11 @@
           "label": "Wiktionary: baby",
           "url": "https://en.wiktionary.org/wiki/baby"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "brother",
@@ -3073,7 +3184,11 @@
       "note": "French 'enfant' and English 'infant' both come from Latin 'infans' (literally 'not speaking'). Portuguese 'criança' is from Latin 'creare' (to create — cf. 'creature'). Spanish 'niño' and Italian 'bambino' are nursery words. German 'Kind' (cf. 'kin', 'kindergarten') is Germanic.",
       "example": {
         "en": "The child is small."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "daughter",
@@ -3179,7 +3294,11 @@
           "label": "Wiktionary: daughter",
           "url": "https://en.wiktionary.org/wiki/daughter"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "father",
@@ -3403,7 +3522,11 @@
         "en": "You are my friend.",
         "es": "Eres mi amigo.",
         "it": "Sei mio amico."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "husband",
@@ -3509,7 +3632,11 @@
           "label": "Wiktionary: husband",
           "url": "https://en.wiktionary.org/wiki/husband"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "man",
@@ -3620,7 +3747,11 @@
       "example": {
         "en": "The man drinks wine.",
         "es": "El hombre bebe vino."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "mother",
@@ -3844,7 +3975,11 @@
         "en": "My name is Ana.",
         "es": "Mi nombre es Ana.",
         "it": "Il mio nome è Ana."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "people",
@@ -3953,7 +4088,11 @@
       ],
       "example": {
         "en": "The people are kind."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "person",
@@ -4059,7 +4198,11 @@
           "label": "Wiktionary: person",
           "url": "https://en.wiktionary.org/wiki/person"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "sister",
@@ -4271,7 +4414,11 @@
           "label": "Wiktionary: son",
           "url": "https://en.wiktionary.org/wiki/son"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "wife",
@@ -4374,7 +4521,11 @@
           "label": "Wiktionary: wife",
           "url": "https://en.wiktionary.org/wiki/wife"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "woman",
@@ -4483,7 +4634,11 @@
         "en": "The woman speaks French.",
         "es": "La mujer habla francés.",
         "it": "La donna parla francese."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "bear",
@@ -4589,7 +4744,11 @@
           "label": "Wiktionary: bear",
           "url": "https://en.wiktionary.org/wiki/bear"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "bee",
@@ -4695,7 +4854,11 @@
           "label": "Wiktionary: bee",
           "url": "https://en.wiktionary.org/wiki/bee"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "C2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "bird",
@@ -4806,7 +4969,11 @@
       "example": {
         "en": "The bird sees the sun.",
         "es": "El pájaro ve el sol."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "cat",
@@ -4918,7 +5085,11 @@
         "en": "The cat sees the dog.",
         "es": "El gato ve al perro.",
         "it": "Il gatto vede il cane."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "chicken",
@@ -5024,7 +5195,11 @@
           "label": "Wiktionary: chicken",
           "url": "https://en.wiktionary.org/wiki/chicken"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "C1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "cow",
@@ -5136,7 +5311,11 @@
         "en": "The cow eats grass.",
         "es": "La vaca come hierba.",
         "fr": "La vache mange l'herbe."
-      }
+      },
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "dog",
@@ -5248,7 +5427,11 @@
         "en": "The dog drinks water.",
         "es": "El perro bebe agua.",
         "it": "Il cane beve acqua."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "egg",
@@ -5361,7 +5544,11 @@
         "es": "Un huevo, por favor.",
         "fr": "Un œuf, s'il te plaît.",
         "it": "Un uovo, per favore."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "fish",
@@ -5473,7 +5660,11 @@
         "en": "The fish is in the water.",
         "es": "El pez está en el agua.",
         "it": "Il pesce è nell'acqua."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "horse",
@@ -5585,7 +5776,11 @@
         "en": "The horse is white.",
         "es": "El caballo es blanco.",
         "it": "Il cavallo è bianco."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "lion",
@@ -5691,7 +5886,11 @@
           "label": "Wiktionary: lion",
           "url": "https://en.wiktionary.org/wiki/lion"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "C1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "mouse",
@@ -5797,7 +5996,11 @@
           "label": "Wiktionary: mouse",
           "url": "https://en.wiktionary.org/wiki/mouse"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "C1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "pig",
@@ -5903,7 +6106,11 @@
           "label": "Wiktionary: pig",
           "url": "https://en.wiktionary.org/wiki/pig"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "sheep",
@@ -6009,7 +6216,11 @@
           "label": "Wiktionary: sheep",
           "url": "https://en.wiktionary.org/wiki/sheep"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "snake",
@@ -6115,7 +6326,11 @@
           "label": "Wiktionary: snake",
           "url": "https://en.wiktionary.org/wiki/snake"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "spider",
@@ -6221,7 +6436,11 @@
           "label": "Wiktionary: spider",
           "url": "https://en.wiktionary.org/wiki/spider"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "C1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "wolf",
@@ -6327,7 +6546,11 @@
           "label": "Wiktionary: wolf",
           "url": "https://en.wiktionary.org/wiki/wolf"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "arm",
@@ -6440,7 +6663,11 @@
         "es": "Levanta el brazo.",
         "fr": "Il lève le bras.",
         "it": "Alza il braccio."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "back",
@@ -6546,7 +6773,11 @@
           "label": "Wiktionary: back",
           "url": "https://en.wiktionary.org/wiki/back"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "blood",
@@ -6659,7 +6890,11 @@
         "es": "La sangre es roja.",
         "fr": "Le sang est rouge.",
         "it": "Il sangue è rosso."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "bone",
@@ -6772,7 +7007,11 @@
         "es": "El hueso es blanco.",
         "fr": "Un os est blanc.",
         "it": "Un osso è bianco."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "brain",
@@ -6878,7 +7117,11 @@
           "label": "Wiktionary: brain",
           "url": "https://en.wiktionary.org/wiki/brain"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "ear",
@@ -6987,7 +7230,11 @@
         "en": "The ear hears sound.",
         "fr": "Une oreille entend le son.",
         "it": "Un orecchio sente il suono."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "eye",
@@ -7094,7 +7341,11 @@
           "url": "https://en.wiktionary.org/wiki/eye"
         }
       ],
-      "note": "Romance 'eye' (ojo, œil, occhio, olho) all come from Latin 'oculus' — root of 'ocular', 'binoculars', 'inoculate'. English 'eye' and German 'Auge' descend from the parallel root *h₃ókʷs."
+      "note": "Romance 'eye' (ojo, œil, occhio, olho) all come from Latin 'oculus' — root of 'ocular', 'binoculars', 'inoculate'. English 'eye' and German 'Auge' descend from the parallel root *h₃ókʷs.",
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "face",
@@ -7200,7 +7451,11 @@
           "label": "Wiktionary: face",
           "url": "https://en.wiktionary.org/wiki/face"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "finger",
@@ -7303,7 +7558,11 @@
           "label": "Wiktionary: finger",
           "url": "https://en.wiktionary.org/wiki/finger"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "foot",
@@ -7407,7 +7666,11 @@
           "url": "https://en.wiktionary.org/wiki/foot"
         }
       ],
-      "note": "Romance 'foot' (pie, pied, piede, pé) all come from Latin 'pes' (stem 'ped-') — root of 'pedal', 'pedestrian', 'pedestal'. English 'foot' and German 'Fuß' descend from the same *pṓds, with Latin 'p' → Germanic 'f'."
+      "note": "Romance 'foot' (pie, pied, piede, pé) all come from Latin 'pes' (stem 'ped-') — root of 'pedal', 'pedestrian', 'pedestal'. English 'foot' and German 'Fuß' descend from the same *pṓds, with Latin 'p' → Germanic 'f'.",
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "hair",
@@ -7517,7 +7780,11 @@
       "example": {
         "de": "Ihr Haar ist lang.",
         "en": "Her hair is long."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "hand",
@@ -7629,7 +7896,11 @@
         "en": "I write with my hand.",
         "es": "Escribo con la mano.",
         "it": "Scrivo con la mano."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "head",
@@ -7741,7 +8012,11 @@
         "en": "My head hurts.",
         "es": "Me duele la cabeza.",
         "it": "Mi fa male la testa."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "heart",
@@ -7853,7 +8128,11 @@
         "en": "The heart is strong.",
         "es": "El corazón es fuerte.",
         "it": "Il cuore è forte."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "knee",
@@ -7956,7 +8235,11 @@
           "label": "Wiktionary: knee",
           "url": "https://en.wiktionary.org/wiki/knee"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "leg",
@@ -8069,7 +8352,11 @@
         "es": "Me duele la pierna.",
         "fr": "J'ai mal à la jambe.",
         "it": "Mi fa male la gamba."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "mouth",
@@ -8182,7 +8469,11 @@
         "es": "Abre la boca.",
         "fr": "Ouvre la bouche.",
         "it": "Apri la bocca."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "neck",
@@ -8288,7 +8579,11 @@
           "label": "Wiktionary: neck",
           "url": "https://en.wiktionary.org/wiki/neck"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "nose",
@@ -8401,7 +8696,11 @@
         "es": "Mi nariz está fría.",
         "fr": "Mon nez est froid.",
         "it": "Il mio naso è freddo."
-      }
+      },
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "skin",
@@ -8514,7 +8813,11 @@
         "es": "La piel es suave.",
         "fr": "La peau est douce.",
         "it": "La pelle è morbida."
-      }
+      },
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "stomach",
@@ -8620,7 +8923,11 @@
           "label": "Wiktionary: stomach",
           "url": "https://en.wiktionary.org/wiki/stomach"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "tongue",
@@ -8726,7 +9033,11 @@
           "label": "Wiktionary: tongue",
           "url": "https://en.wiktionary.org/wiki/tongue"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "tooth",
@@ -8839,7 +9150,11 @@
         "es": "El diente es blanco.",
         "fr": "La dent est blanche.",
         "it": "Il dente è bianco."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "apple",
@@ -8945,7 +9260,11 @@
           "label": "Wiktionary: apple",
           "url": "https://en.wiktionary.org/wiki/apple"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "beer",
@@ -9051,7 +9370,11 @@
           "label": "Wiktionary: beer",
           "url": "https://en.wiktionary.org/wiki/beer"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "bread",
@@ -9163,7 +9486,11 @@
         "en": "I eat bread with butter.",
         "es": "Como pan con mantequilla.",
         "it": "Mangio pane con burro."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "butter",
@@ -9269,7 +9596,11 @@
           "label": "Wiktionary: butter",
           "url": "https://en.wiktionary.org/wiki/butter"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "cheese",
@@ -9372,7 +9703,11 @@
           "label": "Wiktionary: cheese",
           "url": "https://en.wiktionary.org/wiki/cheese"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "coffee",
@@ -9472,7 +9807,11 @@
           "label": "Wiktionary: coffee",
           "url": "https://en.wiktionary.org/wiki/coffee"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "fruit",
@@ -9583,7 +9922,11 @@
         "en": "The fruit is sweet.",
         "es": "La fruta es dulce.",
         "fr": "Le fruit est doux."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "honey",
@@ -9689,7 +10032,11 @@
           "label": "Wiktionary: honey",
           "url": "https://en.wiktionary.org/wiki/honey"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "C1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "meat",
@@ -9802,7 +10149,11 @@
         "es": "Cocina la carne.",
         "fr": "Il cuit la viande.",
         "it": "Cucina la carne."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "milk",
@@ -9911,7 +10262,11 @@
         "en": "I drink milk in the morning.",
         "es": "Bebo leche por la mañana.",
         "it": "Bevo latte la mattina."
-      }
+      },
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "potato",
@@ -10008,7 +10363,11 @@
           "label": "Wiktionary: potato",
           "url": "https://en.wiktionary.org/wiki/potato"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "rice",
@@ -10111,7 +10470,11 @@
           "label": "Wiktionary: rice",
           "url": "https://en.wiktionary.org/wiki/rice"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "salt",
@@ -10224,7 +10587,11 @@
         "es": "Pasa la sal.",
         "fr": "Passe le sel.",
         "it": "Passa il sale."
-      }
+      },
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "soup",
@@ -10324,7 +10691,11 @@
           "label": "Wiktionary: soup",
           "url": "https://en.wiktionary.org/wiki/soup"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "C1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "sugar",
@@ -10427,7 +10798,11 @@
           "label": "Wiktionary: sugar",
           "url": "https://en.wiktionary.org/wiki/sugar"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "tea",
@@ -10524,7 +10899,11 @@
           "label": "Wiktionary: tea",
           "url": "https://en.wiktionary.org/wiki/tea"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "wine",
@@ -10636,7 +11015,11 @@
         "en": "We drink red wine.",
         "es": "Bebemos vino rojo.",
         "it": "Beviamo vino rosso."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "beach",
@@ -10739,7 +11122,11 @@
           "label": "Wiktionary: beach",
           "url": "https://en.wiktionary.org/wiki/beach"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "C2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "cloud",
@@ -10852,7 +11239,11 @@
         "es": "La nube es blanca.",
         "fr": "Le nuage est blanc.",
         "it": "La nuvola è bianca."
-      }
+      },
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "earth",
@@ -10964,7 +11355,11 @@
         "en": "The earth is our home.",
         "es": "La tierra es nuestro hogar.",
         "it": "La terra è la nostra casa."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "fire",
@@ -11076,7 +11471,11 @@
         "en": "The fire is hot.",
         "es": "El fuego está caliente.",
         "it": "Il fuoco è caldo."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "flower",
@@ -11188,7 +11587,11 @@
         "en": "The flower is red.",
         "es": "La flor es roja.",
         "it": "Il fiore è rosso."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "forest",
@@ -11294,7 +11697,11 @@
           "label": "Wiktionary: forest",
           "url": "https://en.wiktionary.org/wiki/forest"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "grass",
@@ -11403,7 +11810,11 @@
         "en": "The grass is green.",
         "fr": "Une herbe pousse.",
         "it": "Una erba cresce."
-      }
+      },
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "ice",
@@ -11510,7 +11921,11 @@
         "es": "El hielo está frío.",
         "fr": "La glace est froide.",
         "it": "Il ghiaccio è freddo."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "iron",
@@ -11613,7 +12028,11 @@
           "label": "Wiktionary: iron",
           "url": "https://en.wiktionary.org/wiki/iron"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "island",
@@ -11719,7 +12138,11 @@
           "label": "Wiktionary: island",
           "url": "https://en.wiktionary.org/wiki/island"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "lake",
@@ -11825,7 +12248,11 @@
           "label": "Wiktionary: lake",
           "url": "https://en.wiktionary.org/wiki/lake"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "leaf",
@@ -11938,7 +12365,11 @@
         "es": "La hoja es verde.",
         "fr": "La feuille est verte.",
         "it": "La foglia è verde."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "moon",
@@ -12050,7 +12481,11 @@
         "en": "The moon is full tonight.",
         "es": "La luna está llena esta noche.",
         "it": "La luna è piena stanotte."
-      }
+      },
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "mountain",
@@ -12160,7 +12595,11 @@
         "es": "La montaña es alta.",
         "fr": "La montagne est haute.",
         "it": "La montagna è alta."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "rain",
@@ -12273,7 +12712,11 @@
         "es": "La lluvia es fría.",
         "fr": "La pluie est froide.",
         "it": "La pioggia è fredda."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "river",
@@ -12386,7 +12829,11 @@
         "es": "El río es ancho.",
         "fr": "Le fleuve est large.",
         "it": "Il fiume è largo."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "sand",
@@ -12489,7 +12936,11 @@
           "label": "Wiktionary: sand",
           "url": "https://en.wiktionary.org/wiki/sand"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "sea",
@@ -12602,7 +13053,11 @@
         "es": "El mar es grande.",
         "fr": "La mer est grande.",
         "it": "Il mare è grande."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "silver",
@@ -12708,7 +13163,11 @@
           "label": "Wiktionary: silver",
           "url": "https://en.wiktionary.org/wiki/silver"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "sky",
@@ -12820,7 +13279,11 @@
         "en": "The sky is blue.",
         "fr": "Le ciel est bleu.",
         "it": "Il cielo è azzurro."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "snow",
@@ -12933,7 +13396,11 @@
         "es": "La nieve es blanca.",
         "fr": "La neige est blanche.",
         "it": "La neve è bianca."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "star",
@@ -13040,7 +13507,11 @@
           "url": "https://en.wiktionary.org/wiki/star"
         }
       ],
-      "note": "Romance 'star' (estrella, étoile, stella, estrela) all come from Latin 'stella' — root of 'stellar', 'constellation'. English 'star' and German 'Stern' descend from the same *h₂stḗr. A canon-tier word tying to the cosmology branch."
+      "note": "Romance 'star' (estrella, étoile, stella, estrela) all come from Latin 'stella' — root of 'stellar', 'constellation'. English 'star' and German 'Stern' descend from the same *h₂stḗr. A canon-tier word tying to the cosmology branch.",
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "stone",
@@ -13153,7 +13624,11 @@
         "es": "La piedra es pesada.",
         "fr": "La pierre est lourde.",
         "it": "La pietra è pesante."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "sun",
@@ -13265,7 +13740,11 @@
         "en": "The sun is hot.",
         "es": "El sol está caliente.",
         "it": "Il sole è caldo."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "tree",
@@ -13376,7 +13855,11 @@
       "example": {
         "en": "The tree is big.",
         "es": "El árbol es grande."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "water",
@@ -13487,7 +13970,11 @@
       "example": {
         "en": "I drink water.",
         "es": "Bebo agua."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "wind",
@@ -13600,7 +14087,11 @@
         "es": "El viento es fuerte.",
         "fr": "Le vent est fort.",
         "it": "Il vento è forte."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "wood",
@@ -13703,7 +14194,11 @@
           "label": "Wiktionary: wood",
           "url": "https://en.wiktionary.org/wiki/wood"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "bag",
@@ -13806,7 +14301,11 @@
           "label": "Wiktionary: bag",
           "url": "https://en.wiktionary.org/wiki/bag"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "ball",
@@ -13912,7 +14411,11 @@
           "label": "Wiktionary: ball",
           "url": "https://en.wiktionary.org/wiki/ball"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "bed",
@@ -14018,7 +14521,11 @@
           "label": "Wiktionary: bed",
           "url": "https://en.wiktionary.org/wiki/bed"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "boat",
@@ -14124,7 +14631,11 @@
           "label": "Wiktionary: boat",
           "url": "https://en.wiktionary.org/wiki/boat"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "book",
@@ -14236,7 +14747,11 @@
         "en": "This book is new.",
         "es": "Este libro es nuevo.",
         "it": "Questo libro è nuovo."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "bridge",
@@ -14342,7 +14857,11 @@
           "label": "Wiktionary: bridge",
           "url": "https://en.wiktionary.org/wiki/bridge"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "car",
@@ -14442,7 +14961,11 @@
           "label": "Wiktionary: car",
           "url": "https://en.wiktionary.org/wiki/car"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "chair",
@@ -14548,7 +15071,11 @@
           "label": "Wiktionary: chair",
           "url": "https://en.wiktionary.org/wiki/chair"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "church",
@@ -14651,7 +15178,11 @@
           "label": "Wiktionary: church",
           "url": "https://en.wiktionary.org/wiki/church"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "city",
@@ -14754,7 +15285,11 @@
           "label": "Wiktionary: city",
           "url": "https://en.wiktionary.org/wiki/city"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "clock",
@@ -14860,7 +15395,11 @@
           "label": "Wiktionary: clock",
           "url": "https://en.wiktionary.org/wiki/clock"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "clothes",
@@ -14960,7 +15499,11 @@
           "label": "Wiktionary: clothes",
           "url": "https://en.wiktionary.org/wiki/clothes"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "door",
@@ -15073,7 +15616,11 @@
         "es": "La puerta está abierta.",
         "fr": "La porte est ouverte.",
         "it": "La porta è aperta."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "hat",
@@ -15176,7 +15723,11 @@
           "label": "Wiktionary: hat",
           "url": "https://en.wiktionary.org/wiki/hat"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "house",
@@ -15288,7 +15839,11 @@
         "en": "My house is small.",
         "es": "Mi casa es pequeña.",
         "it": "La mia casa è piccola."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "key",
@@ -15394,7 +15949,11 @@
           "label": "Wiktionary: key",
           "url": "https://en.wiktionary.org/wiki/key"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "knife",
@@ -15500,7 +16059,11 @@
           "label": "Wiktionary: knife",
           "url": "https://en.wiktionary.org/wiki/knife"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "letter",
@@ -15606,7 +16169,11 @@
           "label": "Wiktionary: letter",
           "url": "https://en.wiktionary.org/wiki/letter"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "money",
@@ -15712,7 +16279,11 @@
           "label": "Wiktionary: money",
           "url": "https://en.wiktionary.org/wiki/money"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "music",
@@ -15818,7 +16389,11 @@
           "label": "Wiktionary: music",
           "url": "https://en.wiktionary.org/wiki/music"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "paper",
@@ -15921,7 +16496,11 @@
           "label": "Wiktionary: paper",
           "url": "https://en.wiktionary.org/wiki/paper"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "road",
@@ -16030,7 +16609,11 @@
         "es": "El camino es largo.",
         "fr": "La route est longue.",
         "it": "La strada è lunga."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "school",
@@ -16136,7 +16719,11 @@
           "label": "Wiktionary: school",
           "url": "https://en.wiktionary.org/wiki/school"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "shirt",
@@ -16233,7 +16820,11 @@
           "label": "Wiktionary: shirt",
           "url": "https://en.wiktionary.org/wiki/shirt"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "shoe",
@@ -16333,7 +16924,11 @@
           "label": "Wiktionary: shoe",
           "url": "https://en.wiktionary.org/wiki/shoe"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "table",
@@ -16439,7 +17034,11 @@
           "label": "Wiktionary: table",
           "url": "https://en.wiktionary.org/wiki/table"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "window",
@@ -16545,7 +17144,11 @@
           "label": "Wiktionary: window",
           "url": "https://en.wiktionary.org/wiki/window"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "word",
@@ -16657,7 +17260,11 @@
         "en": "I know this word.",
         "es": "Conozco esta palabra.",
         "it": "Conosco questa parola."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "day",
@@ -16768,7 +17375,11 @@
       "example": {
         "en": "Good day, friend.",
         "es": "Buen día, amigo."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "evening",
@@ -16871,7 +17482,11 @@
           "label": "Wiktionary: evening",
           "url": "https://en.wiktionary.org/wiki/evening"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "hour",
@@ -17068,7 +17683,11 @@
           "label": "Wiktionary: minute",
           "url": "https://en.wiktionary.org/wiki/minute"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "month",
@@ -17171,7 +17790,11 @@
           "label": "Wiktionary: month",
           "url": "https://en.wiktionary.org/wiki/month"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "morning",
@@ -17277,7 +17900,11 @@
           "label": "Wiktionary: morning",
           "url": "https://en.wiktionary.org/wiki/morning"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "night",
@@ -17388,7 +18015,11 @@
       "example": {
         "en": "Good night.",
         "it": "Buona notte."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "time",
@@ -17500,7 +18131,11 @@
         "en": "I don't have time today.",
         "es": "No tengo tiempo hoy.",
         "it": "Non ho tempo oggi."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "today",
@@ -17818,7 +18453,11 @@
           "label": "Wiktionary: week",
           "url": "https://en.wiktionary.org/wiki/week"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "year",
@@ -17930,7 +18569,11 @@
         "en": "A new year begins.",
         "es": "Un nuevo año comienza.",
         "it": "Un nuovo anno comincia."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "yesterday",
@@ -18143,7 +18786,11 @@
         "es": "El tiempo es malo.",
         "fr": "Le temps est mauvais.",
         "it": "Il tempo è cattivo."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "beautiful",
@@ -18246,7 +18893,11 @@
           "label": "Wiktionary: beautiful",
           "url": "https://en.wiktionary.org/wiki/beautiful"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "big",
@@ -18358,7 +19009,11 @@
         "en": "The house is big.",
         "es": "La casa es grande.",
         "it": "La casa è grande."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "clean",
@@ -18461,7 +19116,11 @@
           "label": "Wiktionary: clean",
           "url": "https://en.wiktionary.org/wiki/clean"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "cold",
@@ -18571,7 +19230,11 @@
       "note": "Romance 'cold' (frío, froid, freddo, frio) all come from Latin 'frigidus' — the root of 'frigid', 'refrigerator'. English 'cold' and German 'kalt' are Germanic — and interestingly share a root with Latin 'gelidus' (gel/cold).",
       "example": {
         "en": "The night is cold."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "dirty",
@@ -18784,7 +19447,11 @@
         "es": "El suelo está seco.",
         "fr": "Le linge est sec.",
         "it": "Il panno è secco."
-      }
+      },
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "easy",
@@ -18890,7 +19557,11 @@
           "label": "Wiktionary: easy",
           "url": "https://en.wiktionary.org/wiki/easy"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "empty",
@@ -19000,7 +19671,11 @@
         "es": "La caja está vacía, el vaso vacío.",
         "fr": "La boîte est vide.",
         "it": "La scatola è vuota, il vaso vuoto."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "fast",
@@ -19106,7 +19781,11 @@
           "label": "Wiktionary: fast",
           "url": "https://en.wiktionary.org/wiki/fast"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "full",
@@ -19219,7 +19898,11 @@
         "es": "El vaso está lleno.",
         "fr": "Le verre est plein.",
         "it": "Il bicchiere è pieno."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "good",
@@ -19328,7 +20011,11 @@
         "en": "This bread is good.",
         "es": "Este pan es bueno.",
         "it": "Questo pane è buono."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "happy",
@@ -19431,7 +20118,11 @@
           "label": "Wiktionary: happy",
           "url": "https://en.wiktionary.org/wiki/happy"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "hard",
@@ -19534,7 +20225,11 @@
           "label": "Wiktionary: hard",
           "url": "https://en.wiktionary.org/wiki/hard"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "heavy",
@@ -19644,7 +20339,11 @@
         "es": "El libro es pesado.",
         "fr": "Le sac est lourd.",
         "it": "Il sacco è pesante."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "high",
@@ -19751,7 +20450,11 @@
         "es": "El muro es alto.",
         "fr": "Le mur est haut.",
         "it": "Il muro è alto."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "hot",
@@ -19859,7 +20562,11 @@
       "example": {
         "en": "The water is hot.",
         "es": "El agua está caliente."
-      }
+      },
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "light",
@@ -19963,7 +20670,11 @@
       "note": "Romance 'light' (luz, lumière, luce, luz) all come from Latin 'lux' (stem 'luc-') — root of 'lucid', 'translucent', 'Lucifer' (light-bearer). The same root *lewk- also gives English 'light' and German 'Licht'. A canon-tier word: light ties to the physics branch.",
       "example": {
         "en": "The sun gives light."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "long",
@@ -20073,7 +20784,11 @@
         "es": "El camino es largo.",
         "fr": "La route est longue, le chemin long.",
         "it": "La strada è lunga, il cammino lungo."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "low",
@@ -20173,7 +20888,11 @@
           "label": "Wiktionary: low",
           "url": "https://en.wiktionary.org/wiki/low"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "new",
@@ -20285,7 +21004,11 @@
         "en": "I have a new book.",
         "es": "Tengo un libro nuevo.",
         "it": "Ho un libro nuovo."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "old",
@@ -20395,7 +21118,11 @@
       "note": "Romance 'old' (viejo, vieux, vecchio, velho) come from Latin 'vetulus' (little-old), a diminutive of 'vetus' — the root of 'veteran' and 'inveterate'. English 'old' and German 'alt' are Germanic.",
       "example": {
         "en": "This is an old house."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "poor",
@@ -20501,7 +21228,11 @@
           "label": "Wiktionary: poor",
           "url": "https://en.wiktionary.org/wiki/poor"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "rich",
@@ -20604,7 +21335,11 @@
           "label": "Wiktionary: rich",
           "url": "https://en.wiktionary.org/wiki/rich"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "sad",
@@ -20704,7 +21439,11 @@
           "label": "Wiktionary: sad",
           "url": "https://en.wiktionary.org/wiki/sad"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "short",
@@ -20817,7 +21556,11 @@
         "es": "La película es corta, el día corto.",
         "fr": "Le film est court.",
         "it": "Il film è corto."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "slow",
@@ -20920,7 +21663,11 @@
           "label": "Wiktionary: slow",
           "url": "https://en.wiktionary.org/wiki/slow"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "small",
@@ -21032,7 +21779,11 @@
         "en": "I have a small dog.",
         "es": "Tengo un perro pequeño.",
         "it": "Ho un cane piccolo."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "strong",
@@ -21132,7 +21883,11 @@
           "label": "Wiktionary: strong",
           "url": "https://en.wiktionary.org/wiki/strong"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "sweet",
@@ -21238,7 +21993,11 @@
           "label": "Wiktionary: sweet",
           "url": "https://en.wiktionary.org/wiki/sweet"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "warm",
@@ -21344,7 +22103,11 @@
           "label": "Wiktionary: warm",
           "url": "https://en.wiktionary.org/wiki/warm"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "weak",
@@ -21447,7 +22210,11 @@
           "label": "Wiktionary: weak",
           "url": "https://en.wiktionary.org/wiki/weak"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "wet",
@@ -21560,7 +22327,11 @@
         "es": "El suelo está mojado.",
         "fr": "Le sol est mouillé.",
         "it": "Il prato è bagnato."
-      }
+      },
+      "cefr": {
+        "sv": "C1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "young",
@@ -21673,7 +22444,11 @@
         "es": "Ella es joven.",
         "fr": "Elle est jeune.",
         "it": "Lei è giovane."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "buy",
@@ -21776,7 +22551,11 @@
           "label": "Wiktionary: buy",
           "url": "https://en.wiktionary.org/wiki/buy"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "close",
@@ -21876,7 +22655,11 @@
           "label": "Wiktionary: close",
           "url": "https://en.wiktionary.org/wiki/close"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "come",
@@ -21982,7 +22765,11 @@
           "label": "Wiktionary: come",
           "url": "https://en.wiktionary.org/wiki/come"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "cook",
@@ -22194,7 +22981,11 @@
           "label": "Wiktionary: cry",
           "url": "https://en.wiktionary.org/wiki/cry"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "dance",
@@ -22300,7 +23091,11 @@
           "label": "Wiktionary: dance",
           "url": "https://en.wiktionary.org/wiki/dance"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "die",
@@ -22403,7 +23198,11 @@
           "label": "Wiktionary: die",
           "url": "https://en.wiktionary.org/wiki/die"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "drink",
@@ -22509,7 +23308,11 @@
           "label": "Wiktionary: drink",
           "url": "https://en.wiktionary.org/wiki/drink"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "eat",
@@ -22615,7 +23418,11 @@
           "label": "Wiktionary: eat",
           "url": "https://en.wiktionary.org/wiki/eat"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "find",
@@ -22715,7 +23522,11 @@
           "label": "Wiktionary: find",
           "url": "https://en.wiktionary.org/wiki/find"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "fly",
@@ -22818,7 +23629,11 @@
           "label": "Wiktionary: fly",
           "url": "https://en.wiktionary.org/wiki/fly"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "give",
@@ -23027,7 +23842,11 @@
           "label": "Wiktionary: go",
           "url": "https://en.wiktionary.org/wiki/go"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "hear",
@@ -23130,7 +23949,11 @@
           "label": "Wiktionary: hear",
           "url": "https://en.wiktionary.org/wiki/hear"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "help",
@@ -23236,7 +24059,11 @@
           "label": "Wiktionary: help",
           "url": "https://en.wiktionary.org/wiki/help"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "know",
@@ -23342,7 +24169,11 @@
           "label": "Wiktionary: know",
           "url": "https://en.wiktionary.org/wiki/know"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "laugh",
@@ -23448,7 +24279,11 @@
           "label": "Wiktionary: laugh",
           "url": "https://en.wiktionary.org/wiki/laugh"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "learn",
@@ -23660,7 +24495,11 @@
           "label": "Wiktionary: live",
           "url": "https://en.wiktionary.org/wiki/live"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "love",
@@ -23767,7 +24606,11 @@
       "note": "Romance 'love' (amor, amour, amore, amor) all come from Latin 'amor' — root of 'amorous', 'enamored', 'paramour'. English 'love' and German 'Liebe' are Germanic, from *lewbʰ- (the same root that gives Latin 'libido').",
       "example": {
         "en": "Love is a great thing."
-      }
+      },
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "open",
@@ -23870,7 +24713,11 @@
           "label": "Wiktionary: open",
           "url": "https://en.wiktionary.org/wiki/open"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "pay",
@@ -23970,7 +24817,11 @@
           "label": "Wiktionary: pay",
           "url": "https://en.wiktionary.org/wiki/pay"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "play",
@@ -24076,7 +24927,11 @@
           "label": "Wiktionary: play",
           "url": "https://en.wiktionary.org/wiki/play"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "read",
@@ -24182,7 +25037,11 @@
           "label": "Wiktionary: read",
           "url": "https://en.wiktionary.org/wiki/read"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "run",
@@ -24285,7 +25144,11 @@
           "label": "Wiktionary: run",
           "url": "https://en.wiktionary.org/wiki/run"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "say",
@@ -24391,7 +25254,11 @@
           "label": "Wiktionary: say",
           "url": "https://en.wiktionary.org/wiki/say"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "see",
@@ -24497,7 +25364,11 @@
           "label": "Wiktionary: see",
           "url": "https://en.wiktionary.org/wiki/see"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "sell",
@@ -24594,7 +25465,11 @@
           "label": "Wiktionary: sell",
           "url": "https://en.wiktionary.org/wiki/sell"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "sing",
@@ -24697,7 +25572,11 @@
           "label": "Wiktionary: sing",
           "url": "https://en.wiktionary.org/wiki/sing"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A2"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "sit",
@@ -24803,7 +25682,11 @@
           "label": "Wiktionary: sit",
           "url": "https://en.wiktionary.org/wiki/sit"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "sleep",
@@ -24909,7 +25792,11 @@
           "label": "Wiktionary: sleep",
           "url": "https://en.wiktionary.org/wiki/sleep"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "speak",
@@ -25015,7 +25902,11 @@
           "label": "Wiktionary: speak",
           "url": "https://en.wiktionary.org/wiki/speak"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "stand",
@@ -25121,7 +26012,11 @@
           "label": "Wiktionary: stand",
           "url": "https://en.wiktionary.org/wiki/stand"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "swim",
@@ -25224,7 +26119,11 @@
           "label": "Wiktionary: swim",
           "url": "https://en.wiktionary.org/wiki/swim"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "take",
@@ -25430,7 +26329,11 @@
           "label": "Wiktionary: teach",
           "url": "https://en.wiktionary.org/wiki/teach"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "think",
@@ -25639,7 +26542,11 @@
           "label": "Wiktionary: wait",
           "url": "https://en.wiktionary.org/wiki/wait"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "walk",
@@ -25745,7 +26652,11 @@
           "label": "Wiktionary: walk",
           "url": "https://en.wiktionary.org/wiki/walk"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "want",
@@ -25851,7 +26762,11 @@
           "label": "Wiktionary: want",
           "url": "https://en.wiktionary.org/wiki/want"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "wash",
@@ -25957,7 +26872,11 @@
           "label": "Wiktionary: wash",
           "url": "https://en.wiktionary.org/wiki/wash"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "B1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "work",
@@ -26060,7 +26979,11 @@
           "label": "Wiktionary: work",
           "url": "https://en.wiktionary.org/wiki/work"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     },
     {
       "id": "write",
@@ -26166,7 +27089,11 @@
           "label": "Wiktionary: write",
           "url": "https://en.wiktionary.org/wiki/write"
         }
-      ]
+      ],
+      "cefr": {
+        "sv": "A1"
+      },
+      "cefrSource": "swedish-kelly"
     }
   ]
 }

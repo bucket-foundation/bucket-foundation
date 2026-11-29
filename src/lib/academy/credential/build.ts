@@ -12,6 +12,7 @@ import type {
   OpenBadgeCredential,
 } from "./types";
 import { OB3_CONTEXT } from "./types";
+import { getOutcome } from "../outcomes";
 
 export const MIN_REPS = 3;
 const ELIGIBLE_DEPTHS = new Set(["derive", "teach"]);
@@ -33,10 +34,35 @@ function conceptUrl(branch: string, atomId: string): string {
   return `${SITE_ORIGIN}/research-os/learn/${encodeURIComponent(branch)}/${encodeURIComponent(atomId)}`;
 }
 
+function findAtom(branch: string, atomId: string) {
+  return loadCorpusForBranch(branch)?.atoms?.find((a) => a.id === atomId);
+}
+
 function conceptGloss(branch: string, atomId: string): string | undefined {
-  const corpus = loadCorpusForBranch(branch);
-  const atom = corpus?.atoms?.find((a) => a.id === atomId);
+  const atom = findAtom(branch, atomId);
   return atom?.gloss || atom?.title;
+}
+
+export function outcomeAlignments(outcomeIds: readonly string[] | undefined): Alignment[] {
+  const out: Alignment[] = [];
+  const seen = new Set<string>();
+  for (const id of outcomeIds || []) {
+    const o = getOutcome(id);
+    if (!o) {
+      console.warn(`credential: unknown outcome id ${id}`);
+      continue;
+    }
+    if (seen.has(o.id) || o.sources.length === 0) continue;
+    seen.add(o.id);
+    out.push({
+      type: ["Alignment"],
+      targetName: o.name,
+      targetUrl: o.sources[0],
+      targetCode: o.code,
+      targetFramework: o.framework,
+    });
+  }
+  return out;
 }
 
 export function selectEligible(profile: PublicProfile): EligibleConcept[] {
@@ -64,7 +90,11 @@ function depthRank(d: string): number {
   return d === "teach" ? 4 : d === "derive" ? 3 : d === "apply" ? 2 : d === "recall" ? 1 : 0;
 }
 
-function buildAchievement(e: EligibleConcept): Achievement {
+export type AtomOutcomesLookup = (branch: string, atomId: string) => readonly string[] | undefined;
+
+const corpusAtomOutcomes: AtomOutcomesLookup = (branch, atomId) => findAtom(branch, atomId)?.outcomes;
+
+function buildAchievement(e: EligibleConcept, atomOutcomes: AtomOutcomesLookup): Achievement {
   const { branch, branchTitle, concept } = e;
   const depthPretty = DEPTH_PRETTY[concept.depth] || "Derive";
   const gloss = conceptGloss(branch, concept.id);
@@ -78,6 +108,7 @@ function buildAchievement(e: EligibleConcept): Achievement {
       targetFramework: "Bucket Canon",
       targetDescription: gloss,
     },
+    ...outcomeAlignments(atomOutcomes(branch, concept.id)),
   ];
 
   const repNote =
@@ -119,6 +150,7 @@ export function buildCredential(args: {
   displayName: string | null;
   profile: PublicProfile;
   eligible: EligibleConcept[];
+  atomOutcomes?: AtomOutcomesLookup;
   issuedAt?: Date;
 }): OpenBadgeCredential {
   const { credentialId, handle, profile, eligible } = args;
@@ -127,7 +159,8 @@ export function buildCredential(args: {
   const hostedUrl = `${SITE_ORIGIN}/api/academy/credential/${credentialId}`;
   const statusUrl = `${hostedUrl}/status`;
 
-  const achievement = eligible.map(buildAchievement);
+  const lookup = args.atomOutcomes ?? corpusAtomOutcomes;
+  const achievement = eligible.map((e) => buildAchievement(e, lookup));
 
   return {
     "@context": [...OB3_CONTEXT],

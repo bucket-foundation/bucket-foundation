@@ -2,10 +2,23 @@
 set -e
 cd "$(dirname "$0")"
 echo "== corpus JSON integrity =="
-for f in corpus/*.json; do
+for f in $(find corpus -name '*.json' -not -path 'corpus/_build/*' | sort); do
   python3 - "$f" <<'PY'
 import json,sys,collections,re,os
 f=sys.argv[1]; d=json.load(open(f))
+if 'phrases' in d:
+    p=d['phrases']; meta=d.get('meta',{}); ids=[x['id'] for x in p]
+    dup=[k for k,v in collections.Counter(ids).items() if v>1]
+    assert not dup, f"{f}: duplicate phrase ids {dup}"
+    bad=[x['id'] for x in p if not x.get('en') or not x.get('category') or not x.get('forms',{}).get('en')]
+    assert not bad, f"{f}: phrases missing en/category/forms {bad}"
+    if meta.get('domain'):
+        t=meta.get('target')
+        assert t in meta.get('languages',[]), f"{f}: track target {t} not in languages"
+        bad=[x['id'] for x in p if not x.get('forms',{}).get(t) or not x.get('situation') or x.get('domain')!=meta['domain'] or x.get('level')!=meta.get('level') or not x.get('outcomes')]
+        assert not bad, f"{f}: track phrases missing {t}/situation/domain/level/outcomes {bad}"
+        assert meta.get('phraseCount')==len(p), f"{f}: phraseCount {meta.get('phraseCount')} != {len(p)}"
+    print(f"  OK {f}: {len(p)} phrases"); sys.exit(0)
 if 'atoms' not in d:
     print(f"  -- {f}: manifest ({len(d.get('decks',[]))} decks), skipping corpus checks"); sys.exit(0)
 a=d['atoms']; ids=[x['id'] for x in a]
@@ -44,7 +57,14 @@ assert len(ids)==len(set(ids)), f"manifest: duplicate deck ids {ids}"
 for d in decks:
     assert d.get('id') and d.get('file') and d.get('pill'), f"manifest: deck missing id/file/pill: {d}"
     assert os.path.exists(d['file']), f"manifest: deck file not found: {d['file']}"
-print(f"  OK corpus/index.json: {len(decks)} built-in decks, all files present")
+tracks=m.get('tracks',[])
+tids=[t['id'] for t in tracks]
+assert len(tids)==len(set(tids)), f"manifest: duplicate track ids {tids}"
+for t in tracks:
+    assert t.get('id') and t.get('file') and t.get('label') and t.get('target'), f"manifest: track missing id/file/label/target: {t}"
+    assert os.path.exists(t['file']), f"manifest: track file not found: {t['file']}"
+    assert json.load(open(t['file'])).get('meta',{}).get('target')==t['target'], f"manifest: track target mismatch: {t['id']}"
+print(f"  OK corpus/index.json: {len(decks)} built-in decks, {len(tracks)} tracks, all files present")
 PY
 echo "== JS syntax =="
 for f in js/*.js; do node --check "$f" && echo "  OK $f"; done

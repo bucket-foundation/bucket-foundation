@@ -51,7 +51,7 @@ fun StudyScreen(graph: Graph, done: () -> Unit) {
         val system = app.system ?: return@LaunchedEffect
         val corpus = foundation.bucket.core.engine.InputExperiment.withoutHeldOut(graph.corpus.load(), graph.heldOut(system.targets))
         val heritage = StudyHeritage.of(system.targets, com.polingual.app.play.PlayAssets.alphabets(graph.context).first)
-        session = StudySession(corpus, system.root, system.targets, app.study[system.id] ?: StudyState(), today(), System.currentTimeMillis(), SeededRandom(System.nanoTime().toULong()), heritage = heritage, freq = graph.corpus.frequency(system.targets))
+        session = StudySession(corpus, system.root, system.targets, app.study[system.id] ?: StudyState(), today(), System.currentTimeMillis(), SeededRandom(System.nanoTime().toULong()), heritage = heritage, freq = graph.corpus.frequency(system.targets), limit = Quiz.lessonLimit(Quiz.read(graph.kv)))
     }
     val s = session
     val input = rememberInputPlan(graph, s)
@@ -71,7 +71,7 @@ fun StudyScreen(graph: Graph, done: () -> Unit) {
         }
         if (input != null && InputStep(graph, input, s) { tick += 1 }) return@Page
         val ex = s.current
-        if (ex == null) { input?.end(s.view()); LaunchedEffect(s) { graph.recordStudy(s.log.toList()) }; SessionDone(s, { if (FirstLesson.counts(s.answered)) { graph.kv.set(FirstLesson.KEY, "1"); graph.track("first_lesson") } }, done); return@Page }
+        if (ex == null) { input?.end(s.view()); LaunchedEffect(s) { graph.recordStudy(s.log.toList()) }; SessionDone(graph, s, { if (FirstLesson.counts(s.answered)) { graph.kv.set(FirstLesson.KEY, "1"); graph.track("first_lesson") } }, done); return@Page }
         SilentSwitch(graph, compact = true)
         LinearProgressIndicator(progress = { s.answered.toFloat() / maxOf(1, s.answered + s.remaining) }, modifier = Modifier.fillMaxWidth(), color = PL.Malachite)
         ExerciseHeader(ex)
@@ -120,7 +120,7 @@ private suspend fun saveStudy(graph: Graph, s: StudySession) {
     val sys = graph.store.current().system ?: return
     graph.store.update { it.copy(study = it.study + (sys.id to s.state)) }
     graph.syncStudySoon()
-    graph.reminders.noteStudy(s.state.streak)
+    graph.reminders.noteStudy(syncedStreak(s.state))
 }
 
 @Composable
@@ -130,8 +130,9 @@ private fun AnsweredNext(ex: foundation.bucket.core.engine.Exercise, corpus: fou
 }
 
 @Composable
-private fun SessionDone(s: StudySession, mark: () -> Unit, done: () -> Unit) {
+private fun SessionDone(graph: Graph, s: StudySession, mark: () -> Unit, done: () -> Unit) {
     LaunchedEffect(Unit) { mark() }
+    EnjoyPrompt(graph, s.answered, s.correct, s.state.streak)
     EmptyState(if (s.total == 0) "pebble" else "streak-flame", if (s.total == 0) "Nothing due" else "Session done")
     Text(if (s.total == 0) "Come back tomorrow for new words, or play a game." else "${s.correct} of ${s.answered} right. Misses come back in your next session.", color = PL.InkDim)
     PrimaryButton("Back to Today", onClick = done)

@@ -9,7 +9,8 @@ const HERE = path.dirname(new URL(import.meta.url).pathname);
 const CORPUS = path.join(HERE, "corpus");
 const TOOLS = process.env.LANG_TOOLS_DIR;
 const TATOEBA = process.env.TATOEBA_DIR;
-if (!TOOLS || !TATOEBA) {
+const PHRASE_READINGS_ONLY = process.env.PHRASE_READINGS_ONLY === "1";
+if (!TOOLS || (!TATOEBA && !PHRASE_READINGS_ONLY)) {
   console.error("usage: LANG_TOOLS_DIR=<dir with node_modules: pinyin-pro kuroshiro kuroshiro-analyzer-kuromoji> TATOEBA_DIR=<per-language exports> node build-lang-layers.mjs");
   process.exit(2);
 }
@@ -208,7 +209,7 @@ async function readingFor(lang, text) {
 }
 
 const readings = {};
-for (const item of [...words, ...phraseItems]) {
+for (const item of PHRASE_READINGS_ONLY ? phraseItems : [...words, ...phraseItems]) {
   const r = {};
   for (const [l, text] of Object.entries(item.forms)) {
     const one = await readingFor(l, text);
@@ -221,6 +222,13 @@ for (const item of [...words, ...phraseItems]) {
   readings[item.id] = r;
 }
 console.log(`[layers] readings for ${Object.keys(readings).length} items`);
+if (PHRASE_READINGS_ONLY) {
+  const layers = read("lang-layers.json");
+  for (const id of Object.keys(layers.readings)) if (id.startsWith("ph-")) delete layers.readings[id];
+  Object.assign(layers.readings, readings);
+  fs.writeFileSync(path.join(CORPUS, "lang-layers.json"), JSON.stringify(layers));
+  process.exit(0);
+}
 
 function loadTsv(file, onRow) {
   return new Promise((resolve) => {

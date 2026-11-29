@@ -1,0 +1,1514 @@
+{
+ "certId": "lpic-2",
+ "name": "LPIC-2 Linux Engineer",
+ "body": "Linux Professional Institute",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [
+  {
+   "name": "Overview of Tasks",
+   "topics": [
+    {
+     "name": "Administer a small to medium-sized site."
+    },
+    {
+     "name": "LAN server (Samba, NFS, DNS, DHCP, client management)."
+    },
+    {
+     "name": "Internet Gateway (firewall, VPN, SSH, web cache/proxy, mail)."
+    },
+    {
+     "name": "Internet Server (web server and reverse proxy, FTP server)."
+    },
+    {
+     "name": "Supervise assistants."
+    },
+    {
+     "name": "Advise management on automation and purchases."
+    }
+   ]
+  },
+  {
+   "name": "200.1 Measure and Troubleshoot Resource Usage (weight: 6)",
+   "topics": [
+    {
+     "name": "Measure CPU usage."
+    },
+    {
+     "name": "Measure memory usage."
+    },
+    {
+     "name": "Measure disk I/O."
+    },
+    {
+     "name": "Measure network I/O."
+    },
+    {
+     "name": "Measure firewalling and routing throughput."
+    },
+    {
+     "name": "Map client bandwidth usage."
+    },
+    {
+     "name": "Match / correlate system symptoms with likely problems."
+    },
+    {
+     "name": "Estimate throughput and identify bottlenecks in a system including networking."
+    },
+    {
+     "name": "iostat"
+    },
+    {
+     "name": "iotop"
+    },
+    {
+     "name": "vmstat"
+    },
+    {
+     "name": "netstat"
+    },
+    {
+     "name": "iptraf"
+    },
+    {
+     "name": "pstree, ps"
+    },
+    {
+     "name": "lsof"
+    },
+    {
+     "name": "top"
+    },
+    {
+     "name": "htop"
+    },
+    {
+     "name": "uptime"
+    },
+    {
+     "name": "sar"
+    },
+    {
+     "name": "swap"
+    },
+    {
+     "name": "processes blocked on I/O"
+    },
+    {
+     "name": "blocks in"
+    },
+    {
+     "name": "blocks out"
+    }
+   ]
+  },
+  {
+   "name": "200.2 Predict Future Resource Needs (weight: 2)",
+   "topics": [
+    {
+     "name": "Use monitoring and measurement tools to monitor IT infrastructure usage."
+    },
+    {
+     "name": "Predict capacity break point of a configuration."
+    },
+    {
+     "name": "Observe growth rate of capacity usage."
+    },
+    {
+     "name": "Graph the trend of capacity usage."
+    },
+    {
+     "name": "Awareness of monitoring solutions such as Icinga2, Nagios, collectd, MRTG and Cacti"
+    },
+    {
+     "name": "diagnose"
+    },
+    {
+     "name": "predict growth"
+    },
+    {
+     "name": "resource exhaustion"
+    }
+   ]
+  },
+  {
+   "name": "201.1 Kernel components (weight: 2)",
+   "topics": [
+    {
+     "name": "Kernel 2.6.x, 3.x and 4.x documentation"
+    },
+    {
+     "name": "/usr/src/linux/"
+    },
+    {
+     "name": "/usr/src/linux/Documentation/"
+    },
+    {
+     "name": "zImage"
+    },
+    {
+     "name": "bzImage"
+    },
+    {
+     "name": "xz compression"
+    }
+   ]
+  },
+  {
+   "name": "201.2 Compiling a Linux kernel (weight: 3)",
+   "topics": [
+    {
+     "name": "/usr/src/linux/"
+    },
+    {
+     "name": "Kernel Makefiles"
+    },
+    {
+     "name": "Kernel 2.6.x, 3.x and 4.x make targets"
+    },
+    {
+     "name": "Customize the current kernel configuration."
+    },
+    {
+     "name": "Build a new kernel and appropriate kernel modules."
+    },
+    {
+     "name": "Install a new kernel and any modules."
+    },
+    {
+     "name": "Ensure that the boot manager can locate the new kernel and associated files."
+    },
+    {
+     "name": "Module configuration files"
+    },
+    {
+     "name": "Use DKMS to compile kernel modules."
+    },
+    {
+     "name": "Awareness of dracut"
+    },
+    {
+     "name": "mkinitrd"
+    },
+    {
+     "name": "mkinitramfs"
+    },
+    {
+     "name": "make"
+    },
+    {
+     "name": "gzip"
+    },
+    {
+     "name": "bzip2"
+    },
+    {
+     "name": "module tools"
+    },
+    {
+     "name": "/usr/src/linux/.config"
+    },
+    {
+     "name": "/lib/modules/kernel-version/"
+    },
+    {
+     "name": "depmod"
+    },
+    {
+     "name": "dkms"
+    }
+   ]
+  },
+  {
+   "name": "201.3 Kernel runtime management and troubleshooting (weight: 4)",
+   "topics": [
+    {
+     "name": "Manually load and unload kernel modules."
+    },
+    {
+     "name": "Determine when modules can be unloaded."
+    },
+    {
+     "name": "Determine what parameters a module accepts."
+    },
+    {
+     "name": "Configure the system to load modules by names other than their file name."
+    },
+    {
+     "name": "/proc filesystem"
+    },
+    {
+     "name": "Content of /, /boot/ , and /lib/modules/"
+    },
+    {
+     "name": "Tools and utilities to analyse information about the available hardware"
+    },
+    {
+     "name": "udev rules"
+    },
+    {
+     "name": "/lib/modules/kernel-version/modules.dep"
+    },
+    {
+     "name": "module configuration files in /etc/"
+    },
+    {
+     "name": "/proc/sys/kernel/"
+    },
+    {
+     "name": "/sbin/depmod"
+    },
+    {
+     "name": "/sbin/rmmod"
+    },
+    {
+     "name": "/sbin/modinfo"
+    },
+    {
+     "name": "/bin/dmesg"
+    },
+    {
+     "name": "/sbin/lspci"
+    },
+    {
+     "name": "/usr/bin/lsdev"
+    },
+    {
+     "name": "/sbin/lsmod"
+    },
+    {
+     "name": "/sbin/modprobe"
+    },
+    {
+     "name": "/sbin/insmod"
+    },
+    {
+     "name": "/bin/uname"
+    },
+    {
+     "name": "/usr/bin/lsusb"
+    },
+    {
+     "name": "/etc/sysctl.conf, /etc/sysctl.d/"
+    },
+    {
+     "name": "/sbin/sysctl"
+    },
+    {
+     "name": "udevmonitor"
+    },
+    {
+     "name": "udevadm monitor"
+    },
+    {
+     "name": "/etc/udev/"
+    }
+   ]
+  },
+  {
+   "name": "202.1 Customizing system startup (weight: 3)",
+   "topics": [
+    {
+     "name": "Systemd"
+    },
+    {
+     "name": "SysV init"
+    },
+    {
+     "name": "Linux Standard Base Specification (LSB)"
+    },
+    {
+     "name": "/usr/lib/systemd/"
+    },
+    {
+     "name": "/etc/systemd/"
+    },
+    {
+     "name": "/run/systemd/"
+    },
+    {
+     "name": "systemctl"
+    },
+    {
+     "name": "systemd-delta"
+    },
+    {
+     "name": "/etc/inittab"
+    },
+    {
+     "name": "/etc/init.d/"
+    },
+    {
+     "name": "/etc/rc.d/"
+    },
+    {
+     "name": "chkconfig"
+    },
+    {
+     "name": "update-rc.d"
+    },
+    {
+     "name": "init and telinit"
+    }
+   ]
+  },
+  {
+   "name": "202.2 System recovery (weight: 4)",
+   "topics": [
+    {
+     "name": "BIOS and UEFI"
+    },
+    {
+     "name": "NVMe booting"
+    },
+    {
+     "name": "GRUB version 2 and Legacy"
+    },
+    {
+     "name": "grub shell"
+    },
+    {
+     "name": "boot loader start and hand off to kernel"
+    },
+    {
+     "name": "kernel loading"
+    },
+    {
+     "name": "hardware initialisation and setup"
+    },
+    {
+     "name": "daemon/service initialisation and setup"
+    },
+    {
+     "name": "Know the different boot loader install locations on a hard disk or removable device."
+    },
+    {
+     "name": "Overwrite standard boot loader options and using boot loader shells."
+    },
+    {
+     "name": "Use systemd rescue and emergency modes."
+    },
+    {
+     "name": "mount"
+    },
+    {
+     "name": "fsck"
+    },
+    {
+     "name": "inittab, telinit and init with SysV init"
+    },
+    {
+     "name": "The contents of /boot/, /boot/grub/ and /boot/efi/"
+    },
+    {
+     "name": "EFI System Partition (ESP)"
+    },
+    {
+     "name": "GRUB"
+    },
+    {
+     "name": "grub-install"
+    },
+    {
+     "name": "efibootmgr"
+    },
+    {
+     "name": "UEFI shell"
+    },
+    {
+     "name": "initrd, initramfs"
+    },
+    {
+     "name": "Master boot record"
+    },
+    {
+     "name": "systemctl"
+    }
+   ]
+  },
+  {
+   "name": "202.3 Alternate Bootloaders (weight: 2)",
+   "topics": [
+    {
+     "name": "SYSLINUX, ISOLINUX, PXELINUX"
+    },
+    {
+     "name": "Understanding of PXE for both BIOS and UEFI"
+    },
+    {
+     "name": "Awareness of systemd-boot and U-Boot"
+    },
+    {
+     "name": "syslinux"
+    },
+    {
+     "name": "extlinux"
+    },
+    {
+     "name": "isolinux.bin"
+    },
+    {
+     "name": "isolinux.cfg"
+    },
+    {
+     "name": "isohdpfx.bin"
+    },
+    {
+     "name": "efiboot.img"
+    },
+    {
+     "name": "pxelinux.0"
+    },
+    {
+     "name": "pxelinux.cfg/"
+    },
+    {
+     "name": "uefi/shim.efi"
+    },
+    {
+     "name": "uefi/grubx64.efi"
+    }
+   ]
+  },
+  {
+   "name": "203.1 Operating the Linux filesystem (weight: 4)",
+   "topics": [
+    {
+     "name": "The concept of the fstab configuration"
+    },
+    {
+     "name": "Tools and utilities for handling swap partitions and files"
+    },
+    {
+     "name": "Use of UUIDs for identifying and mounting file systems"
+    },
+    {
+     "name": "Understanding of systemd mount units"
+    },
+    {
+     "name": "/etc/fstab"
+    },
+    {
+     "name": "/etc/mtab"
+    },
+    {
+     "name": "/proc/mounts"
+    },
+    {
+     "name": "mount and umount"
+    },
+    {
+     "name": "blkid"
+    },
+    {
+     "name": "sync"
+    },
+    {
+     "name": "swapon"
+    },
+    {
+     "name": "swapoff"
+    }
+   ]
+  },
+  {
+   "name": "203.2 Maintaining a Linux filesystem (weight: 3)",
+   "topics": [
+    {
+     "name": "Tools and utilities to manipulate and ext2, ext3 and ext4"
+    },
+    {
+     "name": "Tools and utilities to perform basic Btrfs operations, including subvolumes and snapshots"
+    },
+    {
+     "name": "Tools and utilities to manipulate XFS"
+    },
+    {
+     "name": "Awareness of ZFS"
+    },
+    {
+     "name": "mkfs (mkfs.*)"
+    },
+    {
+     "name": "mkswap"
+    },
+    {
+     "name": "fsck (fsck.*)"
+    },
+    {
+     "name": "tune2fs, dumpe2fs and debugfs"
+    },
+    {
+     "name": "btrfs, btrfs-convert"
+    },
+    {
+     "name": "xfs_info, xfs_check, xfs_repair, xfsdump and xfsrestore"
+    },
+    {
+     "name": "smartd, smartctl"
+    }
+   ]
+  },
+  {
+   "name": "203.3 Creating and configuring filesystem options (weight: 2)",
+   "topics": [
+    {
+     "name": "autofs configuration files"
+    },
+    {
+     "name": "Understanding of automount units"
+    },
+    {
+     "name": "UDF and ISO9660 tools and utilities"
+    },
+    {
+     "name": "Awareness of other CD-ROM filesystems (HFS)"
+    },
+    {
+     "name": "Awareness of CD-ROM filesystem extensions (Joliet, Rock Ridge, El Torito)"
+    },
+    {
+     "name": "Basic feature knowledge of data encryption (dm-crypt / LUKS)"
+    },
+    {
+     "name": "/etc/auto.master"
+    },
+    {
+     "name": "/etc/auto.[dir]"
+    },
+    {
+     "name": "mkisofs"
+    },
+    {
+     "name": "cryptsetup"
+    }
+   ]
+  },
+  {
+   "name": "204.1 Configuring RAID (weight: 3)",
+   "topics": [
+    {
+     "name": "Software RAID configuration files and utilities"
+    },
+    {
+     "name": "mdadm.conf"
+    },
+    {
+     "name": "mdadm"
+    },
+    {
+     "name": "/proc/mdstat"
+    },
+    {
+     "name": "partition type 0xFD"
+    }
+   ]
+  },
+  {
+   "name": "204.2 Adjusting Storage Device Access (weight: 2)",
+   "topics": [
+    {
+     "name": "Tools and utilities to configure DMA for IDE devices including ATAPI and SATA"
+    },
+    {
+     "name": "Tools and utilities to configure Solid State Drives including AHCI and NVMe"
+    },
+    {
+     "name": "Tools and utilities to manipulate or analyse system resources (e.g. interrupts)"
+    },
+    {
+     "name": "Awareness of sdparm command and its uses"
+    },
+    {
+     "name": "Tools and utilities for iSCSI"
+    },
+    {
+     "name": "Awareness of SAN, including relevant protocols (AoE, FCoE)"
+    },
+    {
+     "name": "hdparm, sdparm"
+    },
+    {
+     "name": "nvme"
+    },
+    {
+     "name": "tune2fs"
+    },
+    {
+     "name": "fstrim"
+    },
+    {
+     "name": "sysctl"
+    },
+    {
+     "name": "/dev/hd*, /dev/sd*, /dev/nvme*"
+    },
+    {
+     "name": "iscsiadm, scsi_id, iscsid and iscsid.conf"
+    },
+    {
+     "name": "WWID, WWN, LUN numbers"
+    }
+   ]
+  },
+  {
+   "name": "204.3 Logical Volume Manager (weight: 3)",
+   "topics": [
+    {
+     "name": "Tools in the LVM suite"
+    },
+    {
+     "name": "Creating and maintaining snapshots"
+    },
+    {
+     "name": "Activating volume groups"
+    },
+    {
+     "name": "/sbin/pv*"
+    },
+    {
+     "name": "/sbin/lv*"
+    },
+    {
+     "name": "/sbin/vg*"
+    },
+    {
+     "name": "mount"
+    },
+    {
+     "name": "/dev/mapper/"
+    },
+    {
+     "name": "lvm.conf"
+    }
+   ]
+  },
+  {
+   "name": "205.1 Basic networking configuration (weight: 3)",
+   "topics": [
+    {
+     "name": "Utilities to configure and manipulate ethernet network interfaces"
+    },
+    {
+     "name": "Configuring basic access to wireless networks"
+    },
+    {
+     "name": "ifconfig"
+    },
+    {
+     "name": "route"
+    },
+    {
+     "name": "arp"
+    },
+    {
+     "name": "iwconfig"
+    },
+    {
+     "name": "iwlist"
+    }
+   ]
+  },
+  {
+   "name": "205.2 Advanced Network Configuration (weight: 4)",
+   "topics": [
+    {
+     "name": "Utilities to manipulate routing tables"
+    },
+    {
+     "name": "Utilities to configure and manipulate ethernet network interfaces"
+    },
+    {
+     "name": "Utilities to analyse the status of the network devices"
+    },
+    {
+     "name": "Utilities to monitor and analyse the TCP/IP traffic"
+    },
+    {
+     "name": "ifconfig"
+    },
+    {
+     "name": "route"
+    },
+    {
+     "name": "arp"
+    },
+    {
+     "name": "netstat"
+    },
+    {
+     "name": "lsof"
+    },
+    {
+     "name": "ping, ping6"
+    },
+    {
+     "name": "tcpdump"
+    },
+    {
+     "name": "nmap"
+    }
+   ]
+  },
+  {
+   "name": "205.3 Troubleshooting network issues (weight: 4)",
+   "topics": [
+    {
+     "name": "Location and content of access restriction files"
+    },
+    {
+     "name": "Utilities to configure and manipulate ethernet network interfaces"
+    },
+    {
+     "name": "Utilities to manage routing tables"
+    },
+    {
+     "name": "Utilities to list network states."
+    },
+    {
+     "name": "Utilities to gain information about the network configuration"
+    },
+    {
+     "name": "Methods of information about the recognised and used hardware devices"
+    },
+    {
+     "name": "System initialisation files and their contents (Systemd and SysV init)"
+    },
+    {
+     "name": "Awareness of NetworkManager and its impact on network configuration"
+    },
+    {
+     "name": "ifconfig"
+    },
+    {
+     "name": "route"
+    },
+    {
+     "name": "netstat"
+    },
+    {
+     "name": "/etc/network/, /etc/sysconfig/network-scripts/"
+    },
+    {
+     "name": "ping, ping6"
+    },
+    {
+     "name": "traceroute, traceroute6"
+    },
+    {
+     "name": "mtr"
+    },
+    {
+     "name": "hostname"
+    },
+    {
+     "name": "System log files such as /var/log/syslog, /var/log/messages and the systemd journal"
+    },
+    {
+     "name": "dmesg"
+    },
+    {
+     "name": "/etc/resolv.conf"
+    },
+    {
+     "name": "/etc/hosts"
+    },
+    {
+     "name": "/etc/hostname, /etc/HOSTNAME"
+    },
+    {
+     "name": "/etc/hosts.allow, /etc/hosts.deny"
+    }
+   ]
+  },
+  {
+   "name": "206.1 Make and install programs from source (weight: 2)",
+   "topics": [
+    {
+     "name": "Unpack source code using common compression and archive utilities."
+    },
+    {
+     "name": "Understand basics of invoking make to compile programs."
+    },
+    {
+     "name": "Apply parameters to a configure script."
+    },
+    {
+     "name": "Know where sources are stored by default."
+    },
+    {
+     "name": "/usr/src/"
+    },
+    {
+     "name": "gunzip"
+    },
+    {
+     "name": "gzip"
+    },
+    {
+     "name": "bzip2"
+    },
+    {
+     "name": "tar"
+    },
+    {
+     "name": "configure"
+    },
+    {
+     "name": "make"
+    },
+    {
+     "name": "uname"
+    },
+    {
+     "name": "install"
+    },
+    {
+     "name": "patch"
+    }
+   ]
+  },
+  {
+   "name": "206.2 Backup operations (weight: 3)",
+   "topics": [
+    {
+     "name": "Knowledge about directories that have to be included in backups"
+    },
+    {
+     "name": "Awareness of network backup solutions such as Amanda, Bacula, Bareos and BackupPC"
+    },
+    {
+     "name": "Knowledge of the benefits and drawbacks of tapes, CDR, disk or other backup media"
+    },
+    {
+     "name": "Perform partial and manual backups."
+    },
+    {
+     "name": "Verify the integrity of backup files."
+    },
+    {
+     "name": "Partially or fully restore backups."
+    },
+    {
+     "name": "/bin/sh"
+    },
+    {
+     "name": "tar"
+    },
+    {
+     "name": "/dev/st* and /dev/nst*"
+    },
+    {
+     "name": "rsync"
+    }
+   ]
+  },
+  {
+   "name": "206.3 Notify users on system-related issues (weight: 1)",
+   "topics": [
+    {
+     "name": "Automate communication with users through logon messages."
+    },
+    {
+     "name": "Inform active users of system maintenance"
+    },
+    {
+     "name": "/etc/issue"
+    },
+    {
+     "name": "/etc/issue.net"
+    },
+    {
+     "name": "/etc/motd"
+    },
+    {
+     "name": "wall"
+    },
+    {
+     "name": "shutdown"
+    },
+    {
+     "name": "systemctl"
+    }
+   ]
+  },
+  {
+   "name": "207.1 Basic DNS server configuration (weight: 3)",
+   "topics": [
+    {
+     "name": "BIND 9.x configuration files, terms and utilities"
+    },
+    {
+     "name": "Defining the location of the BIND zone files in BIND configuration files"
+    },
+    {
+     "name": "Reloading modified configuration and zone files"
+    },
+    {
+     "name": "Awareness of dnsmasq, djbdns and PowerDNS as alternate name servers"
+    },
+    {
+     "name": "/etc/named.conf"
+    },
+    {
+     "name": "/var/named/"
+    },
+    {
+     "name": "rndc"
+    },
+    {
+     "name": "named-checkconf"
+    },
+    {
+     "name": "kill"
+    },
+    {
+     "name": "host"
+    },
+    {
+     "name": "dig"
+    }
+   ]
+  },
+  {
+   "name": "207.2 Create and maintain DNS zones (weight: 3)",
+   "topics": [
+    {
+     "name": "BIND 9 configuration files, terms and utilities"
+    },
+    {
+     "name": "Utilities to request information from the DNS server"
+    },
+    {
+     "name": "Layout, content and file location of the BIND zone files"
+    },
+    {
+     "name": "Various methods to add a new host in the zone files, including reverse zones"
+    },
+    {
+     "name": "/var/named/"
+    },
+    {
+     "name": "zone file syntax"
+    },
+    {
+     "name": "resource record formats"
+    },
+    {
+     "name": "named-checkzone"
+    },
+    {
+     "name": "named-compilezone"
+    },
+    {
+     "name": "masterfile-format"
+    },
+    {
+     "name": "dig"
+    },
+    {
+     "name": "nslookup"
+    },
+    {
+     "name": "host"
+    }
+   ]
+  },
+  {
+   "name": "207.3 Securing a DNS server (weight: 2)",
+   "topics": [
+    {
+     "name": "BIND 9 configuration files"
+    },
+    {
+     "name": "Configuring BIND to run in a chroot jail"
+    },
+    {
+     "name": "Split configuration of BIND using the forwarders statement"
+    },
+    {
+     "name": "Configuring and using transaction signatures (TSIG)"
+    },
+    {
+     "name": "Awareness of DNSSEC and basic tools"
+    },
+    {
+     "name": "Awareness of DANE and related records"
+    },
+    {
+     "name": "/etc/named.conf"
+    },
+    {
+     "name": "/etc/passwd"
+    },
+    {
+     "name": "DNSSEC"
+    },
+    {
+     "name": "dnssec-keygen"
+    },
+    {
+     "name": "dnssec-signzone"
+    }
+   ]
+  },
+  {
+   "name": "208.1 Basic Apache configuration (weight: 4)",
+   "topics": [
+    {
+     "name": "Apache 2.4 configuration files, terms and utilities"
+    },
+    {
+     "name": "Apache log files configuration and content"
+    },
+    {
+     "name": "Access restriction methods and files"
+    },
+    {
+     "name": "mod_perl and PHP configuration"
+    },
+    {
+     "name": "Client user authentication files and utilities"
+    },
+    {
+     "name": "Configuration of maximum requests, minimum and maximum servers and clients"
+    },
+    {
+     "name": "Apache 2.4 virtual host implementation (with and without dedicated IP addresses)"
+    },
+    {
+     "name": "Using redirect statements in Apache's configuration files to customize file access"
+    },
+    {
+     "name": "access logs and error logs"
+    },
+    {
+     "name": ".htaccess"
+    },
+    {
+     "name": "httpd.conf"
+    },
+    {
+     "name": "mod_auth_basic, mod_authz_host and mod_access_compat"
+    },
+    {
+     "name": "htpasswd"
+    },
+    {
+     "name": "AuthUserFile, AuthGroupFile"
+    },
+    {
+     "name": "apachectl, apache2ctl"
+    },
+    {
+     "name": "httpd, apache2"
+    }
+   ]
+  },
+  {
+   "name": "208.2 Apache configuration for HTTPS (weight: 3)",
+   "topics": [
+    {
+     "name": "SSL configuration files, tools and utilities"
+    },
+    {
+     "name": "Generate a server private key and CSR for a commercial CA"
+    },
+    {
+     "name": "Generate a self-signed Certificate"
+    },
+    {
+     "name": "Install the key and certificate, including intermediate CAs"
+    },
+    {
+     "name": "Configure Virtual Hosting using SNI"
+    },
+    {
+     "name": "Awareness of the issues with Virtual Hosting and use of SSL"
+    },
+    {
+     "name": "Security issues in SSL use, disable insecure protocols and ciphers"
+    },
+    {
+     "name": "Apache2 configuration files"
+    },
+    {
+     "name": "/etc/ssl/, /etc/pki/"
+    },
+    {
+     "name": "openssl, CA.pl"
+    },
+    {
+     "name": "SSLEngine, SSLCertificateKeyFile, SSLCertificateFile"
+    },
+    {
+     "name": "SSLCACertificateFile, SSLCACertificatePath"
+    },
+    {
+     "name": "SSLProtocol, SSLCipherSuite, ServerTokens, ServerSignature, TraceEnable"
+    }
+   ]
+  },
+  {
+   "name": "208.3 Implementing Squid as a caching proxy (weight: 2)",
+   "topics": [
+    {
+     "name": "Squid 3.x configuration files, terms and utilities"
+    },
+    {
+     "name": "Access restriction methods"
+    },
+    {
+     "name": "Client user authentication methods"
+    },
+    {
+     "name": "Layout and content of ACL in the Squid configuration files"
+    },
+    {
+     "name": "squid.conf"
+    },
+    {
+     "name": "acl"
+    },
+    {
+     "name": "http_access"
+    }
+   ]
+  },
+  {
+   "name": "209.1 Samba Server Configuration (weight: 5)",
+   "topics": [
+    {
+     "name": "Samba 4 documentation"
+    },
+    {
+     "name": "Samba 4 configuration files"
+    },
+    {
+     "name": "Samba 4 tools and utilities and daemons"
+    },
+    {
+     "name": "Mounting CIFS shares on Linux"
+    },
+    {
+     "name": "Mapping Windows user names to Linux user names"
+    },
+    {
+     "name": "User-Level, Share-Level and AD security"
+    },
+    {
+     "name": "smbd, nmbd, winbindd"
+    },
+    {
+     "name": "smbcontrol, smbstatus, testparm, smbpasswd, nmblookup"
+    },
+    {
+     "name": "samba-tool"
+    },
+    {
+     "name": "net"
+    },
+    {
+     "name": "smbclient"
+    },
+    {
+     "name": "mount.cifs"
+    },
+    {
+     "name": "/etc/samba/"
+    },
+    {
+     "name": "/var/log/samba/"
+    }
+   ]
+  },
+  {
+   "name": "209.2 NFS Server Configuration (weight: 3)",
+   "topics": [
+    {
+     "name": "NFS version 3 configuration files"
+    },
+    {
+     "name": "NFS tools and utilities"
+    },
+    {
+     "name": "Access restrictions to certain hosts and/or subnets"
+    },
+    {
+     "name": "Mount options on server and client"
+    },
+    {
+     "name": "TCP Wrappers"
+    },
+    {
+     "name": "Awareness of NFSv4"
+    },
+    {
+     "name": "/etc/exports"
+    },
+    {
+     "name": "exportfs"
+    },
+    {
+     "name": "showmount"
+    },
+    {
+     "name": "nfsstat"
+    },
+    {
+     "name": "/proc/mounts"
+    },
+    {
+     "name": "/etc/fstab"
+    },
+    {
+     "name": "rpcinfo"
+    },
+    {
+     "name": "mountd"
+    },
+    {
+     "name": "portmapper"
+    }
+   ]
+  },
+  {
+   "name": "210.1 DHCP configuration (weight: 2)",
+   "topics": [
+    {
+     "name": "DHCP configuration files, terms and utilities"
+    },
+    {
+     "name": "Subnet and dynamically-allocated range setup"
+    },
+    {
+     "name": "Awareness of DHCPv6 and IPv6 Router Advertisements"
+    },
+    {
+     "name": "dhcpd.conf"
+    },
+    {
+     "name": "dhcpd.leases"
+    },
+    {
+     "name": "DHCP Log messages in syslog or systemd journal"
+    },
+    {
+     "name": "arp"
+    },
+    {
+     "name": "dhcpd"
+    },
+    {
+     "name": "radvd"
+    },
+    {
+     "name": "radvd.conf"
+    }
+   ]
+  },
+  {
+   "name": "210.2 PAM authentication (weight: 3)",
+   "topics": [
+    {
+     "name": "PAM configuration files, terms and utilities"
+    },
+    {
+     "name": "passwd and shadow passwords"
+    },
+    {
+     "name": "Use sssd for LDAP authentication"
+    },
+    {
+     "name": "/etc/pam.d/"
+    },
+    {
+     "name": "pam.conf"
+    },
+    {
+     "name": "nsswitch.conf"
+    },
+    {
+     "name": "pam_unix, pam_cracklib, pam_limits, pam_listfile, pam_sss"
+    },
+    {
+     "name": "sssd.conf"
+    }
+   ]
+  },
+  {
+   "name": "210.3 LDAP client usage (weight: 2)",
+   "topics": [
+    {
+     "name": "LDAP utilities for data management and queries"
+    },
+    {
+     "name": "Change user passwords"
+    },
+    {
+     "name": "Querying the LDAP directory"
+    },
+    {
+     "name": "ldapsearch"
+    },
+    {
+     "name": "ldappasswd"
+    },
+    {
+     "name": "ldapadd"
+    },
+    {
+     "name": "ldapdelete"
+    }
+   ]
+  },
+  {
+   "name": "210.4 Configuring an OpenLDAP server (weight: 4)",
+   "topics": [
+    {
+     "name": "OpenLDAP"
+    },
+    {
+     "name": "Directory based configuration"
+    },
+    {
+     "name": "Access Control"
+    },
+    {
+     "name": "Distinguished Names"
+    },
+    {
+     "name": "Changetype Operations"
+    },
+    {
+     "name": "Schemas and Whitepages"
+    },
+    {
+     "name": "Directories"
+    },
+    {
+     "name": "Object IDs, Attributes and Classes"
+    },
+    {
+     "name": "slapd"
+    },
+    {
+     "name": "slapd-config"
+    },
+    {
+     "name": "LDIF"
+    },
+    {
+     "name": "slapadd"
+    },
+    {
+     "name": "slapcat"
+    },
+    {
+     "name": "slapindex"
+    },
+    {
+     "name": "/var/lib/ldap/"
+    },
+    {
+     "name": "loglevel"
+    }
+   ]
+  },
+  {
+   "name": "211.1 Using e-mail servers (weight: 4)",
+   "topics": [
+    {
+     "name": "Configuration files for postfix"
+    },
+    {
+     "name": "Basic TLS configuration for postfix"
+    },
+    {
+     "name": "Basic knowledge of the SMTP protocol"
+    },
+    {
+     "name": "Awareness of sendmail and exim"
+    },
+    {
+     "name": "Configuration files and commands for postfix"
+    },
+    {
+     "name": "/etc/postfix/"
+    },
+    {
+     "name": "/var/spool/postfix/"
+    },
+    {
+     "name": "sendmail emulation layer commands"
+    },
+    {
+     "name": "/etc/aliases"
+    },
+    {
+     "name": "mail-related logs in /var/log/"
+    }
+   ]
+  },
+  {
+   "name": "211.2 Managing E-Mail Delivery (weight: 2)",
+   "topics": [
+    {
+     "name": "Understanding of Sieve functionality, syntax and operators"
+    },
+    {
+     "name": "Awareness of procmail"
+    },
+    {
+     "name": "Conditions and comparison operators"
+    },
+    {
+     "name": "keep, fileinto, redirect, reject, discard, stop"
+    },
+    {
+     "name": "Dovecot vacation extension"
+    }
+   ]
+  },
+  {
+   "name": "211.3 Managing Mailbox Access (weight: 2)",
+   "topics": [
+    {
+     "name": "Basic TLS configuration for Dovecot"
+    },
+    {
+     "name": "Awareness of Courier"
+    },
+    {
+     "name": "/etc/dovecot/"
+    },
+    {
+     "name": "dovecot.conf"
+    },
+    {
+     "name": "doveconf"
+    },
+    {
+     "name": "doveadm"
+    }
+   ]
+  }
+ ],
+ "sourceUrl": "https://www.lpi.org/?page_id=12768",
+ "evidence": {
+  "markers": 172,
+  "linkRatio": 0.13,
+  "names": 472,
+  "badNames": 46,
+  "strong": 42,
+  "badDomains": 0,
+  "badExamples": [
+   "1 Overview of Tasks",
+   "2 Exams",
+   "3 Version Information"
+  ]
+ },
+ "method": "browser",
+ "provenance": "fetched",
+ "reason": null
+}

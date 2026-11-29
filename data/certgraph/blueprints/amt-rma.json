@@ -1,0 +1,25 @@
+{
+ "certId": "amt-rma",
+ "name": "Registered Medical Assistant",
+ "body": "American Medical Technologists",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [],
+ "sourceUrl": "https://americanmedtech.org/medical-assistant",
+ "provenance": "unverified",
+ "reason": "names read as links, navigation, news or questions: Check Eligibility; Education; Competency & Work-Based Learning",
+ "evidence": {
+  "markers": 14,
+  "linkRatio": 0.3,
+  "names": 34,
+  "badNames": 20,
+  "strong": 1,
+  "badDomains": 1,
+  "badExamples": [
+   "Check Eligibility",
+   "Education",
+   "Competency & Work-Based Learning"
+  ]
+ },
+ "method": "browser"
+}

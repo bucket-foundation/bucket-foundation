@@ -87,7 +87,7 @@ final class LangVoice: NSObject, AVSpeechSynthesizerDelegate {
     }
 
     @discardableResult
-    func speak(_ text: String, _ lang: String, slow: Bool = false, kind: SoundKind = .tap) -> Bool {
+    func speak(_ text: String, _ lang: String, kind: SoundKind = .tap) -> Bool {
         guard !text.isEmpty, allows(kind) else { return false }
         activate(kind)
         guard let v = voice(lang) else {
@@ -95,7 +95,7 @@ final class LangVoice: NSObject, AVSpeechSynthesizerDelegate {
             if kind == .tap { VoiceNotice.shared.missing(lang) }
             return false
         }
-        start([utterance(text, v, rate: slow ? 0.45 : 0.9)])
+        start([utterance(text, v, rate: 0.9)])
         return true
     }
 

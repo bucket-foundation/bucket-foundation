@@ -18,14 +18,36 @@ data class StudyState(
 }
 
 object Streak {
-    fun count(days: List<String>, today: String? = null): Int {
-        if (days.isEmpty()) return 0
-        val set = days.toSet()
-        var d = java.time.LocalDate.parse(today ?: days.max())
-        if (d.toString() !in set) d = d.minusDays(1)
-        var n = 0
-        while (d.toString() in set) { n += 1; d = d.minusDays(1) }
-        return n
+    fun count(days: List<String>, today: String? = null): Int = Kernels.active.streak(days, today)
+
+    const val FREE_FREEZES = 2
+    const val FREEZE_MILESTONE = 7
+
+    data class Frozen(val streak: Int, val studiedToday: Boolean, val freezes: Int)
+
+    fun withFreezes(days: List<String>, today: String): Frozen {
+        val t = java.time.LocalDate.parse(today).toEpochDay()
+        val sorted = days.mapNotNull { runCatching { java.time.LocalDate.parse(it).toEpochDay() }.getOrNull() }.filter { it <= t }.distinct().sorted()
+        var streak = 0
+        var freezes = FREE_FREEZES
+        var prev = 0L
+        for (d in sorted) {
+            val missed = (d - prev - 1).toInt()
+            if (streak > 0 && missed <= freezes) {
+                freezes -= missed
+                streak += 1
+                if (streak % FREEZE_MILESTONE == 0) freezes = FREE_FREEZES
+            } else {
+                streak = 1
+                freezes = FREE_FREEZES
+            }
+            prev = d
+        }
+        if (streak == 0) return Frozen(0, false, FREE_FREEZES)
+        val studiedToday = prev == t
+        val missedNow = if (studiedToday) 0 else (t - prev - 1).toInt()
+        if (missedNow > freezes) return Frozen(0, false, FREE_FREEZES)
+        return Frozen(streak, studiedToday, freezes - missedNow)
     }
 }
 
@@ -37,12 +59,7 @@ object Scheduler {
     const val DAY_MS = 86_400_000L
     const val RELEARN_MS = 10 * 60_000L
 
-    fun grade(state: CardState, correct: Boolean, now: Long): CardState = if (correct) {
-        val interval = if (state.reps == 0) 1.0 else maxOf(1.0, state.intervalDays * (if (state.lapses > 2) 1.8 else 2.5))
-        state.copy(reps = state.reps + 1, intervalDays = interval, due = now + (interval * DAY_MS).toLong(), last = now)
-    } else {
-        state.copy(lapses = state.lapses + 1, intervalDays = 0.0, due = now + RELEARN_MS, last = now)
-    }
+    fun grade(state: CardState, correct: Boolean, now: Long): CardState = Kernels.active.grade(state, correct, now)
 }
 
 object ExercisePicker {
@@ -71,6 +88,7 @@ class StudySession(
     freq: FrequencyRank? = null,
     private val roll: (() -> Double)? = null,
     private val device: String = ReviewLog.deviceHash("", "android"),
+    limit: Int? = null,
 ) {
     val tally = SoundTally()
     private var planned = 0
@@ -97,7 +115,7 @@ class StudySession(
                 .map { GameWord(it.itemId, l, it.form, it.gloss, root, GameWords.STARTER_RANK) }.toList()
         }
         val ordered = SessionMix.alternate(GameWords.balanced(due) + GameWords.balanced(fresh), { it.lang })
-        ordered.forEach { queue.addLast(exercise(it, isNew = it.rank == GameWords.STARTER_RANK)) }
+        (if (limit != null && limit > 0) ordered.take(limit) else ordered).forEach { queue.addLast(exercise(it, isNew = it.rank == GameWords.STARTER_RANK)) }
         total = queue.size
     }
 

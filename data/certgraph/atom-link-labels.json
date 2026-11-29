@@ -1,0 +1,518 @@
+{
+ "labelledBy": "agent review of every cert-atom edge against the atom title and the cert outline, bkt-59nhj round 2",
+ "date": "2026-11-27",
+ "scope": "all cert-atom edges at build time",
+ "labels": [
+  {
+   "cert": "ap-calculus-ab",
+   "atom": "limit",
+   "correct": true
+  },
+  {
+   "cert": "ap-calculus-ab",
+   "atom": "mean-value-theorems",
+   "correct": true
+  },
+  {
+   "cert": "ap-calculus-ab",
+   "atom": "derivative",
+   "correct": true
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "atom": "limit",
+   "correct": true
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "atom": "mean-value-theorems",
+   "correct": true
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "atom": "sequences-series",
+   "correct": true
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "atom": "derivative",
+   "correct": true
+  },
+  {
+   "cert": "ap-statistics",
+   "atom": "conditional-probability-bayes",
+   "correct": true
+  },
+  {
+   "cert": "ap-statistics",
+   "atom": "bayes-theorem",
+   "correct": true
+  },
+  {
+   "cert": "ap-statistics",
+   "atom": "random-variables",
+   "correct": true
+  },
+  {
+   "cert": "ap-statistics",
+   "atom": "central-limit-theorem",
+   "correct": true
+  },
+  {
+   "cert": "ap-statistics",
+   "atom": "probability-basics",
+   "correct": true
+  },
+  {
+   "cert": "ap-statistics",
+   "atom": "orthogonality-least-squares",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-1",
+   "atom": "kinematics",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-1",
+   "atom": "shm",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-1",
+   "atom": "momentum",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-1",
+   "atom": "rotational",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-c-mechanics",
+   "atom": "quantum-harmonic-oscillator",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-c-mechanics",
+   "atom": "rotational",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-c-mechanics",
+   "atom": "momentum",
+   "correct": true
+  },
+  {
+   "cert": "ap-chemistry",
+   "atom": "acids-bases",
+   "correct": true
+  },
+  {
+   "cert": "ap-chemistry",
+   "atom": "le-chatelier",
+   "correct": true
+  },
+  {
+   "cert": "ap-chemistry",
+   "atom": "intermolecular-forces",
+   "correct": true
+  },
+  {
+   "cert": "ap-chemistry",
+   "atom": "ionic-bond",
+   "correct": true
+  },
+  {
+   "cert": "ap-biology",
+   "atom": "signal-transduction",
+   "correct": true
+  },
+  {
+   "cert": "ap-psychology",
+   "atom": "theories-of-consciousness",
+   "correct": true
+  },
+  {
+   "cert": "comptia-security-plus",
+   "atom": "public-key-crypto",
+   "correct": true
+  },
+  {
+   "cert": "nclex-rn",
+   "atom": "acids-bases",
+   "correct": true
+  },
+  {
+   "cert": "usmle",
+   "atom": "acids-bases",
+   "correct": true
+  },
+  {
+   "cert": "npte",
+   "atom": "motor-control",
+   "correct": true
+  },
+  {
+   "cert": "ap-computer-science-principles",
+   "atom": "public-key-crypto",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-2",
+   "atom": "geometric-optics",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-2",
+   "atom": "circuits-ohm",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-2",
+   "atom": "wave-optics",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-2",
+   "atom": "coulomb",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-2",
+   "atom": "ideal-gas-law",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-2",
+   "atom": "photoelectric-quantization",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-2",
+   "atom": "thermo-temperature",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-2",
+   "atom": "first-law-thermo",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-2",
+   "atom": "faraday",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-2",
+   "atom": "bohr-model",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-2",
+   "atom": "magnetism-lorentz",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-2",
+   "atom": "electric-potential",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-c-electricity-and-magnetism",
+   "atom": "magnetism-lorentz",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-c-electricity-and-magnetism",
+   "atom": "coulomb",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-c-electricity-and-magnetism",
+   "atom": "circuits-ohm",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-c-electricity-and-magnetism",
+   "atom": "electric-potential",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-c-electricity-and-magnetism",
+   "atom": "gauss-law",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-c-electricity-and-magnetism",
+   "atom": "faraday",
+   "correct": true
+  },
+  {
+   "cert": "ap-precalculus",
+   "atom": "polynomials-roots",
+   "correct": true
+  },
+  {
+   "cert": "ap-precalculus",
+   "atom": "determinant",
+   "correct": true
+  },
+  {
+   "cert": "mcat",
+   "atom": "electrochemical-cells",
+   "correct": true
+  },
+  {
+   "cert": "mcat",
+   "atom": "periodic-trends",
+   "correct": true
+  },
+  {
+   "cert": "mcat",
+   "atom": "geometric-optics",
+   "correct": true
+  },
+  {
+   "cert": "mcat",
+   "atom": "michaelis",
+   "correct": true
+  },
+  {
+   "cert": "mcat",
+   "atom": "chemical-synapse",
+   "correct": true
+  },
+  {
+   "cert": "mcat",
+   "atom": "membrane-transport",
+   "correct": true
+  },
+  {
+   "cert": "mcat",
+   "atom": "fluids-bernoulli",
+   "correct": true
+  },
+  {
+   "cert": "mcat",
+   "atom": "circuits-ohm",
+   "correct": true
+  },
+  {
+   "cert": "mcat",
+   "atom": "acids-bases",
+   "correct": true
+  },
+  {
+   "cert": "mcat",
+   "atom": "atp-synthase",
+   "correct": true
+  },
+  {
+   "cert": "mcat",
+   "atom": "action-potential",
+   "correct": true
+  },
+  {
+   "cert": "mcat",
+   "atom": "sensory-transduction",
+   "correct": true
+  },
+  {
+   "cert": "mcat",
+   "atom": "oxidation-states",
+   "correct": true
+  },
+  {
+   "cert": "mcat",
+   "atom": "electrochemical-potential",
+   "correct": true
+  },
+  {
+   "cert": "comptia-securityx",
+   "atom": "public-key-crypto",
+   "correct": true
+  },
+  {
+   "cert": "cfa-level-i",
+   "atom": "conditional-probability-bayes",
+   "correct": true
+  },
+  {
+   "cert": "cfa-level-i",
+   "atom": "bayes-theorem",
+   "correct": true
+  },
+  {
+   "cert": "cfa-level-i",
+   "atom": "central-limit-theorem",
+   "correct": true
+  },
+  {
+   "cert": "soa-srm-exam",
+   "atom": "svd",
+   "correct": true
+  },
+  {
+   "cert": "soa-srm-exam",
+   "atom": "orthogonality-least-squares",
+   "correct": true
+  },
+  {
+   "cert": "soa-srm-exam",
+   "atom": "oja-rule",
+   "correct": false,
+   "reason": "Oja's rule is a neural learning rule; SRM covers PCA as a statistical method"
+  },
+  {
+   "cert": "ncees-fe-chemical",
+   "atom": "fluids-bernoulli",
+   "correct": true
+  },
+  {
+   "cert": "ncees-fe-chemical",
+   "atom": "acids-bases",
+   "correct": true
+  },
+  {
+   "cert": "ncees-fe-chemical",
+   "atom": "fick",
+   "correct": true
+  },
+  {
+   "cert": "ncees-fe-chemical",
+   "atom": "first-law-thermo",
+   "correct": true
+  },
+  {
+   "cert": "ncees-fe-chemical",
+   "atom": "catalysis",
+   "correct": true
+  },
+  {
+   "cert": "gre-math-subject",
+   "atom": "complex-analysis",
+   "correct": true
+  },
+  {
+   "cert": "gre-math-subject",
+   "atom": "topology",
+   "correct": true
+  },
+  {
+   "cert": "gre-math-subject",
+   "atom": "metric-space",
+   "correct": true
+  },
+  {
+   "cert": "gre-math-subject",
+   "atom": "modular-arithmetic",
+   "correct": true
+  },
+  {
+   "cert": "gre-math-subject",
+   "atom": "combinatorics",
+   "correct": true
+  },
+  {
+   "cert": "gre-math-subject",
+   "atom": "sequences-series",
+   "correct": true
+  },
+  {
+   "cert": "gre-math-subject",
+   "atom": "random-variables",
+   "correct": true
+  },
+  {
+   "cert": "gre-math-subject",
+   "atom": "prime-numbers",
+   "correct": true
+  },
+  {
+   "cert": "gre-math-subject",
+   "atom": "vector-space",
+   "correct": true
+  },
+  {
+   "cert": "gre-math-subject",
+   "atom": "determinant",
+   "correct": true
+  },
+  {
+   "cert": "gre-math-subject",
+   "atom": "derivative",
+   "correct": true
+  },
+  {
+   "cert": "gre-math-subject",
+   "atom": "group",
+   "correct": true
+  },
+  {
+   "cert": "gre-physics-subject",
+   "atom": "wave-optics",
+   "correct": true
+  },
+  {
+   "cert": "gre-physics-subject",
+   "atom": "special-relativity",
+   "correct": true
+  },
+  {
+   "cert": "gre-physics-subject",
+   "atom": "hamiltonian",
+   "correct": true
+  },
+  {
+   "cert": "gre-physics-subject",
+   "atom": "quantum-harmonic-oscillator",
+   "correct": true
+  },
+  {
+   "cert": "gre-physics-subject",
+   "atom": "lagrangian",
+   "correct": true
+  },
+  {
+   "cert": "gre-physics-subject",
+   "atom": "gauss-law",
+   "correct": true
+  },
+  {
+   "cert": "gre-physics-subject",
+   "atom": "boltzmann-distribution",
+   "correct": true
+  },
+  {
+   "cert": "gre-physics-subject",
+   "atom": "boltzmann",
+   "correct": true
+  },
+  {
+   "cert": "gre-physics-subject",
+   "atom": "hydrogen-atom",
+   "correct": true
+  },
+  {
+   "cert": "gre-psychology-subject",
+   "atom": "memory-consolidation",
+   "correct": true
+  },
+  {
+   "cert": "gre-psychology-subject",
+   "atom": "signal-detection-theory",
+   "correct": true
+  },
+  {
+   "cert": "gre-psychology-subject",
+   "atom": "hippocampus-memory",
+   "correct": true
+  },
+  {
+   "cert": "gre-psychology-subject",
+   "atom": "action-potential",
+   "correct": true
+  }
+ ]
+}

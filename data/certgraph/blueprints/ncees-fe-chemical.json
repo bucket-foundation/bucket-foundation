@@ -1,0 +1,369 @@
+{
+ "certId": "ncees-fe-chemical",
+ "name": "FE Chemical Exam",
+ "body": "NCEES",
+ "sourceUrl": "https://ncees.org/wp-content/uploads/2022/09/FE-Che-CBT-specs.pdf",
+ "fetchedAt": "2026-11-27",
+ "format": "pdf",
+ "domains": [
+  {
+   "name": "Mathematics",
+   "topics": [
+    {
+     "name": "Analytic geometry, logarithms, and trigonometry"
+    },
+    {
+     "name": "Calculus (e.g., single-variable, integral, differential)"
+    },
+    {
+     "name": "Differential equations (e.g., ordinary, partial, Laplace)"
+    },
+    {
+     "name": "Numerical methods (e.g., error propagation, Taylor’s series, curve fitting,"
+    },
+    {
+     "name": "Algebra (e.g., fundamentals, matrix algebra, systems of equations)"
+    },
+    {
+     "name": "Accuracy, precision, and significant figures"
+    }
+   ]
+  },
+  {
+   "name": "Probability and Statistics",
+   "topics": [
+    {
+     "name": "Probability distributions (e.g., discrete, continuous, normal, binomial)"
+    },
+    {
+     "name": "Expected value (weighted average) in decision making"
+    },
+    {
+     "name": "Hypothesis testing and design of experiments (e.g., t-test, outlier testing,"
+    },
+    {
+     "name": "Measures of central tendencies and dispersions (e.g., mean, mode,"
+    },
+    {
+     "name": "Regression and curve fitting"
+    },
+    {
+     "name": "Statistical control (e.g., control limits)"
+    }
+   ]
+  },
+  {
+   "name": "Engineering Sciences",
+   "topics": [
+    {
+     "name": "Basic dynamics (e.g., friction, force, mass, acceleration, momentum)"
+    },
+    {
+     "name": "Work, energy, and power (as applied to particles or rigid bodies)"
+    },
+    {
+     "name": "Electricity, current, and voltage laws (e.g., charge, energy, current,"
+    }
+   ]
+  },
+  {
+   "name": "Materials Science",
+   "topics": [
+    {
+     "name": "Chemical, electrical, mechanical, and physical properties (e.g., effect"
+    },
+    {
+     "name": "Material types and compatibilities (e.g., engineered materials, ferrous"
+    },
+    {
+     "name": "Corrosion mechanisms and control"
+    },
+    {
+     "name": "Polymers, ceramics, and composites"
+    }
+   ]
+  },
+  {
+   "name": "Chemistry and Biology",
+   "topics": [
+    {
+     "name": "Inorganic chemistry (e.g., molarity, normality, molality, acids, bases,"
+    },
+    {
+     "name": "Organic chemistry (e.g., nomenclature, structure, balanced equations,"
+    },
+    {
+     "name": "Analytical chemistry (e.g., wet chemistry and instrumental chemistry)"
+    },
+    {
+     "name": "Biochemistry, microbiology, and molecular biology (e.g., organization"
+    },
+    {
+     "name": "Bioprocessing (e.g., fermentation, biological treatment systems, aerobic,"
+    }
+   ]
+  },
+  {
+   "name": "Fluid Mechanics/Dynamics",
+   "topics": [
+    {
+     "name": "Fluid properties"
+    },
+    {
+     "name": "Dimensionless numbers (e.g., Reynolds number)"
+    },
+    {
+     "name": "Mechanical energy balance (e.g., pipes, valves, fittings, pressure losses"
+    },
+    {
+     "name": "Bernoulli equation (hydrostatic pressure, velocity head)"
+    },
+    {
+     "name": "Laminar and turbulent flow"
+    },
+    {
+     "name": "Flow measurement (e.g., orifices, Venturi meters)"
+    },
+    {
+     "name": "Pumps, turbines, compressors, and vacuum systems"
+    },
+    {
+     "name": "Compressible flow and non-Newtonian fluids"
+    }
+   ]
+  },
+  {
+   "name": "Thermodynamics",
+   "topics": [
+    {
+     "name": "Thermodynamic properties of pure components and mixtures"
+    },
+    {
+     "name": "Properties data and phase diagrams of pure components and mixtures"
+    },
+    {
+     "name": "Thermodynamic laws (e.g., first law, second law)"
+    },
+    {
+     "name": "Thermodynamic processes (e.g., isothermal, adiabatic, isentropic,"
+    },
+    {
+     "name": "Cyclic processes and efficiencies (e.g., power, refrigeration, heat pump)"
+    },
+    {
+     "name": "Phase equilibrium (e.g., fugacity, activity coefficient, Raoult's law)"
+    },
+    {
+     "name": "Chemical equilibrium"
+    },
+    {
+     "name": "Heats of reaction and mixing"
+    }
+   ]
+  },
+  {
+   "name": "Material/Energy Balances",
+   "topics": [
+    {
+     "name": "Steady-state mass balance"
+    },
+    {
+     "name": "Unsteady-state mass balance"
+    },
+    {
+     "name": "Steady-state energy balance"
+    },
+    {
+     "name": "Unsteady-state energy balance"
+    },
+    {
+     "name": "Recycle/bypass processes"
+    },
+    {
+     "name": "Reactive systems (e.g., combustion)"
+    }
+   ]
+  },
+  {
+   "name": "Heat Transfer",
+   "topics": [
+    {
+     "name": "Conductive heat transfer"
+    },
+    {
+     "name": "Convective heat transfer (natural and forced)"
+    },
+    {
+     "name": "Radiation heat transfer"
+    },
+    {
+     "name": "Heat-transfer coefficients (e.g., overall, local, fouling)"
+    },
+    {
+     "name": "Heat-transfer equipment, operation, and design (e.g., double pipe, shell"
+    }
+   ]
+  },
+  {
+   "name": "Mass Transfer and Separation",
+   "topics": [
+    {
+     "name": "Molecular diffusion (e.g., steady and unsteady state, physical property"
+    },
+    {
+     "name": "Convective mass transfer (e.g., mass-transfer coefficient, eddy diffusion)"
+    },
+    {
+     "name": "Separation systems (e.g., distillation, absorption, extraction, membrane"
+    },
+    {
+     "name": "Equilibrium stage methods (e.g., graphical methods, McCabe-Thiele,"
+    },
+    {
+     "name": "Continuous contact methods (e.g., number of transfer units, height equivalent"
+    },
+    {
+     "name": "Humidification, drying, and evaporation"
+    }
+   ]
+  },
+  {
+   "name": "Solids Handling",
+   "topics": [
+    {
+     "name": "Particle properties (e.g., surface and bulk forces, particle size distribution)"
+    },
+    {
+     "name": "Processing (e.g., crushing, grinding, crystallization)"
+    },
+    {
+     "name": "Transportation and storage (e.g., belts, pneumatic, slurries, tanks, hoppers)"
+    }
+   ]
+  },
+  {
+   "name": "Chemical Reaction Engineering",
+   "topics": [
+    {
+     "name": "Reaction rates and order"
+    },
+    {
+     "name": "Rate constant (e.g., Arrhenius function)"
+    },
+    {
+     "name": "Conversion, yield, and selectivity"
+    },
+    {
+     "name": "Type of reactions (e.g., series, parallel, forward, reverse, homogeneous,"
+    },
+    {
+     "name": "Reactor types (e.g., batch, semibatch, continuous stirred tank, plug flow,"
+    },
+    {
+     "name": "Catalysis (e.g., mechanisms, biocatalysis, physical properties)"
+    }
+   ]
+  },
+  {
+   "name": "Economics",
+   "topics": [
+    {
+     "name": "Time value of money (e.g., present worth, annual worth, future worth,"
+    },
+    {
+     "name": "Economic analyses (e.g., break-even, benefit-cost, optimal economic life)"
+    },
+    {
+     "name": "Uncertainty (e.g., expected value and risk)"
+    },
+    {
+     "name": "Project selection (e.g., comparison of projects with unequal lives,"
+    }
+   ]
+  },
+  {
+   "name": "Process Design",
+   "topics": [
+    {
+     "name": "Process flow diagrams and piping and instrumentation diagrams"
+    },
+    {
+     "name": "Equipment selection (e.g., sizing and scale-up)"
+    },
+    {
+     "name": "Equipment and facilities cost estimation (e.g., cost indices, equipment"
+    },
+    {
+     "name": "Process design and optimization (e.g., sustainability, efficiency, green"
+    },
+    {
+     "name": "Design standards (e.g., regulatory, ASTM, ISO, OSHA)"
+    }
+   ]
+  },
+  {
+   "name": "Process Control",
+   "topics": [
+    {
+     "name": "Dynamics (e.g., first- and second-order processes, gains and time"
+    },
+    {
+     "name": "Control strategies (e.g., feedback, feedforward, cascade, ratio, PID"
+    },
+    {
+     "name": "Control loop design and hardware (e.g., matching measured and"
+    }
+   ]
+  },
+  {
+   "name": "Safety, Health, and Environment",
+   "topics": [
+    {
+     "name": "Hazardous properties of materials, including SDS (e.g., corrosivity,"
+    },
+    {
+     "name": "Industrial hygiene (e.g., toxicity, noise, PPE, ergonomics)"
+    },
+    {
+     "name": "Process safety, risk assessment, and hazard analysis (e.g., layer of"
+    },
+    {
+     "name": "Overpressure and underpressure protection (e.g., relief, redundant control,"
+    },
+    {
+     "name": "Waste minimization, waste treatment, and regulation (e.g., air, water,"
+    },
+    {
+     "name": "Reactivity hazards (e.g., inerting, runaway reactions, compatibility)"
+    }
+   ]
+  },
+  {
+   "name": "Ethics and Professional Practice",
+   "topics": [
+    {
+     "name": "Codes of ethics (professional and technical societies)"
+    },
+    {
+     "name": "Agreements, contracts, and contract law (e.g., noncompete, nondisclosure,"
+    },
+    {
+     "name": "Public health, safety, and welfare (e.g., public protection issues, licensing,"
+    }
+   ]
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 2,
+  "linkRatio": 0.0,
+  "names": 104,
+  "badNames": 1,
+  "strong": 1,
+  "badDomains": 0,
+  "badExamples": [
+   "Continuous contact methods (e.g., number of transfer units, height equivalent"
+  ]
+ }
+}

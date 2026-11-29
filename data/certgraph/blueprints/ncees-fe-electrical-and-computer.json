@@ -1,0 +1,328 @@
+{
+ "certId": "ncees-fe-electrical-and-computer",
+ "name": "FE Electrical and Computer Exam",
+ "body": "NCEES",
+ "sourceUrl": "https://ncees.org/wp-content/uploads/2022/09/FE-Electrical-and-Computer-CBT-specs.pdf",
+ "fetchedAt": "2026-11-27",
+ "format": "pdf",
+ "domains": [
+  {
+   "name": "Mathematics",
+   "topics": [
+    {
+     "name": "Algebra and trigonometry"
+    },
+    {
+     "name": "Complex numbers"
+    },
+    {
+     "name": "Discrete mathematics"
+    },
+    {
+     "name": "Analytic geometry"
+    },
+    {
+     "name": "Calculus (e.g., differential, integral, single-variable, multivariable)"
+    },
+    {
+     "name": "Ordinary differential equations"
+    },
+    {
+     "name": "Linear algebra"
+    },
+    {
+     "name": "Vector analysis"
+    }
+   ]
+  },
+  {
+   "name": "Probability and Statistics",
+   "topics": [
+    {
+     "name": "Measures of central tendencies and dispersions (e.g., mean, mode,"
+    },
+    {
+     "name": "Probability distributions (e.g., discrete, continuous, normal, binomial,"
+    },
+    {
+     "name": "Expected value (weighted average)"
+    }
+   ]
+  },
+  {
+   "name": "Ethics and Professional Practice",
+   "topics": [
+    {
+     "name": "Codes of ethics (e.g., professional and technical societies, NCEES Model Law"
+    },
+    {
+     "name": "Safety (e.g., grounding, material safety data, PPE, radiation protection)"
+    }
+   ]
+  },
+  {
+   "name": "Engineering Economics",
+   "topics": [
+    {
+     "name": "Time value of money (e.g., present value, future value, annuities)"
+    },
+    {
+     "name": "Cost estimation"
+    },
+    {
+     "name": "Risk identification"
+    },
+    {
+     "name": "Analysis (e.g., cost-benefit, trade-off, break-even)"
+    }
+   ]
+  },
+  {
+   "name": "Properties of Electrical Materials",
+   "topics": [
+    {
+     "name": "Semiconductor materials (e.g., tunneling, diffusion/drift current, energy"
+    },
+    {
+     "name": "Electrical (e.g., conductivity, resistivity, permittivity, magnetic permeability,"
+    },
+    {
+     "name": "Thermal (e.g., conductivity, expansion)"
+    }
+   ]
+  },
+  {
+   "name": "Circuit Analysis (DC and AC Steady State)",
+   "topics": [
+    {
+     "name": "KCL, KVL"
+    },
+    {
+     "name": "Series/parallel equivalent circuits"
+    },
+    {
+     "name": "Thevenin and Norton theorems"
+    },
+    {
+     "name": "Node and loop analysis"
+    },
+    {
+     "name": "Waveform analysis (e.g., RMS, average, frequency, phase, wavelength)"
+    },
+    {
+     "name": "Phasors"
+    },
+    {
+     "name": "Impedance"
+    }
+   ]
+  },
+  {
+   "name": "Linear Systems",
+   "topics": [
+    {
+     "name": "Frequency/transient response"
+    },
+    {
+     "name": "Resonance"
+    },
+    {
+     "name": "Laplace transforms"
+    },
+    {
+     "name": "Transfer functions"
+    }
+   ]
+  },
+  {
+   "name": "Signal Processing",
+   "topics": [
+    {
+     "name": "Sampling (e.g., aliasing, Nyquist theorem)"
+    },
+    {
+     "name": "Analog filters"
+    },
+    {
+     "name": "Digital filters (e.g., difference equations, Z-transforms)"
+    }
+   ]
+  },
+  {
+   "name": "Electronics",
+   "topics": [
+    {
+     "name": "Models, biasing, and performance of discrete devices (e.g., diodes,"
+    },
+    {
+     "name": "Amplifiers (e.g., single-stage/common emitter, differential, biasing)"
+    },
+    {
+     "name": "Operational amplifiers (e.g., ideal, nonideal)"
+    },
+    {
+     "name": "Instrumentation (e.g., measurements, data acquisition, transducers)"
+    },
+    {
+     "name": "Power electronics (e.g., rectifiers, inverters, converters)"
+    }
+   ]
+  },
+  {
+   "name": "Power Systems",
+   "topics": [
+    {
+     "name": "Power theory (e.g., power factor, single and three phase, voltage regulation)"
+    },
+    {
+     "name": "Transmission and distribution (e.g., real and reactive losses, efficiency,"
+    },
+    {
+     "name": "Transformers (e.g., single-phase and three-phase connections,"
+    },
+    {
+     "name": "Motors and generators (e.g., synchronous, induction, dc)"
+    }
+   ]
+  },
+  {
+   "name": "Electromagnetics",
+   "topics": [
+    {
+     "name": "Electrostatics/magnetostatics (e.g., spatial relationships, vector analysis)"
+    },
+    {
+     "name": "Electrodynamics (e.g., Maxwell equations, wave propagation)"
+    },
+    {
+     "name": "Transmission lines (high frequency)"
+    }
+   ]
+  },
+  {
+   "name": "Control Systems",
+   "topics": [
+    {
+     "name": "Block diagrams (e.g. feedforward, feedback)"
+    },
+    {
+     "name": "Bode plots"
+    },
+    {
+     "name": "Closed-loop response, open-loop response, and stability"
+    },
+    {
+     "name": "Controller performance (e.g., steady-state errors, settling time, overshoot)"
+    }
+   ]
+  },
+  {
+   "name": "Communications",
+   "topics": [
+    {
+     "name": "Basic modulation/demodulation concepts (e.g., AM, FM, PCM)"
+    },
+    {
+     "name": "Fourier transforms/Fourier series"
+    },
+    {
+     "name": "Multiplexing (e.g., time division, frequency division, code division)"
+    },
+    {
+     "name": "Digital communications"
+    }
+   ]
+  },
+  {
+   "name": "Computer Networks",
+   "topics": [
+    {
+     "name": "Routing and switching"
+    },
+    {
+     "name": "Network topologies (e.g., mesh, ring, star)"
+    },
+    {
+     "name": "Network types (e.g., LAN, WAN, internet)"
+    },
+    {
+     "name": "Network models (e.g., OSI, TCP/IP)"
+    },
+    {
+     "name": "Network intrusion detection and prevention (e.g., firewalls, endpoint"
+    },
+    {
+     "name": "Security (e.g., port scanning, network vulnerability testing, web"
+    }
+   ]
+  },
+  {
+   "name": "Digital Systems",
+   "topics": [
+    {
+     "name": "Number systems"
+    },
+    {
+     "name": "Boolean logic"
+    },
+    {
+     "name": "Logic gates and circuits"
+    },
+    {
+     "name": "Logic minimization (e.g., SOP, POS, Karnaugh maps)"
+    },
+    {
+     "name": "Flip-flops and counters"
+    },
+    {
+     "name": "Programmable logic devices and gate arrays"
+    },
+    {
+     "name": "State machine design"
+    },
+    {
+     "name": "Timing (e.g., diagrams, asynchronous inputs, race conditions and"
+    }
+   ]
+  },
+  {
+   "name": "Computer Systems",
+   "topics": [
+    {
+     "name": "Microprocessors"
+    },
+    {
+     "name": "Memory technology and systems"
+    },
+    {
+     "name": "Interfacing"
+    }
+   ]
+  },
+  {
+   "name": "Software Engineering",
+   "topics": [
+    {
+     "name": "Algorithms (e.g., sorting, searching, complexity, big-O)"
+    },
+    {
+     "name": "Data structures (e.g., lists, trees, vectors, structures, arrays)"
+    },
+    {
+     "name": "Software implementation (e.g., iteration, conditionals, recursion, control"
+    }
+   ]
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 2,
+  "linkRatio": 0.0,
+  "names": 91,
+  "badNames": 1,
+  "strong": 1,
+  "badDomains": 0,
+  "badExamples": []
+ }
+}

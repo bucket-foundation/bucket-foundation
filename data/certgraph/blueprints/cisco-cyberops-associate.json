@@ -1,0 +1,400 @@
+{
+ "certId": "cisco-cyberops-associate",
+ "name": "Cisco CyberOps Associate",
+ "body": "Cisco",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [
+  {
+   "name": "1.0 Security Concepts",
+   "topics": [
+    {
+     "name": "1.0 Describe the CIA triad"
+    },
+    {
+     "name": "1.2.a Network, endpoint, and application security systems"
+    },
+    {
+     "name": "1.2.b Agentless and agent-based protections"
+    },
+    {
+     "name": "1.2.c Legacy antivirus and antimalware"
+    },
+    {
+     "name": "1.2.d SIEM, SOAR, and log management"
+    },
+    {
+     "name": "1.2.e Container and virtual environments"
+    },
+    {
+     "name": "1.2.f Cloud security deployments"
+    },
+    {
+     "name": "1.3.a Threat intelligence (TI)"
+    },
+    {
+     "name": "1.3.b Threat hunting"
+    },
+    {
+     "name": "1.3.c Malware analysis"
+    },
+    {
+     "name": "1.3.d Threat actor"
+    },
+    {
+     "name": "1.3.e Run book automation (RBA)"
+    },
+    {
+     "name": "1.3.f Reverse engineering"
+    },
+    {
+     "name": "1.3.g Sliding window anomaly detection"
+    },
+    {
+     "name": "1.3.h Threat modeling"
+    },
+    {
+     "name": "1.3.i DevSecOps"
+    },
+    {
+     "name": "1.4.b Threat"
+    },
+    {
+     "name": "1.4.c Vulnerability"
+    },
+    {
+     "name": "1.4.d Exploit"
+    },
+    {
+     "name": "1.5 Describe the principles of the defense-in-depth strategy"
+    },
+    {
+     "name": "1.6.a Discretionary access control"
+    },
+    {
+     "name": "1.6.b Mandatory access control"
+    },
+    {
+     "name": "1.6.c Nondiscretionary access control"
+    },
+    {
+     "name": "1.6.d Authentication, authorization, accounting"
+    },
+    {
+     "name": "1.6.e Rule-based access control"
+    },
+    {
+     "name": "1.6.f Time-based access control"
+    },
+    {
+     "name": "1.6.g Role-based access control"
+    },
+    {
+     "name": "1.6.h Attribute-based access control"
+    },
+    {
+     "name": "1.7.a Attack vector"
+    },
+    {
+     "name": "1.7.b Attack complexity"
+    },
+    {
+     "name": "1.7.c Privileges required"
+    },
+    {
+     "name": "1.7.d User interaction"
+    },
+    {
+     "name": "1.7.e Scope"
+    },
+    {
+     "name": "1.7.f Temporal metrics"
+    },
+    {
+     "name": "1.7.g Environmental metrics"
+    },
+    {
+     "name": "1.8 Identify the challenges of data visibility (network, host, and cloud) in detection"
+    },
+    {
+     "name": "1.9 Identify potential data loss from traffic profiles"
+    },
+    {
+     "name": "1.11 Compare rule-based detection vs. behavioral and statistical detection"
+    }
+   ],
+   "weightPct": 20.0
+  },
+  {
+   "name": "2.0 Security Monitoring",
+   "topics": [
+    {
+     "name": "2.1 Compare attack surface and vulnerability"
+    },
+    {
+     "name": "2.2.a TCP dump"
+    },
+    {
+     "name": "2.2.b NetFlow"
+    },
+    {
+     "name": "2.2.c Next-gen firewall"
+    },
+    {
+     "name": "2.2.d Traditional stateful firewall"
+    },
+    {
+     "name": "2.2.e Application visibility and control"
+    },
+    {
+     "name": "2.2.f Web content filtering"
+    },
+    {
+     "name": "2.2.g Email content filtering"
+    },
+    {
+     "name": "2.3.a Access control list"
+    },
+    {
+     "name": "2.3.b NAT/PAT"
+    },
+    {
+     "name": "2.3.c Tunneling"
+    },
+    {
+     "name": "2.3.d TOR"
+    },
+    {
+     "name": "2.3.e Encryption"
+    },
+    {
+     "name": "2.3.g Encapsulation"
+    },
+    {
+     "name": "2.3.h Load balancing"
+    },
+    {
+     "name": "2.4.a Full packet capture"
+    },
+    {
+     "name": "2.4.b Session data"
+    },
+    {
+     "name": "2.4.c Transaction data"
+    },
+    {
+     "name": "2.4.d Statistical data"
+    },
+    {
+     "name": "2.4.e Metadata"
+    },
+    {
+     "name": "2.4.f Alert data"
+    },
+    {
+     "name": "2.7 Describe social engineering attacks"
+    },
+    {
+     "name": "2.11.a Cipher-suite"
+    },
+    {
+     "name": "2.11.b X.509 certificates"
+    },
+    {
+     "name": "2.11.c Key exchange"
+    },
+    {
+     "name": "2.11.d Protocol version"
+    },
+    {
+     "name": "2.11.e PKCS"
+    }
+   ],
+   "weightPct": 25.0
+  },
+  {
+   "name": "3.0 Host-Based Analysis",
+   "topics": [
+    {
+     "name": "3.1.a Host-based intrusion detection"
+    },
+    {
+     "name": "3.1.b Antimalware and antivirus"
+    },
+    {
+     "name": "3.1.c Host-based firewall"
+    },
+    {
+     "name": "3.3.a Assets"
+    },
+    {
+     "name": "3.3.b Threat actor"
+    },
+    {
+     "name": "3.3.c Indicators of compromise"
+    },
+    {
+     "name": "3.3.d Indicators of attack"
+    },
+    {
+     "name": "3.3.e Chain of custody"
+    },
+    {
+     "name": "3.4.a Best evidence"
+    },
+    {
+     "name": "3.4.b Corroborative evidence"
+    },
+    {
+     "name": "3.4.c Indirect evidence"
+    },
+    {
+     "name": "3.5 Compare tampered and untampered disk image"
+    },
+    {
+     "name": "3.6 Interpret operating system, application, or command line logs to identify an event"
+    },
+    {
+     "name": "3.7.a Hashes"
+    },
+    {
+     "name": "3.7.b URLs"
+    },
+    {
+     "name": "3.7.c Systems, events, and networking"
+    }
+   ],
+   "weightPct": 20.0
+  },
+  {
+   "name": "4.0 Network Intrusion Analysis",
+   "topics": [
+    {
+     "name": "4.1.a IDS/IPS"
+    },
+    {
+     "name": "4.1.b Firewall"
+    },
+    {
+     "name": "4.1.c Network application control"
+    },
+    {
+     "name": "4.1.d Proxy logs"
+    },
+    {
+     "name": "4.1.e Antivirus"
+    },
+    {
+     "name": "4.1.f Transaction data (NetFlow)"
+    },
+    {
+     "name": "4.2.a False positive"
+    },
+    {
+     "name": "4.2.b False negative"
+    },
+    {
+     "name": "4.2.c True positive"
+    },
+    {
+     "name": "4.2.d True negative"
+    },
+    {
+     "name": "4.2.e Benign"
+    },
+    {
+     "name": "4.3 Compare deep packet inspection with packet filtering and stateful firewall operation"
+    },
+    {
+     "name": "4.4 Compare inline traffic interrogation and taps or traffic monitoring"
+    },
+    {
+     "name": "4.6 Extract files from a TCP stream when given a PCAP file and Wireshark"
+    },
+    {
+     "name": "4.7.a Source address"
+    },
+    {
+     "name": "4.7.b Destination address"
+    },
+    {
+     "name": "4.7.c Source port"
+    },
+    {
+     "name": "4.7.d Destination port"
+    },
+    {
+     "name": "4.7.e Protocols"
+    },
+    {
+     "name": "4.7.f Payloads"
+    },
+    {
+     "name": "4.8.a Ethernet frame"
+    },
+    {
+     "name": "4.8.b IPv4"
+    },
+    {
+     "name": "4.8.c IPv6"
+    },
+    {
+     "name": "4.8.d TCP"
+    },
+    {
+     "name": "4.8.e UDP"
+    },
+    {
+     "name": "4.8.f ICMP"
+    },
+    {
+     "name": "4.8.g DNS"
+    },
+    {
+     "name": "4.8.h SMTP/POP3/IMAP"
+    },
+    {
+     "name": "4.8.i HTTP/HTTPS/HTTP2"
+    },
+    {
+     "name": "4.8.j ARP"
+    },
+    {
+     "name": "4.9.a IP address (source / destination)"
+    },
+    {
+     "name": "4.9.b Client and server port identity"
+    },
+    {
+     "name": "4.9.c Process (file or registry)"
+    },
+    {
+     "name": "4.9.d System (API calls)"
+    },
+    {
+     "name": "4.9.e Hashes"
+    },
+    {
+     "name": "4.9.f URI / URL"
+    },
+    {
+     "name": "4.10 Interpret basic regular expressions"
+    }
+   ],
+   "weightPct": 20.0
+  }
+ ],
+ "sourceUrl": "https://learningnetwork.cisco.com/s/ccnacbr-exam-topics",
+ "evidence": {
+  "markers": 7,
+  "linkRatio": 0.07,
+  "names": 122,
+  "badNames": 0,
+  "strong": 9,
+  "badDomains": 0,
+  "badExamples": []
+ },
+ "method": "browser",
+ "provenance": "fetched",
+ "reason": null
+}

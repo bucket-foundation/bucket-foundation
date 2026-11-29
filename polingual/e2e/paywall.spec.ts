@@ -79,12 +79,12 @@ test("an unreachable entitlement check shows the paywall with a retry", async ({
   await page.unroute("**/api/academy/entitlement");
   await page.route("**/api/academy/entitlement", (route) => route.fulfill({ json: { active: true, productId: "com.polingual.monthly", expiresAt: null, trial: false } }));
   await page.getByTestId("recheck").click();
-  await expect(page.getByTestId("new-system")).toBeVisible();
+  await expect(page.getByTestId("heard-about")).toBeVisible();
 });
 
 test("a new learner without a subscription reaches the app before the first lesson", async ({ page }) => {
   await mockApi(page, { entitled: false });
   await signIn(page);
   await expect(page.getByTestId("paywall")).toHaveCount(0);
-  await expect(page.getByTestId("new-system")).toBeVisible();
+  await expect(page.getByTestId("heard-about")).toBeVisible();
 });

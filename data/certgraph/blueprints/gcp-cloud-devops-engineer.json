@@ -1,0 +1,108 @@
+{
+ "certId": "gcp-cloud-devops-engineer",
+ "name": "Google Cloud Professional Cloud DevOps Engineer",
+ "body": "Google Cloud",
+ "sourceUrl": "https://services.google.com/fh/files/misc/professional_cloud_devops_engineer_exam_guide_english.pdf",
+ "fetchedAt": "2026-11-27",
+ "format": "pdf",
+ "domains": [
+  {
+   "name": "Bootstrapping and maintaining a Google Cloud organization",
+   "topics": [
+    {
+     "name": "Designing the overall resource hierarchy for an organization. Considerations include"
+    },
+    {
+     "name": "Managing infrastructure. Considerations include"
+    },
+    {
+     "name": "Designing a CI/CD architecture stack in Google Cloud, hybrid, and multi-cloud"
+    },
+    {
+     "name": "Managing multiple environments (e.g., staging, production). Considerations include"
+    },
+    {
+     "name": "Enabling secure cloud development environments. Considerations include"
+    }
+   ],
+   "weightPct": 20.0
+  },
+  {
+   "name": "Building and implementing CI/CD pipelines, including continuous testing, for application,",
+   "topics": [
+    {
+     "name": "Designing pipelines. Considerations include"
+    },
+    {
+     "name": "Implementing and managing pipelines. Considerations include"
+    },
+    {
+     "name": "Managing pipeline configuration and secrets. Considerations include"
+    },
+    {
+     "name": "Securing the deployment pipeline. Considerations include"
+    }
+   ],
+   "weightPct": 25.0
+  },
+  {
+   "name": "Applying site reliability engineering practices",
+   "topics": [
+    {
+     "name": "Balancing change, velocity, and reliability of the service. Considerations include"
+    },
+    {
+     "name": "Managing service lifecycle. Considerations include"
+    },
+    {
+     "name": "Mitigating incident impact on users. Considerations include"
+    }
+   ],
+   "weightPct": 18.0
+  },
+  {
+   "name": "Implementing observability practices and troubleshooting issues",
+   "topics": [
+    {
+     "name": "Instrumenting and collecting telemetry. Considerations include"
+    },
+    {
+     "name": "Managing and analyzing logs. Considerations include"
+    },
+    {
+     "name": "Managing metrics, dashboards, and alerts. Considerations include"
+    },
+    {
+     "name": "Capturing and analyzing distributed traces. Considerations include"
+    },
+    {
+     "name": "Troubleshooting issues. Considerations include"
+    }
+   ],
+   "weightPct": 25.0
+  },
+  {
+   "name": "Optimizing performance and cost",
+   "topics": [
+    {
+     "name": "Collecting performance information in Google Cloud. Considerations include"
+    },
+    {
+     "name": "Implementing FinOps practices for optimizing resource utilization and costs."
+    }
+   ],
+   "weightPct": 12.0
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 6,
+  "linkRatio": 0.0,
+  "names": 24,
+  "badNames": 0,
+  "strong": 14,
+  "badDomains": 0,
+  "badExamples": []
+ }
+}

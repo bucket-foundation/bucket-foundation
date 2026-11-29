@@ -1,0 +1,234 @@
+{
+ "certId": "ms-az-900",
+ "name": "Microsoft Certified: Azure Fundamentals",
+ "body": "Microsoft",
+ "sourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [
+  {
+   "name": "Describe cloud computing",
+   "topics": [
+    {
+     "name": "Define cloud computing"
+    },
+    {
+     "name": "Describe the shared responsibility model"
+    },
+    {
+     "name": "Define cloud models, including public, private, and hybrid"
+    },
+    {
+     "name": "Identify appropriate use cases for each cloud model"
+    },
+    {
+     "name": "Describe the consumption-based model"
+    },
+    {
+     "name": "Describe serverless"
+    }
+   ]
+  },
+  {
+   "name": "Describe the benefits of using cloud services",
+   "topics": [
+    {
+     "name": "Describe the benefits of high availability and scalability in the cloud"
+    },
+    {
+     "name": "Describe the benefits of reliability and predictability in the cloud"
+    },
+    {
+     "name": "Describe the benefits of security and governance in the cloud"
+    },
+    {
+     "name": "Describe the benefits of manageability in the cloud"
+    }
+   ]
+  },
+  {
+   "name": "Describe cloud service types",
+   "topics": [
+    {
+     "name": "Describe infrastructure as a service (IaaS)"
+    },
+    {
+     "name": "Describe platform as a service (PaaS)"
+    },
+    {
+     "name": "Describe software as a service (SaaS)"
+    },
+    {
+     "name": "Identify appropriate use cases for each cloud service type (IaaS, PaaS, and SaaS)"
+    }
+   ]
+  },
+  {
+   "name": "Describe the core architectural components of Azure",
+   "topics": [
+    {
+     "name": "Describe Azure regions, region pairs, and sovereign regions"
+    },
+    {
+     "name": "Describe availability zones"
+    },
+    {
+     "name": "Describe Azure datacenters"
+    },
+    {
+     "name": "Describe Azure resources and resource groups"
+    },
+    {
+     "name": "Describe subscriptions"
+    },
+    {
+     "name": "Describe management groups"
+    },
+    {
+     "name": "Describe the hierarchy of resource groups, subscriptions, and management groups"
+    }
+   ]
+  },
+  {
+   "name": "Describe Azure compute and networking services",
+   "topics": [
+    {
+     "name": "Compare compute types, including containers, virtual machines, and functions"
+    },
+    {
+     "name": "Describe the resources required for virtual machines"
+    },
+    {
+     "name": "Describe application hosting options, including web apps, containers, and virtual machines"
+    },
+    {
+     "name": "Define public and private endpoints"
+    }
+   ]
+  },
+  {
+   "name": "Describe Azure storage services",
+   "topics": [
+    {
+     "name": "Compare Azure Storage services"
+    },
+    {
+     "name": "Describe storage tiers"
+    },
+    {
+     "name": "Describe redundancy options"
+    },
+    {
+     "name": "Describe storage account options and storage types"
+    },
+    {
+     "name": "Describe migration options, including Azure Migrate and Azure Data Box"
+    }
+   ]
+  },
+  {
+   "name": "Describe Azure identity, access, and security",
+   "topics": [
+    {
+     "name": "Describe external identities in Azure"
+    },
+    {
+     "name": "Describe Microsoft Entra Conditional Access"
+    },
+    {
+     "name": "Describe Azure role-based access control (RBAC)"
+    },
+    {
+     "name": "Describe the concept of Zero Trust"
+    },
+    {
+     "name": "Describe the purpose of the defense-in-depth model"
+    },
+    {
+     "name": "Describe the purpose of Microsoft Defender for Cloud"
+    }
+   ]
+  },
+  {
+   "name": "Describe cost management in Azure",
+   "topics": [
+    {
+     "name": "Describe factors that can affect costs in Azure"
+    },
+    {
+     "name": "Describe cost management capabilities in Azure"
+    },
+    {
+     "name": "Describe the purpose of tags"
+    }
+   ]
+  },
+  {
+   "name": "Describe features and tools in Azure for governance and compliance",
+   "topics": [
+    {
+     "name": "Describe the purpose of Microsoft Purview in Azure"
+    },
+    {
+     "name": "Describe the purpose of Azure Policy"
+    },
+    {
+     "name": "Describe the purpose of resource locks"
+    }
+   ]
+  },
+  {
+   "name": "Describe features and tools for managing and deploying Azure resources",
+   "topics": [
+    {
+     "name": "Describe the Azure portal"
+    },
+    {
+     "name": "Describe Azure Cloud Shell, Azure CLI, and Azure PowerShell"
+    },
+    {
+     "name": "Describe the purpose of Azure Arc"
+    },
+    {
+     "name": "Describe infrastructure as code (IaC)"
+    },
+    {
+     "name": "Describe Azure Resource Manager (ARM) and ARM templates"
+    }
+   ]
+  },
+  {
+   "name": "Describe monitoring tools in Azure",
+   "topics": [
+    {
+     "name": "Describe the purpose of Azure Advisor"
+    },
+    {
+     "name": "Describe Azure Service Health"
+    }
+   ]
+  },
+  {
+   "name": "Additional resources",
+   "topics": [
+    {
+     "name": "Last updated on 2026-06-22"
+    }
+   ]
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 7,
+  "linkRatio": 0.1,
+  "names": 62,
+  "badNames": 2,
+  "strong": 9,
+  "badDomains": 0,
+  "badExamples": [
+   "Describe the purpose of Azure Policy",
+   "Last updated on 2026-06-22"
+  ]
+ }
+}

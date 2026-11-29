@@ -129,6 +129,35 @@ struct FilmCredit: View {
     }
 }
 
+struct FilmTracks: View {
+    let film: WatchFilm
+    let learner: [String]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Subtitles").font(PL.text(15, .semibold)).foregroundStyle(PL.ink)
+            ForEach(film.subtitleLangs(for: learner), id: \.self) { lang in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: langName(lang)).font(PL.text(14, .semibold)).foregroundStyle(PL.ink)
+                    if let t = film.track(lang) {
+                        if let url = t.url {
+                            Link(destination: url) { Text(verbatim: "\(t.credit), \(t.license)").font(PL.text(12)) }
+                        } else {
+                            Text(verbatim: "\(t.credit), \(t.license)").font(PL.text(12)).foregroundStyle(PL.inkDim)
+                        }
+                        if t.shareAlike {
+                            Text("Shared under the same CC BY-SA licence. Changes to these subtitles must be shared alike.").font(PL.text(12)).foregroundStyle(PL.inkDim)
+                        }
+                    }
+                }
+            }
+            ForEach(film.missingLangs(for: learner), id: \.self) { lang in
+                Text("\(langName(lang)): no human subtitles yet (beta)").font(PL.text(13)).foregroundStyle(PL.inkDim)
+            }
+        }
+    }
+}
+
 struct FilmView: View {
     @Environment(LangStore.self) private var langs
     let film: WatchFilm
@@ -160,8 +189,7 @@ struct FilmView: View {
                     .controlSize(.large)
                     .tint(PL.lapis)
                 }
-                Text("Subtitles in \(shown.map(langName).joined(separator: ", "))").font(PL.text(15)).foregroundStyle(PL.ink)
-                Text("Subtitles: machine translation of the English original.").font(PL.text(13)).foregroundStyle(PL.inkDim)
+                FilmTracks(film: film, learner: langs.contentLangs)
                 FilmCredit(film: film)
             }
             .padding()

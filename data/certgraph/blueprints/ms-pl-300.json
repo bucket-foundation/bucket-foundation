@@ -1,0 +1,310 @@
+{
+ "certId": "ms-pl-300",
+ "name": "Microsoft Certified: Power BI Data Analyst Associate",
+ "body": "Microsoft",
+ "sourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [
+  {
+   "name": "Get or connect to data",
+   "topics": [
+    {
+     "name": "Identify and connect to data sources or a shared semantic model"
+    },
+    {
+     "name": "Choose between DirectLake, DirectQuery, and Import"
+    },
+    {
+     "name": "Create and modify parameters"
+    }
+   ]
+  },
+  {
+   "name": "Profile and clean the data",
+   "topics": [
+    {
+     "name": "Evaluate data, including data statistics and column properties"
+    },
+    {
+     "name": "Resolve inconsistencies, unexpected or null values, and data quality issues"
+    },
+    {
+     "name": "Resolve data import errors"
+    }
+   ]
+  },
+  {
+   "name": "Transform and load the data",
+   "topics": [
+    {
+     "name": "Select appropriate column data types"
+    },
+    {
+     "name": "Create and transform columns"
+    },
+    {
+     "name": "Group and aggregate rows"
+    },
+    {
+     "name": "Pivot, unpivot, and transpose data"
+    },
+    {
+     "name": "Convert semi-structured data to a table"
+    },
+    {
+     "name": "Create fact tables and dimension tables"
+    },
+    {
+     "name": "Identify when to use reference or duplicate queries and the resulting impact"
+    },
+    {
+     "name": "Merge and append queries"
+    },
+    {
+     "name": "Identify and create appropriate keys for relationships"
+    },
+    {
+     "name": "Configure data loading for queries"
+    }
+   ]
+  },
+  {
+   "name": "Design and implement a data model",
+   "topics": [
+    {
+     "name": "Configure table and column properties"
+    },
+    {
+     "name": "Implement role-playing dimensions"
+    },
+    {
+     "name": "Define a relationship's cardinality and cross-filter direction"
+    },
+    {
+     "name": "Create a common date table"
+    },
+    {
+     "name": "Identify use cases for calculated columns and calculated tables"
+    }
+   ]
+  },
+  {
+   "name": "Create model calculations by using DAX",
+   "topics": [
+    {
+     "name": "Create single aggregation measures"
+    },
+    {
+     "name": "Use the CALCULATE function"
+    },
+    {
+     "name": "Implement time intelligence measures"
+    },
+    {
+     "name": "Use basic statistical functions"
+    },
+    {
+     "name": "Create semi-additive measures"
+    },
+    {
+     "name": "Create a measure by using quick measures"
+    },
+    {
+     "name": "Create calculated tables or columns"
+    },
+    {
+     "name": "Create calculation groups"
+    }
+   ]
+  },
+  {
+   "name": "Optimize model performance",
+   "topics": [
+    {
+     "name": "Improve performance by identifying and removing unnecessary rows and columns"
+    },
+    {
+     "name": "Improve performance by reducing granularity"
+    }
+   ]
+  },
+  {
+   "name": "Create reports",
+   "topics": [
+    {
+     "name": "Select an appropriate visual"
+    },
+    {
+     "name": "Format and configure visuals"
+    },
+    {
+     "name": "Create a narrative visual with Copilot"
+    },
+    {
+     "name": "Apply and customize a theme"
+    },
+    {
+     "name": "Apply conditional formatting"
+    },
+    {
+     "name": "Apply slicing and filtering"
+    },
+    {
+     "name": "Use Copilot to create a new report page"
+    },
+    {
+     "name": "Use Copilot to suggest content for a new report page"
+    },
+    {
+     "name": "Configure the report page"
+    },
+    {
+     "name": "Choose when to use a paginated report"
+    },
+    {
+     "name": "Create visual calculations by using DAX"
+    }
+   ]
+  },
+  {
+   "name": "Enhance reports for usability and storytelling",
+   "topics": [
+    {
+     "name": "Configure bookmarks"
+    },
+    {
+     "name": "Create custom tooltips"
+    },
+    {
+     "name": "Edit and configure interactions between visuals"
+    },
+    {
+     "name": "Apply sorting to visuals"
+    },
+    {
+     "name": "Configure sync slicers"
+    },
+    {
+     "name": "Group and layer visuals by using the Selection pane"
+    },
+    {
+     "name": "Configure export settings"
+    },
+    {
+     "name": "Design reports for mobile devices"
+    },
+    {
+     "name": "Enable personalization in a report, including personalized visuals"
+    },
+    {
+     "name": "Design and configure Power BI reports for accessibility"
+    },
+    {
+     "name": "Configure automatic page refresh"
+    }
+   ]
+  },
+  {
+   "name": "Identify patterns and trends",
+   "topics": [
+    {
+     "name": "Use the Analyze feature in Power BI"
+    },
+    {
+     "name": "Use grouping, binning, and clustering"
+    },
+    {
+     "name": "Use AI visuals"
+    },
+    {
+     "name": "Use reference lines, error bars, and forecasting"
+    },
+    {
+     "name": "Detect outliers and anomalies"
+    },
+    {
+     "name": "Use Copilot to summarize the underlying semantic model"
+    }
+   ]
+  },
+  {
+   "name": "Create and manage workspaces and assets",
+   "topics": [
+    {
+     "name": "Create and configure a workspace"
+    },
+    {
+     "name": "Configure and update an app"
+    },
+    {
+     "name": "Publish, import, or update items in a workspace"
+    },
+    {
+     "name": "Create dashboards"
+    },
+    {
+     "name": "Choose a distribution method"
+    },
+    {
+     "name": "Configure subscriptions and data alerts"
+    },
+    {
+     "name": "Promote or certify Power BI content"
+    },
+    {
+     "name": "Identify when a gateway is required"
+    },
+    {
+     "name": "Configure a semantic model scheduled refresh"
+    }
+   ]
+  },
+  {
+   "name": "Secure and govern Power BI items",
+   "topics": [
+    {
+     "name": "Assign workspace roles"
+    },
+    {
+     "name": "Configure item-level access"
+    },
+    {
+     "name": "Configure access to semantic models"
+    },
+    {
+     "name": "Implement row-level security roles"
+    },
+    {
+     "name": "Configure row-level security group membership"
+    },
+    {
+     "name": "Apply sensitivity labels"
+    }
+   ]
+  },
+  {
+   "name": "Additional resources",
+   "topics": [
+    {
+     "name": "Last updated on 2026-10-30"
+    }
+   ]
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 9,
+  "linkRatio": 0.1,
+  "names": 87,
+  "badNames": 7,
+  "strong": 11,
+  "badDomains": 0,
+  "badExamples": [
+   "Apply and customize a theme",
+   "Apply conditional formatting",
+   "Apply slicing and filtering"
+  ]
+ }
+}

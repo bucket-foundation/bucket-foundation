@@ -35,7 +35,7 @@ class Funnel(private val kv: KeyValue, private val makeId: () -> String, private
         const val CLIENT = "android"
         val NAMES = setOf("signup", "first_lesson", "paywall_view", "trial_start", "paid", "onboarding_view", "heard_about", "trial_cancel_d0")
         val ONCE = setOf("signup", "first_lesson", "trial_start", "paid", "heard_about", "trial_cancel_d0")
-        val SCREENS = listOf("welcome", "heard_about", "languages")
+        val SCREENS = listOf("welcome", "heard_about") + Quiz.QUESTIONS.map { Quiz.screen(it.id) } + listOf("motivation", "languages", "plan", "micro_lesson")
         val HEARD = listOf(
             "tiktok" to "TikTok", "instagram" to "Instagram", "youtube" to "YouTube", "google_play" to "Google Play",
             "search" to "Google or another search", "friend" to "A friend or family", "school" to "School or a teacher",

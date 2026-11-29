@@ -82,10 +82,12 @@
 
   function cognateFor(id) { var b = B(); return (b && b.cognateFor) ? b.cognateFor(id) : null; }
   function allPhrases() { var b = B(); return (b && b.allPhrases) ? b.allPhrases() : []; }
+  function allTracks() { var b = B(); return (b && b.allTracks) ? b.allTracks() : []; }
   function loadPolyData() {
     var b = B();
     if (b && b.loadCognates) try { b.loadCognates(); } catch (e) {}
     if (b && b.loadPhrases) try { b.loadPhrases(); } catch (e) {}
+    if (b && b.loadTracks) try { b.loadTracks(); } catch (e) {}
   }
 
   function shouldOnboard() {
@@ -141,6 +143,7 @@
     });
     var phraseUnit = buildPhraseUnit(target, units.length + 1);
     if (phraseUnit) units.push(phraseUnit);
+    trackUnits(target, units.length + 1).forEach(function (u) { units.push(u); });
 
     units.forEach(function (u) {
       u.nodes.forEach(function (nd) {
@@ -178,6 +181,32 @@
       cat: "phrases", label: "Phrases", icon: "💬", n: n, nodes: nodes, phrase: true,
     };
   }
+
+  function trackUnits(target, n) {
+    return allTracks().filter(function (t) { return t.target === target; }).map(function (t, k) {
+      var phrases = t.phrases.filter(function (p) { return p.forms && p.forms[target]; });
+      var nodes = [];
+      for (var i = 0; i < phrases.length; i += PHRASES_PER_NODE) {
+        var chunk = phrases.slice(i, i + PHRASES_PER_NODE);
+        nodes.push({
+          n: nodes.length + 1,
+          phrase: true,
+          phrases: chunk,
+          ids: chunk.map(function (p) { return p.id; }),
+          cardIds: chunk.map(function (p) { return phraseCardId(p.id); }),
+        });
+      }
+      return { cat: "track:" + t.id, label: t.label, icon: t.icon || "🦺", n: n + k, nodes: nodes, phrase: true, track: t.id };
+    }).filter(function (u) { return u.nodes.length; });
+  }
+
+  function situationLine(p) {
+    if (!p.situation) return null;
+    var s = el("div", "duo-situation");
+    s.textContent = p.situation;
+    return s;
+  }
+  function appendSituation(box, p) { var s = situationLine(p); if (s) box.appendChild(s); }
 
   function flattenNodes(units) {
     var flat = [];
@@ -222,6 +251,109 @@
   function loadDuoPrefs() {
     try { return JSON.parse(localStorage.getItem(DUO_PREFS_KEY)) || {}; }
     catch (e) { return {}; }
+  }
+
+  var API_ORIGIN = "https://bucket.foundation";
+  function outcomesUrl() {
+    var cfg = root.__BUCKET_SUPABASE;
+    var loc = root.location;
+    var sameOrigin = loc && /^https?:$/.test(loc.protocol) ? loc.origin : null;
+    var base = cfg && cfg.apiBase ? String(cfg.apiBase).replace(/\/$/, "") : sameOrigin || API_ORIGIN;
+    return base + "/api/academy/outcomes";
+  }
+  var _outcomes = null;
+  function loadOutcomes() {
+    if (_outcomes) return _outcomes;
+    _outcomes = fetch(outcomesUrl()).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (cat) {
+      return { outcomes: cat.outcomes || [], tracks: cat.tracks || [] };
+    }).catch(function (err) {
+      _outcomes = null;
+      return { outcomes: [], tracks: [], error: String((err && err.message) || err) };
+    });
+    return _outcomes;
+  }
+  function readinessFor(outcomeId) {
+    var e = E();
+    var seen = {}, bySkill = {}, aligned = 0, retained = 0;
+    allTracks().forEach(function (t) {
+      (t.phrases || []).forEach(function (p) {
+        if (seen[p.id] || (p.outcomes || []).indexOf(outcomeId) < 0) return;
+        seen[p.id] = 1;
+        var skill = p.category || "all";
+        var row = bySkill[skill] || (bySkill[skill] = { skill: skill, aligned: 0, retained: 0 });
+        row.aligned++;
+        aligned++;
+        var cid = phraseCardId(p.id);
+        if (e.cardFor(cid) && e.masteryFor(cid) >= READY_THRESHOLD) { row.retained++; retained++; }
+      });
+    });
+    var skills = Object.keys(bySkill).sort().map(function (k) {
+      var r = bySkill[k];
+      r.percent = Math.round(100 * r.retained / r.aligned);
+      return r;
+    });
+    return { outcomeId: outcomeId, aligned: aligned, retained: retained, percent: aligned ? Math.round(100 * retained / aligned) : 0, skills: skills };
+  }
+  var READY_THRESHOLD = 0.7;
+  function outcomeLadder(o) {
+    if (!o || !o.sources || !o.sources.length) return [];
+    var src = o.sources[0];
+    var rows = o.levels.map(function (l) { return { t: o.framework + " " + l, u: src }; });
+    (o.unlocks || []).forEach(function (u) { rows.push({ t: "Opens: " + u.id.replace(/-/g, " "), u: u.source }); });
+    if (o.pay) rows.push({ t: (o.pay.basis === "occupation-median" ? "Occupation median, " + o.pay.occupation + (o.pay.soc ? " SOC " + o.pay.soc : "") : "Published rate, " + o.pay.occupation) + ": " + o.pay.amount, u: o.pay.source });
+    return rows;
+  }
+  function outcomePick(current) {
+    var box = el("div", "duo-outcome");
+    box.appendChild(el("div", "duo-outcome-q", "What is this for?"));
+    var sel = el("select", "duo-outcome-sel");
+    sel.setAttribute("aria-label", "Learning goal");
+    var ladder = el("ol", "duo-outcome-ladder");
+    box.appendChild(sel);
+    var ready = el("div", "duo-outcome-ready");
+    var err = el("div", "duo-outcome-err");
+    err.setAttribute("role", "alert");
+    box.appendChild(ready);
+    box.appendChild(ladder);
+    box.appendChild(err);
+    loadOutcomes().then(function (cat) {
+      if (cat.error) {
+        err.textContent = "Could not load goals (" + cat.error + "). Check your connection and reopen this page.";
+        sel.disabled = true;
+        return;
+      }
+      var byId = {};
+      cat.outcomes.forEach(function (o) { byId[o.id] = o; });
+      var seen = {};
+      var opts = [{ v: "", t: "No goal yet" }];
+      cat.tracks.forEach(function (t) {
+        var o = byId[t.targetOutcome];
+        if (o && !seen[o.id]) { seen[o.id] = 1; opts.push({ v: o.id, t: o.name + ", " + t.domain + " " + t.level }); }
+      });
+      cat.outcomes.forEach(function (o) { if (!seen[o.id]) { seen[o.id] = 1; opts.push({ v: o.id, t: o.name }); } });
+      sel.innerHTML = opts.map(function (p) {
+        return '<option value="' + esc(p.v) + '"' + (p.v === (current || "") ? " selected" : "") + ">" + esc(p.t) + "</option>";
+      }).join("");
+      function draw(id) {
+        var r = id ? readinessFor(id) : null;
+        ready.innerHTML = r && r.aligned ? "<strong>Ready: " + r.percent + "%</strong> (" + r.retained + " of " + r.aligned + ")" +
+          '<ul class="duo-outcome-skills">' + r.skills.map(function (k) {
+            return "<li>" + esc(k.skill.replace(/-/g, " ")) + ": " + k.percent + "%</li>";
+          }).join("") + "</ul>" : "";
+        ladder.innerHTML = outcomeLadder(byId[id]).map(function (r) {
+          return '<li><a href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">' + esc(r.t) + "</a></li>";
+        }).join("");
+      }
+      draw(current);
+      sel.onchange = function () {
+        saveDuoPrefs({ outcome: sel.value || null });
+        draw(sel.value);
+      };
+    });
+    return box;
   }
 
   function onboarding(onFinish) {
@@ -488,6 +620,7 @@
     chrome.appendChild(chromeStat("🎯", goalDone + "/" + (prefs.goal || 3), "duo-goal",
       "Daily goal: " + goalDone + " of " + (prefs.goal || 3) + " lessons"));
     wrap.appendChild(chrome);
+    wrap.appendChild(outcomePick(prefs.outcome));
 
     var scroller = el("div", "duo-path-scroll");
     var nodeSeq = 0;
@@ -1251,7 +1384,8 @@
   function phraseAtom(p) { return { id: phraseCardId(p.id), phrase: true }; }
 
   function phraseSiblings(p, target, n) {
-    var pool = phrasesForTarget(target).filter(function (q) {
+    var src = p.track ? (allTracks().filter(function (t) { return t.id === p.track; })[0] || {}).phrases || [] : phrasesForTarget(target);
+    var pool = src.filter(function (q) {
       return q.id !== p.id && q.forms[target] && q.forms[target] !== p.forms[target];
     });
     var same = pool.filter(function (q) { return q.category === p.category; });
@@ -1268,6 +1402,7 @@
     var hint = phraseHint(p, ctx);
     var box = el("div", "duo-ex duo-ex-mc duo-ex-phrase");
     box.appendChild(exHeader("PHRASE", 'How do you say <b>"' + esc(hint.text) + '"</b> in ' + esc(langName(ctx.target)) + "?"));
+    appendSituation(box, p);
     var opts = el("div", "duo-mc-opts");
     var answered = false;
     options.forEach(function (w, k) {
@@ -1298,6 +1433,7 @@
     var box = el("div", "duo-ex duo-ex-bank duo-ex-phrase");
     box.appendChild(exHeader("BUILD THE PHRASE",
       'Say <b>"' + esc(hint.text) + '"</b> in ' + esc(langName(ctx.target))));
+    appendSituation(box, p);
     var tokens = correct.split(/(\s+)/).filter(function (t) { return t.trim().length; });
     if (tokens.length < 2) return exPhraseMC(p, ctx);
     var sib = phraseSiblings(p, ctx.target, 1)[0];
@@ -1347,6 +1483,7 @@
     var options = shuffle([correct].concat(distractors));
     var box = el("div", "duo-ex duo-ex-listen duo-ex-phrase");
     box.appendChild(exHeader("LISTEN", "Tap the phrase you hear"));
+    appendSituation(box, p);
     var big = el("button", "duo-listen-big", "🔊");
     big.setAttribute("aria-label", "Play the phrase");
     big.onclick = function () { root.LangAudio.speak(correct, ctx.target); big.classList.remove("pulse"); void big.offsetWidth; big.classList.add("pulse"); };
@@ -1431,5 +1568,11 @@
     myLanguages: myLanguages,
     startLesson: startLesson,
     _buildUnits: buildUnits,
+    _trackUnits: trackUnits,
+    _situationLine: situationLine,
+    _outcomeLadder: outcomeLadder,
+    _outcomesUrl: outcomesUrl,
+    _loadOutcomes: loadOutcomes,
+    _readinessFor: readinessFor,
   };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,123 @@
+{
+ "certId": "gcp-cloud-architect",
+ "name": "Google Cloud Professional Cloud Architect",
+ "body": "Google Cloud",
+ "sourceUrl": "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf",
+ "fetchedAt": "2026-11-27",
+ "format": "pdf",
+ "domains": [
+  {
+   "name": "Designing and planning a cloud solution architecture",
+   "topics": [
+    {
+     "name": "Designing a cloud solution infrastructure that meets business requirements. Considerations"
+    },
+    {
+     "name": "Designing a cloud solution infrastructure that meets technical requirements."
+    },
+    {
+     "name": "Designing network, storage, and compute resources. Considerations include"
+    },
+    {
+     "name": "Creating a migration plan (i.e., documents and architectural diagrams). Considerations"
+    },
+    {
+     "name": "Envisioning future solution improvements. Considerations include"
+    }
+   ],
+   "weightPct": 25.0
+  },
+  {
+   "name": "Managing and provisioning a cloud solution infrastructure",
+   "topics": [
+    {
+     "name": "Configuring network topologies. Considerations include"
+    },
+    {
+     "name": "Configuring individual storage systems. Considerations include"
+    },
+    {
+     "name": "Configuring compute systems. Considerations include"
+    },
+    {
+     "name": "Leveraging Gemini Enterprise Agent Platform for end-to-end ML workflows. Considerations"
+    },
+    {
+     "name": "Configuring prebuilt solutions or APIs with Agent Platform. Considerations include"
+    }
+   ],
+   "weightPct": 17.5
+  },
+  {
+   "name": "Designing for security and compliance",
+   "topics": [
+    {
+     "name": "Designing for security. Considerations include"
+    },
+    {
+     "name": "Designing for compliance. Considerations include"
+    }
+   ],
+   "weightPct": 17.5
+  },
+  {
+   "name": "Analyzing and optimizing technical and business processes",
+   "topics": [
+    {
+     "name": "Analyzing and defining technical processes. Considerations include"
+    },
+    {
+     "name": "Analyzing and defining business processes. Considerations include"
+    }
+   ],
+   "weightPct": 15.0
+  },
+  {
+   "name": "Managing implementation",
+   "topics": [
+    {
+     "name": "Advising development and operation teams to ensure the successful deployment of the"
+    },
+    {
+     "name": "Interacting with Google Cloud programmatically. Considerations include"
+    }
+   ],
+   "weightPct": 12.5
+  },
+  {
+   "name": "Ensuring solution and operations excellence",
+   "topics": [
+    {
+     "name": "Understanding the principles and recommendations of the operational excellence pillar of"
+    },
+    {
+     "name": "Familiarity with Google Cloud Observability solutions. Considerations include"
+    },
+    {
+     "name": "Deployment and release management"
+    },
+    {
+     "name": "Assisting with the support of deployed solutions"
+    },
+    {
+     "name": "Evaluating quality control measures"
+    },
+    {
+     "name": "Ensuring the reliability of solutions in production (e.g., chaos engineering, penetration"
+    }
+   ],
+   "weightPct": 12.5
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 7,
+  "linkRatio": 0.0,
+  "names": 28,
+  "badNames": 0,
+  "strong": 14,
+  "badDomains": 0,
+  "badExamples": []
+ }
+}

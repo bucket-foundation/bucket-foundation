@@ -1,0 +1,1079 @@
+{
+ "provenance": "editorial",
+ "note": "Topic lists transcribed by hand from the public outline at each url. Atom matches are computed by scripts/certgraph_links.py.",
+ "syllabi": {
+  "ged": {
+   "url": "https://ged.com/about_test/test_subjects/",
+   "topics": [
+    "quantitative problem solving",
+    "algebraic expressions and equations",
+    "linear functions and graphs",
+    "geometry area and volume",
+    "data analysis statistics probability",
+    "life science cells and heredity",
+    "physical science energy and forces",
+    "chemical reactions and matter",
+    "earth and space science",
+    "reasoning through language arts"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 0,
+    "sha256": null,
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "hiset": {
+   "url": "https://hiset.org/about/content",
+   "topics": [
+    "numbers and operations",
+    "measurement and geometry",
+    "data analysis probability statistics",
+    "algebraic concepts functions",
+    "life science",
+    "physical science energy motion",
+    "earth science",
+    "language arts reading writing"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 404,
+    "sha256": null,
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "ap-calculus-ab": {
+   "url": "https://apcentral.collegeboard.org/courses/ap-calculus-ab/course",
+   "topics": [
+    "limits and continuity",
+    "differentiation definition of the derivative",
+    "chain rule implicit and inverse functions",
+    "contextual applications of differentiation rates",
+    "analytical applications mean value theorem extreme values",
+    "integration and accumulation fundamental theorem of calculus",
+    "differential equations slope fields",
+    "applications of integration area volume"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "7532f48f6a7394f7d38907723e91a4a79388ac56ee8df24e5f6dbfc3b80470a4",
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "ap-calculus-bc": {
+   "url": "https://apcentral.collegeboard.org/courses/ap-calculus-bc/course",
+   "topics": [
+    "limits and continuity",
+    "derivative and differentiation rules",
+    "mean value theorem extreme values optimization",
+    "integral and fundamental theorem of calculus",
+    "differential equations euler method logistic",
+    "parametric polar vector functions",
+    "infinite sequences and series convergence",
+    "taylor series and polynomial approximation"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "2dc05e49a5aed4a235343e79a8fdd1956c05c701945146838be0b649fd023dbf",
+    "topicsFoundOnPage": 5
+   },
+   "verifiedTopics": [
+    "limits and continuity",
+    "derivative and differentiation rules",
+    "integral and fundamental theorem of calculus",
+    "parametric polar vector functions",
+    "infinite sequences and series convergence"
+   ]
+  },
+  "ap-statistics": {
+   "url": "https://apcentral.collegeboard.org/courses/ap-statistics/course",
+   "topics": [
+    "exploring one variable data distributions",
+    "two variable data regression least squares",
+    "collecting data sampling experiments",
+    "probability random variables and probability distributions",
+    "conditional probability bayes",
+    "sampling distributions central limit theorem",
+    "confidence intervals and significance tests for proportions and means",
+    "chi square inference",
+    "inference for regression slope"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "49b9179fea265583ae2a485f853ecf3073cdd649a57fd2b9feb20dea3c45bd82",
+    "topicsFoundOnPage": 5
+   },
+   "verifiedTopics": [
+    "exploring one variable data distributions",
+    "collecting data sampling experiments",
+    "probability random variables and probability distributions",
+    "sampling distributions central limit theorem",
+    "inference for regression slope"
+   ]
+  },
+  "ap-physics-1": {
+   "url": "https://apcentral.collegeboard.org/courses/ap-physics-1/course",
+   "topics": [
+    "kinematics motion",
+    "force and translational dynamics newton laws",
+    "work energy and power conservation of energy",
+    "linear momentum conservation collisions",
+    "torque and rotational dynamics",
+    "energy and momentum of rotating systems angular momentum",
+    "oscillations simple harmonic motion",
+    "fluids pressure buoyancy"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "ac03b5af1ac2378bd5ee36dd421c45689743bb8c2574355fc2327bc310e38b54",
+    "topicsFoundOnPage": 5
+   },
+   "verifiedTopics": [
+    "force and translational dynamics newton laws",
+    "work energy and power conservation of energy",
+    "linear momentum conservation collisions",
+    "torque and rotational dynamics",
+    "energy and momentum of rotating systems angular momentum"
+   ]
+  },
+  "ap-physics-c-mechanics": {
+   "url": "https://apcentral.collegeboard.org/courses/ap-physics-c-mechanics/course",
+   "topics": [
+    "kinematics calculus",
+    "force and translational dynamics newton laws",
+    "work energy power conservation",
+    "linear momentum impulse",
+    "torque and rotational dynamics moment of inertia",
+    "angular momentum conservation",
+    "oscillations harmonic oscillator differential equation",
+    "gravitation orbits kepler"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "ef4c5ab36d48aaf6752d7a5044d5bbb2d2b7d46b5f13eb4529da478640472fda",
+    "topicsFoundOnPage": 6
+   },
+   "verifiedTopics": [
+    "kinematics calculus",
+    "force and translational dynamics newton laws",
+    "work energy power conservation",
+    "linear momentum impulse",
+    "torque and rotational dynamics moment of inertia",
+    "angular momentum conservation"
+   ]
+  },
+  "ap-chemistry": {
+   "url": "https://apcentral.collegeboard.org/courses/ap-chemistry/course",
+   "topics": [
+    "atomic structure and properties electron configuration",
+    "molecular and ionic compound structure bonding",
+    "intermolecular forces and properties gases",
+    "chemical reactions stoichiometry",
+    "kinetics rate law reaction mechanism",
+    "thermodynamics enthalpy",
+    "equilibrium le chatelier",
+    "acids and bases ph buffers",
+    "entropy gibbs free energy electrochemistry"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "0cd7befc6e7e3867950b43037f92d3569fc09911eb8bb2527a065c70dd6c262a",
+    "topicsFoundOnPage": 4
+   },
+   "verifiedTopics": [
+    "atomic structure and properties electron configuration",
+    "molecular and ionic compound structure bonding",
+    "chemical reactions stoichiometry",
+    "acids and bases ph buffers"
+   ]
+  },
+  "ap-biology": {
+   "url": "https://apcentral.collegeboard.org/courses/ap-biology/course",
+   "topics": [
+    "chemistry of life water macromolecules",
+    "cell structure and function membranes transport",
+    "cellular energetics enzymes respiration photosynthesis",
+    "cell communication signal transduction cell cycle",
+    "heredity meiosis genetics",
+    "gene expression and regulation dna replication",
+    "natural selection evolution",
+    "ecology energy flow populations"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "8a5a0df5060c16bd6583beaef62800a2422b4977ce557c73a0eccfa14577cc31",
+    "topicsFoundOnPage": 4
+   },
+   "verifiedTopics": [
+    "cell communication signal transduction cell cycle",
+    "heredity meiosis genetics",
+    "gene expression and regulation dna replication",
+    "natural selection evolution"
+   ]
+  },
+  "ap-psychology": {
+   "url": "https://apcentral.collegeboard.org/courses/ap-psychology/course",
+   "topics": [
+    "biological bases of behavior neurons neurotransmitters",
+    "sensation and perception",
+    "learning conditioning reinforcement",
+    "cognition memory encoding attention",
+    "thinking decision making",
+    "development and social psychology",
+    "mental and physical health",
+    "states of consciousness sleep"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 429,
+    "sha256": null,
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "ap-computer-science-a": {
+   "url": "https://apcentral.collegeboard.org/courses/ap-computer-science-a/course",
+   "topics": [
+    "primitive types expressions",
+    "using objects and classes",
+    "boolean expressions and if statements",
+    "iteration loops",
+    "arrays and arraylist data structures",
+    "two dimensional arrays",
+    "recursion",
+    "searching and sorting algorithms"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 429,
+    "sha256": null,
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "comptia-a-plus": {
+   "url": "https://www.comptia.org/certifications/a",
+   "topics": [
+    "mobile devices",
+    "networking tcp ip protocols",
+    "hardware components",
+    "virtualization and cloud computing",
+    "hardware and network troubleshooting",
+    "operating systems",
+    "security malware encryption",
+    "operational procedures"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "269655e6f0abac7152d39d6e46ad931dc75133d04f0b12c23cdceecf584a9b46",
+    "topicsFoundOnPage": 5
+   },
+   "verifiedTopics": [
+    "mobile devices",
+    "networking tcp ip protocols",
+    "hardware components",
+    "virtualization and cloud computing",
+    "hardware and network troubleshooting"
+   ]
+  },
+  "comptia-security-plus": {
+   "url": "https://www.comptia.org/certifications/security",
+   "topics": [
+    "general security concepts",
+    "cryptography public key infrastructure hashing",
+    "threats vulnerabilities mitigations",
+    "security architecture",
+    "security operations incident response",
+    "security program management risk"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "a453120046c0806ab846f15af20cbc4fde51bf3139c007e79de2627b256975b2",
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "nremt-emt": {
+   "url": "https://www.nremt.org/EMT/Certification",
+   "topics": [
+    "airway respiration ventilation",
+    "cardiology resuscitation",
+    "trauma",
+    "medical emergencies",
+    "emergency medical services operations"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "cd7df844d4fc0b57c8677a15ce0c98849dafaf7638de557187034da7f43cf72c",
+    "topicsFoundOnPage": 2
+   },
+   "verifiedTopics": [
+    "medical emergencies",
+    "emergency medical services operations"
+   ]
+  },
+  "nclex-pn": {
+   "url": "https://www.ncsbn.org/exams/testplans.page",
+   "topics": [
+    "coordinated care",
+    "safety and infection control",
+    "health promotion and maintenance",
+    "psychosocial integrity",
+    "basic care and comfort",
+    "pharmacological therapies",
+    "reduction of risk potential",
+    "physiological adaptation"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "0b115b1022e8eb67248fa11f5ad67c2fe14dbb7b94c6b07bee43d8b5699a2df6",
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "nclex-rn": {
+   "url": "https://www.ncsbn.org/exams/testplans.page",
+   "topics": [
+    "management of care",
+    "safety and infection control",
+    "health promotion and maintenance",
+    "psychosocial integrity",
+    "basic care and comfort",
+    "pharmacological and parenteral therapies",
+    "reduction of risk potential",
+    "physiological adaptation fluid electrolyte acid base"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "0b115b1022e8eb67248fa11f5ad67c2fe14dbb7b94c6b07bee43d8b5699a2df6",
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "arrt-radiography": {
+   "url": "https://www.arrt.org/pages/arrt-reference-documents/by-document-type/examination-content-specifications",
+   "topics": [
+    "patient care",
+    "radiation physics x-ray production",
+    "radiation protection dose",
+    "image acquisition and evaluation",
+    "imaging procedures anatomy"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "42b0ea356081362cf689d50df0fbc96c237f9c86b59a6d716929c1ec0a51d00f",
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "aws-cwi": {
+   "url": "https://www.aws.org/certification/page/certified-welding-inspector-cwi",
+   "topics": [
+    "welding processes",
+    "metallurgy heat treatment",
+    "destructive and nondestructive testing",
+    "weld symbols and inspection",
+    "codes and specifications"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "98a26af8cccac13b0ff91a926a753bb473c36365aa6b10e9abf93c61450cdbd0",
+    "topicsFoundOnPage": 2
+   },
+   "verifiedTopics": [
+    "welding processes",
+    "destructive and nondestructive testing"
+   ]
+  },
+  "faa-private-pilot": {
+   "url": "https://www.faa.gov/training_testing/testing/acs",
+   "topics": [
+    "aerodynamics lift drag",
+    "aircraft systems and performance",
+    "weather theory and services",
+    "navigation and flight planning",
+    "airspace and regulations",
+    "aeromedical factors"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "ea19cb123206e5c47e4c359b79b2be672680840f710e6585856b06f17fc778bf",
+    "topicsFoundOnPage": 4
+   },
+   "verifiedTopics": [
+    "aircraft systems and performance",
+    "weather theory and services",
+    "navigation and flight planning",
+    "airspace and regulations"
+   ]
+  },
+  "finra-series-7": {
+   "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series7",
+   "topics": [
+    "seeks business for the broker dealer",
+    "opens accounts",
+    "provides customers with investment information and recommendations",
+    "obtains and verifies customer purchase and sales instructions"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "f6f445bcc1d5d7cfa641b4e8b5ab8c526e9a07fb06ca1c9fa708567176e73065",
+    "topicsFoundOnPage": 4
+   },
+   "verifiedTopics": [
+    "seeks business for the broker dealer",
+    "opens accounts",
+    "provides customers with investment information and recommendations",
+    "obtains and verifies customer purchase and sales instructions"
+   ]
+  },
+  "ncees-fe": {
+   "url": "https://ncees.org/exams/fe-exam/",
+   "topics": [
+    "mathematics calculus linear algebra differential equations",
+    "probability and statistics",
+    "ethics and professional practice",
+    "engineering economics",
+    "statics dynamics mechanics",
+    "thermodynamics heat transfer",
+    "fluid mechanics",
+    "electricity and magnetism circuits",
+    "chemistry",
+    "computational tools numerical methods"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "d04b6597abe4b542a4c23c244c820c5d2c6d85116ed3fda31997e6ad5eaa4119",
+    "topicsFoundOnPage": 1
+   },
+   "verifiedTopics": [
+    "ethics and professional practice"
+   ]
+  },
+  "ncees-pe": {
+   "url": "https://ncees.org/exams/pe-exam/",
+   "topics": [
+    "engineering economics",
+    "statics and mechanics of materials",
+    "fluid mechanics hydraulics",
+    "thermodynamics",
+    "electrical circuits power",
+    "project planning"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "4c70069078c4f4c4d675729fbffc64e1d22ab3e3951e3c483ee620eec7df5b6b",
+    "topicsFoundOnPage": 1
+   },
+   "verifiedTopics": [
+    "electrical circuits power"
+   ]
+  },
+  "ncarb-are": {
+   "url": "https://www.ncarb.org/pass-the-are",
+   "topics": [
+    "practice management",
+    "project management",
+    "programming and analysis",
+    "project planning and design",
+    "project development and documentation",
+    "construction and evaluation"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "aba024ab7553c62d96bedc8073aa942340d21d3689aa3c437f170c0a60c22338",
+    "topicsFoundOnPage": 6
+   },
+   "verifiedTopics": [
+    "practice management",
+    "project management",
+    "programming and analysis",
+    "project planning and design",
+    "project development and documentation",
+    "construction and evaluation"
+   ]
+  },
+  "cpa-exam": {
+   "url": "https://www.aicpa-cima.com/resources/download/cpa-exam-blueprints",
+   "topics": [
+    "financial accounting and reporting",
+    "auditing and attestation",
+    "taxation and regulation",
+    "business analysis and reporting",
+    "information systems and controls"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 404,
+    "sha256": null,
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "praxis": {
+   "url": "https://praxis.ets.org/test/core.html",
+   "topics": [
+    "reading",
+    "writing",
+    "mathematics number and quantity",
+    "algebra and functions",
+    "geometry",
+    "statistics and probability"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 404,
+    "sha256": null,
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "pmp": {
+   "url": "https://www.pmi.org/certifications/project-management-pmp",
+   "topics": [
+    "people leadership team",
+    "process scheduling budget scope",
+    "business environment",
+    "risk management",
+    "agile and hybrid approaches"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 403,
+    "sha256": null,
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "ube": {
+   "url": "https://www.ncbex.org/exams/ube",
+   "topics": [
+    "civil procedure",
+    "constitutional law",
+    "contracts",
+    "criminal law and procedure",
+    "evidence",
+    "real property",
+    "torts"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "9e3b032822c686390a2a5574d36d6c1adc8207b55d6e8f76056405e3f7c5f5ab",
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "usmle": {
+   "url": "https://www.usmle.org/prepare-your-exam",
+   "topics": [
+    "biochemistry and molecular biology",
+    "physiology homeostasis",
+    "pharmacology pharmacokinetics",
+    "pathology",
+    "microbiology and immunology",
+    "behavioral sciences biostatistics epidemiology",
+    "nervous system",
+    "cardiovascular system",
+    "renal and urinary system acid base"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "3a449f3594ca3df18298958d3bd80eda40e3d9a665bb60bafaec50c3748f15e3",
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "naplex": {
+   "url": "https://nabp.pharmacy/programs/examinations/naplex/",
+   "topics": [
+    "obtain interpret and assess data",
+    "identify drug characteristics",
+    "develop treatment plans",
+    "perform calculations dosing pharmacokinetics",
+    "compounding dispensing",
+    "drug kinetics half life clearance"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 403,
+    "sha256": null,
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "inbde": {
+   "url": "https://jcnde.ada.org/inbde",
+   "topics": [
+    "oral health anatomy",
+    "biochemistry physiology",
+    "microbiology immunology",
+    "pharmacology",
+    "patient management",
+    "radiology"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "c56c7c9d9c3111b64e23f6e2ef7b9695be402f7abec2348ecbb49c9b28c734ba",
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "npte": {
+   "url": "https://www.fsbpt.org/Secondary-Pages/Exam-Candidates/National-Exam-NPTE",
+   "topics": [
+    "musculoskeletal system",
+    "neuromuscular and nervous systems",
+    "cardiovascular pulmonary systems",
+    "integumentary system",
+    "equipment modalities",
+    "motor control and learning"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "863cdc52e730e38dc84e1bafd4129c271f4d4d9f0237abf3009b532de0355917",
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "pance": {
+   "url": "https://www.nccpa.net/become-certified/pance-blueprint/",
+   "topics": [
+    "cardiovascular system",
+    "pulmonary system",
+    "gastrointestinal nutrition",
+    "musculoskeletal",
+    "neurologic system",
+    "psychiatry behavioral",
+    "renal genitourinary",
+    "pharmaceutical therapeutics"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "8baaea117e4088c6f626517f24bdf0593c8c66b740f9e5280d04b9b9688bd796",
+    "topicsFoundOnPage": 8
+   },
+   "verifiedTopics": [
+    "cardiovascular system",
+    "pulmonary system",
+    "gastrointestinal nutrition",
+    "musculoskeletal",
+    "neurologic system",
+    "psychiatry behavioral",
+    "renal genitourinary",
+    "pharmaceutical therapeutics"
+   ]
+  },
+  "aswb": {
+   "url": "https://www.aswb.org/exam/getting-ready-for-the-exam/exam-content-outlines/",
+   "topics": [
+    "human development diversity and behavior in the environment",
+    "assessment diagnosis and treatment planning",
+    "interventions with clients",
+    "professional values and ethics"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 404,
+    "sha256": null,
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "eppp": {
+   "url": "https://www.asppb.net/page/EPPP",
+   "topics": [
+    "biological bases of behavior neuroscience",
+    "cognitive affective bases learning memory",
+    "social and cultural bases",
+    "growth and lifespan development",
+    "assessment and diagnosis",
+    "treatment intervention",
+    "research methods and statistics",
+    "ethical legal professional issues"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "77c6877767d0e322e178ece6531f28e8a1f7eb5f97b8f5011d3f95019ad02b75",
+    "topicsFoundOnPage": 1
+   },
+   "verifiedTopics": [
+    "research methods and statistics"
+   ]
+  },
+  "ap-physics-2": {
+   "url": "https://apcentral.collegeboard.org/courses/ap-physics-2/course",
+   "topics": [
+    "thermodynamics ideal gas law first law entropy",
+    "electric force field and potential coulomb",
+    "electric circuits ohm law kirchhoff capacitance",
+    "magnetism and electromagnetic induction faraday lorentz force",
+    "geometric optics reflection refraction",
+    "waves sound and physical optics interference diffraction",
+    "modern physics photoelectric effect quantization bohr model atom"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "7b5942ed1baf2457c4ca6af1901928c4258acdc1ad2c54dc6e8ed78d7e59f6b0",
+    "topicsFoundOnPage": 2
+   },
+   "verifiedTopics": [
+    "electric force field and potential coulomb",
+    "waves sound and physical optics interference diffraction"
+   ]
+  },
+  "ap-physics-c-electricity-and-magnetism": {
+   "url": "https://apcentral.collegeboard.org/courses/ap-physics-c-electricity-and-magnetism/course",
+   "topics": [
+    "electric charges fields coulomb law",
+    "gauss law",
+    "electric potential capacitance",
+    "conductors capacitors dielectrics",
+    "electric circuits ohm kirchhoff",
+    "magnetic fields lorentz force",
+    "electromagnetic induction faraday law",
+    "ampere maxwell law"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "0bbae06955f388787c3b539593e8f45aaa71bea02363001c2384b96aca7a667f",
+    "topicsFoundOnPage": 6
+   },
+   "verifiedTopics": [
+    "electric charges fields coulomb law",
+    "gauss law",
+    "electric potential capacitance",
+    "conductors capacitors dielectrics",
+    "magnetic fields lorentz force",
+    "electromagnetic induction faraday law"
+   ]
+  },
+  "ap-precalculus": {
+   "url": "https://apcentral.collegeboard.org/courses/ap-precalculus/course",
+   "topics": [
+    "polynomial and rational functions roots",
+    "exponential and logarithmic functions",
+    "trigonometric and polar functions unit circle",
+    "functions involving parameters vectors and matrices determinants"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "db0bea4ef33d93d178e3903added3a0a6116b0ee718eca07c2005116985ff75e",
+    "topicsFoundOnPage": 4
+   },
+   "verifiedTopics": [
+    "polynomial and rational functions roots",
+    "exponential and logarithmic functions",
+    "trigonometric and polar functions unit circle",
+    "functions involving parameters vectors and matrices determinants"
+   ]
+  },
+  "ap-environmental-science": {
+   "url": "https://apcentral.collegeboard.org/courses/ap-environmental-science/course",
+   "topics": [
+    "ecosystems energy flow",
+    "biodiversity",
+    "populations",
+    "earth systems and resources",
+    "land and water use",
+    "energy resources and consumption",
+    "atmospheric pollution",
+    "global change climate greenhouse"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "d77222557ac67fa00cdc21f56f32259becfa2eb25aad71e02665487de9f1b38d",
+    "topicsFoundOnPage": 7
+   },
+   "verifiedTopics": [
+    "ecosystems energy flow",
+    "biodiversity",
+    "populations",
+    "earth systems and resources",
+    "land and water use",
+    "energy resources and consumption",
+    "atmospheric pollution"
+   ]
+  },
+  "ap-computer-science-principles": {
+   "url": "https://apcentral.collegeboard.org/courses/ap-computer-science-principles/course",
+   "topics": [
+    "creative development",
+    "data binary bits compression",
+    "algorithms and programming",
+    "computer systems and networks internet",
+    "impact of computing public key encryption"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "7feeafdca4f66b5c680dd4e2b00dec9a0cac62ac91a89baaf2ae2d0d04a54aab",
+    "topicsFoundOnPage": 4
+   },
+   "verifiedTopics": [
+    "creative development",
+    "algorithms and programming",
+    "computer systems and networks internet",
+    "impact of computing public key encryption"
+   ]
+  },
+  "mcat": {
+   "url": "https://students-residents.aamc.org/prepare-mcat-exam/whats-mcat-exam",
+   "topics": [
+    "amino acids protein structure folding enzyme kinetics michaelis menten",
+    "bioenergetics electron transport chain atp synthase",
+    "membrane transport ion channels nernst potential action potential",
+    "acids bases buffers ph titration",
+    "electrochemical cells redox oxidation reduction",
+    "thermodynamics enthalpy entropy gibbs free energy chemical equilibrium",
+    "fluids bernoulli circuits ohm law",
+    "geometric optics wave optics",
+    "atomic structure quantum numbers electron configuration periodic trends",
+    "sensory transduction perception attention memory",
+    "learning conditioning reinforcement",
+    "neurotransmitters chemical synapse"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "2a9561fa827388c57ef37f2d9744a3ab1f7cbe7d810360a16fc5ce7741d245b1",
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "gre-math-subject": {
+   "url": "https://www.ets.org/gre/test-takers/subject-tests/about/content-structure.html",
+   "topics": [
+    "calculus limits derivative integral sequences series",
+    "linear algebra vector spaces eigenvalues determinants",
+    "abstract algebra groups rings fields",
+    "real analysis metric spaces completeness",
+    "topology topological spaces",
+    "complex numbers holomorphic functions cauchy",
+    "probability statistics random variables",
+    "differential equations",
+    "combinatorics counting graph theory",
+    "number theory primes modular arithmetic"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "8c961f536f9ccbcdd57a1f30034c89ab36df5e50c8dee5a284a0f26d5da83d8e",
+    "topicsFoundOnPage": 4
+   },
+   "verifiedTopics": [
+    "linear algebra vector spaces eigenvalues determinants",
+    "abstract algebra groups rings fields",
+    "complex numbers holomorphic functions cauchy",
+    "differential equations"
+   ]
+  },
+  "gre-physics-subject": {
+   "url": "https://www.ets.org/gre/test-takers/subject-tests/about/content-structure.html",
+   "topics": [
+    "classical mechanics newton laws lagrangian hamiltonian",
+    "electromagnetism maxwell equations gauss law faraday",
+    "optics and wave phenomena interference diffraction",
+    "thermodynamics statistical mechanics boltzmann distribution entropy",
+    "quantum mechanics schrodinger equation harmonic oscillator hydrogen atom tunneling spin",
+    "atomic physics bohr model blackbody",
+    "special relativity lorentz transforms mass energy",
+    "circuits capacitance"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "8c961f536f9ccbcdd57a1f30034c89ab36df5e50c8dee5a284a0f26d5da83d8e",
+    "topicsFoundOnPage": 1
+   },
+   "verifiedTopics": [
+    "optics and wave phenomena interference diffraction"
+   ]
+  },
+  "gre-psychology-subject": {
+   "url": "https://www.ets.org/gre/test-takers/subject-tests/about/content-structure.html",
+   "topics": [
+    "neuroscience neuron action potential neurotransmitters",
+    "sensation and perception",
+    "learning conditioning reinforcement",
+    "memory hippocampus consolidation",
+    "cognition attention decision making",
+    "social psychology",
+    "developmental psychology",
+    "clinical psychology",
+    "measurement signal detection theory"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "8c961f536f9ccbcdd57a1f30034c89ab36df5e50c8dee5a284a0f26d5da83d8e",
+    "topicsFoundOnPage": 3
+   },
+   "verifiedTopics": [
+    "social psychology",
+    "developmental psychology",
+    "clinical psychology"
+   ]
+  },
+  "soa-fm-exam": {
+   "url": "https://www.soa.org/education/exam-req/edu-exam-fm-detail/",
+   "topics": [
+    "time value of money interest rates",
+    "annuities",
+    "loans amortization",
+    "bonds",
+    "general cash flows and portfolios",
+    "immunization duration convexity"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "d48447b97245a2ef42b48d9fb55a3f1bcd6051ec3f743cca83ee1d3df7544268",
+    "topicsFoundOnPage": 3
+   },
+   "verifiedTopics": [
+    "annuities",
+    "bonds",
+    "general cash flows and portfolios"
+   ]
+  },
+  "soa-srm-exam": {
+   "url": "https://www.soa.org/education/exam-req/edu-exam-srm/",
+   "topics": [
+    "basics of statistical learning",
+    "linear models least squares regression",
+    "time series models",
+    "principal components analysis singular value decomposition",
+    "decision trees",
+    "cluster analysis"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 404,
+    "sha256": null,
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  },
+  "cfa-level-i": {
+   "url": "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam",
+   "topics": [
+    "quantitative methods probability bayes",
+    "hypothesis testing central limit theorem",
+    "economics",
+    "financial statement analysis",
+    "corporate issuers",
+    "equity investments",
+    "fixed income",
+    "derivatives",
+    "portfolio management"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "20e3cc8c00a9ef17d2f8a4ef55a3c148fa1eea689ac7b412750358dda8a91d9a",
+    "topicsFoundOnPage": 8
+   },
+   "verifiedTopics": [
+    "quantitative methods probability bayes",
+    "economics",
+    "financial statement analysis",
+    "corporate issuers",
+    "equity investments",
+    "fixed income",
+    "derivatives",
+    "portfolio management"
+   ]
+  },
+  "comptia-securityx": {
+   "url": "https://www.comptia.org/certifications/securityx",
+   "topics": [
+    "governance risk compliance",
+    "security architecture",
+    "security engineering cryptography public key hash functions",
+    "security operations"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "c7c071bc060a5403ecc295ca275c308d6be0cd4c2767cf7a0624330fa279661d",
+    "topicsFoundOnPage": 3
+   },
+   "verifiedTopics": [
+    "governance risk compliance",
+    "security architecture",
+    "security operations"
+   ]
+  },
+  "aws-machine-learning-engineer-associate": {
+   "url": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
+   "topics": [
+    "data preparation for machine learning",
+    "ml model development training backpropagation",
+    "deployment and orchestration of ml workflows",
+    "ml solution monitoring maintenance and security"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "a9c71e6683215f3ef4761b7ce5f1806394246081c6f1af844963d87fa914c86a",
+    "topicsFoundOnPage": 1
+   },
+   "verifiedTopics": [
+    "data preparation for machine learning"
+   ]
+  },
+  "ncees-fe-chemical": {
+   "url": "https://ncees.org/exams/fe-exam/",
+   "topics": [
+    "mathematics and statistics",
+    "material and energy balances stoichiometry",
+    "chemistry acids bases electrochemistry",
+    "thermodynamics first law entropy phase equilibria clausius",
+    "fluid mechanics bernoulli",
+    "heat transfer",
+    "mass transfer diffusion fick",
+    "chemical reaction engineering rate laws arrhenius catalysis",
+    "process control transfer function"
+   ],
+   "fetch": {
+    "date": "2026-11-27",
+    "status": 200,
+    "sha256": "d04b6597abe4b542a4c23c244c820c5d2c6d85116ed3fda31997e6ad5eaa4119",
+    "topicsFoundOnPage": 0
+   },
+   "verifiedTopics": []
+  }
+ }
+}

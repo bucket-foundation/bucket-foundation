@@ -7,7 +7,7 @@ import os
 import sqlite3
 import sys
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,6 +41,23 @@ def top_lemmas(path, top=TOP):
                 if r < best.get(lemma, r + 1):
                     best[lemma] = r
     return {w: r for w, r in best.items() if r <= top}
+
+
+def bundle_lemmas(bundle_path, top=TOP):
+    counts = Counter()
+    for it in json.loads(Path(bundle_path).read_text())["items"]:
+        counts.update(t["lemma"] for t in it.get("tokens", []) if "unmapped" not in t)
+    ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:top]
+    return {w: i + 1 for i, (w, _) in enumerate(ranked)}
+
+
+def held_lemmas(ranks_dir, lang, top=TOP, manifest=None):
+    path = ranks_dir / f"{lang}.tsv.gz"
+    if path.exists() or not manifest:
+        return top_lemmas(path, top)
+    m = json.loads(Path(manifest).read_text())
+    entry = m["langs"].get(lang)
+    return bundle_lemmas(Path(manifest).parent / entry["file"], top) if entry else {}
 
 
 class Graph:
@@ -134,10 +151,10 @@ def file_sha256(path):
     return h.hexdigest()
 
 
-def build(db_path, ranks_dir, langs, out_dir, top=TOP, graph_sha=None):
+def build(db_path, ranks_dir, langs, out_dir, top=TOP, graph_sha=None, manifest=None):
     db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     g = Graph(db)
-    held = {l: top_lemmas(ranks_dir / f"{l}.tsv.gz", top) for l in langs}
+    held = {l: held_lemmas(ranks_dir, l, top, manifest) for l in langs}
     out_dir.mkdir(parents=True, exist_ok=True)
     summary = {}
     for lang in langs:
@@ -165,7 +182,7 @@ def main(argv=None):
     ap.add_argument("--manifest", default=str(MANIFEST))
     ap.add_argument("--top", type=int, default=TOP)
     a = ap.parse_args(argv)
-    summary = build(Path(a.graph), Path(a.ranks), a.langs.split(","), Path(a.out), a.top, file_sha256(a.graph))
+    summary = build(Path(a.graph), Path(a.ranks), a.langs.split(","), Path(a.out), a.top, file_sha256(a.graph), a.manifest)
     record(Path(a.manifest), summary)
 
 

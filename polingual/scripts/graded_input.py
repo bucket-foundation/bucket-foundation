@@ -44,7 +44,10 @@ def wordfreq_ranks(lang):
     try:
         table = wordfreq.get_frequency_dict(lang, "large")
     except LookupError:
-        table = wordfreq.get_frequency_dict(lang, "best")
+        try:
+            table = wordfreq.get_frequency_dict(lang, "best")
+        except LookupError:
+            return {}
     for word, freq in table.items():
         k = fold(word)
         if k and freq > best.get(k, -1.0):
@@ -112,11 +115,11 @@ class Grader:
 def tatoeba_sentences(tdir, lang):
     iso = ib.ISO3[lang]
     rows = {}
-    for r in ib.bz2_rows(tdir / f"{iso}_sentences_detailed.tsv.bz2"):
-        if len(r) >= 4:
-            rows[r[0]] = (r[2], ib.author(r[3]))
+    for r in ib.sentence_rows(tdir, iso):
+        rows[r[0]] = (r[2], ib.author(r[3]))
     link = {}
-    for r in ib.bz2_rows(tdir / f"{iso}-eng_links.tsv.bz2"):
+    links = tdir / f"{iso}-eng_links.tsv.bz2"
+    for r in ib.bz2_rows(links) if links.exists() else ():
         if len(r) >= 2 and r[0] in rows and r[0] not in link:
             link[r[0]] = r[1]
     want = set(link.values())
@@ -138,7 +141,7 @@ def profile(sentences, lex, grader):
             continue
         seen.add(key)
         toks = ib.tokens_for(text, lex)
-        if not SENT_MIN <= len(toks) <= SENT_MAX:
+        if not SENT_MIN <= len(toks) <= SENT_MAX or not aligned(text, toks):
             continue
         cls = grader.classify(toks)
         if any(k == "unknown" for k, _ in cls):
@@ -146,6 +149,16 @@ def profile(sentences, lex, grader):
         lem = [(fold(t["lemma"]), r) for t, (k, r) in zip(toks, cls) if k == "word"]
         out.append({"sid": sid, "text": text, "auth": auth, "en_id": en_id, "en": en, "n": len(toks), "lem": lem})
     return out
+
+
+def aligned(text, toks):
+    pos = 0
+    for t in toks:
+        at = text.find(t["surface"], pos)
+        if at < 0:
+            return False
+        pos = at + len(t["surface"])
+    return True
 
 
 def tatoeba_item(s, lang, lex):

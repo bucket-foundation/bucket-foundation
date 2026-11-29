@@ -26,6 +26,8 @@
     "predev": "node scripts/sync-academy.mjs",
     "dev": "next dev",
     "prebuild": "node scripts/sync-academy.mjs",
+    "certgraph:rungs": "npx tsx@4.21.0 scripts/build-cert-rungs.ts",
+    "certgraph:explorer": "npx tsx@4.21.0 scripts/build-certgraph-explorer.ts",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

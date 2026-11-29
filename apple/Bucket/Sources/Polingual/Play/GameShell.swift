@@ -220,22 +220,23 @@ struct GameAnswer: View {
 
 struct GameAnswerStyle: ButtonStyle {
     let state: RowState
+    var selected = false
 
     func makeBody(configuration: Configuration) -> some View {
-        let down = configuration.isPressed
+        let down = selected || configuration.isPressed
         configuration.label
             .foregroundStyle(state == .right || state == .wrong ? PL.paper : PL.ink)
             .environment(\.colorScheme, .light)
             .background(face, in: .rect(cornerRadius: PL.Radius.lg))
-            .overlay { RoundedRectangle(cornerRadius: PL.Radius.lg).strokeBorder(lip, lineWidth: 2) }
+            .overlay { RoundedRectangle(cornerRadius: PL.Radius.lg).strokeBorder(lip, lineWidth: selected ? 3 : 2) }
             .background(lip, in: .rect(cornerRadius: PL.Radius.lg).offset(y: down ? 1 : PL.Lip.md))
             .offset(y: down ? 3 : 0)
             .padding(.bottom, PL.Lip.md)
             .animation(.easeOut(duration: PL.Motion.press), value: down)
     }
 
-    var face: Color { state == .right ? PL.malachite : state == .wrong ? PL.vermilion : PL.card }
-    var lip: Color { state == .right ? PL.malachiteDeep : state == .wrong ? PL.vermilionDeep : PL.paper3 }
+    var face: Color { state == .right ? PL.malachite : state == .wrong ? PL.vermilion : selected ? PL.lapisSoft : PL.card }
+    var lip: Color { state == .right ? PL.malachiteDeep : state == .wrong ? PL.vermilionDeep : selected ? PL.lapis : PL.paper3 }
 }
 
 @MainActor

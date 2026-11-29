@@ -20,36 +20,25 @@ struct SoundButtons: View {
     }
 
     var buttons: some View {
-        HStack(spacing: 14) {
-            Button { play(slow: false) } label: {
-                Image(systemName: "speaker.wave.3.fill")
-                    .font(PL.icon(size * 0.4))
-                    .foregroundStyle(.white)
-                    .symbolEffect(.variableColor.iterative, isActive: playing)
-                    .frame(width: size, height: size)
-                    .background(PL.vermilion, in: .circle)
-                    .background(PL.vermilionDeep, in: .circle.offset(y: 4))
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Hear it")
-            Button { play(slow: true) } label: {
-                Image(systemName: "tortoise.fill")
-                    .font(PL.icon(size * 0.3))
-                    .foregroundStyle(PL.vermilion)
-                    .frame(width: max(44, size * 0.7), height: max(44, size * 0.7))
-                    .background(PL.vermilion.opacity(0.12), in: .circle)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Hear it slowly")
+        Button { play() } label: {
+            Image(systemName: "speaker.wave.3.fill")
+                .font(PL.icon(size * 0.4))
+                .foregroundStyle(.white)
+                .symbolEffect(.variableColor.iterative, isActive: playing)
+                .frame(width: size, height: size)
+                .background(PL.vermilion, in: .circle)
+                .background(PL.vermilionDeep, in: .circle.offset(y: 4))
         }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Hear it")
     }
 
-    func play(slow: Bool) {
-        voiceless = !LangVoice.shared.speak(text, lang, slow: slow)
+    func play() {
+        voiceless = !LangVoice.shared.speak(text, lang)
         guard !voiceless else { return }
         plays += 1
         playing = true
-        let seconds = (0.5 + Double(text.count) * 0.12) * (slow ? 2 : 1)
+        let seconds = 0.5 + Double(text.count) * 0.12
         Task {
             try? await Task.sleep(for: .seconds(seconds))
             playing = false
@@ -270,15 +259,20 @@ struct LetterQuiz: View {
     let say: String
     let onDone: (_ right: Bool, _ helped: Bool) -> Void
     var onPick: ((Bool) -> Void)?
+    var onReveal: () -> Void = {}
     var asks = true
+    @Environment(\.wordTapsHosted) private var hosted
+    @Environment(\.openURL) private var open
     @State private var plays = 0
     @State private var picked: String?
+    @State private var selected: String?
     @State private var hinted = false
     @State private var shake = 0
     @Environment(\.verticalSizeClass) private var vertical
 
     var right: Bool { picked == ex.answer }
     var sideways: Bool { vertical == .compact }
+    var checks: Bool { onPick == nil }
     var question: String {
         if ScriptCourse.isCharacter(ex.lang, ex.answer) { return String(localized: "Which character completes this word?") }
         return ScriptCourse.isTone(ex.lang, ex.answer) ? String(localized: "Which tone did you hear?") : String(localized: "Which letter makes this sound?")
@@ -294,7 +288,12 @@ struct LetterQuiz: View {
                 }
                 HStack(alignment: .center, spacing: 12) {
                     SoundButtons(text: say, lang: ex.lang, size: 52, plays: $plays)
-                    SoundWord(sound: sound, letter: ex.answer, lang: ex.lang, shown: picked != nil, tint: picked == nil ? PL.vermilion : PL.malachite, size: sideways ? 36 : 40)
+                    Button { openWord() } label: {
+                        SoundWord(sound: sound, letter: ex.answer, lang: ex.lang, shown: picked != nil, tint: picked == nil ? PL.vermilion : PL.malachite, size: sideways ? 36 : 40)
+                    }
+                    .buttonStyle(.plain)
+                    .allowsHitTesting(picked != nil && hosted)
+                    .accessibilityHint(picked != nil && hosted ? String(localized: "Full detail") : "")
                 }
                 ZStack {
                     SoundHint(sound: sound, reading: false).opacity(hinted || picked != nil ? 1 : 0).accessibilityHidden(!hinted && picked == nil)
@@ -311,7 +310,19 @@ struct LetterQuiz: View {
                         tile(o).optionKey(k)
                     }
                 }
-                DrillResult(shown: picked != nil, right: right, wrongText: String(localized: "It's “\(ex.answer)”, as in \(Self.example(sound)).")) { onDone(right, hinted) }
+                if checks {
+                    DrillLine(shown: picked != nil && !right, text: String(localized: "It's “\(ex.answer)”, as in \(Self.example(sound))."))
+                    if picked == nil {
+                        Button("Check") { if let selected { pick(selected) } }
+                            .buttonStyle(D8Primary()).keyboardShortcut(.defaultAction)
+                            .disabled(selected == nil)
+                    } else {
+                        Button("Continue") { onDone(right, hinted) }
+                            .buttonStyle(D8Primary()).keyboardShortcut(.defaultAction)
+                    }
+                } else {
+                    DrillResult(shown: picked != nil, right: right, wrongText: String(localized: "It's “\(ex.answer)”, as in \(Self.example(sound)).")) { onDone(right, hinted) }
+                }
             }
             .frame(maxWidth: .infinity)
         }
@@ -326,6 +337,30 @@ struct LetterQuiz: View {
         }
     }
 
+    func openWord() {
+        let word = LetterSounds.card(sound, letter: ex.answer).word
+        if let url = WordTaps.tileLink(word, lang: ex.lang) { open(url) }
+    }
+
+    func exampleWord(_ o: String) -> String? {
+        guard let s = LetterSounds.lookup(ex.lang, o) else { return nil }
+        let word = LetterSounds.card(s, letter: o).word
+        return word.isEmpty ? nil : word
+    }
+
+    func openExample(_ o: String) {
+        if let word = exampleWord(o), let url = WordTaps.tileLink(word, lang: ex.lang) { open(url) }
+    }
+
+    func pick(_ o: String) {
+        picked = o
+        onReveal()
+        if let onPick { onPick(o == ex.answer) } else { haptic(o == ex.answer) }
+        if o != ex.answer { shake += 1 }
+        LangVoice.shared.speak(say, ex.lang)
+        plays += 1
+    }
+
     static func example(_ s: LetterSound) -> String {
         let card = LetterSounds.card(s, letter: "")
         return card.phoneticHoldsLetter ? "\(card.word) \(card.meaning)" : s.example
@@ -336,15 +371,12 @@ struct LetterQuiz: View {
         let mine = LetterSounds.lookup(ex.lang, o).map { LetterSounds.spoken(ex.lang, $0) } ?? o
         return Button {
             if picked == nil {
-                picked = o
-                if let onPick { onPick(o == ex.answer) } else { haptic(o == ex.answer) }
-                if o == ex.answer {
-                    LangVoice.shared.speak(say, ex.lang)
+                if checks {
+                    selected = o
+                    tap()
                 } else {
-                    shake += 1
-                    LangVoice.shared.speak(say, ex.lang)
+                    pick(o)
                 }
-                plays += 1
             } else {
                 LangVoice.shared.speak(o == ex.answer ? say : mine, ex.lang)
             }
@@ -357,15 +389,24 @@ struct LetterQuiz: View {
                             .opacity(picked == nil ? 0 : 1)
                             .accessibilityHidden(true)
                     }
-                if picked != nil, let s = LetterSounds.lookup(ex.lang, o) {
-                    Text(Self.example(s))
+                Button { openExample(o) } label: {
+                    Text(LetterSounds.lookup(ex.lang, o).map(Self.example) ?? " ")
                         .font(PL.small.font()).foregroundStyle(state == .other ? PL.inkDim : PL.paper.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.6)
+                        .frame(maxWidth: .infinity)
+                        .contentShape(Rectangle().inset(by: -14))
                 }
+                .buttonStyle(.plain)
+                .allowsHitTesting(picked != nil && hosted && exampleWord(o) != nil)
+                .opacity(picked == nil ? 0 : 1)
+                .accessibilityHidden(picked == nil || exampleWord(o) == nil)
+                .accessibilityHint(picked != nil && hosted ? String(localized: "Full detail") : "")
+                .accessibilityIdentifier("tile-example-\(o)")
             }
             .padding(.vertical, 6)
             .frame(maxWidth: .infinity, minHeight: sideways ? 52 : 64)
         }
-        .buttonStyle(GameAnswerStyle(state: state))
+        .buttonStyle(GameAnswerStyle(state: state, selected: picked == nil && selected == o))
+        .accessibilityAddTraits(picked == nil && selected == o ? .isSelected : [])
         .keyframeAnimator(initialValue: 0.0, trigger: state == .wrong ? shake : 0) { v, x in v.offset(x: x) } keyframes: { _ in
             LinearKeyframe(-8, duration: 0.06)
             LinearKeyframe(8, duration: 0.08)
@@ -375,6 +416,11 @@ struct LetterQuiz: View {
         .opacity(picked != nil && state == .other ? 0.55 : 1)
         .environment(\.layoutDirection, Lang.isRTL(ex.lang) ? .rightToLeft : .leftToRight)
         .accessibilityLabel(o)
+        .accessibilityActions {
+            if picked != nil && hosted && exampleWord(o) != nil {
+                Button(String(localized: "Full detail")) { openExample(o) }
+            }
+        }
     }
 }
 

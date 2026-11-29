@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Polingual Applications</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+--parchment:#F6EEDC;--parchment-2:#EBDDBE;--dot:#E2D4B4;--line:#E3D6B8;
+--ink:#231F20;--ink-2:#5D5650;--ink-3:#9A8F80;
+--tyrian:#5B1A4A;--tyrian-deep:#3A0F2F;--tyrian-glow:#74245F;
+--vermilion:#D9381E;--vermilion-lip:#8E2312;
+--ochre:#E9A23B;--lapis:#26428B;--malachite:#1E7A5A;--maya:#6FB7C2;
+--font-display:"Fredoka",system-ui,sans-serif;--font-body:"Nunito",system-ui,sans-serif;--font-label:"Space Mono",ui-monospace,monospace;
+--r-btn:12px;--r-tile:14px;--r-card:18px;
+--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--parchment);font-family:var(--font-body);color:var(--ink)}
+button{font:inherit;color:inherit}
+.app{min-height:100dvh;display:flex;flex-direction:column;gap:12px;padding:12px 20px 20px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mark{width:40px;height:40px;border-radius:11px;background:var(--tyrian);display:grid;place-items:center;color:var(--parchment);font-family:var(--font-display);font-size:26px;box-shadow:0 3px 0 var(--tyrian-deep)}
+.brand{font-family:var(--font-display);font-size:24px;color:var(--tyrian-deep)}
+.tabs{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-weight:800;font-size:15px;padding:9px 14px;border-radius:var(--r-btn);border:0;background:#fff;box-shadow:inset 0 0 0 2px var(--line),0 3px 0 var(--line);cursor:pointer}
+.pill.on{background:var(--tyrian);color:#fff;box-shadow:0 3px 0 var(--tyrian-deep)}
+.pill:focus-visible,.obj:focus-visible,.tok:focus-visible{outline:3px solid var(--vermilion);outline-offset:2px}
+.track{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.track h1{font-family:var(--font-display);font-size:clamp(22px,3vw,30px);color:var(--tyrian-deep);font-weight:700;margin-right:4px}
+.chip{white-space:normal;font-family:var(--font-label);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--parchment-2);box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+.chip.goal{background:var(--ochre)}
+.modes{display:flex;gap:6px;background:var(--parchment-2);padding:5px;border-radius:14px;margin-left:auto}
+.modes .pill{box-shadow:none;background:transparent;padding:7px 14px}
+.modes .pill.on{background:var(--ink);color:var(--parchment);box-shadow:0 3px 0 rgba(35,31,32,.3)}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 380px;gap:16px}
+.stage{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 0 0 3px var(--ink),0 6px 0 3px rgba(35,31,32,.3);background:var(--parchment-2);min-height:0}
+.stage svg{width:100%;height:100%;display:block;overflow:hidden}
+.obj{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .25s var(--ease)}
+.obj:hover{transform:translateY(-4px)}
+.obj.hit{animation:pop .5s var(--ease)}
+.obj.miss{animation:shake .35s}
+.obj.pulse{animation:pulse 1.1s var(--ease) infinite}
+.obj.pulse .ring{display:inline}
+.ring{display:none;fill:none;stroke:var(--vermilion);stroke-width:6;stroke-dasharray:14 10}
+@keyframes pop{50%{transform:scale(1.14)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.tag{font-family:var(--font-label);font-size:22px;font-weight:700;fill:#fff;paint-order:stroke;stroke:var(--ink);stroke-width:6px}
+.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--parchment);padding:10px 16px;border-radius:12px;font-weight:800;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1}
+.panel{background:#fff;border-radius:var(--r-card);box-shadow:inset 0 0 0 2px var(--line),0 4px 0 var(--line);padding:18px;display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto}
+.k{font-family:var(--font-label);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.big{font-family:var(--font-display);font-size:clamp(32px,4vw,48px);color:var(--vermilion);line-height:1.05}
+.ipa{font-family:var(--font-label);font-size:15px;color:var(--ink-2)}
+.en{color:var(--ink-2);font-size:15px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.act{font-weight:800;font-size:15px;border:0;border-radius:var(--r-btn);padding:10px 14px;background:var(--ochre);box-shadow:inset 0 0 0 2px var(--ink),0 4px 0 var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.act.alt{background:#fff}
+.act:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px var(--ink),0 1px 0 var(--ink)}
+.act svg{width:18px;height:18px}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--malachite)}.dots i.bad{background:var(--vermilion)}
+.lines{display:flex;flex-direction:column;gap:8px;list-style:none;padding:0}
+.line{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;cursor:pointer;color:var(--ink-3)}
+.line .n{font-family:var(--font-label);font-size:12px;padding-top:4px;min-width:18px}
+.line.on{background:var(--parchment);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.line.done{color:var(--ink-2)}
+.txt{font-size:18px;line-height:1.5}
+.line.on .txt{font-size:21px;font-weight:800}
+.tok{border:0;background:none;padding:0 1px;cursor:pointer;font-weight:inherit;border-radius:4px}
+.line.on .tok:hover{background:var(--parchment-2)}
+.tok.noun{color:var(--vermilion);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.line:not(.on) .tok.noun{color:inherit;text-decoration:none}
+.gloss{min-height:48px;padding:10px 12px;border-radius:12px;background:var(--parchment-2);font-size:15px}
+.gloss b{font-family:var(--font-display);font-size:20px;color:var(--tyrian-deep);margin-right:8px}
+.q{font-family:var(--font-display);font-size:clamp(26px,3vw,34px);color:var(--tyrian-deep);line-height:1.15}
+.fb{min-height:24px;font-weight:800}
+.fb.ok{color:var(--malachite)}.fb.no{color:var(--vermilion)}
+@media (min-width:901px){html,body{height:100%;overflow:hidden}.app{height:100dvh}}
+@media (max-width:900px){main{grid-template-columns:1fr;align-content:start}.stage{aspect-ratio:12/7}.modes{margin-left:0;width:100%}.modes .pill{flex:1}.tabs{margin-left:0;width:100%}.tabs .pill{flex:1;font-size:13px;padding:9px 8px}}
+@media (max-width:480px){.app{padding:10px 16px 16px}.stage{border-radius:16px}.tag{font-size:40px}.line.on .txt{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.obj,.obj.hit,.obj.miss,.obj.pulse{animation:none;transition:none}}
+</style></head><body>
+<div class="app">
+<header><div class="mark" aria-hidden="true">p</div><span class="brand">polingual</span><nav class="tabs" id="tabs" aria-label="Tracks"></nav></header>
+<div class="track"><h1 id="title"></h1><span id="chips" class="row"></span><div class="modes" id="modes" role="tablist" aria-label="Mode"></div></div>
+<main><div class="stage"><svg id="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet" role="img"></svg><div class="toast" id="toast" role="status"></div></div><section class="panel" id="panel" aria-live="polite"></section></main>
+</div>
+<script>
+const INK='#231F20';
+const O=`stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+const SH=d=>`<g transform="translate(6 8)" opacity=".28">${d.replace(/fill="#[^"]*"/g,'fill="#231F20"').replace(/stroke="#(?!231F20)[^"]*"/g,'stroke="#231F20"')}</g>${d}`;
+const R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${O}/>`;
+const P=(d,f)=>`<path d="${d}" fill="${f}" ${O}/>`;
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${O}/>`;
+const L=(d,c=INK,w=4)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const strap=(d,c,w=10)=>L(d,INK,w+8)+L(d,c,w);
+const TX=(x,y,t,s,f=INK,a='middle',w=700)=>`<text x="${x}" y="${y}" font-family="Space Mono,monospace" font-weight="${w}" font-size="${s}" fill="${f}" text-anchor="${a}">${t}</text>`;
+const glove=(dx,c)=>`<g transform="translate(${dx} 0)"><path d="M-26 50 V-10 c0-8 0-28 0-34 c0-12 14-12 14 0 v22 v-34 c0-12 14-12 14 0 v34 v-30 c0-12 14-12 14 0 v30 v-20 c0-12 14-12 14 0 v42 l18-16 c10-8 22 4 14 14 l-28 34 V50Z" fill="${c}" ${O}/><rect x="-30" y="46" width="62" height="18" rx="5" fill="${INK}"/></g>`;
+const gloves=s=>`<g transform="scale(${s}) translate(0 -64)">${glove(-24,'#D79A45')}${glove(26,'#E9A23B')}</g>`;
+const rungs=(x0,x1,dx,h,n)=>[...Array(n)].map((_,i)=>{const t=(i+.6)/n;return L(`M${x0+dx*t} ${-h*t} L${x1+dx*t} ${-h*t}`,INK,12)+L(`M${x0+dx*t} ${-h*t} L${x1+dx*t} ${-h*t}`,'#C98A2E',6)}).join('');
+const ART={
+casco:SH(`${P('M-48-14 A48 50 0 0 1 48-14Z','#E9A23B')}${R(-64,-18,128,18,'#E9A23B',9)}${R(-7,-62,14,46,'#F6C46A',4)}`),
+chaleco:SH(`${strap('M-40-80 L-56 0 M-40-80 L-24 0 M40-80 L56 0 M40-80 L24 0','#9C6420',7)}${R(-70,-88,140,14,'#D79A45',3)}${P('M-48-156 H-18 L0-116 L18-156 H48 L54-36 H-54Z','#F08A2E')}${L('M0-116 V-36')}${R(-52,-96,104,10,'#F6EEDC')}${R(-53,-68,106,10,'#F6EEDC')}`),
+arnes:SH(`${R(-46,-10,92,10,'#5D5650',3)}${R(-6,-250,12,242,'#9A8F80')}${R(-6,-250,74,10,'#9A8F80')}${L('M60-240 v12 a6 6 0 0 1-12 0',INK,5)}${strap('M60-200 C110-180 104-70 92-34 C82-8 40-12 26-22','#E9A23B',7)}${P('M8-32 h18 v16 h-18 a8 8 0 0 1 0-16Z','#9A8F80')}${strap('M54-206 L28-150 L34-58 M54-206 L82-150 L78-58','#26428B',8)}${strap('M30-138 H80','#D9381E',6)}${R(48,-145,14,14,'#9A8F80',2)}${strap('M34-92 C40-76 72-76 78-92','#26428B',8)}${strap('M34-60 c-22 0-26 36 0 36 c18 0 20-22 10-36 M78-60 c22 0 26 36 0 36 c-18 0-20-22-10-36','#26428B',7)}${P('M46-224 h16 a9 11 0 0 1 0 22 h-16Z','#E9A23B')}`),
+escalera:SH(`${strap('M-62 0 L-12-290','#E9A23B',10)}${rungs(-62,-2,50,290,7)}${strap('M-2 0 L48-290','#E9A23B',10)}${R(-72,-6,20,6,INK)}${R(-10,-6,20,6,INK)}`),
+andamio:SH(`${[-104,104].map(x=>R(x-16,-6,32,6,INK)+L(`M${x} -6 V-28`,INK,6)).join('')}${R(-112,-300,12,274,'#26428B')}${R(100,-300,12,274,'#26428B')}${[-60,-110].map(y=>L(`M-106 ${y} H-100 M100 ${y} H106`,INK,4)).join('')}${L('M-100-30 L100-168 M100-30 L-100-168','#26428B',6)}${R(-106,-34,212,10,'#26428B')}${R(-124,-180,248,14,'#D79A45',3)}${R(-112,-196,224,16,'#D79A45')}${R(-112,-292,224,10,'#E9A23B',3)}${R(-112,-246,224,8,'#E9A23B',3)}${[-60,0,60].map(x=>L(`M${x} -196 V-292`,'#E9A23B',6)).join('')}`),
+taladro:SH(`${R(-38,-28,76,28,INK,6)}${R(-28,-20,56,6,'#E9A23B',3)}${P('M-22-30 L-14-98 H18 L24-30Z','#D9381E')}${R(-14,-86,28,40,INK,6)}${R(18,-96,10,16,INK,3)}${R(-56,-140,110,46,'#D9381E',16)}${L('M-36-128 V-108 M-26-128 V-108 M-16-128 V-108',INK,4)}${P('M54-130 H76 L86-122 V-112 L76-104 H54Z','#9A8F80')}${L('M64-128 V-106 M72-126 V-108',INK,3)}${L('M86-117 H128','#5D5650',6)}`),
+carretilla:SH(`${L('M-46-52 L-58 0',INK,8)}${L('M-92-86 L-176-60',INK,8)}${R(-190,-68,24,14,INK,5)}${P('M-112-114 H100 L66-50 H-64Z','#1E7A5A')}${P('M-104-112 C-40-134 40-134 94-112Z','#9A8F80')}${L('M40-52 L82-32',INK,8)}${C(82,-30,30,INK)}${C(82,-30,12,'#9A8F80')}`),
+cemento:SH(`${P('M-54 0 L-58-120 Q-58-134-44-134 H44 Q58-134 58-120 L54 0Z','#EBDDBE')}${L('M-46-124 H46','#9A8F80',3)}${R(-48,-104,96,56,'#26428B',4)}${R(-54,-30,108,10,'#9A8F80')}`)+TX(0,-80,'CEMENTO',17,'#F6EEDC')+TX(0,-58,'50 kg',14,'#F6EEDC'),
+guantes:SH(gloves(.62)),
+cubeta:SH(`${L('M-42-88 C-42-140 42-140 42-88',INK,6)}${P('M-36 0 L-44-86 H44 L36 0Z','#6FB7C2')}${R(-48,-94,96,12,'#6FB7C2',6)}${L('M-40-44 H40',INK,4)}`),
+termometro:SH(`${R(-34,-78,68,78,'#F6EEDC',10)}${R(-24,-66,48,22,'#1E7A5A',4)}${R(34,-70,16,46,'#26428B',5)}${R(36,-96,12,34,'#F6EEDC',5)}${strap('M42-24 C52 30-24 36-14 4','#5D5650',3)}`)+TX(0,-49,'37.0',14,'#F6EEDC'),
+tensiometro:SH(`${R(-12,-128,24,22,'#9A8F80')}${R(-80,-108,160,104,'#F6EEDC',12)}${R(-66,-96,132,62,INK,6)}${C(-56,-16,6,'#D9381E')}${strap('M60-4 C76 30 40 40 34 62','#231F20',4)}${R(-14,56,84,46,'#26428B',10)}${L('M-6 70 H62','#6FB7C2',6)}`)+TX(0,-62,'120/80',22,'#6FB7C2')+L('M-56-46 h20 l6-10 l8 18 l6-8 h66','#D9381E',3),
+estetoscopio:SH(`${R(-10,-134,20,12,'#9A8F80',3)}${strap('M-20-124 C-30-70-10-36 0-26 C10-36 30-70 20-124','#9A8F80',5)}${C(-20,-126,6,INK)}${C(20,-126,6,INK)}${strap('M0-26 C0 20 34 30 34 64','#1E7A5A',8)}${C(34,80,18,'#9A8F80')}${C(34,80,9,'#F6EEDC')}`),
+expediente:SH(`${R(-40,-104,80,104,'#C98A2E',6)}${R(-32,-90,64,84,'#fff')}${R(-16,-112,32,16,'#9A8F80',4)}${[-62,-48,-34,-20].map((y,i)=>L(`M-24 ${y} H${i%2?8:24}`,'#5D5650',4)).join('')}`)+TX(0,-72,'PACIENTE',9,INK),
+pastilla:SH(`${R(-22,-62,44,62,'#E9A23B',6)}${R(-24,-76,48,16,'#F6EEDC',4)}${R(-16,-46,32,24,'#F6EEDC')}<g transform="translate(46 -12) rotate(-20)">${P('M0-10 H-16 a10 10 0 0 0 0 20 H0Z','#D9381E')}${P('M0-10 H16 a10 10 0 0 1 0 20 H0Z','#F6EEDC')}</g>`),
+venda:SH(`${R(0,-8,84,8,'#F6EEDC',2)}${C(0,-30,30,'#F6EEDC')}${L('M0-30 m-18 0 a18 18 0 1 1 18 18','#E2D4B4',4)}${C(0,-30,8,'#EBDDBE')}`),
+camilla:SH(`${R(-160,-94,320,94,'#F6EEDC',8)}${L('M-150-62 H150 M-150-30 H150',INK,3)}${R(-50,-44,100,44,'#EBDDBE',4)}${R(-172,-124,344,32,'#6FB7C2',10)}${P('M-172-122 L-134-196 L-98-184 L-128-122Z','#6FB7C2')}${R(-126,-130,286,8,'#fff',2)}${C(172,-116,14,'#fff')}`),
+silla:SH(`${L('M-28-92 V-44 L72-26',INK,6)}${L('M58-90 L84-34 H106',INK,6)}${C(0,-58,58,'none')}${L('M0-116 V0 M-58-58 H58 M-41-99 L41-17 M41-99 L-41-17','#9A8F80',3)}${C(0,-58,58,'none')}${C(0,-58,10,INK)}${C(76,-12,12,INK)}${R(-30,-98,96,14,'#26428B',4)}${R(-36,-178,18,86,'#26428B',5)}${L('M-30-176 H-56',INK,6)}${R(-30,-136,76,10,INK,4)}`),
+tractor:SH(`${R(-70,-104,226,28,'#8E2312',4)}${R(10,-150,146,58,'#D9381E',12)}${L('M146-140 V-104 M136-140 V-104',INK,4)}${R(116,-210,12,64,INK,3)}${L('M-112-96 V-250 M2-96 V-250',INK,8)}${R(-128,-262,144,16,'#D9381E',4)}${R(-92,-138,40,40,INK,6)}${L('M-24-150 L-4-118',INK,6)}${C(-70,-72,72,INK)}${C(-70,-72,58,'#5D5650')}${C(-70,-72,30,'#E9A23B')}${C(-70,-72,8,INK)}${strap('M-160-76 A92 92 0 0 1 20-76','#D9381E',10)}${C(116,-36,36,INK)}${C(116,-36,16,'#E9A23B')}`),
+cajas:SH(`${[[-52,0],[52,0],[0,-58]].map(([x,y])=>R(x-50,y-56,100,56,'#1E7A5A',4)+R(x-40,y-42,80,8,'#14523C',3)+R(x-40,y-24,80,8,'#14523C',3)+R(x-14,y-52,28,7,INK,3)).join('')}`),
+manguera:SH(`${L('M-56 0 L-34-104 M56 0 L34-104',INK,8)}${C(-56,-8,10,INK)}${C(56,-8,10,INK)}${L('M-34-104 L-24-196 H24 L34-104',INK,7)}${C(0,-96,56,'#1E7A5A')}${C(0,-96,42,'none')}${C(0,-96,28,'none')}${C(0,-96,10,'#E9A23B')}${L('M0-96 L46-134',INK,6)}${strap('M40-60 C70-20 96-14 132-14','#1E7A5A',10)}${R(128,-24,36,20,'#E9A23B',5)}`),
+surcos:SH(`${P('M-260 0 L260 0 L150-190 L-150-190Z','#8E5A2B')}${[...Array(6)].map((_,i)=>{const b=-215+86*i,t=-125+50*i;return L(`M${b} -4 L${t} -186`,'#6E4420',14)+[.12,.38,.62,.86].map(s=>{const x=b+(t-b)*s,y=-4-182*s,r=17-9*s;return C(x-r*.5,y-r*.6,r,'#1E7A5A')+C(x+r*.5,y-r*.6,r*.8,'#2E9A6E')}).join('')}).join('')}`),
+sombrero:SH(`<ellipse cx="0" cy="-14" rx="92" ry="20" fill="#E9C46A" ${O}/>${P('M-44-18 C-44-84 44-84 44-18Z','#E9C46A')}${L('M-44-34 C-20-24 20-24 44-34','#D9381E',10)}`),
+garrafon:SH(`${R(-40,-112,80,112,'#F08A2E',16)}${R(-44,-128,88,20,'#F6EEDC',6)}${L('M-20-128 V-142 H20 V-128',INK,6)}${R(-40,-84,80,10,'#F6EEDC')}${R(38,-40,18,14,'#F6EEDC',3)}`),
+letrero:SH(`${R(-74,-110,12,110,'#9C6420')}${R(62,-110,12,110,'#9C6420')}${R(-110,-250,220,150,'#F6EEDC',6)}${R(-110,-250,220,36,'#D9381E',6)}`)+TX(0,-225,'PELIGRO · DANGER',16,'#fff')+TX(0,-180,'PESTICIDAS',22)+TX(0,-154,'PESTICIDES',13,'#5D5650')+TX(0,-128,'NO ENTRE',22,'#D9381E')+TX(0,-108,'KEEP OUT',12,'#5D5650')};
+const person=(o)=>`<g pointer-events="none">${R(-26,-132,24,122,o.pants,4)}${R(2,-132,24,122,o.pants,4)}${R(-32,-14,32,14,INK,4)}${R(0,-14,34,14,INK,4)}${P('M-42-252 H42 L46-124 H-46Z',o.shirt)}${o.over||''}${strap('M-40-244 L-58-150',o.shirt,18)}${strap('M40-244 L58-176 L24-160',o.shirt,18)}${C(-60,-142,11,o.skin)}${o.hold||''}${C(22,-160,11,o.skin)}${R(-10,-272,20,24,o.skin,4)}${C(0,-296,32,o.skin)}${o.hair||''}${C(-11,-298,3.5,INK)}${C(11,-298,3.5,INK)}${L('M-9-282 Q0-274 9-282',INK,3)}${o.hat||''}</g>`;
+const FOREMAN=person({skin:'#B9774A',shirt:'#26428B',pants:'#5D5650',over:P('M-40-250 H-14 L0-200 L14-250 H40 L44-140 H-44Z','#F08A2E')+R(-43,-184,86,8,'#F6EEDC')+R(-44,-160,88,8,'#F6EEDC'),hold:`<g transform="translate(-74 -190)">${R(0,0,36,46,'#C98A2E',3)}${R(5,6,26,34,'#fff')}</g>`,hat:P('M-34-312 A34 34 0 0 1 34-312Z','#F6EEDC')+R(-44,-316,88,10,'#F6EEDC',5)});
+const NURSE=person({skin:'#D9A27A',shirt:'#6FB7C2',pants:'#6FB7C2',over:L('M0-252 L-14-226 M0-252 L14-226',INK,3)+R(18,-226,20,26,'#fff',3),hair:P('M-34-300 C-34-344 34-344 34-300 C24-318-24-318-34-300Z','#3A2418')+C(0,-336,13,'#3A2418')});
+const LEADER=person({skin:'#A86A40',shirt:'#D9381E',pants:'#26428B',over:L('M-42-210 H42 M-44-170 H44 M-14-252 V-124 M14-252 V-124','#8E2312',3),hat:P('M-32-306 A32 30 0 0 1 32-306Z','#1E7A5A')+R(-6,-312,52,8,'#1E7A5A',4)});
+const fence=(x0,x1,y)=>{let s=R(x0,y-56,x1-x0,56,'none');for(let x=x0;x<x1;x+=18)s+=L(`M${x} ${y-56} l18 56 M${x+18} ${y-56} l-18 56`,'#9A8F80',2);for(let x=x0;x<=x1;x+=110)s+=R(x-5,y-66,10,66,'#5D5650');return s};
+const dots=(n,x0,x1,y0,y1,c,seed)=>{let s='',r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;for(let i=0;i<n;i++)s+=`<circle cx="${(x0+rnd()*(x1-x0)).toFixed(0)}" cy="${(y0+rnd()*(y1-y0)).toFixed(0)}" r="${(2+rnd()*4).toFixed(1)}" fill="${c}"/>`;return s};
+const SITE=`<rect x="-600" y="-600" width="2400" height="1100" fill="#9FD0D8"/>${C(140,90,44,'#E9A23B')}
+<g>${L('M1040 430 V40',INK,4)}${[0,1,2,3,4,5,6,7].map(i=>L(`M1020 ${430-i*48} L1060 ${406-i*48} M1060 ${430-i*48} L1020 ${406-i*48}`,'#E9A23B',4)).join('')}${R(1018,40,44,390,'none')}${R(700,32,560,20,'#E9A23B')}${L('M700 42 l20-10 M740 42 l20-10 M780 42 l20-10 M820 42 l20-10 M860 42 l20-10 M900 42 l20-10 M940 42 l20-10 M980 42 l20-10',INK,2)}${R(1150,52,70,36,'#5D5650')}${R(1012,52,56,40,'#F6EEDC',4)}${L('M780 52 V170',INK,3)}${R(720,170,120,16,'#D9381E')}</g>
+<g>${[560,673,786,900].map(x=>R(x-8,130,16,300,'#8E2312')).join('')}${[330,230].map(y=>R(552,y,356,18,'#8E2312')).join('')}${R(552,130,130,18,'#8E2312')}${[786,900].map(x=>L(`M${x-4} 130 v-30 M${x+4} 130 v-24`,'#5D5650',3)).join('')}${R(552,412,356,18,'#9A8F80')}</g>
+<rect x="-600" y="430" width="2400" height="700" fill="#D4B483"/>${L('M-600 430 H1800',INK,4)}${dots(140,-40,1240,440,700,'#B89565',7)}${dots(60,-40,1240,440,700,'#9A8F80',3)}
+${fence(-120,520,430)}${fence(920,1320,430)}${R(300,350,150,72,'#fff',4)}${R(300,350,150,24,'#D9381E',4)}${TX(375,368,'SEGURIDAD',14,'#fff')}${TX(375,394,'CASCO',14)}${TX(375,412,'OBLIGATORIO',12)}
+${[0,1,2,3,4].map(i=>L(`M930 ${470+i*6} H1040`,'#5D5650',4)).join('')}`;
+const CLINIC=`<rect x="-600" y="-600" width="2400" height="1100" fill="#DCEBE6"/>${R(-600,470,2400,30,'#C9DDD6')}
+${R(30,150,120,350,'#C98A2E',4)}${C(132,330,6,'#E9A23B')}${R(46,170,88,90,'#D79A45',3)}
+${R(220,100,180,170,'#A9D8DE',8)}${L('M310 100 V270 M220 185 H400',INK,4)}${R(212,268,196,12,'#F6EEDC',3)}
+${R(168,270,30,54,'#F6EEDC',6)}${R(172,300,22,18,'#6FB7C2',3)}${R(180,324,6,10,INK)}
+${R(680,80,340,130,'#F6EEDC',6)}${L('M793 80 V210 M906 80 V210',INK,4)}${[736,849,962].map(x=>L(`M${x-10} 180 h20`,INK,5)).join('')}
+${R(680,380,340,120,'#F6EEDC',6)}${R(672,370,356,14,'#9A8F80',3)}${L('M793 384 V500 M906 384 V500',INK,4)}${R(856,372,90,10,'#5D5650',4)}${L('M900 372 V340 H880',INK,6)}
+<rect x="-600" y="500" width="2400" height="700" fill="#EBDDBE"/>${L('M-600 500 H1800',INK,4)}${[...Array(16)].map((_,i)=>L(`M${i*90-80} 500 l-70 200`,'#E2D4B4',3)).join('')}${L('M-600 590 H1800','#E2D4B4',3)}`;
+const FARM=`<rect x="-600" y="-600" width="2400" height="1100" fill="#A9D8DE"/>${C(140,96,52,'#E9A23B')}${L('M140 20 v-14 M140 186 v14 M54 96 h-14 M226 96 h14',INK,4)}
+${P('M-600 300 H0 C200 230 420 270 620 250 C820 230 1000 280 1800 250 V310 H-600Z','#7FB069')}
+${R(940,200,130,100,'#D9381E')}${P('M926 204 L1005 150 L1084 204Z','#8E2312')}${R(980,240,50,60,'#F6EEDC')}${L('M980 240 L1030 300 M1030 240 L980 300',INK,3)}
+<rect x="-600" y="300" width="2400" height="700" fill="#C9A26B"/>${L('M-600 300 H1800',INK,4)}
+${[...Array(25)].map((_,i)=>{const k=i-12;return L(`M${600+k*14} 300 L${600+k*150} 760`,'#A47E4C',5)}).join('')}
+${L('M-600 340 H1800','#5D5650',6)}${[60,260,460,860,1060].map(x=>L(`M${x} 340 V316`,'#5D5650',5)+L(`M${x-30} 312 Q${x} 290 ${x+30} 312`,'#6FB7C2',3)).join('')}
+${R(380,286,110,34,'#F6EEDC',6)}${R(410,262,48,26,'#F6EEDC',4)}${R(418,268,32,16,'#6FB7C2',2)}${C(404,322,11,INK)}${C(470,322,11,INK)}
+${R(872,380,16,100,'#9C6420',2)}`;
+const ES='es-MX';
+const TRACKS={
+construccion:{tab:"Construction",title:"Spanish for construction",char:{x:860,y:590,art:FOREMAN},bub:[230,16,460],chips:[["OSHA 10 Construction, Spanish delivery","goal"],["CEFR A2",""]],scene:"Job site",bg:SITE,
+items:[
+{k:"andamio",w:"el andamio",ipa:"an.ˈda.mjo",en:"scaffold",x:170,y:610,m:["andamio"]},
+{k:"escalera",w:"la escalera",ipa:"es.ka.ˈle.ɾa",en:"ladder",x:530,y:470,m:["escalera","escaleras"]},
+{k:"arnes",w:"el arnés",ipa:"aɾ.ˈnes",en:"harness",x:700,y:560,m:["arnés","arneses"]},
+{k:"cemento",w:"el cemento",ipa:"se.ˈmen.to",en:"cement",x:1080,y:560,m:["cemento"]},
+{k:"casco",w:"el casco",ipa:"ˈkas.ko",en:"hard hat",x:600,y:665,m:["casco","cascos"]},
+{k:"chaleco",w:"el chaleco",ipa:"tʃa.ˈle.ko",en:"safety vest",x:380,y:600,m:["chaleco"]},
+{k:"guantes",w:"los guantes",ipa:"ˈɡwan.tes",en:"gloves",x:1080,y:428,m:["guantes"]},
+{k:"carretilla",w:"la carretilla",ipa:"ka.re.ˈti.ʝa",en:"wheelbarrow",x:960,y:690,m:["carretilla"]},
+{k:"taladro",w:"el taladro",ipa:"ta.ˈla.ðɾo",en:"drill",x:700,y:690,m:["taladro"]},
+{k:"cubeta",w:"la cubeta",ipa:"ku.ˈβe.ta",en:"bucket",x:480,y:695,m:["cubeta"]}],
+story:[
+"Siempre asegúrese de que el andamio esté sujetado correctamente antes de comenzar a trabajar.",
+"Siempre use escaleras, andamios de escalera o rampas para subir al andamio.",
+"Mantega tres puntos de contacto con la escalera en todo momento.",
+"No lleve en la mano herramientas o materiales al subir la escalera.",
+"No trabaje en el peldaño superior de la escalera.",
+"Recuerde que cuando se trata de sistemas de detención de caídas, los trabajadores deben usar arneses de cuerpo entero.",
+"Los guantes deben ajustar cómodamente.",
+"Use cascos de seguridad donde haya potencial de que objetos caigan desde arriba, de golpes en la cabeza por objetos fijos o contacto accidental de la cabeza con riesgos eléctricos."],
+meta:[
+{"en": "Always make sure the scaffold is secured correctly before starting work.", "src": "NIOSH 2026-111sp, Prevenga caídas", "url": "https://www.cdc.gov/niosh/media/pdfs/2026/09/2026-111sp-508.pdf", "mt": 1, "note": ""},
+{"en": "Always use ladders, stair scaffolds or ramps to climb onto the scaffold.", "src": "NIOSH 2026-111sp, Prevenga caídas", "url": "https://www.cdc.gov/niosh/media/pdfs/2026/09/2026-111sp-508.pdf", "mt": 1, "note": ""},
+{"en": "Maintain three points of contact with the ladder at all times.", "src": "OSHA 3625, Falling Off Ladders Can Kill", "url": "https://www.osha.gov/sites/default/files/publications/OSHA3625.pdf", "mt": 0, "note": "Mantega [sic], printed as is in OSHA 3625; standard form Mantenga"},
+{"en": "Do not carry any tools or materials in your hands when climbing a ladder.", "src": "OSHA 3625, Falling Off Ladders Can Kill", "url": "https://www.osha.gov/sites/default/files/publications/OSHA3625.pdf", "mt": 0, "note": ""},
+{"en": "Do not work on the top rung of the ladder.", "src": "OSHA 3625, Falling Off Ladders Can Kill", "url": "https://www.osha.gov/sites/default/files/publications/OSHA3625.pdf", "mt": 0, "note": ""},
+{"en": "Remember that with fall arrest systems, workers must wear full-body harnesses.", "src": "OSHA 3581, Instalación de paredes", "url": "https://www.osha.gov/Publications/OSHA3581_sp.pdf", "mt": 1, "note": ""},
+{"en": "Gloves should fit comfortably.", "src": "OSHA Datos rápidos, Equipo de protección personal en la construcción", "url": "https://www.osha.gov/OshDoc/data_Hurricane_Facts/construction_ppe_sp.pdf", "mt": 1, "note": ""},
+{"en": "Wear hard hats where objects may fall from above, where the head may strike fixed objects, or where the head may touch electrical hazards.", "src": "OSHA Datos rápidos, Equipo de protección personal en la construcción", "url": "https://www.osha.gov/OshDoc/data_Hurricane_Facts/construction_ppe_sp.pdf", "mt": 1, "note": ""}]},
+salud:{tab:"Healthcare",title:"Spanish for healthcare intake",char:{x:620,y:640,art:NURSE},bub:[170,8,560],chips:[["CCHI CoreCHI","goal"],["CEFR A2",""]],scene:"Exam room",bg:CLINIC,
+items:[
+{k:"expediente",w:"el expediente",ipa:"eks.pe.ˈðjen.te",en:"chart",x:730,y:370,m:["expediente"]},
+{k:"termometro",w:"el termómetro",ipa:"teɾ.ˈmo.me.tɾo",en:"thermometer",x:450,y:250,wall:1,m:["termómetro","termómetros"]},
+{k:"tensiometro",w:"el tensiómetro",ipa:"ten.ˈsjo.me.tɾo",en:"blood pressure cuff",x:1100,y:250,wall:1,m:["tensiómetro","brazalete"]},
+{k:"estetoscopio",w:"el estetoscopio",ipa:"es.te.tos.ˈko.pjo",en:"stethoscope",x:510,y:270,wall:1,m:["estetoscopio"]},
+{k:"pastilla",w:"la pastilla",ipa:"pas.ˈti.ʝa",en:"pill",x:800,y:370,m:["pastilla","medicamentos"]},
+{k:"venda",w:"la venda",ipa:"ˈben.da",en:"bandage",x:960,y:370,m:["venda"]},
+{k:"camilla",w:"la camilla",ipa:"ka.ˈmi.ʝa",en:"exam bed",x:290,y:580,m:["camilla"]},
+{k:"silla",w:"la silla de ruedas",ipa:"ˈsi.ʝa ðe ˈrwe.ðas",en:"wheelchair",x:880,y:665,m:["silla","ruedas"]}],
+story:[
+"Para medirse la presión arterial, el médico o la enfermera le pondrá un brazalete inflable alrededor de la parte superior de su brazo y lo llenará de aire hasta que lo sienta apretado.",
+"La medición tarda solo unos minutos.",
+"Si la medición indica que tiene presión arterial alta, pregúntele al médico qué debe hacer.",
+"Recuerde tomar sus medicamentos según las instrucciones de su médico.",
+"Prender el termómetro.",
+"Leer la pantalla del termómetro.",
+"Una vez que el paciente haya sido transferido a la silla de ruedas o a la camilla (y antes de salir de la habitación), las personas que lo transporten deben quitarse la bata, los guantes y la protección para los ojos, e higienizarse las manos."],
+meta:[
+{"en": "To test your blood pressure, a nurse or doctor will put a cuff around your upper arm. The nurse or doctor will pump the cuff with air until it feels tight.", "src": "ODPHP MyHealthfinder, Hágase tomar la presión arterial", "url": "https://odphp.health.gov/espanol/myhealthfinder/visitas-medico/pruebas-deteccion/hagase-tomar-presion-arterial", "mt": 0, "note": ""},
+{"en": "This takes just a few minutes.", "src": "ODPHP MyHealthfinder, Hágase tomar la presión arterial", "url": "https://odphp.health.gov/espanol/myhealthfinder/visitas-medico/pruebas-deteccion/hagase-tomar-presion-arterial", "mt": 0, "note": ""},
+{"en": "If the test shows that your blood pressure is high, ask the doctor what to do next.", "src": "ODPHP MyHealthfinder, Hágase tomar la presión arterial", "url": "https://odphp.health.gov/espanol/myhealthfinder/visitas-medico/pruebas-deteccion/hagase-tomar-presion-arterial", "mt": 0, "note": ""},
+{"en": "Remember to take medicines as prescribed (ordered) by your doctor.", "src": "ODPHP MyHealthfinder, Hágase tomar la presión arterial", "url": "https://odphp.health.gov/espanol/myhealthfinder/visitas-medico/pruebas-deteccion/hagase-tomar-presion-arterial", "mt": 0, "note": ""},
+{"en": "Turn on the thermometer.", "src": "CDC, Identificar, aislar, informar: chequeo de la temperatura", "url": "https://www.cdc.gov/marburg/media/pdfs/2026/10/HCW-1-Identify-Isolate-Inform_updated.6.22.26_es_508.pdf", "mt": 1, "note": ""},
+{"en": "Read the thermometer screen.", "src": "CDC, Identificar, aislar, informar: chequeo de la temperatura", "url": "https://www.cdc.gov/marburg/media/pdfs/2026/10/HCW-1-Identify-Isolate-Inform_updated.6.22.26_es_508.pdf", "mt": 1, "note": ""},
+{"en": "Once the patient has been moved to the wheelchair or stretcher, and before leaving the room, the people transporting the patient must remove gown, gloves and eye protection and clean their hands.", "src": "CDC, Preguntas frecuentes sobre control de infecciones, COVID-19", "url": "https://stacks.cdc.gov/view/cdc/88189/cdc_88189_DS1.pdf", "mt": 1, "note": ""}]},
+campo:{tab:"Agriculture",title:"Spanish for agriculture",char:{x:470,y:650,art:LEADER},bub:[250,16,520],chips:[["EPA WPS safety","goal"],["CEFR A2",""]],scene:"Farm",bg:FARM,
+items:[
+{k:"surcos",w:"los surcos",ipa:"ˈsuɾ.kos",en:"rows",x:780,y:700,m:["surcos"]},
+{k:"tractor",w:"el tractor",ipa:"tɾak.ˈtoɾ",en:"tractor",x:170,y:560,m:["tractor"]},
+{k:"cajas",w:"las cajas",ipa:"ˈka.xas",en:"crates",x:1060,y:575,m:["cajas"]},
+{k:"manguera",w:"la manguera",ipa:"maŋ.ˈɡe.ɾa",en:"hose",x:320,y:690,m:["manguera"]},
+{k:"sombrero",w:"el sombrero",ipa:"som.ˈbɾe.ɾo",en:"sun hat",x:880,y:382,m:["sombrero","sombreros"]},
+{k:"garrafon",w:"el garrafón",ipa:"ga.ra.ˈfon",en:"water jug",x:1060,y:459,m:["garrafón"]},
+{k:"letrero",w:"el letrero",ipa:"le.ˈtɾe.ɾo",en:"warning sign",x:640,y:440,m:["letrero"]},
+{k:"guantes",w:"los guantes",ipa:"ˈɡwan.tes",en:"gloves",x:1150,y:685,m:["guantes"]}],
+story:[
+"Todos los días póngase ropa de trabajo que le cubra la piel.",
+"En el trabajo, busque agua y jabón.",
+"Los pesticidas se secan en las cosechas como un polvo.",
+"¡Si usted ve este letrero, o uno parecido, no entre!",
+"Este letrero quiere decir que hay pesticidas en el área.",
+"Manténgase fuera de las áreas donde su patrón le diga que no entre.",
+"Los pesticidas pueden estar en el agua de riego o sobre el equipo de riego.",
+"Los trabajadores deben llevar un sombrero al aire libre y ropa transpirable y holgada siempre que sea posible.",
+"Además de caretas, gafas de seguridad, cascos y zapatos de seguridad, el equipo de protección personal incluye una variedad de dispositivos y ropa tales como gafas protectoras, overoles, guantes, chalecos, tapones para oídos y equipo respiratorio."],
+meta:[
+{"en": "Wear work clothes each day that will cover your skin.", "src": "EPA 735-B-06-001, Protéjase de los pesticidas", "url": "https://www.epa.gov/sites/default/files/2015-06/documents/protectyourselffrompesticidesspanish_735_b_06_001.pdf", "mt": 0, "note": ""},
+{"en": "At work, look for soap and water.", "src": "EPA 735-B-06-001, Protéjase de los pesticidas", "url": "https://www.epa.gov/sites/default/files/2015-06/documents/protectyourselffrompesticidesspanish_735_b_06_001.pdf", "mt": 0, "note": ""},
+{"en": "Pesticides dry on crops as a powder.", "src": "EPA 735-B-06-001, Protéjase de los pesticidas", "url": "https://www.epa.gov/sites/default/files/2015-06/documents/protectyourselffrompesticidesspanish_735_b_06_001.pdf", "mt": 0, "note": ""},
+{"en": "If you see this sign, or ones like it, keep out!", "src": "EPA 735-B-06-001, Protéjase de los pesticidas", "url": "https://www.epa.gov/sites/default/files/2015-06/documents/protectyourselffrompesticidesspanish_735_b_06_001.pdf", "mt": 0, "note": ""},
+{"en": "This sign means that pesticides are in the area.", "src": "EPA 735-B-06-001, Protéjase de los pesticidas", "url": "https://www.epa.gov/sites/default/files/2015-06/documents/protectyourselffrompesticidesspanish_735_b_06_001.pdf", "mt": 0, "note": ""},
+{"en": "Stay out of areas your boss tells you not to enter.", "src": "EPA 735-B-06-001, Protéjase de los pesticidas", "url": "https://www.epa.gov/sites/default/files/2015-06/documents/protectyourselffrompesticidesspanish_735_b_06_001.pdf", "mt": 0, "note": ""},
+{"en": "Pesticides may be in irrigation water and on irrigation equipment.", "src": "EPA 735-B-06-001, Protéjase de los pesticidas", "url": "https://www.epa.gov/sites/default/files/2015-06/documents/protectyourselffrompesticidesspanish_735_b_06_001.pdf", "mt": 0, "note": ""},
+{"en": "Workers should wear a hat outdoors and loose, breathable clothing whenever possible.", "src": "OSHA 4371, Proteger a los trabajadores de los efectos del calor", "url": "https://www.osha.gov/sites/default/files/publications/OSHA4371.pdf", "mt": 1, "note": ""},
+{"en": "Besides face shields, safety glasses, hard hats and safety shoes, personal protective equipment includes devices and clothing such as goggles, coveralls, gloves, vests, earplugs and respirators.", "src": "OSHA Hoja informativa, Equipo de protección personal", "url": "https://www.osha.gov/OshDoc/data_General_Facts/ppe-factsheet-spanish.pdf", "mt": 1, "note": ""}]}};
+const GL={"siempre":"always","asegúrese":"third-person singular imperative of asegurar combined with se; asegurar: to secure (to make fast; to close or confine effectually)","de":"of; 's; used after the thing owned and before the owner","que":"that","el":"masculine singular definite article; the","andamio":"scaffold","esté":"inflection of estar: first/third-person singular present subjunctive; estar: to be (have a temporary or permanent location in space)","sujetado":"past participle of sujetar; sujetar: to steady, hold, secure, attach, fasten","correctamente":"correctly","antes":"earlier; before; sooner; previously; formerly; beforehand (at an earlier time)","comenzar":"to begin, to commence","a":"to","trabajar":"to work","use":"inflection of usar: first/third-person singular present subjunctive; usar: to use","escaleras":"plural of escalera; escalera: ladder","andamios":"plural of andamio; andamio: scaffold","escalera":"ladder","o":"or","rampas":"plural of rampa; rampa: ramp","para":"for, to (expressing a recipient)","subir":"to go up or come up","al":"contraction of a + el, literally “at the, to the”","mantega":"[sic] for mantenga: inflection of mantener: first/third-person singular present subjunctive; mantener: to keep","tres":"three","puntos":"plural of punto; punto: point (specific spot, location, or place)","contacto":"contact","con":"with","la":"feminine singular definite article; the","en":"in, at, on","todo":"all; every","momento":"moment, instant","no":"not","lleve":"inflection of llevar: first/third-person singular present subjunctive; llevar: to carry, bear, hold","mano":"hand","herramientas":"plural of herramienta; herramienta: a tool, an implement","materiales":"plural of material; material: material","trabaje":"inflection of trabajar: first/third-person singular present subjunctive; trabajar: to work","peldaño":"step, stair (single step in a staircase)","superior":"upper, higher","recuerde":"inflection of recordar: first/third-person singular present subjunctive; recordar: to remember, to recollect","cuando":"when","se":"A reflexive or reciprocal pronoun: oneself, himself, herself, itself, yourself; themselves; yourselves; each other; one another","trata":"inflection of tratar: third-person singular present indicative; tratar: to be about","sistemas":"plural of sistema; sistema: system","detención":"arrest","caídas":"plural of caída; caída: fall (act of falling)","los":"masculine plural of el (“the”); el: masculine singular definite article; the","trabajadores":"masculine plural of trabajador; trabajador: worker","deben":"third-person plural present indicative of deber; deber: must, need to, have to (indicates an obligation or requirement)","usar":"to use","arneses":"plural of arnés; arnés: harness","cuerpo":"body (the physical structure of a human or animal)","entero":"whole; entire","guantes":"plural of guante; guante: glove (hand-wear)","ajustar":"to adjust, to set","cómodamente":"comfortably","cascos":"plural of casco; casco: helmet","seguridad":"safety, security","donde":"where, in what place","haya":"inflection of haber: first/third-person singular present subjunctive; haber: to have; forms the perfect aspect","potencial":"potential","objetos":"plural of objeto; objeto: object","caigan":"inflection of caer: third-person plural present subjunctive; caer: to fall (to move to a lower position due to gravity)","desde":"from (a location)","arriba":"above, over","golpes":"plural of golpe; golpe: hit, blow, strike","cabeza":"head","por":"by","fijos":"masculine plural of fijo; fijo: fixed","accidental":"accidental","riesgos":"plural of riesgo; riesgo: risk; the possibility of harm or an unfavorable outcome from random chance","eléctricos":"masculine plural of eléctrico; eléctrico: electric, electrical","medirse":"infinitive of medir combined with se; medir: to measure","presión":"pressure","arterial":"arterial; relating to an artery","médico":"doctor","enfermera":"female equivalent of enfermero (“nurse”); enfermero: nurse","le":"to him, for him; dative of él","pondrá":"third-person singular future indicative of poner; poner: to put, to place (cause to assume a specified position)","un":"an; a","brazalete":"cuff (ODPHP parallel English)","inflable":"inflatable, blow-up","alrededor":"around (from place to place)","parte":"part; section; portion; share; piece; bit; cut; proportion","su":"apocopic form of suyo","brazo":"arm","y":"and","lo":"accusative of él and usted (when referring to a man), and a variant of ello in many constructions; him, you (formal), it, that","llenará":"third-person singular future indicative of llenar; llenar: to fill something up","aire":"air (the substance constituting earth's atmosphere)","hasta":"until","sienta":"inflection of sentir: first/third-person singular present subjunctive; sentir: to feel","apretado":"tight","medición":"measurement","tarda":"inflection of tardar: third-person singular present indicative; tardar: to take some amount of time","solo":"only; solely; just","unos":"masculine plural of un; un: an; a","minutos":"plural of minuto; minuto: minute (a unit of time equal to 60 seconds or ¹⁄₆₀ hour)","si":"if, whether","indica":"inflection of indicar: third-person singular present indicative; indicar: to indicate, signal, designate","tiene":"third-person singular present indicative of tener; tener: to have; to possess","alta":"feminine singular of alto; alto: high","pregúntele":"third-person singular imperative of preguntar combined with le; preguntar: to ask","qué":"what; which","debe":"inflection of deber: third-person singular present indicative; deber: must, need to, have to (indicates an obligation or requirement)","hacer":"to do, perform, execute, carry out","tomar":"to take (put under one's physical or mental control, often in one's hands)","sus":"plural of su; one's, his, her, its, their (with plural possessee); su: apocopic form of suyo","medicamentos":"plural of medicamento; medicamento: medicine, medicament","según":"according to","las":"feminine plural definite article; the","instrucciones":"plural of instrucción; instrucción: instruction","prender":"to turn on (light, machine, etc.)","termómetro":"thermometer","leer":"to read","pantalla":"screen","del":"of the, from the (+ a masculine noun in singular).","una":"feminine of uno; uno: one","vez":"time, instance","paciente":"patient","sido":"past participle of ser; ser: to be (essentially or identified as)","transferido":"past participle of transferir; transferir: to transfer","silla":"chair","ruedas":"plural of rueda; rueda: wheel (a circular device capable of rotating on its axis, facilitating movement or transportation or performing labo","camilla":"stretcher, gurney","salir":"to go out, to leave, to depart, to head out","habitación":"room (separate part of a building)","personas":"plural of persona; persona: person (an individual; usually a human being)","transporten":"inflection of transportar: third-person plural present subjunctive; transportar: to transport","quitarse":"infinitive of quitar combined with se; quitar: to remove, to take away, to take down, to take off, to pull off, to pull out, to clear, to cl","bata":"smock","protección":"protection","ojos":"plural of ojo; ojo: eye","e":"and","higienizarse":"infinitive of higienizar combined with se; higienizar: to sanitize","manos":"plural of mano; mano: hand","todos":"masculine plural of todo; todo: all; every","días":"plural of día; día: day (any period of 24 hours)","póngase":"third-person singular imperative of poner combined with se; poner: to put, to place (cause to assume a specified position)","ropa":"garment, clothing, clothes, robes","trabajo":"work, job","cubra":"inflection of cubrir: first/third-person singular present subjunctive; cubrir: to cover","piel":"skin","busque":"inflection of buscar: first/third-person singular present subjunctive; buscar: to seek, search for, look for, try to find, to scour","agua":"water","jabón":"soap; a bar of soap","pesticidas":"plural of pesticida; pesticida: pesticide","secan":"third-person plural present indicative of secar; secar: to dry","cosechas":"plural of cosecha; cosecha: harvest, crop","como":"as (to such an extent or degree)","polvo":"dust (fine, dry particles of matter found in the air and covering the surface of objects)","usted":"second person formal; you (singular)","ve":"inflection of ver: third-person singular present indicative; ver: to see, to spot","este":"this","letrero":"sign, signboard, signpost","uno":"one","parecido":"similar","entre":"inflection of entrar: first/third-person singular present subjunctive; entrar: to enter; to come in; to get in; to go in; to get inside; to ","quiere":"inflection of querer: third-person singular present indicative; querer: to desire, to want, to want to","decir":"to say, to tell, to name, to mention","hay":"third-person singular present indicative of haber (“there is, there are”); haber: to exist; there be; “there is”, “there are” (hay); “there ","área":"area (a particular geographic region)","manténgase":"third-person singular imperative of mantener combined with se; mantener: to keep","fuera":"outside, out","áreas":"plural of área; área: area (a particular geographic region)","patrón":"boss, master","diga":"inflection of decir: first/third-person singular present subjunctive; decir: to say, to tell, to name, to mention","pueden":"third-person plural present indicative of poder; poder: to be able to, can","estar":"to be (have a temporary or permanent location in space)","riego":"irrigation","sobre":"over, above, on, upon, atop","equipo":"equipment, kit, hardware","llevar":"to wear","sombrero":"hat","libre":"free (unconstrained)","transpirable":"transpirable","holgada":"feminine singular of holgado; holgado: baggy, loose-fitting","sea":"inflection of ser: first/third-person singular present subjunctive; ser: to be (essentially or identified as)","posible":"possible","además":"in addition, moreover, furthermore, further, also, additionally","caretas":"plural of careta; careta: face mask, face screen (disguise, fencing, medical protection, etc.)","gafas":"eyeglasses","zapatos":"plural of zapato; zapato: shoe","personal":"personal","incluye":"inflection of incluir: third-person singular present indicative; incluir: to include, to enclose, to contain","variedad":"variety","dispositivos":"masculine plural of dispositivo; dispositivo: appliance, device, equipment","tales":"plural of tal; tal: such","protectoras":"feminine plural of protector; protector: protective","overoles":"plural of overol; overol: overalls plural (not US), coveralls plural (US only)","chalecos":"plural of chaleco; chaleco: vest, waistcoat, gilet","tapones":"plural of tapón; tapón: cap, plug, bung, stopper","oídos":"plural of oído; oído: inner ear; ear (used to refer to the ear as an internal organ, or its function of hearing)","respiratorio":"respiratory, breathing"};
+const cloze=S=>S.story.flatMap((l,i)=>{const w=l.split(' '),h=w.findIndex(t=>S.items.some(it=>it.m.includes(norm(t))));if(h<0)return[];const it=S.items.find(x=>x.m.includes(norm(w[h])));return[{q:w.map((t,j)=>j===h?t.replace(/[^¿?¡!.,;:«»()]+/,'____'):t).join(' '),en:S.meta[i].en,a:it.k}]});
+const MODES=[["spy","I Spy"],["story","Story"],["check","Check"]];
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().replace(/[¿?¡!.,;:«»()]/g,'');
+let T="construccion",M="spy",st={};
+function say(text,cb){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=ES;u.rate=.85;if(cb)u.onend=cb;speechSynthesis.speak(u)}catch(e){}}
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1600)}
+const ICON_SND='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5Z"/></svg>';
+const item=k=>TRACKS[T].items.find(i=>i.k===k);
+function draw(){const S=TRACKS[T],NS='http://www.w3.org/2000/svg';$('scene').setAttribute('aria-label',S.scene);
+ const its=[...S.items].sort((p,q)=>p.y-q.y);
+ $('scene').innerHTML=S.bg+`<g transform="translate(${S.char.x} ${S.char.y})">${S.char.art}</g>`+its.map(it=>`<g transform="translate(${it.x} ${it.y})"><g class="obj" data-k="${it.k}" tabindex="0" role="button" aria-label="${it.en}">${ART[it.k]}</g><text class="tag" text-anchor="middle" display="none">${it.w.replace(/^(el|la|los|las) /,'')}</text></g>`).join('')+'<g id="bubble" pointer-events="none"></g>';
+ $('scene').querySelectorAll('.obj').forEach(g=>{const it=item(g.dataset.k),b=g.getBBox(),r=document.createElementNS(NS,'rect');
+  Object.entries({class:'ring',x:b.x-14,y:b.y-14,width:b.width+28,height:b.height+28,rx:24}).forEach(([k,v])=>r.setAttribute(k,v));g.insertBefore(r,g.firstChild);
+  if(!it.wall){const e=document.createElementNS(NS,'ellipse');Object.entries({cx:b.x+b.width/2,cy:2,rx:b.width*.48,ry:9,fill:'#231F20',opacity:.16}).forEach(([k,v])=>e.setAttribute(k,v));g.parentNode.insertBefore(e,g)}
+  g.parentNode.querySelector('text.tag').setAttribute('y',b.y-24);
+  const f=()=>tap(g.dataset.k,g);g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}})}
+function bubble(text){const S=TRACKS[T],g=$('bubble');if(!g)return;if(!text){g.innerHTML='';return}
+ const sm=document.documentElement.clientWidth<600,fs=sm?52:28,lh=fs*1.22,[x,y,w]=sm?[16,8,1168]:S.bub,max=Math.floor((w-40)/(fs*.55)),ls=[''];
+ text.split(' ').forEach(t=>{const c=ls[ls.length-1];if((c+' '+t).trim().length>max&&c)ls.push(t);else ls[ls.length-1]=(c+' '+t).trim()});
+ const h=ls.length*lh+24,hx=S.char.x,hy=S.char.y-345,bx=Math.min(Math.max(hx,x+60),x+w-60);
+ g.innerHTML=`<path d="M${bx-26} ${y+h-2} L${hx} ${hy} L${bx+26} ${y+h-2}Z" fill="#fff" stroke="#231F20" stroke-width="4" stroke-linejoin="round"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="#fff" stroke="#231F20" stroke-width="4"/><rect x="${bx-22}" y="${y+h-8}" width="44" height="10" fill="#fff"/>`+ls.map((l,i)=>`<text x="${x+20}" y="${y+12+lh*(i+.8)}" font-family="Nunito,sans-serif" font-weight="800" font-size="${fs}" fill="#231F20">${l}</text>`).join('')}
+function anim(g,c){g.classList.remove('hit','miss');void g.getBBox();g.classList.add(c)}
+function tag(k,on){const g=$('scene').querySelector(`.obj[data-k="${k}"]`);if(g)g.parentNode.querySelector('text.tag').setAttribute('display',on?'inline':'none')}
+function render(){const S=TRACKS[T];
+ $('tabs').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.t===T);b.setAttribute('aria-pressed',b.dataset.t===T)});
+ $('modes').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.m===M);b.setAttribute('aria-selected',b.dataset.m===M)});
+ $('title').textContent=S.title;$('chips').innerHTML=S.chips.map(([c,g])=>`<span class="chip ${g}">${c}</span>`).join('');
+ draw();
+ if(M==='spy'){st={order:S.items.map(i=>i.k).sort(()=>Math.random()-.5),found:new Set()};spy()}
+ if(M==='story'){st={line:0};story()}
+ if(M==='check'){st={q:0,res:[]};check()}}
+function spy(){const S=TRACKS[T],n=st.found.size,dots=`<div class="dots">${S.items.map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`;
+ if(n===S.items.length){$('panel').innerHTML=`<span class="k">${S.scene}</span><div class="big">¡Muy bien!</div><p class="en">You found all ${n} objects.</p>${dots}<div class="row"><button class="act" id="again">Play again</button></div>`;$('again').onclick=render;return}
+ const it=item(st.order[n]);
+ $('panel').innerHTML=`<span class="k">Find</span><div class="big" lang="es">${it.w}</div><div class="ipa">/${it.ipa}/</div><div class="row"><button class="act" id="hear">${ICON_SND}Hear it</button></div><p class="en">Tap it in the ${S.scene.toLowerCase()}. A wrong tap tells you what you touched.</p>${dots}<span class="k">${n} / ${S.items.length} found</span>`;
+ $('hear').onclick=()=>say(it.w);say(it.w)}
+function tapSpy(k,g){const it=item(k),want=st.order[st.found.size];if(st.found.has(k)||!want)return;
+ if(k===want){st.found.add(k);anim(g,'hit');tag(k,true);toast('✓ '+it.w);spy()}
+ else{anim(g,'miss');toast(`Eso es ${it.w} · ${it.en}`);say('Eso es '+it.w)}}
+function toks(line,on){return line.split(' ').map(w=>{const n=norm(w),noun=TRACKS[T].items.some(i=>i.m.includes(n));return on?`<button class="tok${noun?' noun':''}" data-w="${n}">${w}</button>`:`<span class="tok${noun?' noun':''}">${w}</span>`}).join(' ')}
+function mentions(line){const ws=line.split(' ').map(norm);return TRACKS[T].items.filter(i=>i.m.some(m=>ws.includes(m))).map(i=>i.k)}
+function story(){const S=TRACKS[T],L=st.line;
+ $('scene').querySelectorAll('.obj').forEach(g=>g.classList.remove('pulse'));S.items.forEach(i=>tag(i.k,false));
+ bubble(S.story[L]);mentions(S.story[L]).forEach(k=>{$('scene').querySelector(`.obj[data-k="${k}"]`).classList.add('pulse');tag(k,true)});
+ $('panel').innerHTML=`<div class="row"><span class="k">Story · ${L+1} / ${S.story.length}</span></div><p class="en">${S.meta[L].en}${S.meta[L].mt?' <span class="k">machine translation</span>':''}</p><p class="k">Source: <a href="${S.meta[L].url}" target="_blank" rel="noopener">${S.meta[L].src}</a>, US federal work, public domain${S.meta[L].note?' · '+S.meta[L].note:''}</p><div class="gloss" id="gloss">Tap any word for its meaning.</div><p class="k">Word meanings: <a href="https://kaikki.org/dictionary/Spanish/" target="_blank" rel="noopener">Wiktionary via Kaikki</a>, CC BY-SA 4.0</p>
+<ol class="lines">${S.story.map((l,i)=>`<li class="line ${i===L?'on':i<L?'done':''}" data-i="${i}"><span class="n">${i+1}</span><span class="txt" lang="es">${toks(l,i===L)}</span></li>`).join('')}</ol>
+<div class="row"><button class="act" id="play">${ICON_PLAY}Play line</button><button class="act alt" id="back" ${L?'':'disabled'}>Back</button><button class="act alt" id="next">${L<S.story.length-1?'Next':'Start over'}</button></div>`;
+ $('play').onclick=()=>say(S.story[L]);
+ $('back').onclick=()=>{if(st.line>0){st.line--;story()}};
+ $('next').onclick=()=>{st.line=(L+1)%S.story.length;story();say(S.story[st.line])};
+ $('panel').querySelectorAll('.line').forEach(li=>li.onclick=e=>{const b=e.target.closest('.tok');if(b&&+li.dataset.i===st.line){gloss(b.dataset.w);return}if(+li.dataset.i!==st.line){st.line=+li.dataset.i;story();say(S.story[st.line])}});
+ const on=$('panel').querySelector('.line.on');if(on&&on.scrollIntoView&&L)on.scrollIntoView({block:'nearest'})}
+function gloss(w){const it=TRACKS[T].items.find(i=>i.m.includes(w)),en=GL[w];$('gloss').innerHTML=`<b lang="es">${w}</b>${en}`;say(w);if(it){const g=$('scene').querySelector(`.obj[data-k="${it.k}"]`);anim(g,'hit')}}
+function check(){const S=TRACKS[T],C=cloze(S),dots=`<div class="dots">${C.map((_,i)=>`<i class="${st.res[i]===true?'on':st.res[i]===false?'bad':''}"></i>`).join('')}</div>`;
+ if(st.q>=C.length){const ok=st.res.filter(Boolean).length;$('panel').innerHTML=`<span class="k">Check</span><div class="big">${ok} / ${C.length}</div><p class="en">${ok===C.length?'All correct on the first tap.':'Correct on the first tap. Run it again to lock them in.'}</p>${dots}<div class="row"><button class="act" id="again">Try again</button></div>`;$('again').onclick=render;return}
+ const c=C[st.q];
+ $('panel').innerHTML=`<span class="k">Question ${st.q+1} / ${C.length}</span><div class="q" lang="es">${c.q}</div><p class="en">${c.en}</p><div class="row"><button class="act" id="hear">${ICON_SND}Hear it</button></div><p class="en">Tap the answer in the ${S.scene.toLowerCase()}.</p><div class="fb" id="fb"></div>${dots}`;
+ $('hear').onclick=()=>say(c.q);say(c.q)}
+function tapCheck(k,g){const c=cloze(TRACKS[T])[st.q];if(!c||st.lock)return;const it=item(k);
+ if(k===c.a){if(st.res[st.q]===undefined)st.res[st.q]=true;anim(g,'hit');tag(k,true);$('fb').className='fb ok';$('fb').textContent='✓ '+it.w;say(it.w);st.lock=1;setTimeout(()=>{st.lock=0;tag(k,false);st.q++;check()},1100)}
+ else{st.res[st.q]=false;anim(g,'miss');$('fb').className='fb no';$('fb').textContent=`Eso es ${it.w} · ${it.en}`;say('Eso es '+it.w)}}
+function tap(k,g){if(M==='spy')tapSpy(k,g);else if(M==='check')tapCheck(k,g);else{const it=item(k);anim(g,'hit');toast(`${it.w} · ${it.en}`);say(it.w)}}
+$('tabs').innerHTML=Object.entries(TRACKS).map(([k,v])=>`<button class="pill" data-t="${k}">${v.tab}</button>`).join('');
+$('modes').innerHTML=MODES.map(([k,v])=>`<button class="pill" role="tab" data-m="${k}">${v}</button>`).join('');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){T=b.dataset.t;render()}};
+$('modes').onclick=e=>{const b=e.target.closest('button');if(b){M=b.dataset.m;render()}};
+const Q=new URLSearchParams(location.search);if(TRACKS[Q.get('t')])T=Q.get('t');if(MODES.some(m=>m[0]===Q.get('m')))M=Q.get('m');
+render();
+</script></body></html>

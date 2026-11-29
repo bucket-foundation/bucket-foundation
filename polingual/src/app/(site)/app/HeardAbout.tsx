@@ -13,14 +13,14 @@ export default function HeardAbout({ children }: { children: React.ReactNode }) 
   useEffect(() => {
     const show = heardAboutDue(local());
     setDue(show);
-    onboarding(show ? "heard_about" : "languages");
+    if (show) onboarding("heard_about");
   }, []);
-  function answer(a: Answer) {
+  function answer(a: Answer | null) {
     try {
-      local()?.setItem(HEARD_KEY, a);
+      local()?.setItem(HEARD_KEY, a ?? "skip");
     } catch {
     }
-    track("heard_about", undefined, a);
+    if (a) track("heard_about", undefined, a);
     onboarding("languages");
     setDue(false);
   }
@@ -37,6 +37,9 @@ export default function HeardAbout({ children }: { children: React.ReactNode }) 
             </Button>
           ))}
         </div>
+        <Button variant="ghost" size="sm" onClick={() => answer(null)} data-testid="heard-skip">
+          Skip
+        </Button>
       </Card>
     </Stage>
   );

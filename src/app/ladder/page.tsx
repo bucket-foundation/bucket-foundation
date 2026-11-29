@@ -2,6 +2,7 @@ import Link from "next/link";
 import Script from "next/script";
 import type { Metadata } from "next";
 import DepthLadder from "@/components/DepthLadder";
+import CertRungs from "@/components/CertRungs";
 import {
   DEPTH_LADDER,
   domainOnRamp,
@@ -163,6 +164,8 @@ export default function Page({
             heading="L0 → L5 · the rungs, and the Bucket piece that serves each"
           />
         </div>
+
+        <CertRungs />
 
         <div className="carved-rule max-w-xs mt-16" />
         <div className="mt-12 small-caps text-[10px] tracking-[0.22em] text-[color:var(--aegean-deep)]">

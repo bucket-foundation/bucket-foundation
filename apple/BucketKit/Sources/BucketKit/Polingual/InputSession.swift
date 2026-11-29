@@ -120,13 +120,13 @@ public final class InputPlanState {
                             consent: InputExperiment.Consent? = nil, enrolment: InputExperiment.Enrolment? = nil, key: String? = nil) -> InputPlanState? {
         if mode == .off { return nil }
         let l = InputStage.learner(state, lang: lang, resolve: resolve, now: now, tier: tier, due: InputStage.dueLemmas(bundle, state: state, lang: lang, resolve: resolve, now: now), freq: freq)
-        let demo = mode == .demo
+        let fallback = mode != .off
         var eligible = InputStage.eligibleUnitSeconds(bundle, learner: l)
-        if eligible.isEmpty && demo, let c = InputStage.choose(bundle, learner: l, allowFallback: true) { eligible = [Double(c.plan.tokens) * 1.5] }
+        if eligible.isEmpty && fallback, let c = InputStage.choose(bundle, learner: l, allowFallback: true) { eligible = [Double(c.plan.tokens) * 1.5] }
         let planned = InputExperiment.mix(consent: consent ?? InputExperiment.Consent(flag: false, uploadOpen: false, disclosed: false, optedOut: false), enrolment: enrolment, key: key, tier: tier, cards: cards, eligibleUnitSeconds: eligible, now: now)
         let mix = planned.mix
         if mix.units == 0 { return nil }
-        return InputPlanState(lang: lang, bundle: bundle, resolve: resolve, mix: mix, tier: tier, systemId: systemId, started: now, allowFallback: demo, device: device, clock: clock, ids: ids, tz: tz, freq: freq, arm: planned.arm, enrolment: planned.enrolment)
+        return InputPlanState(lang: lang, bundle: bundle, resolve: resolve, mix: mix, tier: tier, systemId: systemId, started: now, allowFallback: fallback, device: device, clock: clock, ids: ids, tz: tz, freq: freq, arm: planned.arm, enrolment: planned.enrolment)
     }
 
     public func itemId(_ lemma: String) -> String? {

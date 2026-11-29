@@ -1,0 +1,25 @@
+{
+ "certId": "rhce",
+ "name": "Red Hat Certified Engineer",
+ "body": "Red Hat",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [],
+ "sourceUrl": "https://www.redhat.com/en/topics/automation",
+ "provenance": "unverified",
+ "reason": "names read as links, navigation, news or questions: Red Hat AI Enterprise; Red Hat AI Inference; Red Hat OpenShift AI",
+ "evidence": {
+  "markers": 2,
+  "linkRatio": 0.27,
+  "names": 177,
+  "badNames": 141,
+  "strong": 1,
+  "badDomains": 0,
+  "badExamples": [
+   "Red Hat AI Enterprise",
+   "Red Hat AI Inference",
+   "Red Hat OpenShift AI"
+  ]
+ },
+ "method": "browser"
+}

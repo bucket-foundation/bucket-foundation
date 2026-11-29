@@ -1,0 +1,71 @@
+{
+ "discoveredFrom": "https://www.faa.gov/training_testing/testing/acs/ links on the fetched FAA ACS index page, 2026-11-27",
+ "sources": {
+  "faa-private-pilot": "https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf",
+  "faa-commercial-pilot": "https://www.faa.gov/training_testing/testing/acs/commercial_airplane_acs_7.pdf",
+  "faa-instrument-rating": "https://www.faa.gov/training_testing/testing/acs/instrument_rating_airplane_acs_8.pdf",
+  "faa-atp": "https://www.faa.gov/training_testing/testing/acs/atp_airplane_acs_11.pdf",
+  "faa-cfi": "https://www.faa.gov/training_testing/testing/acs/cfi_airplane_acs_25.pdf",
+  "faa-amt": "https://www.faa.gov/training_testing/testing/acs/Aviation_Mechanic_Certification_Standards.pdf",
+  "faa-part-107": "https://www.faa.gov/training_testing/testing/acs/uas_acs.pdf",
+  "ap-calculus-ab": "https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf",
+  "ap-calculus-bc": "https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf"
+ },
+ "families": [
+  {
+   "body": "NCEES",
+   "strip": "^ncees-",
+   "index": [
+    "https://ncees.org/exams/fe-exam/",
+    "https://ncees.org/exams/pe-exam/",
+    "https://ncees.org/exams/fs-exam/",
+    "https://ncees.org/exams/ps-exam/"
+   ],
+   "linkPattern": "spec",
+   "follow": "/exams/pe-exam/[a-z-]+/$",
+   "matchHref": true,
+   "umbrella": [
+    "ncees-fe",
+    "ncees-pe"
+   ]
+  },
+  {
+   "body": "Microsoft",
+   "strip": "^ms-",
+   "template": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/{code}"
+  },
+  {
+   "body": "NCSBN",
+   "strip": "^nclex-",
+   "index": [
+    "https://www.ncsbn.org/exams/testplans.page"
+   ],
+   "linkPattern": "^(?!.*French).*test.plan"
+  },
+  {
+   "body": "National Institute for Automotive Service Excellence",
+   "strip": "^ase-",
+   "index": [
+    "https://ase.com/tests/a1-a9/"
+   ],
+   "linkPattern": "study",
+   "shared": "https://ase.com/wp-content/uploads/ASE_Automobile_Study_Guide.pdf"
+  },
+  {
+   "body": "CompTIA",
+   "blockedReason": "CompTIA exam objectives PDFs sit behind a download form on comptia.org"
+  },
+  {
+   "stage": "language",
+   "parser": "cefr",
+   "shared": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/16809ea0d4",
+   "sharedNote": "CEFR Companion Volume, Council of Europe 2020: illustrative descriptor scales"
+  },
+  {
+   "body": "College Board",
+   "template": [
+    "https://apcentral.collegeboard.org/media/pdf/{code}-course-and-exam-description.pdf"
+   ]
+  }
+ ]
+}

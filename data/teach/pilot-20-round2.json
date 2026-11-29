@@ -1,0 +1,2152 @@
+{
+ "plan": "bkt-pj8is plan v2 after mechanical filters",
+ "judgementKind": "proxy: agent judgement standing in for a reviewer; the human pilot comes later",
+ "draw": "random.seed(2028), 20 lesson items from review-queue.json not in pilot round 1",
+ "summary": {
+  "items": 20,
+  "judged": 20,
+  "approve": 10,
+  "reject": 4,
+  "wrongTopic": 6
+ },
+ "estimate": {
+  "assumption": "5.0 minutes per item to read the excerpt against the source and check TASL, 7 review hours a day; rejects that a script can catch (landing pages, stubs, summary and intro pages) are filtered before review",
+  "rejectRate": 0.5,
+  "itemsReviewedPerDay": 84,
+  "approvedPerDayAsDrawn": 42,
+  "approvedPerDayAfterMechanicalFilters": 52,
+  "reviewerDaysFor150AsDrawn": 3.6,
+  "reviewerDaysFor150AfterFilters": 2.9,
+  "planAssumed": "60 items per reviewer-day, 4 reviewer-days"
+ },
+ "items": [
+  {
+   "id": "lesson:dd6abc2b5fdb1447",
+   "kind": "lesson",
+   "family": "ap",
+   "topic": {
+    "cert": "ap-physics-c-electricity-and-magnetism",
+    "domain": "Electric Circuits",
+    "topic": "Electric Current",
+    "weight": 3.419
+   },
+   "topics": [
+    {
+     "cert": "ap-physics-2",
+     "domain": "Electric Circuits",
+     "topic": "Electric Current",
+     "weight": 2.657
+    },
+    {
+     "cert": "ap-physics-c-electricity-and-magnetism",
+     "domain": "Electric Circuits",
+     "topic": "Electric Current",
+     "weight": 3.419
+    }
+   ],
+   "certs": [
+    "ap-physics-2",
+    "ap-physics-c-electricity-and-magnetism"
+   ],
+   "section": {
+    "url": "https://phys.libretexts.org/Courses/Kettering_University/Electricity_and_Magnetism_with_Applications_to_Amateur_Radio_and_Wireless_Technology/05%3A_Electric_Current_and_Resistance/5.02%3A_Electric_Current",
+    "sourceId": "libretexts:phys-97428",
+    "title": "5.2: Electric Current",
+    "heading": "5.2: Electric Current"
+   },
+   "excerpt": {
+    "format": "html",
+    "textSha256": "eadec1df5aa3c4ae5c0b6217dd0e83f1b15b17cde57e91020e8fd8dbb34b61a6",
+    "range": [
+     0,
+     6000
+    ],
+    "excerptSha256": "9c46afb420a0ba36109bc5569289ff3d03949d65f525439351d53f1d0c5c731d",
+    "chars": 6000
+   },
+   "figureExclusions": [],
+   "tasl": {
+    "title": "Electricity and Magnetism with Applications to Amateur Radio and Wireless Technology: 5.2: Electric Current",
+    "author": [
+     "openstax"
+    ],
+    "authorField": "page authorname tags",
+    "source": "https://phys.libretexts.org/Courses/Kettering_University/Electricity_and_Magnetism_with_Applications_to_Amateur_Radio_and_Wireless_Technology/05%3A_Electric_Current_and_Resistance/5.02%3A_Electric_Current",
+    "licence": "CC BY 4.0",
+    "licenceVersion": "4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-28",
+    "contentHash": "eadec1df5aa3c4ae5c0b6217dd0e83f1b15b17cde57e91020e8fd8dbb34b61a6",
+    "changes": [
+     "excerpted"
+    ]
+   },
+   "bySa": true,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "Section teaches electric current",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "id": "lesson:303f215b9aca9f3f",
+   "kind": "lesson",
+   "family": "ap",
+   "topic": {
+    "cert": "ap-precalculus",
+    "domain": "Trigonometric and Polar Functions",
+    "topic": "Sine, Cosine, and Tangent",
+    "weight": 4.062
+   },
+   "topics": [
+    {
+     "cert": "ap-precalculus",
+     "domain": "Trigonometric and Polar Functions",
+     "topic": "Sine and Cosine Function Values",
+     "weight": 4.062
+    },
+    {
+     "cert": "ap-precalculus",
+     "domain": "Trigonometric and Polar Functions",
+     "topic": "Sine, Cosine, and Tangent",
+     "weight": 4.062
+    }
+   ],
+   "certs": [
+    "ap-precalculus"
+   ],
+   "section": {
+    "url": "https://openstax.org/books/algebra-and-trigonometry/pages/8-3-inverse-trigonometric-functions",
+    "sourceId": "openstax:algebra-and-trigonometry",
+    "title": "8.3 Inverse Trigonometric Functions",
+    "heading": "Understanding and Using the Inverse Sine, Cosine, and Tangent Functions"
+   },
+   "excerpt": {
+    "format": "html",
+    "textSha256": "f49c57f4eec98070927f41a2e04204b559b22d896c0185dd22000e161357c923",
+    "range": [
+     0,
+     6000
+    ],
+    "excerptSha256": "f61b46a96fe78de8571c7b8acd66be70b7d8c1fe75b1aacb92a0f264dd046498",
+    "chars": 6000
+   },
+   "figureExclusions": [
+    [
+     1201,
+     1211
+    ],
+    [
+     1212,
+     1220
+    ],
+    [
+     2666,
+     2722
+    ],
+    [
+     2827,
+     2835
+    ],
+    [
+     2982,
+     3041
+    ],
+    [
+     3078,
+     3086
+    ],
+    [
+     4706,
+     4742
+    ],
+    [
+     5393,
+     5401
+    ],
+    [
+     5459,
+     5467
+    ],
+    [
+     5531,
+     5539
+    ]
+   ],
+   "tasl": {
+    "title": "Algebra and Trigonometry: 8.3 Inverse Trigonometric Functions",
+    "author": "OpenStax, Rice University",
+    "authorField": "publisher",
+    "source": "https://openstax.org/books/algebra-and-trigonometry/pages/8-3-inverse-trigonometric-functions",
+    "licence": "CC BY 4.0",
+    "licenceVersion": "4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-28",
+    "contentHash": "f49c57f4eec98070927f41a2e04204b559b22d896c0185dd22000e161357c923",
+    "changes": [
+     "excerpted",
+     "figure omitted, not openly licensed"
+    ]
+   },
+   "bySa": false,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "wrong topic",
+    "reason": "Inverse trigonometric functions for the sine, cosine and tangent topic",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "id": "lesson:4fb3dcf7337b98e7",
+   "kind": "lesson",
+   "family": "faa",
+   "topic": {
+    "cert": "faa-cfi",
+    "domain": "Takeoffs, Landings, and Go-Arounds",
+    "topic": "Soft-Field Approach and Landing (ASEL)",
+    "weight": 0.0
+   },
+   "topics": [
+    {
+     "cert": "faa-atp",
+     "domain": "Takeoffs and Landings",
+     "topic": "Go-Around/Rejected Landing",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-atp",
+     "domain": "Takeoffs and Landings",
+     "topic": "Normal Approach and Landing",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-atp",
+     "domain": "Takeoffs and Landings",
+     "topic": "Rejected Takeoff",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-atp",
+     "domain": "Takeoffs and Landings",
+     "topic": "Rough Water Approach and Landing (ASES, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Emergency Operations",
+     "topic": "Emergency Approach and Landing (Simulated) (ASEL, ASES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Emergency Operations",
+     "topic": "Emergency Descent",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Go-Around/Rejected Landing",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Normal Approach and Landing",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Power-Off 180° Accuracy Approach and Landing (ASEL, ASES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Rough Water Approach and Landing (ASES, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Short-Field Approach and Landing (ASEL, AMEL)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Slip to a Landing (ASEL, ASES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Soft-Field Approach and Landing (ASEL)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Emergency Operations",
+     "topic": "Emergency Approach and Landing (Simulated) (ASEL, ASES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Emergency Operations",
+     "topic": "Emergency Descent",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Go-Around/Rejected Landing",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Normal Approach and Landing",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Power-Off 180° Accuracy Approach and Landing (ASEL, ASES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Rough Water Approach and Landing (ASES, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Short-Field Approach and Landing (ASEL, AMEL)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Soft-Field Approach and Landing (ASEL)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Emergency Operations",
+     "topic": "Emergency Approach and Landing (Simulated) (ASEL, ASES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Emergency Operations",
+     "topic": "Emergency Descent",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Forward Slip to a Landing (ASEL, ASES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Go-Around/Rejected Landing",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Normal Approach and Landing",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Rough Water Approach and Landing (ASES, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Short-Field Approach and Landing (ASEL, AMEL)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Soft-Field Approach and Landing (ASEL)",
+     "weight": 0.0
+    }
+   ],
+   "certs": [
+    "faa-atp",
+    "faa-cfi",
+    "faa-commercial-pilot",
+    "faa-private-pilot"
+   ],
+   "section": {
+    "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf",
+    "sourceId": "faa:airplane_handbook",
+    "title": "Chapter 9: Approaches and Landings",
+    "heading": "Chapter 9: Approaches and Landings"
+   },
+   "excerpt": {
+    "format": "pdf",
+    "textSha256": "c1bafdd9514b42096b8e6c6a5bcceb31bbc0c51502ef0664289507fde6d0c520",
+    "range": [
+     41,
+     1313
+    ],
+    "excerptSha256": "4881f74724f0525cbe75478940031edd6e9ba184067d91dd3467ca7f21232cb8",
+    "chars": 1272
+   },
+   "figureExclusions": [],
+   "tasl": {
+    "title": "Airplane Flying Handbook: Chapter 9: Approaches and Landings",
+    "author": "Federal Aviation Administration",
+    "authorField": "publisher",
+    "source": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf",
+    "licence": "Public domain, U.S. government work",
+    "licenceVersion": null,
+    "licenceUrl": "https://www.copyright.gov/title17/92chap1.html#105",
+    "retrieved": "2026-11-28",
+    "contentHash": "c1bafdd9514b42096b8e6c6a5bcceb31bbc0c51502ef0664289507fde6d0c520",
+    "changes": [
+     "excerpted"
+    ]
+   },
+   "bySa": false,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "reject",
+    "reason": "Excerpt is the chapter 9 introduction; the soft-field subsection sits later in the chapter",
+    "kind": "proxy",
+    "mechanicallyDetectable": true
+   }
+  },
+  {
+   "id": "lesson:7e769d063cc76ef2",
+   "kind": "lesson",
+   "family": "ap",
+   "topic": {
+    "cert": "ap-physics-1",
+    "domain": "Torque and Rotational Dynamics",
+    "topic": "Rotational Inertia",
+    "weight": 6.01
+   },
+   "topics": [
+    {
+     "cert": "ap-physics-1",
+     "domain": "Torque and Rotational Dynamics",
+     "topic": "Rotational Inertia",
+     "weight": 6.01
+    }
+   ],
+   "certs": [
+    "ap-physics-1"
+   ],
+   "section": {
+    "url": "https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_(OpenStax)/10%3A_Rotational_Motion_and_Angular_Momentum/10.03%3A_Dynamics_of_Rotational_Motion_-_Rotational_Inertia",
+    "sourceId": "libretexts:phys-1419",
+    "title": "10.3: Dynamics of Rotational Motion - Rotational Inertia",
+    "heading": "10.3: Dynamics of Rotational Motion - Rotational Inertia"
+   },
+   "excerpt": {
+    "format": "html",
+    "textSha256": "8110a74cff718d6ab6f0995d6cd18a516f0576cd09f1966c417c9d2ed93e97e5",
+    "range": [
+     0,
+     6000
+    ],
+    "excerptSha256": "cc67b25c1cbabc2fa1a02ce67abcf5a6c50b5f261e6f40f96f1af1a5a974c64a",
+    "chars": 6000
+   },
+   "figureExclusions": [
+    [
+     423,
+     526
+    ],
+    [
+     1623,
+     1756
+    ],
+    [
+     4335,
+     4508
+    ]
+   ],
+   "tasl": {
+    "title": "College Physics: 10.3: Dynamics of Rotational Motion - Rotational Inertia",
+    "author": [
+     "openstax"
+    ],
+    "authorField": "page authorname tags",
+    "source": "https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_(OpenStax)/10%3A_Rotational_Motion_and_Angular_Momentum/10.03%3A_Dynamics_of_Rotational_Motion_-_Rotational_Inertia",
+    "licence": "CC BY 4.0",
+    "licenceVersion": "4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-28",
+    "contentHash": "8110a74cff718d6ab6f0995d6cd18a516f0576cd09f1966c417c9d2ed93e97e5",
+    "changes": [
+     "excerpted",
+     "figure omitted, not openly licensed"
+    ]
+   },
+   "bySa": false,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "Section teaches rotational inertia",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "id": "lesson:e3332a41f7706b25",
+   "kind": "lesson",
+   "family": "ap",
+   "topic": {
+    "cert": "ap-physics-c-electricity-and-magnetism",
+    "domain": "Electric Circuits",
+    "topic": "Simple Circuits",
+    "weight": 3.419
+   },
+   "topics": [
+    {
+     "cert": "ap-physics-2",
+     "domain": "Electric Circuits",
+     "topic": "Simple Circuits",
+     "weight": 2.657
+    },
+    {
+     "cert": "ap-physics-c-electricity-and-magnetism",
+     "domain": "Electric Circuits",
+     "topic": "Simple Circuits",
+     "weight": 3.419
+    }
+   ],
+   "certs": [
+    "ap-physics-2",
+    "ap-physics-c-electricity-and-magnetism"
+   ],
+   "section": {
+    "url": "https://phys.libretexts.org/Courses/Kettering_University/Electricity_and_Magnetism_with_Applications_to_Amateur_Radio_and_Wireless_Technology/19%3A_Alternating-Current_(AC)_Circuits/19.03%3A_Simple_AC_Circuits",
+    "sourceId": "libretexts:phys-97428",
+    "title": "19.3: Simple AC Circuits",
+    "heading": "19.3: Simple AC Circuits"
+   },
+   "excerpt": {
+    "format": "html",
+    "textSha256": "6ddb7195390f1d48bc296ce8c3cd7363f5c722aaa09d76e4ad3b62e2197c93be",
+    "range": [
+     0,
+     6000
+    ],
+    "excerptSha256": "7b6d7e0d0ff14028e3b579eb5ef9bedbd0eb3c866ab9755399d50e8628b351af",
+    "chars": 6000
+   },
+   "figureExclusions": [],
+   "tasl": {
+    "title": "Electricity and Magnetism with Applications to Amateur Radio and Wireless Technology: 19.3: Simple AC Circuits",
+    "author": [
+     "openstax"
+    ],
+    "authorField": "page authorname tags",
+    "source": "https://phys.libretexts.org/Courses/Kettering_University/Electricity_and_Magnetism_with_Applications_to_Amateur_Radio_and_Wireless_Technology/19%3A_Alternating-Current_(AC)_Circuits/19.03%3A_Simple_AC_Circuits",
+    "licence": "CC BY 4.0",
+    "licenceVersion": "4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-28",
+    "contentHash": "6ddb7195390f1d48bc296ce8c3cd7363f5c722aaa09d76e4ad3b62e2197c93be",
+    "changes": [
+     "excerpted"
+    ]
+   },
+   "bySa": true,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "wrong topic",
+    "reason": "AC circuits; the AP topic covers DC circuits",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "id": "lesson:8b3d52c3bd02a78a",
+   "kind": "lesson",
+   "family": "ap",
+   "topic": {
+    "cert": "ap-psychology",
+    "domain": "Development and Learning",
+    "topic": "Gender and Sexual Orientation",
+    "weight": 6.667
+   },
+   "topics": [
+    {
+     "cert": "ap-psychology",
+     "domain": "Development and Learning",
+     "topic": "Gender and Sexual Orientation",
+     "weight": 6.667
+    }
+   ],
+   "certs": [
+    "ap-psychology"
+   ],
+   "section": {
+    "url": "https://socialsci.libretexts.org/Bookshelves/Psychology/Psychological_Disorders/Abnormal_Psychology_2e_(Lumen)/10%3A_Sexual_Deviations_and_Dysfunctions/10.04%3A_Sexual_Orientation_and_Gender_Identity",
+    "sourceId": "libretexts:socialsci-219745",
+    "title": "10.4: Sexual Orientation and Gender Identity",
+    "heading": "10.4: Sexual Orientation and Gender Identity"
+   },
+   "excerpt": {
+    "format": "html",
+    "textSha256": "fd27f75ec9835332e226b66ef975880df8d730b3aeb6123cf8545710c8ea3071",
+    "range": [
+     0,
+     6000
+    ],
+    "excerptSha256": "3c82195730c9aec9599d06f3fe5d6c630cd63ed0b565dd4b6206d45231b671e9",
+    "chars": 6000
+   },
+   "figureExclusions": [
+    [
+     2375,
+     2395
+    ]
+   ],
+   "tasl": {
+    "title": "Abnormal Psychology: 10.4: Sexual Orientation and Gender Identity",
+    "author": [
+     "lumen"
+    ],
+    "authorField": "page authorname tags",
+    "source": "https://socialsci.libretexts.org/Bookshelves/Psychology/Psychological_Disorders/Abnormal_Psychology_2e_(Lumen)/10%3A_Sexual_Deviations_and_Dysfunctions/10.04%3A_Sexual_Orientation_and_Gender_Identity",
+    "licence": "CC BY 4.0",
+    "licenceVersion": "4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-28",
+    "contentHash": "fd27f75ec9835332e226b66ef975880df8d730b3aeb6123cf8545710c8ea3071",
+    "changes": [
+     "excerpted",
+     "figure omitted, not openly licensed"
+    ]
+   },
+   "bySa": false,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "Section fits the gender and sexual orientation topic",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "id": "lesson:fed5c77382bb00b8",
+   "kind": "lesson",
+   "family": "ap",
+   "topic": {
+    "cert": "ap-macroeconomics",
+    "domain": "Financial Sector",
+    "topic": "The Money Market",
+    "weight": 4.496
+   },
+   "topics": [
+    {
+     "cert": "ap-macroeconomics",
+     "domain": "Financial Sector",
+     "topic": "Financial Assets",
+     "weight": 4.496
+    },
+    {
+     "cert": "ap-macroeconomics",
+     "domain": "Financial Sector",
+     "topic": "The Money Market",
+     "weight": 4.496
+    }
+   ],
+   "certs": [
+    "ap-macroeconomics"
+   ],
+   "section": {
+    "url": "https://en.wikibooks.org/wiki/Principles_of_Microeconomics/Financial_Markets",
+    "sourceId": "wikibooks:en:Principles of Microeconomics",
+    "title": "Financial Markets",
+    "heading": "Financial Markets"
+   },
+   "excerpt": {
+    "format": "html",
+    "textSha256": "f79b56282c68471215b75ca93f204a6fc11a842a5dc8361cc7fd7117b01d85ff",
+    "range": [
+     1386,
+     4409
+    ],
+    "excerptSha256": "c2571a68ebd7c0446225a18a9638f2762ceb1f72e1705a9f35b423aa031e50f7",
+    "chars": 3023
+   },
+   "figureExclusions": [],
+   "tasl": {
+    "title": "Principles of Microeconomics: Financial Markets",
+    "author": "Wikibooks",
+    "authorField": "publisher",
+    "source": "https://en.wikibooks.org/wiki/Principles_of_Microeconomics/Financial_Markets",
+    "licence": "CC BY SA 4.0",
+    "licenceVersion": "4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "retrieved": "2026-11-28",
+    "contentHash": "f79b56282c68471215b75ca93f204a6fc11a842a5dc8361cc7fd7117b01d85ff",
+    "changes": [
+     "excerpted"
+    ]
+   },
+   "bySa": true,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "wrong topic",
+    "reason": "Financial markets chapter for the money market topic",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "id": "lesson:7fba3c5f6128f37a",
+   "kind": "lesson",
+   "family": "faa",
+   "topic": {
+    "cert": "faa-part-107",
+    "domain": "Regulations",
+    "topic": "Remote Identification (RID)",
+    "weight": 4.535
+   },
+   "topics": [
+    {
+     "cert": "faa-amt",
+     "domain": "Airframe",
+     "topic": "Aircraft Instrument Systems",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-amt",
+     "domain": "Powerplant",
+     "topic": "Engine Instrument Systems",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-atp",
+     "domain": "Emergency Operations",
+     "topic": "Approach and Landing with a Powerplant Failure (Simulated) (AMEL, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-atp",
+     "domain": "Emergency Operations",
+     "topic": "Landing from a No Flap or a Nonstandard Flap Approach",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-atp",
+     "domain": "Emergency Operations",
+     "topic": "Powerplant Failure During Takeoff",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-atp",
+     "domain": "In-flight Maneuvers",
+     "topic": "Recovery from Unusual Flight Attitudes",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-atp",
+     "domain": "In-flight Maneuvers",
+     "topic": "Specific Flight Characteristics",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-atp",
+     "domain": "Instrument Procedures",
+     "topic": "Instrument Takeoff",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-atp",
+     "domain": "Instrument Procedures",
+     "topic": "Landing from a Circling Approach",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-atp",
+     "domain": "Preflight Preparation",
+     "topic": "High-Altitude Aerodynamics (ATP) (AMEL, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-atp",
+     "domain": "Preflight Procedures",
+     "topic": "Powerplant Start",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Basic Instrument Maneuvers",
+     "topic": "Constant Airspeed Climbs",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Basic Instrument Maneuvers",
+     "topic": "Constant Airspeed Descents",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Basic Instrument Maneuvers",
+     "topic": "Recovery from Unusual Flight Attitudes",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Emergency Operations",
+     "topic": "Approach and Landing with an Inoperative Engine (Simulated)(AMEL, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Fundamentals of Flight",
+     "topic": "Straight Climbs and Climbing Turns",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Fundamentals of Flight",
+     "topic": "Straight Descents and Descending Turns",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Multiengine Operations",
+     "topic": "VMC Demonstration (AMEL, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Performance and Ground Reference Maneuvers",
+     "topic": "Steep Spiral (ASEL, ASES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Slow flight, Stalls, and Spins",
+     "topic": "Cross-Controlled Stall Demonstration (ASEL, ASES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Slow flight, Stalls, and Spins",
+     "topic": "Demonstration of Flight Characteristics at Various Configurations and Airspeeds (ASEL and",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Slow flight, Stalls, and Spins",
+     "topic": "Elevator Trim Stall Demonstration (ASEL, ASES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Slow flight, Stalls, and Spins",
+     "topic": "Secondary Stall Demonstration (ASEL, ASES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Technical Subject Areas",
+     "topic": "Runway Incursion Avoidance",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Emergency Operations",
+     "topic": "Approach and Landing with an Inoperative Engine (Simulated)(AMEL, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Multiengine Operations",
+     "topic": "Instrument Approach and Landing with an Inoperative Engine (Simulated) (AMEL, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Multiengine Operations",
+     "topic": "VMC Demonstration (AMEL, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Performance Maneuvers and Ground Reference Maneuvers",
+     "topic": "Steep Spiral (ASEL, ASES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-instrument-rating",
+     "domain": "Emergency Operations",
+     "topic": "Approach with Loss of Primary Flight Instrument Indicators",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-instrument-rating",
+     "domain": "Emergency Operations",
+     "topic": "Instrument Approach and Landing with an Inoperative Engine (Simulated) (AMEL, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-instrument-rating",
+     "domain": "Emergency Operations",
+     "topic": "One Engine Inoperative (Simulated) during Straight-and-Level Flight and Turns (AMEL,",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-instrument-rating",
+     "domain": "Emergency Operations",
+     "topic": "One Engine Inoperative (Simulated) during Straight-and-Level Flight and Turns (AMEL, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-instrument-rating",
+     "domain": "Flight by Reference to Instruments",
+     "topic": "Departure, En Route, and Arrival Operations",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-instrument-rating",
+     "domain": "Flight by Reference to Instruments",
+     "topic": "Recovery from Unusual Flight Attitudes",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-instrument-rating",
+     "domain": "Instrument Approach Procedures",
+     "topic": "Landing from an Instrument Approach",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-instrument-rating",
+     "domain": "Postflight Procedures",
+     "topic": "Checking Instruments and Equipment",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-instrument-rating",
+     "domain": "Preflight Procedures",
+     "topic": "Aircraft Systems Related to Instrument Flight Rules (IFR) Operations",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-instrument-rating",
+     "domain": "Preflight Procedures",
+     "topic": "Instrument Flight Deck Check",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-part-107",
+     "domain": "Regulations",
+     "topic": "Remote Identification (RID)",
+     "weight": 4.535
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Basic Instrument Maneuvers",
+     "topic": "Constant Airspeed Climbs",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Basic Instrument Maneuvers",
+     "topic": "Constant Airspeed Descents",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Basic Instrument Maneuvers",
+     "topic": "Recovery from Unusual Flight Attitudes",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Emergency Operations",
+     "topic": "Approach and Landing with an Inoperative Engine (Simulated)(AMEL, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Multiengine Operations",
+     "topic": "Instrument Approach and Landing with an Inoperative Engine (Simulated) (AMEL, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Multiengine Operations",
+     "topic": "VMC Demonstration (AMEL, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Forward Slip to a Landing (ASEL, ASES)",
+     "weight": 0.0
+    }
+   ],
+   "certs": [
+    "faa-amt",
+    "faa-atp",
+    "faa-cfi",
+    "faa-commercial-pilot",
+    "faa-instrument-rating",
+    "faa-part-107",
+    "faa-private-pilot"
+   ],
+   "section": {
+    "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+    "sourceId": "faa:handbook-pdfs",
+    "title": "Instrument Flying Handbook",
+    "heading": "Chapter 5"
+   },
+   "excerpt": {
+    "format": "pdf",
+    "textSha256": "430d880e80f6fec47cfdf54435a012a022e420a84eaf84f01de5e4365ff856cf",
+    "range": [
+     25388,
+     30279
+    ],
+    "excerptSha256": "3527a2c0aebd7fe3d1c15d217814b09dc65bcaae54528ccc56ed96444b9900a5",
+    "chars": 4891
+   },
+   "figureExclusions": [],
+   "tasl": {
+    "title": "FAA Aviation Handbooks: Instrument Flying Handbook",
+    "author": "Federal Aviation Administration",
+    "authorField": "publisher",
+    "source": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+    "licence": "Public domain, U.S. government work",
+    "licenceVersion": null,
+    "licenceUrl": "https://www.copyright.gov/title17/92chap1.html#105",
+    "retrieved": "2026-11-28",
+    "contentHash": "430d880e80f6fec47cfdf54435a012a022e420a84eaf84f01de5e4365ff856cf",
+    "changes": [
+     "excerpted"
+    ]
+   },
+   "bySa": false,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "reject",
+    "reason": "Excerpt starts in the handbook table of contents",
+    "kind": "proxy",
+    "mechanicallyDetectable": true
+   }
+  },
+  {
+   "id": "lesson:66d9f9aa03501ced",
+   "kind": "lesson",
+   "family": "ap",
+   "topic": {
+    "cert": "ap-physics-c-mechanics",
+    "domain": "Energy and Momentum of Rotating Systems",
+    "topic": "Motion of Orbiting Satellites",
+    "weight": 5.814
+   },
+   "topics": [
+    {
+     "cert": "ap-physics-1",
+     "domain": "Energy and Momentum of Rotating Systems",
+     "topic": "Motion of Orbiting Satellites",
+     "weight": 2.083
+    },
+    {
+     "cert": "ap-physics-c-mechanics",
+     "domain": "Energy and Momentum of Rotating Systems",
+     "topic": "Motion of Orbiting Satellites",
+     "weight": 5.814
+    }
+   ],
+   "certs": [
+    "ap-physics-1",
+    "ap-physics-c-mechanics"
+   ],
+   "section": {
+    "url": "https://openstax.org/books/college-physics/pages/6-6-satellites-and-keplers-laws-an-argument-for-simplicity",
+    "sourceId": "openstax:college-physics",
+    "title": "6.6 Satellites and Kepler’s Laws: An Argument for Simplicity",
+    "heading": "6.6 Satellites and Kepler’s Laws: An Argument for Simplicity"
+   },
+   "excerpt": {
+    "format": "html",
+    "textSha256": "031912a1475ecb7695ec7fad020dcf0f95258111ed123d5a80baa6fe76b8d01f",
+    "range": [
+     0,
+     6000
+    ],
+    "excerptSha256": "e74ca1e8e5acfb993073fcf3e248618a008c8b711e2b5815102dda44b3522d65",
+    "chars": 6000
+   },
+   "figureExclusions": [
+    [
+     2356,
+     2367
+    ],
+    [
+     3203,
+     3217
+    ],
+    [
+     3981,
+     3992
+    ]
+   ],
+   "tasl": {
+    "title": "College Physics: 6.6 Satellites and Kepler’s Laws: An Argument for Simplicity",
+    "author": "OpenStax, Rice University",
+    "authorField": "publisher",
+    "source": "https://openstax.org/books/college-physics/pages/6-6-satellites-and-keplers-laws-an-argument-for-simplicity",
+    "licence": "CC BY 4.0",
+    "licenceVersion": "4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-28",
+    "contentHash": "031912a1475ecb7695ec7fad020dcf0f95258111ed123d5a80baa6fe76b8d01f",
+    "changes": [
+     "excerpted",
+     "figure omitted, not openly licensed"
+    ]
+   },
+   "bySa": false,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "Section teaches orbits and Kepler's laws",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "id": "lesson:a38200c869cccee9",
+   "kind": "lesson",
+   "family": "ap",
+   "topic": {
+    "cert": "ap-physics-c-electricity-and-magnetism",
+    "domain": "Electric Circuits",
+    "topic": "Resistance, Resistivity,",
+    "weight": 3.419
+   },
+   "topics": [
+    {
+     "cert": "ap-physics-2",
+     "domain": "Electric Circuits",
+     "topic": "Resistance, Resistivity,",
+     "weight": 2.657
+    },
+    {
+     "cert": "ap-physics-c-electricity-and-magnetism",
+     "domain": "Electric Circuits",
+     "topic": "Resistance, Resistivity,",
+     "weight": 3.419
+    }
+   ],
+   "certs": [
+    "ap-physics-2",
+    "ap-physics-c-electricity-and-magnetism"
+   ],
+   "section": {
+    "url": "https://openstax.org/books/college-physics-ap-courses/pages/20-3-resistance-and-resistivity",
+    "sourceId": "openstax:college-physics-ap-courses",
+    "title": "20.3 Resistance and Resistivity",
+    "heading": "20.3 Resistance and Resistivity"
+   },
+   "excerpt": {
+    "format": "html",
+    "textSha256": "03094d26d6e420e8d9b5d57e88ce5b2371759c6d23e7bcc724bcd86e034abf1b",
+    "range": [
+     32,
+     6032
+    ],
+    "excerptSha256": "c76d91fd589d232d9f4fafbee2c11cdba2c8c18d9189541af90109ccb86cd4ae",
+    "chars": 6000
+   },
+   "figureExclusions": [
+    [
+     1260,
+     1378
+    ],
+    [
+     1879,
+     1891
+    ],
+    [
+     2903,
+     2963
+    ]
+   ],
+   "tasl": {
+    "title": "College Physics for AP® Courses: 20.3 Resistance and Resistivity",
+    "author": "OpenStax, Rice University",
+    "authorField": "publisher",
+    "source": "https://openstax.org/books/college-physics-ap-courses/pages/20-3-resistance-and-resistivity",
+    "licence": "CC BY 4.0",
+    "licenceVersion": "4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-28",
+    "contentHash": "03094d26d6e420e8d9b5d57e88ce5b2371759c6d23e7bcc724bcd86e034abf1b",
+    "changes": [
+     "excerpted",
+     "figure omitted, not openly licensed"
+    ]
+   },
+   "bySa": false,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "Section teaches resistance and resistivity",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "id": "lesson:18bc333f362b23de",
+   "kind": "lesson",
+   "family": "ap",
+   "topic": {
+    "cert": "ap-physics-c-electricity-and-magnetism",
+    "domain": "Electric Circuits",
+    "topic": "Resistance, Resistivity,",
+    "weight": 3.419
+   },
+   "topics": [
+    {
+     "cert": "ap-physics-2",
+     "domain": "Electric Circuits",
+     "topic": "Resistance, Resistivity,",
+     "weight": 2.657
+    },
+    {
+     "cert": "ap-physics-c-electricity-and-magnetism",
+     "domain": "Electric Circuits",
+     "topic": "Resistance, Resistivity,",
+     "weight": 3.419
+    }
+   ],
+   "certs": [
+    "ap-physics-2",
+    "ap-physics-c-electricity-and-magnetism"
+   ],
+   "section": {
+    "url": "https://phys.libretexts.org/Courses/Kettering_University/Electricity_and_Magnetism_with_Applications_to_Amateur_Radio_and_Wireless_Technology/05%3A_Electric_Current_and_Resistance/5.04%3A_Resistivity_and_Resistance",
+    "sourceId": "libretexts:phys-97428",
+    "title": "5.4: Resistivity and Resistance",
+    "heading": "5.4: Resistivity and Resistance"
+   },
+   "excerpt": {
+    "format": "html",
+    "textSha256": "c2248a9a77347527802412580254bb1d12930008725b5e41ea9aea99ff65e923",
+    "range": [
+     0,
+     6000
+    ],
+    "excerptSha256": "9427e89f09ced0622112b994ff533ba2a3766818f87cf1b42fcce5837c363d82",
+    "chars": 6000
+   },
+   "figureExclusions": [],
+   "tasl": {
+    "title": "Electricity and Magnetism with Applications to Amateur Radio and Wireless Technology: 5.4: Resistivity and Resistance",
+    "author": [
+     "openstax"
+    ],
+    "authorField": "page authorname tags",
+    "source": "https://phys.libretexts.org/Courses/Kettering_University/Electricity_and_Magnetism_with_Applications_to_Amateur_Radio_and_Wireless_Technology/05%3A_Electric_Current_and_Resistance/5.04%3A_Resistivity_and_Resistance",
+    "licence": "CC BY 4.0",
+    "licenceVersion": "4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-28",
+    "contentHash": "c2248a9a77347527802412580254bb1d12930008725b5e41ea9aea99ff65e923",
+    "changes": [
+     "excerpted"
+    ]
+   },
+   "bySa": true,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "Section teaches resistivity and resistance",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "id": "lesson:6ad58042b3c5582e",
+   "kind": "lesson",
+   "family": "ap",
+   "topic": {
+    "cert": "ap-psychology",
+    "domain": "Biological Bases of Behavior",
+    "topic": "Sleep",
+    "weight": 5.0
+   },
+   "topics": [
+    {
+     "cert": "ap-psychology",
+     "domain": "Biological Bases of Behavior",
+     "topic": "Sleep",
+     "weight": 5.0
+    }
+   ],
+   "certs": [
+    "ap-psychology"
+   ],
+   "section": {
+    "url": "https://socialsci.libretexts.org/Courses/Rio_Hondo/CD_106%3A_Child_Growth_and_Development_(Andrade)/04%3A_Physical_Development_in_Infancy_and_Toddlerhood/4.09%3A_Sleep",
+    "sourceId": "libretexts:socialsci-105444",
+    "title": "4.9: Sleep",
+    "heading": "4.9: Sleep"
+   },
+   "excerpt": {
+    "format": "html",
+    "textSha256": "1bfdd671358a34b9cce9624addbdf0cca88478702cd0ca760b03ecb73fe0e323",
+    "range": [
+     0,
+     3860
+    ],
+    "excerptSha256": "1bfdd671358a34b9cce9624addbdf0cca88478702cd0ca760b03ecb73fe0e323",
+    "chars": 3860
+   },
+   "figureExclusions": [],
+   "tasl": {
+    "title": "Child Growth and Development: 4.9: Sleep",
+    "author": [
+     "paris1"
+    ],
+    "authorField": "page authorname tags",
+    "source": "https://socialsci.libretexts.org/Courses/Rio_Hondo/CD_106%3A_Child_Growth_and_Development_(Andrade)/04%3A_Physical_Development_in_Infancy_and_Toddlerhood/4.09%3A_Sleep",
+    "licence": "CC BY NC SA 4.0",
+    "licenceVersion": "4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "retrieved": "2026-11-28",
+    "contentHash": "1bfdd671358a34b9cce9624addbdf0cca88478702cd0ca760b03ecb73fe0e323",
+    "changes": [
+     "excerpted"
+    ]
+   },
+   "bySa": false,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "reject",
+    "reason": "Page licence reads CC BY-NC-SA 4.0 although the index says CC BY",
+    "kind": "proxy",
+    "mechanicallyDetectable": true
+   }
+  },
+  {
+   "id": "lesson:6e1947714098134e",
+   "kind": "lesson",
+   "family": "faa",
+   "topic": {
+    "cert": "faa-part-107",
+    "domain": "Operations",
+    "topic": "Airport Operations",
+    "weight": 9.07
+   },
+   "topics": [
+    {
+     "cert": "faa-atp",
+     "domain": "Instrument Procedures",
+     "topic": "Departure Procedures",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-atp",
+     "domain": "Instrument Procedures",
+     "topic": "Instrument Takeoff",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-atp",
+     "domain": "Takeoffs and Landings",
+     "topic": "Normal Takeoff and Climb",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Emergency Operations",
+     "topic": "Approach and Landing with an Inoperative Engine (Simulated)(AMEL, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Preflight Procedures",
+     "topic": "Engine Starting",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Preflight Procedures",
+     "topic": "Taxiing, Airport Signs, and Lighting (ASEL, AMEL)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Normal Takeoff and Climb",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Technical Subject Areas",
+     "topic": "Runway Incursion Avoidance",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Emergency Operations",
+     "topic": "Approach and Landing with an Inoperative Engine (Simulated)(AMEL, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Performance Maneuvers and Ground Reference Maneuvers",
+     "topic": "Lost Procedures",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Preflight Procedures",
+     "topic": "Engine Starting",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Normal Takeoff and Climb",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-instrument-rating",
+     "domain": "Emergency Operations",
+     "topic": "One Engine Inoperative (Simulated) during Straight-and-Level Flight and Turns (AMEL,",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-instrument-rating",
+     "domain": "Emergency Operations",
+     "topic": "One Engine Inoperative (Simulated) during Straight-and-Level Flight and Turns (AMEL, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-part-107",
+     "domain": "Operations",
+     "topic": "Airport Operations",
+     "weight": 9.07
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Emergency Operations",
+     "topic": "Approach and Landing with an Inoperative Engine (Simulated)(AMEL, AMES)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Performance Maneuvers and Ground Reference Maneuvers",
+     "topic": "Lost Procedures",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Preflight Procedures",
+     "topic": "Engine Starting",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Takeoffs, Landings, and Go-Arounds",
+     "topic": "Normal Takeoff and Climb",
+     "weight": 0.0
+    }
+   ],
+   "certs": [
+    "faa-atp",
+    "faa-cfi",
+    "faa-commercial-pilot",
+    "faa-instrument-rating",
+    "faa-part-107",
+    "faa-private-pilot"
+   ],
+   "section": {
+    "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook/FAA-H-8083-16B_Chapter_1.pdf",
+    "sourceId": "faa:instrument_procedures_handbook",
+    "title": "Chapter: 1. Departure Procedures",
+    "heading": "Chapter: 1. Departure Procedures"
+   },
+   "excerpt": {
+    "format": "pdf",
+    "textSha256": "109927172294d3bbaccd84f1ae30b5116ad2025d7103bbbae4de730024f6912f",
+    "range": [
+     32,
+     6032
+    ],
+    "excerptSha256": "b713412d52c4c91aea415bdd07678a514d8e93754e30e4c6fd85cb09d8219371",
+    "chars": 6000
+   },
+   "figureExclusions": [
+    [
+     1585,
+     1643
+    ],
+    [
+     3508,
+     3570
+    ],
+    [
+     3886,
+     3897
+    ],
+    [
+     4054,
+     4087
+    ],
+    [
+     5563,
+     5619
+    ]
+   ],
+   "tasl": {
+    "title": "Instrument Procedures Handbook: Chapter: 1. Departure Procedures",
+    "author": "Federal Aviation Administration",
+    "authorField": "publisher",
+    "source": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook/FAA-H-8083-16B_Chapter_1.pdf",
+    "licence": "Public domain, U.S. government work",
+    "licenceVersion": null,
+    "licenceUrl": "https://www.copyright.gov/title17/92chap1.html#105",
+    "retrieved": "2026-11-28",
+    "contentHash": "109927172294d3bbaccd84f1ae30b5116ad2025d7103bbbae4de730024f6912f",
+    "changes": [
+     "excerpted",
+     "figure omitted, not openly licensed"
+    ]
+   },
+   "bySa": false,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "wrong topic",
+    "reason": "IFR departure procedures matched to a drone airport operations topic",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "id": "lesson:c9b4efaa1366e852",
+   "kind": "lesson",
+   "family": "ap",
+   "topic": {
+    "cert": "ap-psychology",
+    "domain": "Biological Bases of Behavior",
+    "topic": "Sleep",
+    "weight": 5.0
+   },
+   "topics": [
+    {
+     "cert": "ap-psychology",
+     "domain": "Biological Bases of Behavior",
+     "topic": "Sleep",
+     "weight": 5.0
+    }
+   ],
+   "certs": [
+    "ap-psychology"
+   ],
+   "section": {
+    "url": "https://socialsci.libretexts.org/Courses/Irvine_Valley_College/Developmental_Psychology_Childhood-Adolescence_(IVC_Psyc_HD_7)/04%3A_Physical_Development_in_Infancy_and_Toddlerhood/4.09%3A_Sleep",
+    "sourceId": "libretexts:socialsci-275366",
+    "title": "4.9: Sleep",
+    "heading": "4.9: Sleep"
+   },
+   "excerpt": {
+    "format": "html",
+    "textSha256": "e17b227e5504884ba671216c4a1c2085df6a417c8ee4623e63868f653775f3a5",
+    "range": [
+     0,
+     3885
+    ],
+    "excerptSha256": "e17b227e5504884ba671216c4a1c2085df6a417c8ee4623e63868f653775f3a5",
+    "chars": 3885
+   },
+   "figureExclusions": [],
+   "tasl": {
+    "title": "Developmental Psychology Childhood-Adolescence (IVC Psyc/HD 7): 4.9: Sleep",
+    "author": [
+     "hkuchida"
+    ],
+    "authorField": "page authorname tags",
+    "source": "https://socialsci.libretexts.org/Courses/Irvine_Valley_College/Developmental_Psychology_Childhood-Adolescence_(IVC_Psyc_HD_7)/04%3A_Physical_Development_in_Infancy_and_Toddlerhood/4.09%3A_Sleep",
+    "licence": "CC BY NC SA 4.0",
+    "licenceVersion": "4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "retrieved": "2026-11-28",
+    "contentHash": "e17b227e5504884ba671216c4a1c2085df6a417c8ee4623e63868f653775f3a5",
+    "changes": [
+     "excerpted"
+    ]
+   },
+   "bySa": true,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "reject",
+    "reason": "Page licence reads CC BY-NC-SA 4.0 although the index says CC BY",
+    "kind": "proxy",
+    "mechanicallyDetectable": true
+   }
+  },
+  {
+   "id": "lesson:b14e64195e9cf01f",
+   "kind": "lesson",
+   "family": "ap",
+   "topic": {
+    "cert": "ap-biology",
+    "domain": "Cellular Energetics",
+    "topic": "Enzymes",
+    "weight": 3.5
+   },
+   "topics": [
+    {
+     "cert": "ap-biology",
+     "domain": "Cells",
+     "topic": "Cell Compartmentalization",
+     "weight": 1.278
+    },
+    {
+     "cert": "ap-biology",
+     "domain": "Cellular Energetics",
+     "topic": "Enzymes",
+     "weight": 3.5
+    }
+   ],
+   "certs": [
+    "ap-biology"
+   ],
+   "section": {
+    "url": "https://bio.libretexts.org/Courses/Coalinga_College/Biology_2e_for_BIO_1A/07%3A_Metabolism/7.06%3A_Enzymes",
+    "sourceId": "libretexts:bio-189013",
+    "title": "7.6: Enzymes",
+    "heading": "7.6: Enzymes"
+   },
+   "excerpt": {
+    "format": "html",
+    "textSha256": "7a171d51cfa8b567da23eaf3f0d9f1eebbe9d1c22f4dbaa7b5edeba6537e2435",
+    "range": [
+     0,
+     6000
+    ],
+    "excerptSha256": "3ac372f96cce620d1e8f9f3b028987c72d303ce77e10cd0edaeb46d448e4112b",
+    "chars": 6000
+   },
+   "figureExclusions": [
+    [
+     1051,
+     1064
+    ],
+    [
+     1065,
+     1076
+    ],
+    [
+     4205,
+     4218
+    ]
+   ],
+   "tasl": {
+    "title": "Biology 2e for BIO 1A: 7.6: Enzymes",
+    "author": [
+     "openstax"
+    ],
+    "authorField": "page authorname tags",
+    "source": "https://bio.libretexts.org/Courses/Coalinga_College/Biology_2e_for_BIO_1A/07%3A_Metabolism/7.06%3A_Enzymes",
+    "licence": "CC BY 4.0",
+    "licenceVersion": "4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-28",
+    "contentHash": "7a171d51cfa8b567da23eaf3f0d9f1eebbe9d1c22f4dbaa7b5edeba6537e2435",
+    "changes": [
+     "excerpted",
+     "figure omitted, not openly licensed"
+    ]
+   },
+   "bySa": false,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "Section teaches enzymes",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "id": "lesson:c843196eabad3f2d",
+   "kind": "lesson",
+   "family": "faa",
+   "topic": {
+    "cert": "faa-instrument-rating",
+    "domain": "Flight by Reference to Instruments",
+    "topic": "Instrument Flight",
+    "weight": 0.0
+   },
+   "topics": [
+    {
+     "cert": "faa-amt",
+     "domain": "Airframe",
+     "topic": "Aircraft Instrument Systems",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-instrument-rating",
+     "domain": "Flight by Reference to Instruments",
+     "topic": "Instrument Flight",
+     "weight": 0.0
+    }
+   ],
+   "certs": [
+    "faa-amt",
+    "faa-instrument-rating"
+   ],
+   "section": {
+    "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/aviation_instructors_handbook/15_aih_appendix_c.pdf",
+    "sourceId": "faa:aviation_instructors_handbook",
+    "title": "Appendix C: Certificates, Ratings, and Endorsements",
+    "heading": "Appendix C: Certificates, Ratings, and Endorsements"
+   },
+   "excerpt": {
+    "format": "pdf",
+    "textSha256": "f4cf68c1c88e47ed162b112bf1427df1a3094f57c603773d51904816fee6b39f",
+    "range": [
+     46,
+     5031
+    ],
+    "excerptSha256": "b0913de97105310386b38dbdc41e162fdbb01fea2d763aa9b75460469599219a",
+    "chars": 4985
+   },
+   "figureExclusions": [],
+   "tasl": {
+    "title": "Aviation Instructor’s Handbook: Appendix C: Certificates, Ratings, and Endorsements",
+    "author": "Federal Aviation Administration",
+    "authorField": "publisher",
+    "source": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/aviation_instructors_handbook/15_aih_appendix_c.pdf",
+    "licence": "Public domain, U.S. government work",
+    "licenceVersion": null,
+    "licenceUrl": "https://www.copyright.gov/title17/92chap1.html#105",
+    "retrieved": "2026-11-28",
+    "contentHash": "f4cf68c1c88e47ed162b112bf1427df1a3094f57c603773d51904816fee6b39f",
+    "changes": [
+     "excerpted"
+    ]
+   },
+   "bySa": false,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "wrong topic",
+    "reason": "Instructor endorsements appendix for the instrument flight topic",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "id": "lesson:d5598d022c4cd706",
+   "kind": "lesson",
+   "family": "ap",
+   "topic": {
+    "cert": "ap-computer-science-a",
+    "domain": "Selection and Iteration",
+    "topic": "Boolean Expressions",
+    "weight": 7.576
+   },
+   "topics": [
+    {
+     "cert": "ap-computer-science-a",
+     "domain": "Selection and Iteration",
+     "topic": "Boolean Expressions",
+     "weight": 7.576
+    }
+   ],
+   "certs": [
+    "ap-computer-science-a"
+   ],
+   "section": {
+    "url": "https://en.wikibooks.org/wiki/Non-Programmer%27s_Tutorial_for_Python_3/Boolean_Expressions",
+    "sourceId": "wikibooks:en:Non-Programmer's Tutorial for Python 3",
+    "title": "Boolean Expressions",
+    "heading": "Boolean Expressions"
+   },
+   "excerpt": {
+    "format": "html",
+    "textSha256": "1869821426848cae99ac5e53a6626611963f2f09e23ffac926c30312a00d669b",
+    "range": [
+     0,
+     6000
+    ],
+    "excerptSha256": "f6fbb36471cd54bf8b7d589ae211b066301dcb132aa5be6920cdfcdfb630e64b",
+    "chars": 6000
+   },
+   "figureExclusions": [],
+   "tasl": {
+    "title": "Non-Programmer's Tutorial for Python 3: Boolean Expressions",
+    "author": "Wikibooks",
+    "authorField": "publisher",
+    "source": "https://en.wikibooks.org/wiki/Non-Programmer%27s_Tutorial_for_Python_3/Boolean_Expressions",
+    "licence": "CC BY SA 4.0",
+    "licenceVersion": "4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "retrieved": "2026-11-28",
+    "contentHash": "1869821426848cae99ac5e53a6626611963f2f09e23ffac926c30312a00d669b",
+    "changes": [
+     "excerpted"
+    ]
+   },
+   "bySa": true,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "wrong topic",
+    "reason": "Python boolean tutorial for an AP Java topic",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "id": "lesson:638ddf4363b07fd9",
+   "kind": "lesson",
+   "family": "faa",
+   "topic": {
+    "cert": "faa-atp",
+    "domain": "Preflight Procedures",
+    "topic": "Taxiing (ASEL, AMEL)",
+    "weight": 0.0
+   },
+   "topics": [
+    {
+     "cert": "faa-amt",
+     "domain": "Airframe",
+     "topic": "Airframe Inspection",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-amt",
+     "domain": "General",
+     "topic": "Ground Operations and Servicing",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-amt",
+     "domain": "Powerplant",
+     "topic": "Engine Inspection",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-atp",
+     "domain": "Postflight Procedures",
+     "topic": "After Landing, Parking, and Securing (ASEL, AMEL)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-atp",
+     "domain": "Preflight Procedures",
+     "topic": "Taxiing (ASEL, AMEL)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Postflight Procedures",
+     "topic": "After Landing, Parking, and Securing (ASEL, AMEL)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-cfi",
+     "domain": "Preflight Procedures",
+     "topic": "Engine Starting",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Postflight Procedures",
+     "topic": "After Landing, Parking, and Securing (ASEL, AMEL)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Preflight Procedures",
+     "topic": "Engine Starting",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-commercial-pilot",
+     "domain": "Preflight Procedures",
+     "topic": "Taxiing (ASEL, AMEL)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Postflight Procedures",
+     "topic": "After Landing, Parking, and Securing (ASEL, AMEL)",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Preflight Procedures",
+     "topic": "Engine Starting",
+     "weight": 0.0
+    },
+    {
+     "cert": "faa-private-pilot",
+     "domain": "Preflight Procedures",
+     "topic": "Taxiing (ASEL, AMEL)",
+     "weight": 0.0
+    }
+   ],
+   "certs": [
+    "faa-amt",
+    "faa-atp",
+    "faa-cfi",
+    "faa-commercial-pilot",
+    "faa-private-pilot"
+   ],
+   "section": {
+    "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/03_afh_ch2.pdf",
+    "sourceId": "faa:airplane_handbook",
+    "title": "Chapter 2: Ground Operations",
+    "heading": "After Landing"
+   },
+   "excerpt": {
+    "format": "pdf",
+    "textSha256": "95d08f085c82ae4f98c70d9f413503aae291eb87a55d9875ff1739be6dfd5e47",
+    "range": [
+     71001,
+     72270
+    ],
+    "excerptSha256": "524931dd334590b19e2049bb700000a9ce92d39623253455584f43e843cfef6f",
+    "chars": 1269
+   },
+   "figureExclusions": [],
+   "tasl": {
+    "title": "Airplane Flying Handbook: Chapter 2: Ground Operations",
+    "author": "Federal Aviation Administration",
+    "authorField": "publisher",
+    "source": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/03_afh_ch2.pdf",
+    "licence": "Public domain, U.S. government work",
+    "licenceVersion": null,
+    "licenceUrl": "https://www.copyright.gov/title17/92chap1.html#105",
+    "retrieved": "2026-11-28",
+    "contentHash": "95d08f085c82ae4f98c70d9f413503aae291eb87a55d9875ff1739be6dfd5e47",
+    "changes": [
+     "excerpted"
+    ]
+   },
+   "bySa": false,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "After-landing roll and taxi fits taxiing",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "id": "lesson:2f8905149de0d44c",
+   "kind": "lesson",
+   "family": "ap",
+   "topic": {
+    "cert": "ap-physics-1",
+    "domain": "Linear Momentum",
+    "topic": "Change in Momentum and Impulse",
+    "weight": 4.006
+   },
+   "topics": [
+    {
+     "cert": "ap-physics-1",
+     "domain": "Energy and Momentum of Rotating Systems",
+     "topic": "Angular Momentum and Angular Impulse",
+     "weight": 2.083
+    },
+    {
+     "cert": "ap-physics-1",
+     "domain": "Linear Momentum",
+     "topic": "Change in Momentum and Impulse",
+     "weight": 4.006
+    }
+   ],
+   "certs": [
+    "ap-physics-1"
+   ],
+   "section": {
+    "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_Map_(Moore_et_al.)/14%3A_Impulse_and_Momentum_in_Rigid_Bodies/14.1%3A_Impulse-Momentum_Equations_for_a_Rigid_Body",
+    "sourceId": "libretexts:eng-50565",
+    "title": "14.1: Impulse-Momentum Equations for a Rigid Body",
+    "heading": "14.1: Impulse-Momentum Equations for a Rigid Body"
+   },
+   "excerpt": {
+    "format": "html",
+    "textSha256": "388fddedd2791a76aa51430f4e4496d3234e628f614be0f75a33c4d5f10e5b56",
+    "range": [
+     0,
+     5325
+    ],
+    "excerptSha256": "388fddedd2791a76aa51430f4e4496d3234e628f614be0f75a33c4d5f10e5b56",
+    "chars": 5325
+   },
+   "figureExclusions": [],
+   "tasl": {
+    "title": "Mechanics Map: 14.1: Impulse-Momentum Equations for a Rigid Body",
+    "author": [
+     "jmoore"
+    ],
+    "authorField": "page authorname tags",
+    "source": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_Map_(Moore_et_al.)/14%3A_Impulse_and_Momentum_in_Rigid_Bodies/14.1%3A_Impulse-Momentum_Equations_for_a_Rigid_Body",
+    "licence": "CC BY SA 4.0",
+    "licenceVersion": "4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "retrieved": "2026-11-28",
+    "contentHash": "388fddedd2791a76aa51430f4e4496d3234e628f614be0f75a33c4d5f10e5b56",
+    "changes": [
+     "excerpted"
+    ]
+   },
+   "bySa": true,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "Impulse and momentum for rigid bodies fits the topic",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "id": "lesson:3bb9226a02d643af",
+   "kind": "lesson",
+   "family": "ap",
+   "topic": {
+    "cert": "ap-precalculus",
+    "domain": "Exponential and Logarithmic Functions",
+    "topic": "Exponential Functions",
+    "weight": 5.417
+   },
+   "topics": [
+    {
+     "cert": "ap-precalculus",
+     "domain": "Exponential and Logarithmic Functions",
+     "topic": "Exponential Functions",
+     "weight": 5.417
+    }
+   ],
+   "certs": [
+    "ap-precalculus"
+   ],
+   "section": {
+    "url": "https://math.libretexts.org/Courses/Quinebaug_Valley_Community_College/MAT186%3A_Pre-calculus_-_Walsh/04%3A_Exponential_and_Logarithmic_Functions/4.01%3A_Exponential_Functions",
+    "sourceId": "libretexts:math-117092",
+    "title": "4.1: Exponential Functions",
+    "heading": "4.1: Exponential Functions"
+   },
+   "excerpt": {
+    "format": "html",
+    "textSha256": "c68c846061fea0dc7735b74e76108668f6a8c877db6897532769620f6b80d099",
+    "range": [
+     0,
+     6000
+    ],
+    "excerptSha256": "ba913e4e3d2ce84609945880a15a5119ee842aa6b4f8d1c90f1bce6e396f040b",
+    "chars": 6000
+   },
+   "figureExclusions": [],
+   "tasl": {
+    "title": "MAT186: Pre-calculus - Walsh: 4.1: Exponential Functions",
+    "author": [
+     "openstax"
+    ],
+    "authorField": "page authorname tags",
+    "source": "https://math.libretexts.org/Courses/Quinebaug_Valley_Community_College/MAT186%3A_Pre-calculus_-_Walsh/04%3A_Exponential_and_Logarithmic_Functions/4.01%3A_Exponential_Functions",
+    "licence": "CC BY 4.0",
+    "licenceVersion": "4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-28",
+    "contentHash": "c68c846061fea0dc7735b74e76108668f6a8c877db6897532769620f6b80d099",
+    "changes": [
+     "excerpted"
+    ]
+   },
+   "bySa": false,
+   "status": "pending",
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "reviewedHash": null,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "Section teaches exponential functions",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "certId": "gcp-cloud-security-engineer",
+ "name": "Google Cloud Professional Cloud Security Engineer",
+ "body": "Google Cloud",
+ "sourceUrl": "https://services.google.com/fh/files/misc/professional_cloud_security_engineer_exam_guide_english.pdf",
+ "fetchedAt": "2026-11-27",
+ "format": "pdf",
+ "domains": [
+  {
+   "name": "Configuring access",
+   "topics": [
+    {
+     "name": "Managing Cloud Identity. Considerations include"
+    },
+    {
+     "name": "Managing service accounts. Considerations include"
+    },
+    {
+     "name": "Managing authentication. Considerations include"
+    },
+    {
+     "name": "Managing and implementing authorization controls. Considerations include"
+    },
+    {
+     "name": "Defining the resource hierarchy. Considerations include"
+    }
+   ],
+   "weightPct": 25.0
+  },
+  {
+   "name": "Securing communications and establishing boundary protection",
+   "topics": [
+    {
+     "name": "Designing and configuring perimeter security. Considerations include"
+    },
+    {
+     "name": "Configuring boundary segmentation. Considerations include"
+    },
+    {
+     "name": "Establishing private connectivity. Considerations include"
+    }
+   ],
+   "weightPct": 22.0
+  },
+  {
+   "name": "Ensuring data protection",
+   "topics": [
+    {
+     "name": "Protecting sensitive data and preventing data loss. Considerations include"
+    },
+    {
+     "name": "Managing encryption at rest, in transit, and in use. Considerations include"
+    },
+    {
+     "name": "Securing AI workloads. Considerations include"
+    }
+   ],
+   "weightPct": 23.0
+  },
+  {
+   "name": "Managing operations",
+   "topics": [
+    {
+     "name": "Automating infrastructure and application security. Considerations include"
+    },
+    {
+     "name": "Configuring logging, monitoring, and detection. Considerations include"
+    }
+   ],
+   "weightPct": 19.0
+  },
+  {
+   "name": "Supporting compliance requirements",
+   "topics": [
+    {
+     "name": "Adhering to regulatory and industry standards requirements for the cloud. Considerations"
+    }
+   ],
+   "weightPct": 11.0
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 5,
+  "linkRatio": 0.0,
+  "names": 19,
+  "badNames": 0,
+  "strong": 6,
+  "badDomains": 0,
+  "badExamples": []
+ }
+}
