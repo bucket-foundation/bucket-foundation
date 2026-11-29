@@ -6,6 +6,7 @@ import json
 import os
 import re
 import sqlite3
+import subprocess
 import sys
 import unicodedata
 
@@ -98,7 +99,72 @@ COLS = ("id,kind,lang,surface,meaning_en,tier,branch_csv,pos,ipa,semantic_row,"
         "provenance_source,provenance_uri,captured_at")
 
 
-def build(corpus_dir: str, db_path: str, sem_bin: str, base_json: str, out_json: str) -> dict:
+def list_counts(photons: list) -> dict:
+    counts: dict = {}
+    for p in photons:
+        for key in ("means_like", "means_like_same"):
+            if p.get(key):
+                counts[(p["lang"], key)] = counts.get((p["lang"], key), 0) + 1
+    return counts
+
+
+LIST_KEYS = ("means_like", "means_like_same")
+OUT_REL = "_intake/photons/all.json"
+
+
+def read_baseline(ref: str, repo: str = REPO_ROOT, rel: str = OUT_REL) -> list:
+    try:
+        raw = subprocess.run(["git", "-C", repo, "show", f"{ref}:{rel}"], check=True, capture_output=True).stdout
+        photons = json.loads(raw)
+    except (subprocess.CalledProcessError, FileNotFoundError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"cannot read baseline {ref}:{rel}: {exc}")
+    if not isinstance(photons, list) or not photons:
+        raise SystemExit(f"baseline {ref}:{rel} holds no photons")
+    return photons
+
+
+def dangling_references(photons: list) -> list:
+    ids = {p["id"] for p in photons}
+    return [(p["id"], key, ref[0]) for p in photons for key in LIST_KEYS for ref in p.get(key) or [] if ref[0] not in ids]
+
+
+def close_references(out: dict, base_ids: set, by_id: dict) -> tuple[int, int]:
+    added = dropped = 0
+    while True:
+        wanted = {ref[0] for p in out.values() for key in LIST_KEYS for ref in p.get(key) or [] if ref[0] not in out}
+        wanted = {w for w in wanted if w in by_id}
+        if not wanted:
+            break
+        for pid in sorted(wanted):
+            out[pid] = row_to_photon(by_id[pid])
+            added += 1
+    for pid, p in out.items():
+        if pid in base_ids:
+            continue
+        for key in LIST_KEYS:
+            if p.get(key):
+                kept = [ref for ref in p[key] if ref[0] in out]
+                dropped += len(p[key]) - len(kept)
+                p[key] = kept
+    return added, dropped
+
+
+def assert_lists_kept(base: list, photons: list) -> None:
+    dangling = dangling_references(photons)
+    if dangling:
+        raise SystemExit(f"{len(dangling)} dangling neighbour references, first {dangling[0]}")
+    before = list_counts(base)
+    after = list_counts(photons)
+    dropped = {f"{lang}:{key}": [n, after.get((lang, key), 0)] for (lang, key), n in before.items() if after.get((lang, key), 0) < n}
+    if dropped:
+        raise SystemExit(f"neighbour lists dropped: {json.dumps(dropped, ensure_ascii=False)}")
+    by_id = {p["id"]: p for p in photons}
+    changed = [p["id"] for p in base if by_id[p["id"]] != p]
+    if changed:
+        raise SystemExit(f"{len(changed)} existing entries changed, first {changed[0]}")
+
+
+def build(corpus_dir: str, db_path: str, sem_bin: str, base: list, out_json: str) -> dict:
     import numpy as np
 
     words = deck_words(corpus_dir)
@@ -156,21 +222,18 @@ def build(corpus_dir: str, db_path: str, sem_bin: str, base_json: str, out_json:
                 "same": [[row_to_id[k], round(float(ss[k]), 3)] for k in same if ss[k] > -2],
             }
 
-    base = json.load(open(base_json, encoding="utf-8")) if os.path.exists(base_json) else []
-    out: dict = {p["id"]: p for p in base}
-    for p in out.values():
-        p.pop("means_like", None)
-        p.pop("means_like_same", None)
+    out: dict = {p["id"]: json.loads(json.dumps(p)) for p in base}
+    base_ids = set(out)
 
     def ensure(pid: str) -> dict:
         if pid not in out:
             out[pid] = row_to_photon(by_id[pid])
         return out[pid]
 
-    for pid in set(matched.values()):
+    for pid in sorted(set(matched.values())):
         p = ensure(pid)
         nb = neighbors.get(pid)
-        if nb:
+        if nb and pid not in base_ids:
             p["means_like"] = nb["cross"]
             p["means_like_same"] = nb["same"]
             for nid, _ in nb["cross"] + nb["same"]:
@@ -196,7 +259,9 @@ def build(corpus_dir: str, db_path: str, sem_bin: str, base_json: str, out_json:
             p["means_like"] = [[anchor, 1.0]] + neighbors[anchor]["cross"][: CROSS_K - 1]
         out[pid] = p
 
+    closed_added, closed_dropped = close_references(out, base_ids, by_id)
     photons = list(out.values())
+    assert_lists_kept(base, photons)
     body = json.dumps(photons, ensure_ascii=False, separators=(",", ":"))
     size = len(body.encode("utf-8"))
     if size > MAX_BYTES:
@@ -207,6 +272,7 @@ def build(corpus_dir: str, db_path: str, sem_bin: str, base_json: str, out_json:
         "deck_words": len(words), "matched": len(matched), "stubbed": len(missing),
         "with_means_like": sum(1 for p in photons if p.get("means_like")),
         "photons": len(photons), "bytes": size,
+        "closure_added": closed_added, "closure_dropped": closed_dropped,
     }
 
 
@@ -215,10 +281,10 @@ def main() -> None:
     ap.add_argument("--corpus", default=CORPUS_DIR)
     ap.add_argument("--db", default=DB_PATH)
     ap.add_argument("--semantic", default=SEMANTIC_BIN)
-    ap.add_argument("--base", default=OUT_JSON)
+    ap.add_argument("--baseline-ref", required=True)
     ap.add_argument("--out", default=OUT_JSON)
     a = ap.parse_args()
-    print(json.dumps(build(a.corpus, a.db, a.semantic, a.base, a.out), indent=2))
+    print(json.dumps(build(a.corpus, a.db, a.semantic, read_baseline(a.baseline_ref), a.out), indent=2))
 
 
 if __name__ == "__main__":

@@ -21,7 +21,7 @@ test.skip(process.env.NEXT_PUBLIC_POLINGUAL_INPUT_STAGE === "demo" || process.en
 
 test("a learner who knows the words reaches an eligible unit without the demo flag", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  const branches = seeded();
+  const branches: Record<string, { updated_at: string; data: unknown }> = seeded();
   branches["lang-es"] = { data: knownMemory(), updated_at: new Date().toISOString() };
   await mockApi(page, { branches });
   await page.route("**/input/manifest.json", (route) => route.fulfill({ json: { format: "polingual-input", langs: { es: { file: "es.0123456789ab.json" } } } }));

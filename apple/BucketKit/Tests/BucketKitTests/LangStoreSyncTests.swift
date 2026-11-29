@@ -48,6 +48,44 @@ final class LangServer: @unchecked Sendable {
         LangStore(api: api ?? server.api, disk: disk, cache: MemoryLangDisk(), seed: { _ in nil }, token: { signedIn.value ? "t" : nil }, now: { clock.value })
     }
 
+    func reading(_ seconds: Int, at: Double) -> [LogRow] {
+        let meta = LogRow.Meta(id: UUID().uuidString, at: at, device: "d", tz: "UTC", systemId: "s1")
+        return [
+            .exposure(.init(meta: meta, lang: "es", item: "i", unit: "u", lemmasSeen: [], taps: [], seconds: seconds, coveragePred: 1, completed: true)),
+            .session(.init(meta: meta, lang: "es", sessionId: UUID().uuidString, started: at - 600_000, ended: at, cards: 0)),
+        ]
+    }
+
+    @Test func aReadingDaySurvivesARelaunch() async {
+        let server = seeded()
+        let signedIn = LockedBox(true)
+        let disk = MemoryLangDisk()
+        let now = 1_700_000_000_000.0
+        let key = dayKey(now, tzName: "UTC")
+        let s = store(server, disk, signedIn: signedIn)
+        await s.load()
+        let before = s.state("s1")
+        s.log(reading(299, at: now))
+        #expect(s.state("s1") == before)
+        s.log(reading(300, at: now))
+        let after = s.state("s1")
+        #expect(after.lastStudyDay == key && after.streak == 1)
+        #expect(after.history[key] == DayStats(new: 0, reviews: 0))
+        #expect(after.xp == before.xp && after.cards == before.cards)
+        for k in before.history.keys { #expect(after.history[k] == before.history[k]) }
+        s.log(reading(300, at: now))
+        #expect(s.state("s1") == after)
+        s.log(reading(300, at: now - 86_400_000))
+        #expect(s.state("s1").lastStudyDay == key && s.state("s1").streak == 1)
+        #expect(s.state("s1").history.has(dayKey(now - 86_400_000, tzName: "UTC")))
+        await s.flush()
+        let again = store(server, disk, signedIn: signedIn)
+        await again.load()
+        #expect(again.reviewLog.isEmpty)
+        #expect(again.state("s1").lastStudyDay == key)
+        #expect(LiveStreak([again.state("s1")], now: now, tz: TimeZone(identifier: "UTC")!).days == 2)
+    }
+
     @Test func signInAfterSignOutShowsServerProgress() async {
         let server = seeded()
         let signedIn = LockedBox(true)

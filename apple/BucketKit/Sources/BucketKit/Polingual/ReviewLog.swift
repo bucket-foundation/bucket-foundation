@@ -39,6 +39,7 @@ public enum LogRow: Equatable, Sendable {
         public var completed: Bool
         public var revealed: Bool? = nil
         public var playback: String? = nil
+        public var rawCoverage: Double? = nil
     }
 
     public struct Session: Equatable, Sendable {
@@ -181,7 +182,12 @@ public enum ReviewLog {
                 guard let s = p as? String, s == "unavailable" else { return nil }
                 playback = s
             }
-            return .exposure(.init(meta: meta, lang: lang, item: item, unit: unit, lemmasSeen: seen, taps: taps, seconds: seconds, coveragePred: cov, completed: done.boolValue, revealed: revealed, playback: playback))
+            var raw: Double?
+            if o["raw_coverage"] != nil {
+                guard let r = share(o, "raw_coverage") else { return nil }
+                raw = r
+            }
+            return .exposure(.init(meta: meta, lang: lang, item: item, unit: unit, lemmasSeen: seen, taps: taps, seconds: seconds, coveragePred: cov, completed: done.boolValue, revealed: revealed, playback: playback, rawCoverage: raw))
         case "session":
             guard let sid = str(o, "id"), let started = num(o, "started"), let ended = num(o, "ended"), ended >= started,
                   let target = orNull(o, "share_target", { share($0, $1) }), let real = orNull(o, "share_real", { share($0, $1) }),
@@ -296,6 +302,7 @@ public enum ReviewLog {
             o.merge(["kind": "exposure", "lang": e.lang, "item": e.item, "unit": e.unit, "lemmas_seen": e.lemmasSeen, "taps": e.taps, "seconds": e.seconds, "coverage_pred": e.coveragePred, "completed": e.completed]) { $1 }
             if let r = e.revealed { o["revealed"] = r }
             if let p = e.playback { o["playback"] = p }
+            if let r = e.rawCoverage { o["raw_coverage"] = r }
         case .session(let s):
             o.merge(["kind": "session", "lang": s.lang, "id": s.sessionId, "started": s.started, "ended": s.ended, "share_target": s.shareTarget as Any? ?? NSNull(), "share_real": s.shareReal as Any? ?? NSNull(), "arm": s.arm as Any? ?? NSNull(), "units": s.units as Any? ?? NSNull(), "cards": s.cards]) { $1 }
         case .vocabTest(let v):

@@ -1,5 +1,7 @@
 [Unit]
 Description=Bucket teach takedown recheck
+ConditionPathExists=%h/agfarms/bucket-foundation/scripts/teach-takedown.py
+ConditionPathExists=%h/agfarms/bucket-foundation/data/teach/review-queue.json
 
 [Service]
 Type=oneshot

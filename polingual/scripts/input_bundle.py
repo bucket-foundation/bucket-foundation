@@ -13,11 +13,11 @@ import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import input_provenance as prov
 from input_segment import VARIANTS, WORD_ANY, Segmenter, compounds, lookup_key
 
 ROOT = Path(__file__).resolve().parents[2]
 LAYERS = ROOT / "learning/app/corpus/lang-layers.json"
-VIDEOS = ROOT / "polingual/public/videos"
 OUT = ROOT / "polingual/public/input"
 GOLDEN = Path(__file__).resolve().parent / "input_golden.json"
 LANGS = ["es", "fr", "it", "pt", "de"]
@@ -410,43 +410,8 @@ def tatoeba_items(lang, pool, lex, meta, en_authors):
         yield item
 
 
-def video_items(lang, video, lex):
-    for i, cue in enumerate(video["cues"]):
-        text = cue["text"].get(lang)
-        if not text:
-            continue
-        yield make_item(
-            f"video:{video['id']}:{lang}:{i}", lang, "video_segment", text, lex,
-            {"name": "youtube", "url": video["source_url"], "title": video["title"], "channel": video.get("channel")},
-            video.get("license", "unknown"),
-            translation=cue["text"].get("en") if lang != "en" else None,
-            media={"videoId": video["id"], "start": cue["start"], "end": cue["end"]},
-        )
-
-
 def ntok(item):
     return len(item["tokens"])
-
-
-def episode_units(video, items):
-    units, cur = [], []
-    for it in items:
-        cur.append(it)
-        if sum(map(ntok, cur)) >= MIN_TOKENS:
-            units.append(cur)
-            cur = []
-    if cur:
-        if units:
-            units[-1].extend(cur)
-        elif sum(map(ntok, cur)) >= MIN_TOKENS:
-            units.append(cur)
-    credit = f"{video.get('title', video['id'])}, {video.get('channel') or 'unknown channel'}, {video['source_url']}, {video.get('license', 'unknown')}"
-    return [
-        {"id": f"episode:{video['id']}:{n}", "kind": "episode", "itemIds": [i["id"] for i in u],
-         "targetLemmas": [], "tokenCount": sum(map(ntok, u)), "credit": credit,
-         "credits": [{"url": video["source_url"], "author": video.get("channel")}]}
-        for n, u in enumerate(units)
-    ]
 
 
 def tatoeba_credits(items):
@@ -523,26 +488,21 @@ def coverage(items):
     }
 
 
-def build_lang(lang, lex, pool, videos, meta=None, en_authors=None, fill=False):
+def build_lang(lang, lex, pool, meta=None, en_authors=None, fill=False):
     tat = list(tatoeba_items(lang, pool, lex, meta or {}, en_authors or {}))
     units = sentence_set_units(lang, tat)
     if fill and len(units) < MIN_UNITS:
         used = {i for u in units for i in u["itemIds"]}
         units += sequential_sets(lang, [it for it in tat if it["id"] not in used], set())
-    vid_items = []
-    for v in videos:
-        its = list(video_items(lang, v, lex))
-        vid_items.extend(its)
-        units.extend(episode_units(v, its))
     in_unit = {i for u in units for i in u["itemIds"]}
-    items = [it for it in tat + vid_items if it["id"] in in_unit]
+    items = [it for it in tat if it["id"] in in_unit]
     return {
         "format": "polingual-input", "version": 1, "lang": lang,
         "attribution": [
             TATOEBA_CREDIT,
             KAIKKI_CREDIT,
         ],
-        "coverage": coverage(tat + vid_items),
+        "coverage": coverage(tat),
         "tatoebaIdsMatched": sum(1 for it in tat if len(it["source"]["sentenceIds"]) > 1),
         "tatoebaItems": len(tat),
         "items": items, "units": units,
@@ -625,7 +585,8 @@ def sha(path):
     return h.hexdigest()
 
 
-def write_bundle(bundle, out, part=""):
+def write_bundle(bundle, out, part="", sources=prov.TATOEBA):
+    prov.check(bundle, sources)
     body = json.dumps(bundle, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     digest = hashlib.sha256(body.encode()).hexdigest()[:12]
     prefix = f"{bundle['lang']}.{part + '.' if part else ''}"
@@ -757,7 +718,6 @@ def parse(argv):
     ap.add_argument("--tatoeba", help="dir from fetch_tatoeba.sh, or TATOEBA_DIR")
     ap.add_argument("--scratch", help="dir for unpacked packs, or INPUT_SCRATCH_DIR")
     ap.add_argument("--layers", default=str(LAYERS))
-    ap.add_argument("--videos", default=str(VIDEOS))
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--bands-out", help="dir for band files kept out of git, or POLINGUAL_INPUT_BANDS_DIR")
     ap.add_argument("--golden", action="store_true")
@@ -775,7 +735,7 @@ def parse(argv):
             ap.error(f"--{name} is required (flag or env var)")
         if name != "scratch" and not p.exists():
             ap.error(f"--{name} {p} does not exist")
-    a.layers, a.videos, a.out = Path(a.layers), Path(a.videos), Path(a.out)
+    a.layers, a.out = Path(a.layers), Path(a.out)
     a.bands_out = env_path(a.bands_out, "POLINGUAL_INPUT_BANDS_DIR") or Path.home() / ".cache/polingual-input-bands"
     return a
 
@@ -796,8 +756,6 @@ def main(argv=None):
         return
     a.out.mkdir(parents=True, exist_ok=True)
     pool = json.loads(a.layers.read_text())["sentences"]["pool"]
-    video_paths = [p for p in sorted(a.videos.glob("*.json")) if p.name != "index.json"]
-    videos = [json.loads(p.read_text()) for p in video_paths]
     en_authors = tatoeba_en_authors(a.tatoeba, set(pool))
     manifest_path = a.out / "manifest.json"
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {"format": "polingual-input", "langs": {}}
@@ -812,7 +770,7 @@ def main(argv=None):
     manifest["langTags"] = "BCP-47"
     inputs = manifest.setdefault("inputs", {})
     inputs["layers"] = sha(a.layers)
-    inputs["videos"] = {p.name: sha(p) for p in video_paths}
+    inputs.pop("videos", None)
     inputs["index"] = sha(a.index)
     inputs.setdefault("tatoeba", {})["eng_sentences_detailed"] = sha(a.tatoeba / "eng_sentences_detailed.tsv.bz2")
     inputs.setdefault("packs", {})
@@ -838,7 +796,7 @@ def main(argv=None):
         if evaluation:
             by_lang[tag] = evaluation
         reasons = beta_reasons(lang, n, evaluation)
-        b = build_lang(lang, lex, lang_pool, videos, tatoeba_meta(a.tatoeba, lang, lang_pool), en_authors,
+        b = build_lang(lang, lex, lang_pool, tatoeba_meta(a.tatoeba, lang, lang_pool), en_authors,
                        fill=lang not in LANGS)
         graded = None
         if a.ranks and (a.ranks / f"{lang}.tsv.gz").exists():

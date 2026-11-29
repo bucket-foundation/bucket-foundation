@@ -71,7 +71,8 @@ extension LangStore {
     func lexiconShares(_ map: LexiconMap, first lang: String? = nil) -> [ShareObject] {
         let mastered = masteredShares(root: map.root, first: lang)
         if let lang { return mastered.isEmpty || map.language(lang)?.counts.mastered == 0 ? [.language(lang, root: map.root)] : mastered }
-        return mastered + systems.map { .system(name: $0.name, root: $0.root, targets: $0.targets, streak: Int(state($0.id).streak), learned: map.counts.seen) } + map.learning.map { .language($0.lang, root: map.root) }
+        let streak = langStreak(self)
+        return mastered + systems.map { .system(name: $0.name, root: $0.root, targets: $0.targets, streak: streak, learned: map.counts.seen) } + map.learning.map { .language($0.lang, root: map.root) }
     }
 }
 

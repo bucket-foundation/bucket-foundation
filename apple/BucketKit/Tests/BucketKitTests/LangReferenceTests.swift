@@ -105,6 +105,32 @@ struct LangReferenceTests {
         #expect(LangReference.filter(rooted, query: "boir").map(\.word) == ["beber"])
     }
 
+    @Test func detailKeepsEnglishWhenRootIsEnglishOrTheWordsOwnLanguage() {
+        let c = Self.corpus()
+        for root in ["en", "es"] {
+            let d = WordLookup.detail("beber", lang: "es", corpus: c, top: [], root: root)
+            #expect(d.gloss == "to drink", "\(root)")
+            #expect(d.rootLang == "en", "\(root)")
+            #expect(d.itemId == "drink", "\(root)")
+            #expect(d.reading?.ipa == "beˈβeɾ", "\(root)")
+        }
+        let french = WordLookup.detail("boire", lang: "fr", corpus: c, top: [], root: "fr")
+        #expect(french.gloss == "to drink")
+        #expect(french.rootLang == "en")
+    }
+
+    @Test func detailWithAForeignRootFallsBackToEnglish() {
+        let missing = WordLookup.detail("nada", lang: "es", corpus: nil, top: [], root: "fr")
+        #expect(missing.gloss == nil)
+        #expect(missing.rootLang == "en")
+        let elided = WordLookup.detail("d’beber", lang: "es", corpus: Self.corpus(), top: [], root: "fr")
+        #expect(elided.gloss == "boire")
+        #expect(elided.rootLang == "fr")
+        let noForm = WordLookup.detail("beber", lang: "es", corpus: Self.corpus(), top: [], root: "it")
+        #expect(noForm.gloss == "to drink")
+        #expect(noForm.rootLang == "en")
+    }
+
     @Test func meaningRootPrefersTheSystemThatTeachesTheLanguage() {
         let romance = LangSystem(id: "a", name: "A", root: "en", targets: ["es", "fr"], createdAt: 0)
         let italian = LangSystem(id: "b", name: "B", root: "fr", targets: ["it", "es"], createdAt: 1)

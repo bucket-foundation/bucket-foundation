@@ -28,6 +28,7 @@ struct LearnView: View {
                     LearnHeading(text: langs.systems.isEmpty ? "Languages" : "Your languages")
                     languages(proxy)
                     LearnHeading(text: "Explore")
+                    if InputConfig.offered { InputEntrySection { path.append(LearnRoute.input) } }
                     if games { GamesSection { path.append(LearnRoute.game($0)) } }
                     ContentSection { path.append($0) }
                     FilmsSection { path.append(LearnRoute.film($0)) }
@@ -144,6 +145,10 @@ struct LearnView: View {
         case .read(let topic, let lang): ReadView(topic: topic, langs: readLangs(lang)).fullHeightSession()
         case .content(let kind): ContentHub(embedded: true, start: kind).fullHeightSession()
         case .translate: TranslateScreen()
+        case .input: InputLanguages { path.append(LearnRoute.inputLevels($0)) }
+        case .inputLevels(let lang): InputLevels(lang: lang) { path.append(LearnRoute.inputSets(lang, $0)) }
+        case .inputSets(let lang, let level): InputSets(lang: lang, level: level) { path.append(LearnRoute.inputRead($0)) }
+        case .inputRead(let reading): InputReader(reading: reading)
         case .library: LibraryList { path.append(LearnRoute.book($0)) }
         case .book(let id): LibraryReader(id: id).fullHeightSession()
         case .film(let film): FilmView(film: film).fullHeightSession()
@@ -350,6 +355,10 @@ enum LearnRoute: Hashable {
     case library
     case book(String)
     case film(WatchFilm)
+    case input
+    case inputLevels(String)
+    case inputSets(String, InputLevel)
+    case inputRead(InputReading)
 }
 
 struct AtomRoute: Hashable {

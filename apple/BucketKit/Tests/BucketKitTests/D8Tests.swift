@@ -256,10 +256,12 @@ import Testing
     st.lastStudyDay = dayKey(monday, tz: utc)
     let tuesday = Date(timeIntervalSince1970: (monday + 86_400_000 + 18 * 3_600_000) / 1000)
     let thursday = Date(timeIntervalSince1970: (monday + 3 * 86_400_000) / 1000)
+    let friday = Date(timeIntervalSince1970: (monday + 4 * 86_400_000) / 1000)
     #expect(ReminderPlan.streak([st, EngineState()], at: tuesday, tz: utc) == 8)
-    #expect(ReminderPlan.streak([st], at: thursday, tz: utc) == 0)
+    #expect(ReminderPlan.streak([st], at: thursday, tz: utc) == 8)
+    #expect(ReminderPlan.streak([st], at: friday, tz: utc) == 0)
     let due = [(due: monday, label: Optional("nuit"))]
-    #expect(ReminderPlan.forecast(due: due, at: thursday, streak: ReminderPlan.streak([st], at: thursday, tz: utc)).streak == 0)
+    #expect(ReminderPlan.forecast(due: due, at: friday, streak: ReminderPlan.streak([st], at: friday, tz: utc)).streak == 0)
     #expect(ReminderPlan.forecast(due: due, at: tuesday, streak: ReminderPlan.streak([st], at: tuesday, tz: utc)).streak == 8)
 }
 
@@ -285,7 +287,7 @@ import Testing
     var st = EngineState()
     st.streak = .nan
     st.lastStudyDay = dayKey(1_761_566_400_000, tz: TimeZone(identifier: "UTC")!)
-    #expect(ReminderPlan.streak([st], at: Date(timeIntervalSince1970: 1_761_566_400), tz: TimeZone(identifier: "UTC")!) == 0)
+    #expect(ReminderPlan.streak([st], at: Date(timeIntervalSince1970: 1_761_566_400), tz: TimeZone(identifier: "UTC")!) == 1)
 }
 
 @Test func a311CardPlacementPileSpreadsOnceAtMost25ADay() {
@@ -475,6 +477,25 @@ func placedSpreadFillsEveryDayToTheCapBeforeOverflowing(count: Int) {
     #expect(stalePlacements(system, st, corpus).isEmpty)
 }
 
+@Test func placementNewerThanLocalStudyWaitsForPlacedCards() {
+    var system = LangSystem(id: "s", name: "R", root: "en", targets: ["fr"], createdAt: 0, placement: ["fr": 99])
+    var st = EngineState()
+    var c = Card(state: "review")
+    c.lastReview = 500
+    st.cards["fr:w1"] = c
+    let corpus = buildLangCorpus(core: try! langFixture("core"), cognates: try! langFixture("cognates"), phrases: try! langFixture("phrases"), layers: try! langFixture("layers"))
+    system.placedAt = ["fr": 900]
+    #expect(stalePlacements(system, st, corpus).isEmpty)
+    system.placedAt = ["fr": 500]
+    #expect(stalePlacements(system, st, corpus) == ["fr"])
+    system.placedAt = ["fr": 100]
+    #expect(stalePlacements(system, st, corpus) == ["fr"])
+    st.cards["fr:w1"] = Card(state: "new")
+    #expect(stalePlacements(system, st, corpus).isEmpty)
+    system.placedAt = nil
+    #expect(stalePlacements(system, st, corpus) == ["fr"])
+}
+
 @Test func longPhrasesShrinkToFitWordTiles() {
     #expect(D8Fit.wraps("einen Moment, bitte"))
     #expect(D8Fit.wraps("もう一度言ってください"))
@@ -517,4 +538,43 @@ func placedSpreadFillsEveryDayToTheCapBeforeOverflowing(count: Int) {
     ex.options = ["carro", "casa", "perro"]
     #expect(choiceGrade(ex, picked: "carro", slow: false) == ChoiceGrade(rating: 3, slip: nil))
     #expect(choiceGrade(ex, picked: "casa", slow: false) == ChoiceGrade(rating: 1, slip: nil))
+}
+
+@Test func todayWordsMatchesWhatLessonsCanServeToday() throws {
+    let corpus = buildLangCorpus(core: try langFixture("core"), cognates: try langFixture("cognates"), phrases: try langFixture("phrases"), layers: try langFixture("layers"))
+    let utc = TimeZone(identifier: "UTC")!
+    let now = 1_792_508_400_000.0
+    let sys = try createSystem("en", ["fr"], [], now: now)
+    let items = corpus.items.filter { $0.form("fr") != nil }.prefix(40)
+    var st = EngineState()
+    for (i, item) in items.enumerated() {
+        var c = Card(state: "review")
+        c.reps = i < 3 ? 4 : 1
+        c.placed = i < 3 ? nil : true
+        c.due = i < 38 ? now - 60_000 : now + DAY_MS
+        st.cards[cardId("fr", item.id)] = c
+    }
+    let words = todayWords(sys, corpus, st, now: now, tz: utc)
+    #expect(words.due == 3 + PLACED_PER_DAY)
+    #expect(words.new <= langNewLeft(sys, st, now: now, tz: utc))
+    let served = planSession(sys, corpus, st, now: now, size: 1_000, tz: utc).filter { !st.cards.started(cardId($0.lang, $0.itemId)) }.count
+    #expect(words.new == served)
+}
+
+@Test func todayWordsCountsOnlyNewWordsALessonCanReach() throws {
+    let corpus = buildLangCorpus(core: try langFixture("core"), cognates: try langFixture("cognates"), phrases: try langFixture("phrases"), layers: try langFixture("layers"))
+    let utc = TimeZone(identifier: "UTC")!
+    let now = 1_792_508_400_000.0
+    var sys = try createSystem("en", ["fr"], [], now: now)
+    sys.placement["fr"] = 1_000
+    let words = todayWords(sys, corpus, EngineState(), now: now, tz: utc)
+    let served = planSession(sys, corpus, EngineState(), now: now, size: 1_000, tz: utc).count
+    #expect(words.new == served)
+    #expect(words.new < langNewLeft(sys, EngineState(), now: now, tz: utc))
+    #expect(words.lessons == (words.words + SessionMix.roundSize - 1) / SessionMix.roundSize)
+}
+
+@Test(arguments: [(0, 0), (1, 1), (14, 1), (15, 2), (153, 11)])
+func lessonsRoundUpToWholeLessons(words: Int, lessons: Int) {
+    #expect(TodayWords(due: words, new: 0).lessons == lessons)
 }

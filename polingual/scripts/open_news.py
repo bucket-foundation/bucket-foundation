@@ -465,7 +465,7 @@ def build(a):
                                   "Lemmas from Wiktionary via Kaikki (kaikki.org), CC-BY-SA 3.0."],
                   "coverage": ib.coverage(items), "tatoebaItems": 0, "tatoebaIdsMatched": 0,
                   "books": metas, "items": items, "units": units}
-        name = ib.write_bundle(bundle, BUNDLES)
+        name = ib.write_bundle(bundle, BUNDLES, sources=ib.prov.OPEN)
         paired = sum(u["paired"] for u in units)
         stats = {"file": name, "articles": len(metas), "units": len(units), "items": len(items),
                  "tokens": bundle["coverage"]["tokens"], "tokenShare": bundle["coverage"]["tokenShare"],

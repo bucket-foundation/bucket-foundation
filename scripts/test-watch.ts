@@ -22,6 +22,8 @@ type Film = {
   cues: number;
   translation: string;
   updated: string;
+  subtitles: Record<string, { license: string; credit: string; url: string }>;
+  pending: string[];
 };
 
 function seconds(stamp: string): number {
@@ -59,42 +61,55 @@ test("index lists Tears of Steel and Sintel with every field", () => {
     assert.match(f.poster, /^https:\/\/www\.polingual\.com\/watch\//);
     assert.match(f.source, /^https:\/\/studio\.blender\.org\//);
     assert.match(f.updated, /^\d{4}-\d\d-\d\d$/);
-    assert.equal(f.translation, "machine");
-    assert.deepEqual(f.langs, LANGS);
+    assert.equal(f.translation, "human");
+    assert.equal(f.langs[0], "en");
+    assert.equal(new Set(f.langs).size, f.langs.length, `${f.id} repeats a language`);
+    assert.deepEqual([...f.langs, ...f.pending].sort(), [...LANGS].sort(), `${f.id} langs and pending do not cover the language list`);
+    assert.deepEqual(Object.keys(f.subtitles).sort(), [...f.langs].sort(), `${f.id} subtitles do not match langs`);
+    for (const l of f.langs) {
+      const track = f.subtitles[l];
+      assert.match(track.license, /^CC BY/, `${f.id}/${l} licence`);
+      assert.ok(track.credit.trim(), `${f.id}/${l} credit`);
+      assert.match(track.url, /^https:\/\/(studio\.blender\.org|download\.blender\.org|commons\.wikimedia\.org)\//, `${f.id}/${l} url`);
+    }
     for (const l of LANGS) assert.ok(f.title[l]?.trim(), `${f.id} title ${l}`);
     assert.ok(fs.existsSync(path.join(WATCH, f.id, "poster.jpg")), `${f.id} poster`);
   }
 });
 
 for (const film of index.films) {
-  test(`${film.id}: every language has the same cues and timings as English`, () => {
-    const en = parse(path.join(WATCH, film.id, "en.vtt"));
-    assert.equal(en.length, film.cues);
-    for (const lang of film.langs) {
-      const cues = parse(path.join(WATCH, film.id, `${lang}.vtt`));
-      assert.equal(cues.length, en.length, `${film.id}/${lang} cue count`);
-      cues.forEach((c, i) => {
-        assert.equal(c.id, String(i + 1), `${film.id}/${lang} cue id ${i}`);
-        assert.equal(c.start, en[i].start, `${film.id}/${lang} cue ${i + 1} start`);
-        assert.equal(c.end, en[i].end, `${film.id}/${lang} cue ${i + 1} end`);
-        assert.ok(c.text.trim(), `${film.id}/${lang} cue ${i + 1} empty`);
-        assert.ok(!/[<>]|&(?!amp;|lt;|gt;)/.test(c.text), `${film.id}/${lang} cue ${i + 1} unescaped markup`);
-      });
-      if (lang !== "en") {
-        const same = cues.filter((c, i) => c.text === en[i].text.replace(/\n/g, " ")).length;
-        assert.ok(same <= en.length * 0.2, `${film.id}/${lang} has ${same} cues left in English`);
-      }
-    }
+  test(`${film.id}: the folder holds one track per listed language and no machine track`, () => {
+    const files = fs.readdirSync(path.join(WATCH, film.id)).filter((n) => n.endsWith(".vtt")).sort();
+    assert.deepEqual(files, film.langs.map((l) => `${l}.vtt`).sort());
   });
 
-  test(`${film.id}: timings run forward inside the film`, () => {
-    const en = parse(path.join(WATCH, film.id, "en.vtt"));
-    en.forEach((c, i) => {
-      assert.ok(c.start < c.end, `cue ${i + 1} ends before it starts`);
-      if (i > 0) assert.ok(c.start >= en[i - 1].start, `cue ${i + 1} out of order`);
-    });
-    assert.ok(en[en.length - 1].end <= film.duration, "last cue past the end");
+  test(`${film.id}: the English track matches the indexed cue count`, () => {
+    assert.equal(parse(path.join(WATCH, film.id, "en.vtt")).length, film.cues);
   });
+
+  for (const lang of film.langs) {
+    test(`${film.id}/${lang}: cues are valid, ordered, inside the film and not left in English`, () => {
+      const cues = parse(path.join(WATCH, film.id, `${lang}.vtt`));
+      assert.ok(cues.length > 0, "no cues");
+      cues.forEach((c, i) => {
+        assert.equal(c.id, String(i + 1), `cue id ${i}`);
+        assert.ok(c.start < c.end, `cue ${i + 1} ends before it starts`);
+        if (i > 0) assert.ok(c.start >= cues[i - 1].start, `cue ${i + 1} out of order`);
+        assert.ok(c.text.trim(), `cue ${i + 1} empty`);
+        assert.ok(!/[<>]|&(?!amp;|lt;|gt;)/.test(c.text), `cue ${i + 1} unescaped markup`);
+        assert.ok(!/-->/.test(c.text), `cue ${i + 1} holds a timing line`);
+      });
+      assert.ok(cues[cues.length - 1].end <= film.duration, "last cue past the end");
+      if (lang !== "en") {
+        const en = parse(path.join(WATCH, film.id, "en.vtt"));
+        const english = new Set(en.map((c) => c.text.replace(/\n/g, " ")));
+        const letters = new RegExp("\\p{L}+", "gu");
+        const words = (text: string) => text.match(letters) ?? [];
+        const same = cues.filter((c) => words(c.text).length > 1 && english.has(c.text.replace(/\n/g, " "))).length;
+        assert.ok(same <= cues.length * 0.2, `${same} cues left in English`);
+      }
+    });
+  }
 }
 
 test("Tears of Steel streams from Blender and Sintel waits for its own host", () => {

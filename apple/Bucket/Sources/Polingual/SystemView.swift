@@ -22,14 +22,14 @@ struct SystemView: View {
             }
         }
         .paper()
-        .sharePage(store.system(systemId).map { SharePage.langs($0, streak: Int(store.state(systemId).streak)) })
+        .sharePage(store.system(systemId).map { SharePage.langs($0, streak: langStreak(store)) })
         .navigationTitle(store.system(systemId)?.title ?? String(localized: "Language system"))
         .inlineTitle()
         .toolbar {
             if let system = store.system(systemId), let corpus = store.corpus {
                 ToolbarItem(placement: .primaryAction) {
                     let learned = systemSummary(system, corpus, store.state(systemId), now: Date().timeIntervalSince1970 * 1000).started
-                    ShareObjectButton(.system(name: system.name, root: system.root, targets: system.targets, streak: Int(store.state(systemId).streak), learned: learned))
+                    ShareObjectButton(.system(name: system.name, root: system.root, targets: system.targets, streak: langStreak(store), learned: learned))
                 }
             }
         }
@@ -65,7 +65,7 @@ struct SystemView: View {
                 AddToToday(item: .system(system))
                 HStack(spacing: 18) {
                     Text("\(Int(sum.xp)) xp")
-                    Text(dayStreak(StreakGoal(streak: liveStreak(state, now: now)).day))
+                    Text(dayStreak(langStreak(store)))
                 }
                 .font(PL.text(15))
                 .foregroundStyle(PL.inkDim)

@@ -212,7 +212,7 @@ extension LangStore {
 
     var gameStreak: Int {
         let now = Date().timeIntervalSince1970 * 1000
-        return Int(systems.map { liveStreak(state($0.id), now: now) }.max() ?? 0)
+        return Int(combinedStreak(systems.map { state($0.id) }, inputDays: streakInputDays, now: now).days)
     }
 
     var hasLetterGame: Bool {

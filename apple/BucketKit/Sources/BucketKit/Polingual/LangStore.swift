@@ -251,7 +251,8 @@ public final class LangStore {
         guard let a = await core, let b = await cog, let p = await ph,
               let cj = try? JSON.parse(a), let gj = try? JSON.parse(b), let pj = try? JSON.parse(p) else { return nil }
         let lj = await layers.flatMap { try? JSON.parse($0) }
-        let c = buildLangCorpus(core: cj, cognates: gj, phrases: pj, layers: lj)
+        let aj = seed("lang-accept.json").flatMap { try? JSON.parse($0) }
+        let c = buildLangCorpus(core: cj, cognates: gj, phrases: pj, layers: lj, accept: aj)
         return c.items.isEmpty ? nil : c
     }
 
@@ -504,6 +505,18 @@ public final class LangStore {
     public func log(_ rows: [LogRow]) {
         reviewLog.append(contentsOf: rows)
         study.add(rows)
+        for case .session(let s) in rows { keepReadingDay(s) }
+    }
+
+    private func keepReadingDay(_ s: LogRow.Session) {
+        guard let system = system(s.meta.systemId) else { return }
+        let key = dayKey(s.ended, tzName: s.meta.tz)
+        guard ProgressMetric.inputDays(ProgressMetric.rows(reviewLog), lang: s.lang).contains(key) else { return }
+        let prior = state(system.id)
+        let current = prior.lastStudyDay.map { dayTime(key) >= dayTime($0) } ?? true
+        var next = current ? markStudyDay(prior, now: s.ended, tz: s.meta.tz) : prior
+        if !next.history.has(key) { next.history[key] = DayStats(new: 0, reviews: 0) }
+        if next != prior { commit(system, next) }
     }
 
     public func flushStudy() async -> StudyFlush { await study.flush() }

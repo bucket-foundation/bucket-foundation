@@ -215,6 +215,7 @@ public struct LangItem: Sendable, Identifiable {
     public var conj: [String: [String]]
     public var conjPast: [String: [String]]
     public var falseFriends: [String: FalseFriend]
+    public var accept: [String: [String]] = [:]
 
     public func form(_ l: String) -> String? {
         guard let f = forms[l], !f.isEmpty else { return nil }
@@ -346,7 +347,7 @@ func strings(_ v: JSValue?) -> [String: String] {
     return out
 }
 
-public func buildLangCorpus(core: JSValue?, cognates: JSValue?, phrases: JSValue?, layers: JSValue?) -> LangCorpus {
+public func buildLangCorpus(core: JSValue?, cognates: JSValue?, phrases: JSValue?, layers: JSValue?, accept: JSValue? = nil) -> LangCorpus {
     let concepts = cognates?["concepts"]?.object ?? JSObject()
     let fix = layers?["forms"]?.object ?? JSObject()
     let ffs = (layers?["falseFriends"]?.array ?? []).compactMap(FalseFriend.init(js:))
@@ -421,6 +422,13 @@ public func buildLangCorpus(core: JSValue?, cognates: JSValue?, phrases: JSValue
             id: id, kind: .phrase, baseId: id, tier: tier, unit: unitFor(cat ?? "", .phrase, tier), category: cat ?? "phrase",
             gloss: p["en"]?.string ?? p["forms"]?["en"]?.string ?? pid, forms: strings(p["forms"]), readings: readings,
             root: nil, cognateLangs: [], note: nil, example: [:], sentences: [:], gender: OrderedMap(), conj: [:], conjPast: [:], falseFriends: [:]))
+    }
+    let alternates = accept?["items"]?.object ?? JSObject()
+    for i in items.indices {
+        for (l, v) in alternates[items[i].id]?.object?.entries ?? [] {
+            let forms = (v.stringArray ?? []).filter { !$0.isEmpty }
+            if !forms.isEmpty { items[i].accept[l] = forms }
+        }
     }
     let kindOrder: [ItemKind: Int] = [.word: 0, .phrase: 1, .gender: 2, .conj: 2]
     items = items.stableSorted { x, y in
@@ -635,11 +643,11 @@ func stripEndPunct(_ s: String) -> String {
 }
 
 public func judgeTyped(_ given: String, _ expected: [String], _ lang: String = "") -> Verdict {
-    let raw = stripEndPunct(jsTrim(given).lowercased())
+    let raw = jsTrim(stripEndPunct(jsTrim(given).lowercased()))
     if raw.isEmpty { return .wrong }
     var best = Verdict.wrong
     for exp in expected {
-        let e0 = stripEndPunct(jsTrim(exp).lowercased())
+        let e0 = jsTrim(stripEndPunct(jsTrim(exp).lowercased()))
         if raw == e0 { return .exact }
         if lang == "ar" && mapScalars(raw, { isArabicVowel($0) ? nil : $0 }) == mapScalars(e0, { isArabicVowel($0) ? nil : $0 }) { return .exact }
         let g = normalizeAnswer(given, lang)
@@ -997,7 +1005,11 @@ public func exerciseFor(_ corpus: LangCorpus, _ system: LangSystem, _ item: Lang
         return ex
     }
     if speech && mix.sound && roll < 0.7 { return toTarget(.speak) }
-    if roll < 0.85 || !mix.sound { return toTarget(.translate) }
+    if roll < 0.85 || !mix.sound {
+        var ex = toTarget(.translate)
+        if let more = item.accept[lang] { ex.accept = unique([target] + more) }
+        return ex
+    }
     var ex = make(.typeHeard, target, lang, target, lang)
     ex.answerReading = tr
     ex.meaning = rootWord.isEmpty ? nil : rootWord
@@ -1193,6 +1205,44 @@ public func planSession(_ system: LangSystem, _ corpus: LangCorpus, _ state: Eng
     return newFloor > 0 ? blendNew(reviews, fresh) : reviews + fresh
 }
 
+public struct TodayWords: Equatable, Sendable {
+    public let due: Int
+    public let new: Int
+    public var words: Int { due + new }
+    public var lessons: Int { (words + SessionMix.roundSize - 1) / SessionMix.roundSize }
+
+    public init(due: Int, new: Int) {
+        self.due = due
+        self.new = new
+    }
+}
+
+public func todayWords(_ system: LangSystem, _ corpus: LangCorpus, _ state: EngineState, now: Double, tz: TimeZone = .current) -> TodayWords {
+    let due = state.cards.entries.compactMap { e -> Card? in
+        let id = parseCardId(e.key)
+        guard system.targets.contains(id.lang), corpus.byId[id.itemId] != nil, let d = e.value.due, d <= now else { return nil }
+        return e.value
+    }
+    let placed = due.filter(isPlacedReview).count
+    let placedRoom = max(0, PLACED_PER_DAY - placedReviewedToday(state, now: now, tz: tz))
+    return TodayWords(due: due.count - placed + min(placed, placedRoom), new: newReady(system, corpus, state, now: now, tz: tz))
+}
+
+func newReady(_ system: LangSystem, _ corpus: LangCorpus, _ state: EngineState, now: Double, tz: TimeZone) -> Int {
+    system.targets.reduce(0) { total, l in
+        let budget = max(0, Lang.newPerLangPerDay - newToday(state, l, now: now, tz: tz))
+        guard budget > 0 else { return total }
+        let unlocked = Set(unitStatus(system, corpus, state, l).filter(\.unlocked).map(\.unit.index))
+        var ready = 0
+        for item in corpus.items where ready < budget {
+            guard usable(item, system.root, l), unlocked.contains(item.unit), !state.cards.started(cardId(l, item.id)) else { continue }
+            if isVocab(item) ? item.tier < (system.placement[l] ?? 0) : !grammarReady(item, l, state) { continue }
+            ready += 1
+        }
+        return total + ready
+    }
+}
+
 public func blendNew(_ reviews: [SessionCard], _ fresh: [SessionCard]) -> [SessionCard] {
     guard !reviews.isEmpty, !fresh.isEmpty else { return reviews + fresh }
     let total = reviews.count + fresh.count
@@ -1306,11 +1356,14 @@ public func applyPlacement(_ state: EngineState, _ system: LangSystem, _ corpus:
 }
 
 public func stalePlacements(_ system: LangSystem, _ state: EngineState, _ corpus: LangCorpus) -> [String] {
-    let langs = state.cards.entries.map { (lang: parseCardId($0.key).lang, placed: $0.value.placed == true) }
+    let langs = state.cards.entries.map { (lang: parseCardId($0.key).lang, placed: $0.value.placed == true, at: $0.value.lastReview) }
     let placedLangs = Set(langs.filter(\.placed).map(\.lang))
     let studied = Set(langs.map(\.lang))
+    var lastStudy: [String: Double] = [:]
+    for c in langs { if let at = c.at { lastStudy[c.lang] = max(lastStudy[c.lang] ?? at, at) } }
     return system.placement.filter { l, tier in
         tier > 0 && studied.contains(l) && !placedLangs.contains(l)
+            && (system.placedAt?[l]).map { stamp in (lastStudy[l] ?? -1) >= stamp } ?? true
             && corpus.items.contains { isVocab($0) && $0.tier < tier && $0.form(l) != nil }
     }.map(\.key).sorted()
 }

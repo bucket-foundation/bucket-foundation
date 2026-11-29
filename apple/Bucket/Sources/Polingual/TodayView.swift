@@ -130,16 +130,10 @@ struct TodayView: View {
     }
 
     var live: LiveStreak {
-        LiveStreak(deckStates + langs.systems.map { langs.state($0.id) }, now: Date().timeIntervalSince1970 * 1000)
+        LiveStreak(deckStates + langs.systems.map { langs.state($0.id) }, inputDays: langs.streakInputDays, now: Date().timeIntervalSince1970 * 1000)
     }
 
-    var inputStreak: InputStreak {
-        let states = deckStates + langs.systems.map { langs.state($0.id) }
-        let langCodes = Array(Set(langs.systems.flatMap(\.targets))).sorted()
-        return ProgressMetric.streak(studyDays: states.flatMap { Array($0.history.keys) }, log: ProgressMetric.rows(langs.reviewLog), langs: langCodes, today: dayKey(Date().timeIntervalSince1970 * 1000))
-    }
-
-    var streak: Double { max(live.days, Double(inputStreak.streak)) }
+    var streak: Double { live.days }
 
     func startNext() {
         guard let next = nextUp(Date().timeIntervalSince1970 * 1000) ?? items.first else { return }
@@ -153,7 +147,7 @@ struct TodayView: View {
     func cards(_ item: Item, _ now: Double) -> (due: Int, new: Int)? {
         switch item {
         case .deck(let w): (w.due, w.new)
-        case .lang(let s): (langs.corpus.map { systemSummary(s, $0, langs.state(s.id), now: now).due } ?? 0, langNewLeft(s, langs.state(s.id), now: now))
+        case .lang(let s): langs.corpus.map { todayWords(s, $0, langs.state(s.id), now: now) }.map { ($0.due, $0.new) } ?? (0, langNewLeft(s, langs.state(s.id), now: now))
         case .game, .read, .activity: nil
         }
     }
@@ -210,6 +204,7 @@ struct TodayView: View {
     func detail(_ item: Item, _ now: Double) -> String {
         if let c = cards(item, now) {
             if c.due + c.new == 0 { return String(localized: "\(masteredPercent(item, now))% mastered · \(studied(item, now)) today") }
+            if case .lang = item { return lessonsLine(c) }
             if c.new == 0 { return String(localized: "\(c.due) words to review") }
             if c.due == 0 { return String(localized: "\(c.new) new words") }
             return String(localized: "\(c.due) words to review · \(c.new) new words")
@@ -223,9 +218,21 @@ struct TodayView: View {
         }
     }
 
+    func lessonsLine(_ c: (due: Int, new: Int)) -> String {
+        let w = TodayWords(due: c.due, new: c.new)
+        return w.lessons == 1 ? String(localized: "1 lesson left · \(w.words) words") : String(localized: "\(w.lessons) lessons left · \(w.words) words")
+    }
+
+    func badge(_ item: Item, _ c: (due: Int, new: Int)?) -> Int? {
+        guard let c else { return nil }
+        if case .lang = item { return TodayWords(due: c.due, new: c.new).lessons }
+        return c.due + c.new
+    }
+
     func widget(_ item: Item, done: Bool, now: Double) -> some View {
         let did = studied(item, now)
-        let count = cards(item, now).map { $0.due + $0.new }
+        let work = cards(item, now)
+        let count = work.map { $0.due + $0.new }
         let symbol: String? = switch item {
         case .game(let game): game.symbol
         case .read: "book"
@@ -250,7 +257,7 @@ struct TodayView: View {
         case .activity(.alphabet): TodayLooks.alphabet
         }
         let share = did + (count ?? 0)
-        return TodayWidget(symbol: symbol, branch: branch, flags: flags, title: item.title, detail: detail(item, now), left: count, progress: done ? 1 : share > 0 ? Double(did) / Double(share) : 0, done: done, look: look, dragId: item.id) { open(item) }
+        return TodayWidget(symbol: symbol, branch: branch, flags: flags, title: item.title, detail: detail(item, now), left: badge(item, work), progress: done ? 1 : share > 0 ? Double(did) / Double(share) : 0, done: done, look: look, dragId: item.id) { open(item) }
             .contextMenu {
                 Button("Open", systemImage: "play.fill") { open(item) }
                 Button("Move to top", systemImage: "arrow.up.to.line") { plan.move(item.id, toTop: true) }
@@ -276,10 +283,10 @@ struct TodayView: View {
     func goalCard(done: Int, later: Bool) -> StreakGoalCard {
         #if DEBUG
         if let days = TodayDemo.uncountedDay {
-            return StreakGoalCard(streak: days, pending: days > 0, share: later, expected: expectedLearning(days))
+            return StreakGoalCard(streak: days, pending: days > 0, share: later, expected: expectedLearning(days), freezes: TodayDemo.freezes)
         }
         #endif
-        return StreakGoalCard(streak: streak, pending: live.pending && done == 0, share: later, expected: expectedLearning(streak))
+        return StreakGoalCard(streak: streak, pending: live.pending && done == 0, share: later, expected: expectedLearning(streak), freezes: live.freezes)
     }
 
     func hero(_ date: Date, studied: Bool, pending: [Item], planned: [Item], now: Double) -> some View {

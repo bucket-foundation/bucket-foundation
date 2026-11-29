@@ -76,9 +76,17 @@ public struct GameLedger: Sendable, Equatable {
         if let points = game.points { ledger.best[game.game] = max(ledger.best[game.game] ?? 0, points) }
         if let pattern = game.dailyPattern, ledger.daily[day] == nil { ledger.daily[day] = pattern }
         for id in game.missed where next.cards.started(id) { ledger.misses[id] = now }
+        if game.hits > 0 && !next.history.has(day) { next.history[day] = DayStats(new: 0, reviews: 0) }
+        ledger.keepPlayedDays(&next)
         ledger.prune(next)
         next.settingsExtra[key] = ledger.js
         return next
+    }
+
+    func keepPlayedDays(_ state: inout EngineState) {
+        for key in days.filter({ $0.value > 0 }).keys.sorted() where !state.history.has(key) {
+            state.history[key] = DayStats(new: 0, reviews: 0)
+        }
     }
 
     mutating func prune(_ state: EngineState) {
