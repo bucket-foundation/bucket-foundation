@@ -24,7 +24,10 @@ LANGS = ["es", "fr", "it", "pt", "de"]
 NEW_LANGS = ["nl", "sv", "pl", "ru", "cs", "tr", "fi", "el", "id", "ar", "he", "hi", "fa", "ko", "ja", "zh", "th", "vi", "ta"]
 ISO3 = {"es": "spa", "fr": "fra", "it": "ita", "pt": "por", "de": "deu", "nl": "nld", "sv": "swe", "pl": "pol",
         "ru": "rus", "cs": "ces", "tr": "tur", "fi": "fin", "el": "ell", "id": "ind", "ar": "ara", "he": "heb",
-        "hi": "hin", "fa": "pes", "ko": "kor", "ja": "jpn", "zh": "cmn", "th": "tha", "vi": "vie", "ta": "tam"}
+        "hi": "hin", "fa": "pes", "ko": "kor", "ja": "jpn", "zh": "cmn", "th": "tha", "vi": "vie", "ta": "tam",
+        "la": "lat", "grc": "grc", "sa": "san", "ang": "ang", "en": "eng"}
+APP_LANGS = ["es", "fr", "it", "pt", "de", "nl", "sv", "ru", "ja", "ar", "el", "fi", "hi", "ko", "pl", "zh", "ang", "cs",
+             "fa", "grc", "he", "id", "la", "sa", "ta", "th", "tr", "vi", "en"]
 SEGMENTED = {"ja", "zh", "th", "ko"}
 SIMPLEMMA_LANGS = frozenset("""
 ar ast bg ca cs cy da de el en enm eo es et fa fi fr ga gd gl grc gv hbs he hi hu hy id is it ka la lb lt lv mk ml
@@ -347,15 +350,28 @@ def author(user):
     return None if user in ("", "\\N") else user
 
 
+def sentences_path(tatoeba_dir, iso):
+    detailed = tatoeba_dir / f"{iso}_sentences_detailed.tsv.bz2"
+    return detailed if detailed.exists() else tatoeba_dir / f"{iso}_sentences.tsv.bz2"
+
+
+def sentence_rows(tatoeba_dir, iso):
+    for r in bz2_rows(sentences_path(tatoeba_dir, iso)):
+        if len(r) >= 3:
+            yield r if len(r) >= 4 else [*r, "\\N"]
+
+
 def tatoeba_meta(tatoeba_dir, lang, pool):
     wanted = {en_id: p["t"][lang].strip() for en_id, p in pool.items() if lang in p["t"]}
+    if not (tatoeba_dir / f"{ISO3[lang]}-eng_links.tsv.bz2").exists():
+        return {}
     cand = defaultdict(set)
     for r in bz2_rows(tatoeba_dir / f"{ISO3[lang]}-eng_links.tsv.bz2"):
         if len(r) >= 2 and r[1] in wanted:
             cand[r[0]].add(r[1])
     meta = {}
-    for r in bz2_rows(tatoeba_dir / f"{ISO3[lang]}_sentences_detailed.tsv.bz2"):
-        if len(r) >= 4 and r[0] in cand:
+    for r in sentence_rows(tatoeba_dir, ISO3[lang]):
+        if r[0] in cand:
             for en_id in cand[r[0]]:
                 if r[2].strip() == wanted[en_id] and en_id not in meta:
                     meta[en_id] = {"id": r[0], "author": author(r[3])}
@@ -386,7 +402,7 @@ def tatoeba_items(lang, pool, lex, meta, en_authors):
         item = make_item(
             f"tatoeba:{lang}:{main_id}", lang, "sentence", t[lang], lex,
             {"name": "tatoeba", "url": f"{TATOEBA_SHOW}{main_id}", "sentenceIds": ids, "authors": authors},
-            TATOEBA_LICENSE, translation=t.get("en"),
+            TATOEBA_LICENSE, translation=None if lang == "en" else t.get("en"),
         )
         lv = pool[en_id].get("lv", {}).get(lang)
         if lv:
@@ -478,6 +494,23 @@ def sentence_set_units(lang, items):
     return units
 
 
+def sequential_sets(lang, items, stop):
+    units, chosen = [], []
+    for it in items:
+        chosen.append(it)
+        total = sum(map(ntok, chosen))
+        if len(chosen) >= SET_MIN and total >= MIN_TOKENS:
+            shared = Counter(l for c in chosen for l in sorted(set(c["lemmas"]) - stop))
+            credits = tatoeba_credits(chosen)
+            kind = "sentence_set" if len(chosen) <= SET_MAX else "passage"
+            units.append({"id": f"{'set' if kind == 'sentence_set' else 'passage'}:{lang}:seq{len(units)}",
+                          "kind": kind, "itemIds": [c["id"] for c in chosen],
+                          "targetLemmas": [l for l, _ in shared.most_common(3)], "tokenCount": total,
+                          "credit": credit_line(credits), "credits": credits})
+            chosen = []
+    return units
+
+
 def coverage(items):
     toks = [t for it in items for t in it["tokens"]]
     types = {t["surface"].lower(): "unmapped" not in t for t in toks}
@@ -490,9 +523,12 @@ def coverage(items):
     }
 
 
-def build_lang(lang, lex, pool, videos, meta=None, en_authors=None):
+def build_lang(lang, lex, pool, videos, meta=None, en_authors=None, fill=False):
     tat = list(tatoeba_items(lang, pool, lex, meta or {}, en_authors or {}))
     units = sentence_set_units(lang, tat)
+    if fill and len(units) < MIN_UNITS:
+        used = {i for u in units for i in u["itemIds"]}
+        units += sequential_sets(lang, [it for it in tat if it["id"] not in used], set())
     vid_items = []
     for v in videos:
         its = list(video_items(lang, v, lex))
@@ -550,8 +586,8 @@ def augment_pool(tatoeba_dir, lang, pool):
         if len(r) >= 2 and r[1] in missing:
             links[r[0]].add(r[1])
     best = {}
-    for r in bz2_rows(tatoeba_dir / f"{ISO3[lang]}_sentences_detailed.tsv.bz2"):
-        if len(r) >= 3 and r[0] in links:
+    for r in sentence_rows(tatoeba_dir, ISO3[lang]):
+        if r[0] in links:
             for en_id in links[r[0]]:
                 if en_id not in best or int(r[0]) < int(best[en_id][0]):
                     best[en_id] = (r[0], r[2].strip())
@@ -560,6 +596,24 @@ def augment_pool(tatoeba_dir, lang, pool):
         if en_id in best:
             p = {**p, "t": {**p["t"], lang: best[en_id][1]}}
         out[en_id] = p
+    return out
+
+
+def extend_pool(tatoeba_dir, lang, pool):
+    have = {p["t"][lang].strip() for p in pool.values() if lang in p["t"]}
+    links = {}
+    for r in bz2_rows(tatoeba_dir / f"{ISO3[lang]}-eng_links.tsv.bz2"):
+        if len(r) >= 2 and r[1] not in pool and r[0] not in links:
+            links[r[0]] = r[1]
+    text = {}
+    for r in sentence_rows(tatoeba_dir, ISO3[lang]):
+        if r[0] in links and r[2].strip() not in have:
+            text[links[r[0]]] = r[2].strip()
+            have.add(r[2].strip())
+    out = dict(pool)
+    for r in bz2_rows(tatoeba_dir / "eng_sentences_detailed.tsv.bz2"):
+        if len(r) >= 3 and r[0] in text:
+            out[r[0]] = {"t": {"en": r[2].strip(), lang: text[r[0]]}}
     return out
 
 
@@ -623,16 +677,29 @@ def evaluate(lex, golden_rows, held_rows):
     return out
 
 
-def gate(lang, sentences, evaluation):
+def beta_reasons(lang, sentences, evaluation):
+    out = []
     if lang not in LANGS and sentences < MIN_SENTENCES:
-        return f"{sentences} Tatoeba sentences linked to the English pool, below {MIN_SENTENCES}"
-    if evaluation.get("golden", {}).get("error", 0) > GOLDEN_MAX_ERROR:
-        return f"golden lemma error {evaluation['golden']['error']:.2f} above {GOLDEN_MAX_ERROR}"
-    if lang not in LANGS and "heldOut" not in evaluation:
-        return "no 50-token held-out set drawn"
-    if lang not in LANGS and evaluation.get("heldOut", {}).get("error", 0) > MAX_HELD_OUT_ERROR:
-        return f"held-out lemma error {evaluation['heldOut']['error']:.2f} above {MAX_HELD_OUT_ERROR}"
-    return None
+        out.append(f"{sentences} Tatoeba sentences linked to the English pool, below {MIN_SENTENCES}")
+    if "golden" not in evaluation:
+        out.append("no hand-checked golden lemma set")
+    elif evaluation["golden"]["error"] > GOLDEN_MAX_ERROR:
+        out.append(f"golden lemma error {evaluation['golden']['error']:.2f} above {GOLDEN_MAX_ERROR}")
+    if "heldOut" not in evaluation:
+        out.append("no 50-token held-out set drawn")
+    elif lang not in LANGS and evaluation["heldOut"]["error"] > MAX_HELD_OUT_ERROR:
+        out.append(f"held-out lemma error {evaluation['heldOut']['error']:.2f} above {MAX_HELD_OUT_ERROR}")
+    return out
+
+
+def interval_reasons(lang, evaluation):
+    out = []
+    upper = evaluation.get("heldOut", {}).get("ci95", [0, 1])[1]
+    if "heldOut" in evaluation and upper > MAX_HELD_OUT_ERROR:
+        out.append(f"held-out lemma error 95% upper bound {upper} above {MAX_HELD_OUT_ERROR}")
+    if lang not in LANGS:
+        out.append("added language, beta until its lemmas are reviewed")
+    return out
 
 
 def ship_status(evaluation):
@@ -684,7 +751,7 @@ def env_path(value, env):
 
 def parse(argv):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--langs", default=",".join(LANGS))
+    ap.add_argument("--langs", default=",".join(APP_LANGS))
     ap.add_argument("--packs", help="dir of Polingual packs, or POLINGUAL_PACKS_DIR")
     ap.add_argument("--index", help="photons index.sqlite, or PHOTONS_INDEX")
     ap.add_argument("--tatoeba", help="dir from fetch_tatoeba.sh, or TATOEBA_DIR")
@@ -752,30 +819,29 @@ def main(argv=None):
     held = json.loads(HELD_OUT.read_text()) if HELD_OUT.exists() else {}
     gold = json.loads(GOLDEN.read_text())
     manifest.pop("skipped", None)
-    excluded = manifest.setdefault("excluded", {})
+    manifest.pop("excluded", None)
     by_lang = manifest["lemmaEvaluation"]["byLang"]
     for lang in langs:
         tag = BCP47.get(lang, lang)
         for key in {tag, lang}:
             manifest["langs"].pop(key, None)
             by_lang.pop(key, None)
-        excluded.pop(tag, None)
         lex = open_lexicon(lang, a.packs, a.scratch, a.index)
-        lang_pool = pool if lang in LANGS else augment_pool(a.tatoeba, lang, pool)
-        if lang not in LANGS:
+        lang_pool = pool if lang in LANGS or lang == "en" else augment_pool(a.tatoeba, lang, pool)
+        if lang not in LANGS and lang != "en":
             lex.learn_names(p["t"][lang] for p in lang_pool.values() if lang in p["t"])
         n = sum(1 for p in lang_pool.values() if lang in p["t"])
+        if lang not in LANGS and lang != "en" and n < MIN_SENTENCES:
+            lang_pool = extend_pool(a.tatoeba, lang, lang_pool)
+            lex.learn_names(p["t"][lang] for p in lang_pool.values() if lang in p["t"])
         evaluation = evaluate(lex, gold.get(lang), held.get(lang))
         if evaluation:
             by_lang[tag] = evaluation
-        reason = gate(lang, n, evaluation)
-        if reason:
-            excluded[tag] = reason
-            print(lang, "excluded:", reason, file=sys.stderr)
-            continue
-        b = build_lang(lang, lex, lang_pool, videos, tatoeba_meta(a.tatoeba, lang, lang_pool), en_authors)
+        reasons = beta_reasons(lang, n, evaluation)
+        b = build_lang(lang, lex, lang_pool, videos, tatoeba_meta(a.tatoeba, lang, lang_pool), en_authors,
+                       fill=lang not in LANGS)
         graded = None
-        if a.ranks:
+        if a.ranks and (a.ranks / f"{lang}.tsv.gz").exists():
             import graded_input
             graded = graded_input.extend_bundle(b, lang, lex, a.tatoeba, a.ranks, a.graded_cap)
             b, parts = graded_input.split_bands(display_forms(b))
@@ -790,19 +856,22 @@ def main(argv=None):
         b = display_forms(b) if graded is None else b
         name = write_bundle(b, a.out)
         inputs["packs"][lang] = sha(a.packs / lang / f"polingual-{lang}.sqlite.zst")
-        for f in (f"{ISO3[lang]}-eng_links.tsv.bz2", f"{ISO3[lang]}_sentences_detailed.tsv.bz2"):
-            inputs["tatoeba"][f.removesuffix(".tsv.bz2")] = sha(a.tatoeba / f)
+        for f in (a.tatoeba / f"{ISO3[lang]}-eng_links.tsv.bz2", sentences_path(a.tatoeba, ISO3[lang])):
+            if f.exists():
+                inputs["tatoeba"][f.name.removesuffix(".tsv.bz2")] = sha(f)
         entry = {"tag": tag, "file": name, "pack": lang, "items": len(b["items"]), "units": len(b["units"]),
                  "coverage": b["coverage"],
                  "tatoebaIdsMatched": b["tatoebaIdsMatched"], "tatoebaItems": b["tatoebaItems"],
                  **({"graded": graded} if graded else {})}
         write_sample(b, a.out)
         if len(b["units"]) < MIN_UNITS or b["coverage"]["tokenShare"] < MIN_TOKEN_SHARE:
-            excluded[tag] = (f"built with {len(b['units'])} units and token coverage {b['coverage']['tokenShare']}; "
-                             f"needs {MIN_UNITS} units and {MIN_TOKEN_SHARE}")
-            print(lang, "excluded:", excluded[tag], file=sys.stderr)
-            continue
-        entry["status"] = ship_status(evaluation) if lang in LANGS else "beta"
+            reasons.append(f"built with {len(b['units'])} units and token coverage {b['coverage']['tokenShare']}; "
+                           f"stable needs {MIN_UNITS} units and {MIN_TOKEN_SHARE}")
+        if not graded:
+            reasons.append("no frequency rank table, so no graded bands")
+        entry["status"] = ship_status(evaluation) if lang in LANGS and not reasons else "beta"
+        if entry["status"] == "beta":
+            entry["betaReasons"] = reasons + interval_reasons(lang, evaluation)
         if tag in by_lang:
             entry["lemmaError"] = by_lang[tag]
         manifest["langs"][tag] = entry

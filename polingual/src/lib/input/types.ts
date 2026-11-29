@@ -98,6 +98,7 @@ export interface InputManifest {
       tag?: string;
       pack?: string;
       status?: "stable" | "beta";
+      betaReasons?: string[];
       lemmaError?: LemmaError;
       graded?: { files: Record<string, { file: string; units: number; items: number; bytes: number }[]> };
     }

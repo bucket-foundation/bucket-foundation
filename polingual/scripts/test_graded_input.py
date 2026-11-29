@@ -123,5 +123,11 @@ class BandSets(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
 
 
+
+class Aligned(unittest.TestCase):
+    def test_a_token_missing_from_the_text_fails_alignment(self):
+        self.assertTrue(gi.aligned("chị em gái", [{"surface": "chị em"}, {"surface": "gái"}]))
+        self.assertFalse(gi.aligned("chị/em gái", [{"surface": "chị em"}, {"surface": "gái"}]))
+
 if __name__ == "__main__":
     unittest.main()

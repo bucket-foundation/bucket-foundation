@@ -296,13 +296,14 @@ class EndToEnd(unittest.TestCase):
             self.addCleanup(no_held.stop)
             ib.main(args)
             manifest = json.loads((out / "manifest.json").read_text())
-            self.assertNotIn("es", manifest["langs"])
-            self.assertIn("needs 20 units", manifest["excluded"]["es"])
+            self.assertEqual(manifest["langs"]["es"]["status"], "beta")
+            self.assertTrue(any("needs 20 units" in r for r in manifest["langs"]["es"]["betaReasons"]))
+            self.assertNotIn("excluded", manifest)
             self.assertTrue((out / "sample" / "es.json").exists())
             with mock.patch.object(ib, "MIN_UNITS", 1):
                 ib.main(args)
             manifest = json.loads((out / "manifest.json").read_text())
-            self.assertNotIn("es", manifest["excluded"])
+            self.assertFalse(any("needs 20 units" in r for r in manifest["langs"]["es"]["betaReasons"]))
             self.assertEqual(set(manifest["inputs"]), {"layers", "videos", "index", "tatoeba", "packs"})
             bundle = json.loads((out / manifest["langs"]["es"]["file"]).read_text())
             jsonschema.validate(bundle, SCHEMA)
@@ -384,34 +385,36 @@ class Policy(unittest.TestCase):
         self.assertLess(lo, 0.1)
         self.assertGreater(hi, 0.1)
 
-    def test_gate(self):
+    def test_beta_reasons(self):
         ok = {"golden": {"error": 0.04}, "heldOut": {"error": 0.06}}
-        self.assertIsNone(ib.gate("ru", 5000, ok))
-        self.assertIn("golden", ib.gate("ar", 1200, {"golden": {"error": 0.24}, "heldOut": {"error": 0.1}}))
-        self.assertIn("held-out", ib.gate("tr", 5000, {"golden": {"error": 0.06}, "heldOut": {"error": 0.14}}))
-        self.assertIn("held-out set", ib.gate("pl", 2000, {"golden": {"error": 0.1}}))
-        self.assertIsNone(ib.gate("de", 5000, {"golden": {"error": 0.04}, "heldOut": {"error": 0.11, "ci95": [0.063, 0.186]}}))
-        self.assertIn("below 200", ib.gate("ta", 35, ok))
+        self.assertEqual(ib.beta_reasons("ru", 5000, ok), [])
+        self.assertIn("golden", ib.beta_reasons("ar", 1200, {"golden": {"error": 0.24}, "heldOut": {"error": 0.1}})[0])
+        self.assertIn("held-out", ib.beta_reasons("tr", 5000, {"golden": {"error": 0.06}, "heldOut": {"error": 0.14}})[0])
+        self.assertIn("held-out set", ib.beta_reasons("pl", 2000, {"golden": {"error": 0.1}})[0])
+        self.assertEqual(ib.beta_reasons("de", 5000, {"golden": {"error": 0.04}, "heldOut": {"error": 0.11, "ci95": [0.063, 0.186]}}), [])
+        self.assertIn("below 200", ib.beta_reasons("ta", 35, ok)[0])
+        self.assertEqual(len(ib.beta_reasons("sa", 3, {})), 3)
         self.assertEqual(ib.GOLDEN_MAX_ERROR, 0.10)
+
+    def test_app_langs_all_built(self):
+        self.assertEqual(set(ib.APP_LANGS) - set(ib.ISO3), set())
 
     def test_shipped_manifest_policy(self):
         manifest = json.loads((SHIPPED / "manifest.json").read_text())
+        self.assertNotIn("excluded", manifest)
+        self.assertEqual({ib.BCP47.get(l, l) for l in ib.APP_LANGS}, set(manifest["langs"]))
         for tag, entry in manifest["langs"].items():
             with self.subTest(tag=tag):
-                self.assertGreaterEqual(entry["units"], ib.MIN_UNITS)
-                self.assertGreaterEqual(entry["coverage"]["tokenShare"], ib.MIN_TOKEN_SHARE)
-                ev = manifest["lemmaEvaluation"]["byLang"].get(tag)
-                if ev:
+                self.assertGreater(entry["units"], 0)
+                ev = manifest["lemmaEvaluation"]["byLang"].get(tag, {})
+                if entry["status"] == "stable":
+                    self.assertIn(entry["pack"], ib.LANGS)
+                    self.assertEqual(ib.ship_status(ev), "stable")
+                    self.assertGreaterEqual(entry["units"], ib.MIN_UNITS)
+                    self.assertGreaterEqual(entry["coverage"]["tokenShare"], ib.MIN_TOKEN_SHARE)
                     self.assertLessEqual(ev["golden"]["error"], ib.GOLDEN_MAX_ERROR)
-                if ev and "heldOut" in ev:
-                    self.assertGreaterEqual(ev["heldOut"]["tokens"], 50)
                 else:
-                    self.assertIn(tag, manifest["lemmaEvaluation"]["heldOut"]["langs"])
-        self.assertNotIn("ar", manifest["langs"])
-        for tag, entry in manifest["langs"].items():
-            ev = manifest["lemmaEvaluation"]["byLang"].get(tag, {})
-            self.assertEqual(entry["status"], ib.ship_status(ev) if entry["pack"] in ib.LANGS else "beta")
-            self.assertIn("ci95", entry["lemmaError"]["heldOut"])
+                    self.assertEqual(entry["status"], "beta")
         self.assertEqual(manifest["bandBaseEnv"], "NEXT_PUBLIC_POLINGUAL_INPUT_BASE")
         self.assertIsNone(manifest["bandBase"])
         self.assertTrue(any("Share-alike" in c for c in manifest["credits"]))
@@ -441,9 +444,12 @@ class GoldenRegression(unittest.TestCase):
         manifest = json.loads((SHIPPED / "manifest.json").read_text())
         for tag, entry in manifest["langs"].items():
             lang = entry.get("pack", tag)
+            if lang not in gold:
+                continue
+            recorded = manifest["lemmaEvaluation"]["byLang"][tag]["golden"]["error"]
             with self.subTest(lang=lang):
                 rate, wrong = ib.golden_error_rate(ib.golden_lexicon(lang, a), gold[lang])
-                self.assertLessEqual(rate, ib.GOLDEN_MAX_ERROR, wrong)
+                self.assertLessEqual(rate, ib.GOLDEN_MAX_ERROR if entry["status"] == "stable" else recorded + 0.001, wrong)
 
 
 if __name__ == "__main__":
