@@ -314,6 +314,7 @@ public enum Cefr {
                 ex.level = spec.sentenceLevel
                 ex.sentenceId = id
                 ex.options = shuffle([answer] + wrong, &rng)
+                ex.optionMeanings = sentenceMeanings(corpus, lang, root, wrong)
                 if let r = s.r[lang], !r.isEmpty { ex.answerReading = Reading(roman: r) }
                 return ex
             }

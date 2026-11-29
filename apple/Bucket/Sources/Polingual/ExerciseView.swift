@@ -79,6 +79,7 @@ struct ExerciseView: View {
     @State private var assign: [String: String] = [:]
     @State private var holding: String?
     @State private var matchDone = false
+    @State private var drillAnswered = false
     @State private var built: [Int] = []
     @State private var started = Date()
     @State private var autoFocused = false
@@ -88,7 +89,7 @@ struct ExerciseView: View {
     var columns: AnyLayout { sideways ? AnyLayout(HStackLayout(alignment: .top, spacing: 20)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 14)) }
 
     var accepted: [String] { ex.accept ?? [ex.answer] }
-    var answered: Bool { ex.kind == .intro || picked != nil || verdict != nil || matchDone }
+    var answered: Bool { ex.kind == .intro || picked != nil || verdict != nil || matchDone || drillAnswered }
     var slow: Bool { Date().timeIntervalSince(started) > 15 }
     var reportable: Bool { answered || [.letter, .letterSound, .minimalPair, .blend].contains(ex.kind) }
     var targetName: String { langName(ex.lang) }
@@ -129,7 +130,7 @@ struct ExerciseView: View {
             switch ex.kind {
             case .intro where ex.spoken != nil: PairMeet(ex: ex) { onDone([]) }
             case .intro: intro
-            case .letter where letterSound != nil: LetterQuiz(ex: ex, sound: letterSound!, say: letterSay!, onDone: drillDone, asks: false)
+            case .letter where letterSound != nil: LetterQuiz(ex: ex, sound: letterSound!, say: letterSay!, onDone: drillDone, onReveal: { drillAnswered = true }, asks: false)
             case .letterSound where letterSound != nil: LetterSoundDrill(ex: ex, sound: letterSound!, say: letterSay!, onDone: drillDone)
             case .minimalPair: PairDrill(ex: ex, onDone: drillDone)
             case .blend: BlendDrill(ex: ex, onDone: drillDone)
@@ -328,7 +329,7 @@ struct ExerciseView: View {
                             AnswerRow(word: o, lang: optionLang(o), state: accepted.contains(o) ? .right : o == picked ? .wrong : .other,
                                       flag: ex.optionLangs != nil || accepted.contains(o), reading: sameLangReadings ? r(o, optionLang(o)) : nil,
                                       say: ex.kind == .gender ? Self.spokenArticle(o, ex) : nil,
-                                      tag: optionLang(o) == ex.answerLang ? nil : langName(optionLang(o)))
+                                      foreign: optionLang(o) != ex.answerLang, meaning: ex.optionMeanings?[o], meaningLang: ex.root)
                         }
                     }
                     Notes(ex: ex, showNote: !accepted.contains(picked) || ex.kind == .conjugate || ex.kind == .gender, readings: readings)

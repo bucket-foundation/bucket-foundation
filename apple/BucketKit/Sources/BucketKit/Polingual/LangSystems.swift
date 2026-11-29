@@ -724,6 +724,7 @@ public struct Exercise: Sendable {
     public var segments: [String]?
     public var hint: String?
     public var meaning: String?
+    public var optionMeanings: [String: String]?
     public var nativeVoice = false
 
     public init(kind: ExerciseKind, itemId: String, lang: String, root: String, prompt: String, promptLang: String, answer: String, answerLang: String, note: String? = nil) {
@@ -865,6 +866,17 @@ public func sentenceDistractors(_ corpus: LangCorpus, _ lang: String, _ root: St
     return out
 }
 
+public func sentenceMeanings(_ corpus: LangCorpus, _ lang: String, _ root: String, _ texts: [String]) -> [String: String] {
+    var want = Set(texts)
+    var out: [String: String] = [:]
+    for id in corpus.poolKeys where !want.isEmpty {
+        guard let s = corpus.pool[id], let t = s.t[lang], want.contains(t), let m = s.t[root], !m.isEmpty else { continue }
+        out[t] = m
+        want.remove(t)
+    }
+    return out
+}
+
 public func relevantNote(_ note: String?, _ system: LangSystem) -> String? {
     guard let note, !note.isEmpty else { return nil }
     var names = system.targets.compactMap { Lang.info[$0]?.name }
@@ -967,6 +979,7 @@ public func exerciseFor(_ corpus: LangCorpus, _ system: LangSystem, _ item: Lang
         }
         let d = sentenceDistractors(corpus, lang, root, sent.id, &rng)
         common.options = shuffle([text] + d, &rng)
+        common.optionMeanings = sentenceMeanings(corpus, lang, root, d)
         return common
     }
     if let cloze = clozeFor(item, lang), roll < 0.6 {
@@ -989,6 +1002,18 @@ public func exerciseFor(_ corpus: LangCorpus, _ system: LangSystem, _ item: Lang
     ex.answerReading = tr
     ex.meaning = rootWord.isEmpty ? nil : rootWord
     return ex
+}
+
+public func phraseBank(_ corpus: LangCorpus, _ item: LangItem, _ ex: Exercise, _ root: String, _ rng: inout Rng) -> Exercise {
+    let toks = tokenize(ex.answer, ex.answerLang)
+    guard ex.kind == .translate, toks.count >= 3 else { return ex }
+    let other = distractors(corpus, item, ex.answerLang, root, &rng, 1).first ?? ""
+    let extra = Array(shuffle(tokenize(other, ex.answerLang), &rng).filter { !toks.contains($0) }.prefix(2))
+    var bank = ex
+    bank.kind = .wordbank
+    bank.tokens = shuffle(toks + extra, &rng)
+    bank.accept = [joinTokens(toks, ex.answerLang)]
+    return bank
 }
 
 func genderExercise(_ item: LangItem, _ lang: String, _ root: String, _ rng: inout Rng) -> Exercise {
