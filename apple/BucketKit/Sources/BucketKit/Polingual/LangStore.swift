@@ -251,7 +251,8 @@ public final class LangStore {
         guard let a = await core, let b = await cog, let p = await ph,
               let cj = try? JSON.parse(a), let gj = try? JSON.parse(b), let pj = try? JSON.parse(p) else { return nil }
         let lj = await layers.flatMap { try? JSON.parse($0) }
-        let c = buildLangCorpus(core: cj, cognates: gj, phrases: pj, layers: lj)
+        let aj = seed("lang-accept.json").flatMap { try? JSON.parse($0) }
+        let c = buildLangCorpus(core: cj, cognates: gj, phrases: pj, layers: lj, accept: aj)
         return c.items.isEmpty ? nil : c
     }
 
