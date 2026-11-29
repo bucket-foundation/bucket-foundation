@@ -1,6 +1,7 @@
 import json
 import os
 import sqlite3
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -46,21 +47,21 @@ class Fixture:
         self.semantic = os.path.join(root, "sem.bin")
         rng = np.random.default_rng(1)
         rng.standard_normal((len(LANGS) + 1, SEM_DIM)).astype("<f4").tofile(self.semantic)
-        self.base = os.path.join(root, "base.json")
+        self.baseline = []
         self.out = os.path.join(root, "out.json")
 
     def write_base(self, photons):
-        with open(self.base, "w", encoding="utf-8") as f:
-            json.dump(photons, f, ensure_ascii=False, separators=(",", ":"))
+        self.baseline = photons
 
     def run(self):
-        return slice_builder.build(self.corpus, self.db, self.semantic, self.base, self.out)
+        return slice_builder.build(self.corpus, self.db, self.semantic, self.baseline, self.out)
 
     def result(self):
         with open(self.out, encoding="utf-8") as f:
             return json.load(f)
 
 
+GONE = [photon("photon:word:gone", "en", "gone"), photon("photon:word:gone2", "en", "gone2")]
 OLD_LISTS = {"means_like": [["photon:word:gone", 0.5]], "means_like_same": [["photon:word:gone2", 0.4]]}
 
 
@@ -68,7 +69,7 @@ class BuildKeepsExistingLists(unittest.TestCase):
     def test_lists_survive_when_the_vector_row_is_missing(self):
         with tempfile.TemporaryDirectory() as root:
             fx = Fixture(root, agua_row=None)
-            base = [photon("photon:word:es:agua", "es", "agua", **OLD_LISTS), photon("photon:word:grc:old", "grc", "old", **OLD_LISTS)]
+            base = [photon("photon:word:es:agua", "es", "agua", **OLD_LISTS), photon("photon:word:grc:old", "grc", "old", **OLD_LISTS), *GONE]
             fx.write_base(base)
             fx.run()
             kept = {p["id"]: p for p in fx.result()}
@@ -78,7 +79,7 @@ class BuildKeepsExistingLists(unittest.TestCase):
     def test_existing_lists_are_not_replaced_when_neighbours_exist(self):
         with tempfile.TemporaryDirectory() as root:
             fx = Fixture(root, agua_row=0)
-            base = [photon("photon:word:es:agua", "es", "agua", **OLD_LISTS)]
+            base = [photon("photon:word:es:agua", "es", "agua", **OLD_LISTS), *GONE]
             fx.write_base(base)
             fx.run()
             kept = {p["id"]: p for p in fx.result()}
@@ -101,6 +102,61 @@ class BuildKeepsExistingLists(unittest.TestCase):
         base = [photon("a", "es", "a", **OLD_LISTS)]
         with self.assertRaises(SystemExit):
             slice_builder.assert_lists_kept(base, [{**base[0], "meaning_en": "other"}])
+
+    def test_a_regressed_local_file_does_not_change_the_result(self):
+        with tempfile.TemporaryDirectory() as root:
+            fx = Fixture(root, agua_row=None)
+            base = [photon("photon:word:es:agua", "es", "agua", **OLD_LISTS), *GONE]
+            fx.write_base(base)
+            with open(fx.out, "w", encoding="utf-8") as f:
+                json.dump([photon("photon:word:es:agua", "es", "agua")], f)
+            fx.run()
+            self.assertEqual({p["id"]: p for p in fx.result()}["photon:word:es:agua"], base[0])
+
+    def test_the_build_fails_on_a_dangling_reference(self):
+        with self.assertRaises(SystemExit):
+            slice_builder.assert_lists_kept([], [photon("a", "es", "a", means_like=[["missing", 0.5]])])
+
+    def test_references_to_indexed_ids_are_added_and_unindexed_ones_dropped_from_new_entries(self):
+        with tempfile.TemporaryDirectory() as root:
+            fx = Fixture(root, agua_row=0)
+            fx.write_base([photon("photon:word:en:w0", "en", "w0", means_like=[["photon:word:es:agua", 0.9]])])
+            out = {"new": photon("new", "es", "new", means_like=[["photon:word:it:w2", 0.9], ["photon:word:gone", 0.8]]),
+                   "photon:word:en:w0": fx.baseline[0]}
+            conn = sqlite3.connect(fx.db)
+            by_id = {r[0]: r for r in conn.execute(f"SELECT {COLUMNS} FROM photons").fetchall()}
+            added, dropped = slice_builder.close_references(out, {"photon:word:en:w0"}, by_id)
+            self.assertEqual((added, dropped), (2, 1))
+            self.assertIn("photon:word:it:w2", out)
+            self.assertEqual(out["new"]["means_like"], [["photon:word:it:w2", 0.9]])
+            self.assertEqual(slice_builder.dangling_references(list(out.values())), [])
+
+
+class Baseline(unittest.TestCase):
+    def test_an_unreadable_baseline_fails_with_a_clear_error(self):
+        with tempfile.TemporaryDirectory() as repo:
+            subprocess.run(["git", "init", "-q", repo], check=True)
+            with self.assertRaises(SystemExit) as caught:
+                slice_builder.read_baseline("no-such-ref", repo)
+            self.assertIn("cannot read baseline", str(caught.exception))
+
+    def test_a_committed_baseline_is_read_through_git(self):
+        with tempfile.TemporaryDirectory() as repo:
+            subprocess.run(["git", "init", "-q", repo], check=True)
+            os.makedirs(os.path.join(repo, "_intake", "photons"))
+            with open(os.path.join(repo, slice_builder.OUT_REL), "w", encoding="utf-8") as f:
+                json.dump([photon("a", "es", "a")], f)
+            env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+            subprocess.run(["git", "-C", repo, "add", "-A"], check=True)
+            subprocess.run(["git", "-C", repo, "commit", "-q", "-m", "x"], check=True, env=env)
+            self.assertEqual(slice_builder.read_baseline("HEAD", repo)[0]["id"], "a")
+
+
+class ShippedSlice(unittest.TestCase):
+    def test_the_shipped_slice_has_no_dangling_references(self):
+        with open(slice_builder.OUT_JSON, encoding="utf-8") as f:
+            photons = json.load(f)
+        self.assertEqual(slice_builder.dangling_references(photons)[:3], [])
 
 
 if __name__ == "__main__":

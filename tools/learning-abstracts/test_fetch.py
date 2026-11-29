@@ -29,7 +29,8 @@ class RedistributableChecks(unittest.TestCase):
 
     def test_crossref_licences_lists_every_creative_commons_url(self):
         msg = {"license": [{"URL": "https://creativecommons.org/licenses/by-nc/4.0/"}, {"URL": "https://creativecommons.org/licenses/by/4.0/"}, {"URL": "https://publisher.example/terms"}]}
-        self.assertEqual(fetch.crossref_licences(msg), ["cc-by-nc", "cc-by"])
+        self.assertEqual(fetch.crossref_licences(msg, "2026-11-29", "cc-by-nc"), ["cc-by-nc"])
+        self.assertEqual(fetch.crossref_licences({"license": [{**msg["license"][0], "content-version": "vor"}, {**msg["license"][1], "content-version": "vor"}]}, "2026-11-29"), ["cc-by-nc", "cc-by"])
 
     def test_a_licence_for_the_accepted_manuscript_or_text_mining_does_not_confirm(self):
         for version in ("am", "tdm", "other"):
@@ -41,7 +42,17 @@ class RedistributableChecks(unittest.TestCase):
             lic = {"URL": "https://creativecommons.org/licenses/by/4.0/"}
             if version:
                 lic["content-version"] = version
-            self.assertEqual(fetch.crossref_licences({"license": [lic]}, "2026-11-29"), ["cc-by"], version)
+            self.assertEqual(fetch.crossref_licences({"license": [lic]}, "2026-11-29", "cc-by"), ["cc-by"], version)
+
+    def test_an_unspecified_version_confirms_only_when_openalex_reports_the_same_licence(self):
+        msg = {"license": [{"URL": "https://creativecommons.org/licenses/by/4.0/", "content-version": "unspecified"}]}
+        self.assertEqual(fetch.crossref_licences(msg, "2026-11-29", "cc-by"), ["cc-by"])
+        self.assertEqual(fetch.crossref_licences(msg, "2026-11-29", "cc-by-sa"), [])
+        self.assertEqual(fetch.crossref_licences(msg, "2026-11-29", None), [])
+
+    def test_a_version_of_record_licence_needs_no_corroboration(self):
+        msg = {"license": [{"URL": "https://creativecommons.org/licenses/by/4.0/", "content-version": "vor"}]}
+        self.assertEqual(fetch.crossref_licences(msg, "2026-11-29", None), ["cc-by"])
 
     def test_a_licence_that_starts_later_does_not_confirm(self):
         lic = {"URL": "https://creativecommons.org/licenses/by/4.0/", "content-version": "vor", "start": {"date-time": "2027-01-01T00:00:00Z"}}

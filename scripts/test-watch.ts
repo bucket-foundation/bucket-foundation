@@ -103,7 +103,8 @@ for (const film of index.films) {
       if (lang !== "en") {
         const en = parse(path.join(WATCH, film.id, "en.vtt"));
         const english = new Set(en.map((c) => c.text.replace(/\n/g, " ")));
-        const words = (text: string) => text.match(/\p{L}+/gu) ?? [];
+        const letters = new RegExp("\\p{L}+", "gu");
+        const words = (text: string) => text.match(letters) ?? [];
         const same = cues.filter((c) => words(c.text).length > 1 && english.has(c.text.replace(/\n/g, " "))).length;
         assert.ok(same <= cues.length * 0.2, `${same} cues left in English`);
       }

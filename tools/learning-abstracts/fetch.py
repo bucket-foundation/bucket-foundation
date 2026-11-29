@@ -136,20 +136,21 @@ def licence_started(lic: dict, today: str) -> bool:
     return not start or start[:10] <= today
 
 
-def crossref_licences(msg: dict, today: str | None = None) -> list[str]:
+def crossref_licences(msg: dict, today: str | None = None, corroborated: str | None = None) -> list[str]:
     today = today or time.strftime("%Y-%m-%d", time.gmtime())
     found = []
     for lic in msg.get("license") or []:
         url = lic.get("URL") or ""
         if "creativecommons.org" not in url:
             continue
-        if (lic.get("content-version") or "unspecified") not in COVERED_VERSIONS or not licence_started(lic, today):
+        version = lic.get("content-version") or "unspecified"
+        if version not in COVERED_VERSIONS or not licence_started(lic, today):
             continue
         m = re.search(r"/(licenses|publicdomain)/([a-z0-9-]+)", url)
-        if m:
-            found.append("public-domain" if m.group(1) == "publicdomain" else f"cc-{m.group(2)}")
-        else:
-            found.append("cc")
+        label = ("public-domain" if m.group(1) == "publicdomain" else f"cc-{m.group(2)}") if m else "cc"
+        if version == "unspecified" and label != corroborated:
+            continue
+        found.append(label)
     return found
 
 
@@ -206,6 +207,7 @@ def resolve(cache: Path, work: dict) -> dict | None:
     if rec is None and not doi and work.get("title") and len(norm_title(work["title"])) >= 20:
         rec = openalex_by_title(cache, work["title"], work.get("year"))
     licence, landing = openalex_licence(rec) if rec else (None, None)
+    openalex_label = licence
     text = rebuild_inverted(rec.get("abstract_inverted_index")) if rec else None
     source = rec.get("id") if rec and text else None
     doi = doi or ((rec or {}).get("doi") or "").replace("https://doi.org/", "") or None
@@ -217,7 +219,7 @@ def resolve(cache: Path, work: dict) -> dict | None:
         msg = crossref_by_doi(cache, doi)
         if msg:
             licence = licence or crossref_licence(msg)
-            confirmed = licence in crossref_licences(msg)
+            confirmed = licence in crossref_licences(msg, None, openalex_label)
             if not text:
                 text = strip_jats(msg.get("abstract"))
                 source = f"https://api.crossref.org/works/{doi}" if text else None
