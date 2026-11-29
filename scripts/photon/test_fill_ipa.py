@@ -3,7 +3,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from fill_ipa import edit_distance, normalize, parse_json, valid_llm_ipa
+from fill_ipa import edit_distance, normalize
+from fill_ipa_kaikki import first_ipa, replace_llm, variants
 
 
 def test_normalize_drops_stress_brackets_and_alternates():
@@ -17,16 +18,20 @@ def test_edit_distance_counts_phone_edits():
     assert edit_distance([], list("ab")) == 2
 
 
-def test_valid_llm_ipa_wraps_and_rejects():
-    assert valid_llm_ipa("ˈpe.ro") == "/ˈpe.ro/"
-    assert valid_llm_ipa("/ˈpe.ro/") == "/ˈpe.ro/"
-    assert valid_llm_ipa(None) is None
-    assert valid_llm_ipa("PERO") is None
+def test_variants_strip_edges_and_case():
+    assert variants("Nein.") == ["Nein.", "Nein", "nein"]
 
 
-def test_parse_json_finds_object_in_noise():
-    assert parse_json('ok {"a": "/a/"} done') == {"a": "/a/"}
-    assert parse_json("no json") == {}
+def test_first_ipa_keeps_one_transcription():
+    assert first_ipa("/das/, /dɑs/") == "/das/"
+
+
+def test_llm_rows_take_wiktionary_or_drop():
+    rows = [["a", "de", "Nein", "", "", "/x/", "", 0, 0, "llm"], ["b", "de", "Zzz", "", "", "/y/", "", 0, 0, "llm"]]
+    stats = replace_llm(rows, {"de": lambda w: "/naɪ̯n/" if w == "Nein" else None})
+    assert rows[0][5] == "/naɪ̯n/" and rows[0][9] == "wiktionary"
+    assert rows[1][5] is None and rows[1][9] is None
+    assert stats == {"de": {"wiktionary": 1, "dropped": 1}}
 
 
 def test_manifest_matches_shipped_file():
@@ -47,5 +52,5 @@ def test_manifest_matches_shipped_file():
     for lang, v in manifest["after"].items():
         if v["epitran"]:
             assert manifest["epitran_validation"][lang]["ship"]
-        if v["llm"]:
-            assert manifest["llm_validation"][lang]["ship"]
+        assert "llm" not in v
+    assert not any(r[9] == "llm" for r in rows)
