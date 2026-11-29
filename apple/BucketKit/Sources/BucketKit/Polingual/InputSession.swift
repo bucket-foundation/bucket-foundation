@@ -269,6 +269,39 @@ public struct InputPage: Sendable {
     public var sets: InputLoad<InputBundle>
 }
 
+public struct InputPager: Equatable, Sendable {
+    public private(set) var part = 0
+    public private(set) var parts = 0
+    public private(set) var loading = true
+    public private(set) var request = 0
+
+    public init() {}
+
+    public var canNext: Bool { !loading && part + 1 < parts }
+    public var canPrevious: Bool { !loading && part > 0 }
+
+    public mutating func next() { if canNext { go(part + 1) } }
+
+    public mutating func previous() { if canPrevious { go(part - 1) } }
+
+    public mutating func retry() { if !loading { go(part) } }
+
+    public mutating func begin() { loading = true }
+
+    public mutating func finish(_ page: InputPage) {
+        loading = false
+        guard page.parts > 0 else { return }
+        part = page.part
+        parts = page.parts
+    }
+
+    mutating func go(_ index: Int) {
+        part = index
+        loading = true
+        request += 1
+    }
+}
+
 public enum InputLoad<Value: Sendable>: Sendable {
     case ready(Value), empty, offline, badData
 }

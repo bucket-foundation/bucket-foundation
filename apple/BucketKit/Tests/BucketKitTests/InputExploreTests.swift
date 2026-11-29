@@ -174,6 +174,49 @@ private func label<T>(_ l: InputLoad<T>) -> String {
     #expect(label((await retry.sets("es", level: .band(2000), part: 1)).sets) == "ready")
 }
 
+@Test func partButtonsWorkAtEachEndInTheMiddleAndAfterAFailure() {
+    func page(_ part: Int, _ sets: InputLoad<InputBundle> = .empty) -> InputPage { InputPage(part: part, parts: 3, sets: sets) }
+    var pager = InputPager()
+    #expect(!pager.canNext && !pager.canPrevious)
+    pager.finish(page(0))
+    #expect(pager.canNext && !pager.canPrevious)
+    pager.previous()
+    #expect(pager.part == 0 && pager.request == 0)
+
+    pager.next()
+    #expect(pager.part == 1 && pager.request == 1 && !pager.canNext && !pager.canPrevious)
+    pager.next()
+    #expect(pager.part == 1 && pager.request == 1)
+    pager.finish(page(1))
+    #expect(pager.canNext && pager.canPrevious)
+
+    pager.next()
+    pager.finish(page(2))
+    #expect(pager.part == 2 && !pager.canNext && pager.canPrevious)
+    pager.next()
+    #expect(pager.part == 2 && pager.request == 2)
+
+    for failure in [InputLoad<InputBundle>.badData, .offline] {
+        pager = InputPager()
+        pager.finish(page(0))
+        pager.next()
+        pager.finish(page(1, failure))
+        #expect(pager.part == 1 && pager.canNext && pager.canPrevious)
+        var back = pager
+        back.previous()
+        #expect(back.part == 0)
+        var again = pager
+        again.retry()
+        #expect(again.part == 1 && again.request == pager.request + 1)
+        pager.next()
+        pager.finish(page(2))
+        #expect(pager.part == 2)
+    }
+    pager.previous()
+    pager.finish(InputPage(sets: .badData))
+    #expect(pager.part == 1 && pager.parts == 3 && pager.canNext && pager.canPrevious)
+}
+
 @Test func creditsComeOnlyFromEachItemAndUnit() throws {
     let data = Data(#"""
     {"format":"polingual-input","lang":"es","attribution":["Lemmas from X, CC BY-SA 3.0"],"items":[

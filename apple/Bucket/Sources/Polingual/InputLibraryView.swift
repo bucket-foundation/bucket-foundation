@@ -46,19 +46,16 @@ func inputLevelID(_ level: InputLevel) -> String {
     }
 }
 
-struct InputPart: Hashable {
-    var index = 0
-    var tries = 0
-}
-
 struct InputEntrySection: View {
     let open: () -> Void
 
     var body: some View {
+        let detail = InputCopy.entryDetail.text()
         Section {
-            LearnTile(title: String(localized: "Read with help"), detail: String(localized: "Sentences by language and level. Tap a word to see the sentence meaning."), face: PL.malachite, lip: PL.malachiteDeep, open: open) {
+            LearnTile(title: String(localized: "Read with help"), detail: String(detail.characters), face: PL.malachite, lip: PL.malachiteDeep, open: open) {
                 LearnSymbol(name: "text.magnifyingglass")
             }
+            .accessibilityLabel(Text(AttributedString(String(localized: "Read with help") + ", ") + detail))
             .accessibilityIdentifier("input-entry")
             .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
             .listRowSeparator(.hidden)
@@ -69,7 +66,7 @@ struct InputEntrySection: View {
 
 struct InputBeta: View {
     var body: some View {
-        Text("Beta").font(PL.text(13, .semibold)).foregroundStyle(PL.inkDim).accessibilityIdentifier("input-beta")
+        InputLabel(.beta).font(PL.text(13, .semibold)).foregroundStyle(PL.inkDim).accessibilityIdentifier("input-beta")
     }
 }
 
@@ -79,13 +76,13 @@ struct InputInfoRows: View {
     var body: some View {
         if info.beta { InputBeta() }
         if let percent = info.percent {
-            Text("Our word list covers \(percent)% of the words in the Starter sets. Other levels were not measured here.").accessibilityIdentifier("input-measured")
+            InputLabel(.measured, percent).accessibilityIdentifier("input-measured")
         } else {
-            Text("Word list coverage is unknown.").accessibilityIdentifier("input-measured")
+            InputLabel(.unmeasured).accessibilityIdentifier("input-measured")
         }
         switch info.gap {
-        case .noBands: Text("This language has no word levels yet. Only Starter sets are available.").accessibilityIdentifier("input-no-bands")
-        case .someBands: Text("Some word levels are not available yet.").accessibilityIdentifier("input-some-bands")
+        case .noBands: InputLabel(.noBands).accessibilityIdentifier("input-no-bands")
+        case .someBands: InputLabel(.someBands).accessibilityIdentifier("input-some-bands")
         case nil: EmptyView()
         }
     }
@@ -99,13 +96,13 @@ private struct InputNotice<Value: Sendable>: View {
         Section {
             switch state {
             case .offline:
-                Text("You seem to be offline. Connect, then try again.").accessibilityIdentifier("input-offline")
+                InputLabel(.offline).accessibilityIdentifier("input-offline")
             case .badData:
-                Text("The sentences did not load. The problem is on our side.").accessibilityIdentifier("input-error")
+                InputLabel(.badData).accessibilityIdentifier("input-error")
             case .empty, .ready:
-                Text("There are no sentence sets here yet.").accessibilityIdentifier("input-empty")
+                InputLabel(.empty).accessibilityIdentifier("input-empty")
             }
-            Button("Try again", action: retry).accessibilityIdentifier("input-retry")
+            Button(action: retry) { InputLabel(.retry) }.accessibilityIdentifier("input-retry")
         }
         .foregroundStyle(PL.ink)
         .listRowBackground(PL.card)
@@ -114,7 +111,7 @@ private struct InputNotice<Value: Sendable>: View {
 
 private struct InputLoading: View {
     var body: some View {
-        Section { ProgressView("Loading sentences").frame(maxWidth: .infinity) }
+        Section { ProgressView { InputLabel(.loading) }.frame(maxWidth: .infinity) }
             .listRowBackground(Color.clear)
             .accessibilityIdentifier("input-loading")
     }
@@ -166,9 +163,9 @@ struct InputLanguages: View {
                         Spacer()
                         if let catalog {
                             if let info = catalog[code] {
-                                if info.beta { Text("Beta").font(PL.text(13, .semibold)).foregroundStyle(PL.inkDim) }
+                                if info.beta { InputLabel(.beta).font(PL.text(13, .semibold)).foregroundStyle(PL.inkDim) }
                             } else {
-                                Text("No sentences yet").font(PL.text(13)).foregroundStyle(PL.inkDim)
+                                InputLabel(.noSentences).font(PL.text(13)).foregroundStyle(PL.inkDim)
                             }
                         }
                     }
@@ -234,9 +231,7 @@ struct InputSets: View {
     let level: InputLevel
     let open: (InputReading) -> Void
     @State private var state: InputLoad<[InputReading]>?
-    @State private var part = InputPart()
-    @State private var parts = 0
-    @State private var shown = 0
+    @State private var pager = InputPager()
     @State private var info: InputInfo?
 
     var body: some View {
@@ -244,13 +239,13 @@ struct InputSets: View {
             if info?.beta == true {
                 Section { InputBeta() }.listRowBackground(PL.card)
             }
-            if parts > 1 {
+            if pager.parts > 1 {
                 Section {
-                    Text("Part \(shown + 1) of \(parts)").accessibilityIdentifier("input-part")
-                    Button("Next part") { go(shown + 1) }.disabled(state == nil || shown + 1 >= parts).accessibilityIdentifier("input-next")
-                    Button("Previous part") { go(shown - 1) }.disabled(state == nil || shown == 0).accessibilityIdentifier("input-previous")
+                    InputLabel(.part, pager.part + 1, pager.parts).accessibilityIdentifier("input-part")
+                    Button { pager.next() } label: { InputLabel(.next) }.disabled(!pager.canNext).accessibilityIdentifier("input-next")
+                    Button { pager.previous() } label: { InputLabel(.previous) }.disabled(!pager.canPrevious).accessibilityIdentifier("input-previous")
                 } footer: {
-                    Text("Each part downloads when you open it.")
+                    InputLabel(.partDownload)
                 }
                 .foregroundStyle(PL.ink)
                 .listRowBackground(PL.card)
@@ -273,33 +268,25 @@ struct InputSets: View {
                         .accessibilityIdentifier("input-set")
                     }
                 } footer: {
-                    Text("Each set holds separate sentences.")
+                    InputLabel(.setNote)
                 }
                 .listRowBackground(PL.card)
-            case .some(let other): InputNotice(state: other) { part.tries += 1 }
+            case .some(let other): InputNotice(state: other) { pager.retry() }
             }
         }
         .paper()
         .navigationTitle(inputLevelName(level))
         .inlineTitle()
-        .task(id: part) {
-            let wanted = part.index
+        .task(id: pager.request) {
+            pager.begin()
             state = nil
-            let page = await InputConfig.repo.sets(lang, level: level, part: wanted)
+            let page = await InputConfig.repo.sets(lang, level: level, part: pager.part)
             let got = await readings(page)
             guard !Task.isCancelled else { return }
-            if page.parts > 0 {
-                parts = page.parts
-                shown = page.part
-            }
+            pager.finish(page)
             if let found = page.info { info = found }
             state = got
         }
-    }
-
-    func go(_ index: Int) {
-        shown = index
-        part = InputPart(index: index, tries: part.tries + 1)
     }
 
     func readings(_ page: InputPage) async -> InputLoad<[InputReading]> {
@@ -346,7 +333,7 @@ struct InputReader: View {
                     Text("Sentence set").font(PL.text(13, .semibold)).foregroundStyle(PL.inkDim)
                     if reading.beta { InputBeta() }
                     InputCoverage(value: reading.coverage)
-                    Text("Tap a word to see the sentence meaning.").foregroundStyle(PL.inkDim)
+                    InputLabel(.tapHint).foregroundStyle(PL.inkDim)
                     ForEach(reading.items) { item in
                         FlowLayout(spacing: 2) {
                             ForEach(Array(item.words.enumerated()), id: \.offset) { _, w in
@@ -376,7 +363,7 @@ struct InputReader: View {
 
 struct InputOriginNote: View {
     var body: some View {
-        Text("Translation origin unknown").font(PL.text(13)).foregroundStyle(PL.inkDim).accessibilityIdentifier("input-origin-unknown")
+        InputLabel(.originUnknown).font(PL.text(13)).foregroundStyle(PL.inkDim).accessibilityIdentifier("input-origin-unknown")
     }
 }
 
@@ -387,9 +374,9 @@ struct InputCredits: View {
         VStack(alignment: .leading, spacing: PL.Space.s2) {
             ForEach(reading.items) { InputItemCredit(item: $0) }
             if reading.wordCredits.isEmpty {
-                Text("Word forms: source and licence unknown").accessibilityIdentifier("input-credit-words")
+                InputLabel(.wordSourceUnknown).accessibilityIdentifier("input-credit-words")
             }
-            ForEach(reading.wordCredits, id: \.self) { Text(verbatim: $0).accessibilityIdentifier("input-credit-words") }
+            ForEach(reading.wordCredits, id: \.self) { InputLabel(InputCopy.english($0)).accessibilityIdentifier("input-credit-words") }
         }
         .font(PL.text(12))
         .foregroundStyle(PL.inkDim)
@@ -403,19 +390,19 @@ private struct InputItemCredit: View {
         VStack(alignment: .leading, spacing: PL.Space.s1) {
             Text(verbatim: item.text).lineLimit(1)
             if let source = item.credit.source {
-                Text("Source: \(source)").accessibilityIdentifier("input-credit-source")
+                InputLabel(.source, source).accessibilityIdentifier("input-credit-source")
             } else {
-                Text("Source unknown").accessibilityIdentifier("input-credit-unknown")
+                InputLabel(.sourceUnknown).accessibilityIdentifier("input-credit-unknown")
             }
-            if let url = item.credit.url { Link("Open source", destination: url) }
+            if let url = item.credit.url { Link(destination: url) { InputLabel(.openSource) } }
             if let license = item.credit.license {
                 if let url = item.credit.licenseURL {
-                    Link(destination: url) { Text("Licence: \(license)") }.accessibilityIdentifier("input-credit-license")
+                    Link(destination: url) { InputLabel(.license, license) }.accessibilityIdentifier("input-credit-license")
                 } else {
-                    Text("Licence: \(license)").accessibilityIdentifier("input-credit-license")
+                    InputLabel(.license, license).accessibilityIdentifier("input-credit-license")
                 }
             } else {
-                Text("Licence unknown").accessibilityIdentifier("input-credit-unknown")
+                InputLabel(.licenseUnknown).accessibilityIdentifier("input-credit-unknown")
             }
             ForEach(item.credit.sentences, id: \.self) { InputSentenceLine(credit: $0) }
         }
@@ -425,16 +412,15 @@ private struct InputItemCredit: View {
 private struct InputSentenceLine: View {
     let credit: InputSentenceCredit
 
-    var label: String {
-        let author = credit.author ?? String(localized: "author unknown")
-        return "\(credit.lang) #\(credit.sentenceId), \(author)"
+    var label: AttributedString {
+        AttributedString("\(credit.lang) #\(credit.sentenceId), ") + (credit.author.map { AttributedString($0) } ?? InputCopy.authorUnknown.text())
     }
 
     var body: some View {
         if let url = credit.url {
-            Link(destination: url) { Text(verbatim: label) }
+            Link(destination: url) { Text(label).accessibilityLabel(Text(label)) }
         } else {
-            Text(verbatim: label)
+            Text(label).accessibilityLabel(Text(label))
         }
     }
 }
