@@ -77,7 +77,7 @@ export default function LangMilestones({ systemId }: { systemId: string }) {
               <li key={l.lang} className="flex gap-3">
                 <span className="w-24 shrink-0 text-[color:var(--basalt-3)]">{l.name}</span>
                 {l.missing.length ? (
-                  <span className="text-[color:var(--basalt-3)]" data-testid={`missing-${l.lang}`}>not in the {l.name} deck yet: {l.missing.join(", ")}</span>
+                  <span className="text-[color:var(--basalt-3)]" data-testid={`missing-${l.lang}`}>phrase not available yet in {l.name} (beta): {l.missing.join(", ")}</span>
                 ) : (
                   <span lang={l.lang} dir={langDir(l.lang)} className={l.done ? "" : "opacity-50"}>{l.words.map((w) => w.form).join(" · ")}</span>
                 )}

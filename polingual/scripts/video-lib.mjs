@@ -13,9 +13,32 @@ export function cuesFrom(chunks, sourceLang) {
     .filter((c) => c.text[sourceLang] && c.end > c.start);
 }
 
-export function mergeTranslations(cues, lang, lines) {
-  if (lines.length !== cues.length) throw new Error(`${lang}: got ${lines.length} lines for ${cues.length} cues`);
-  return cues.map((c, i) => ({ ...c, text: { ...c.text, [lang]: String(lines[i]).trim() } }));
+export function parseVtt(text) {
+  const cues = [];
+  for (const block of String(text).replace(/\r/g, "").split(/\n{2,}/)) {
+    const lines = block.split("\n");
+    const at = lines.findIndex((l) => l.includes("-->"));
+    if (at < 0) continue;
+    const [a, b] = lines[at].split("-->").map((s) => s.trim().split(/\s+/)[0].replace(",", "."));
+    const body = lines.slice(at + 1).join(" ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    if (body) cues.push({ start: toSeconds(a), end: toSeconds(b), text: body });
+  }
+  return cues;
+}
+
+export function hasHumanTrack(meta, lang) {
+  return Object.keys(meta?.subtitles ?? {}).some((k) => k === lang || k.startsWith(`${lang}-`));
+}
+
+export function alignTrack(cues, lang, track) {
+  return cues.map((c) => {
+    const text = track
+      .filter((t) => (t.start + t.end) / 2 >= c.start && (t.start + t.end) / 2 < c.end)
+      .map((t) => t.text)
+      .join(" ")
+      .trim();
+    return text ? { ...c, text: { ...c.text, [lang]: text } } : c;
+  });
 }
 
 export function isCreativeCommons(meta) {
@@ -54,16 +77,4 @@ export function validateVideo(v) {
       for (const l of v.langs ?? []) if (!c.text?.[l]) errors.push(`cue ${i} missing ${l}`);
     });
   return errors;
-}
-
-export function parseJsonArray(text) {
-  const start = text.indexOf("[");
-  if (start < 0) throw new Error("no JSON array in reply");
-  for (let end = text.indexOf("]", start); end >= 0; end = text.indexOf("]", end + 1)) {
-    try {
-      const arr = JSON.parse(text.slice(start, end + 1));
-      if (Array.isArray(arr)) return arr.map(String);
-    } catch {}
-  }
-  throw new Error("no JSON array in reply");
 }

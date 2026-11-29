@@ -342,6 +342,16 @@ struct LetterQuiz: View {
         if let url = WordTaps.tileLink(word, lang: ex.lang) { open(url) }
     }
 
+    func exampleWord(_ o: String) -> String? {
+        guard let s = LetterSounds.lookup(ex.lang, o) else { return nil }
+        let word = LetterSounds.card(s, letter: o).word
+        return word.isEmpty ? nil : word
+    }
+
+    func openExample(_ o: String) {
+        if let word = exampleWord(o), let url = WordTaps.tileLink(word, lang: ex.lang) { open(url) }
+    }
+
     func pick(_ o: String) {
         picked = o
         onReveal()
@@ -379,10 +389,18 @@ struct LetterQuiz: View {
                             .opacity(picked == nil ? 0 : 1)
                             .accessibilityHidden(true)
                     }
-                Text(LetterSounds.lookup(ex.lang, o).map(Self.example) ?? " ")
-                    .font(PL.small.font()).foregroundStyle(state == .other ? PL.inkDim : PL.paper.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.6)
-                    .opacity(picked == nil ? 0 : 1)
-                    .accessibilityHidden(picked == nil)
+                Button { openExample(o) } label: {
+                    Text(LetterSounds.lookup(ex.lang, o).map(Self.example) ?? " ")
+                        .font(PL.small.font()).foregroundStyle(state == .other ? PL.inkDim : PL.paper.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.6)
+                        .frame(maxWidth: .infinity)
+                        .contentShape(Rectangle().inset(by: -14))
+                }
+                .buttonStyle(.plain)
+                .allowsHitTesting(picked != nil && hosted && exampleWord(o) != nil)
+                .opacity(picked == nil ? 0 : 1)
+                .accessibilityHidden(picked == nil || exampleWord(o) == nil)
+                .accessibilityHint(picked != nil && hosted ? String(localized: "Full detail") : "")
+                .accessibilityIdentifier("tile-example-\(o)")
             }
             .padding(.vertical, 6)
             .frame(maxWidth: .infinity, minHeight: sideways ? 52 : 64)
@@ -398,6 +416,11 @@ struct LetterQuiz: View {
         .opacity(picked != nil && state == .other ? 0.55 : 1)
         .environment(\.layoutDirection, Lang.isRTL(ex.lang) ? .rightToLeft : .leftToRight)
         .accessibilityLabel(o)
+        .accessibilityActions {
+            if picked != nil && hosted && exampleWord(o) != nil {
+                Button(String(localized: "Full detail")) { openExample(o) }
+            }
+        }
     }
 }
 

@@ -29,19 +29,20 @@ const EXTRA: string[] = read("lang-core.json").meta.extraLanguages;
 for (const l of LANG_CODES.filter((x) => !EXTRA.includes(x))) none(words.filter((w) => !w.forms[l]).map((w) => w.id), `every word has a ${l} form`);
 for (const l of EXTRA) ok(LANG_CODES.includes(l) && words.filter((w) => w.forms[l]).length >= 0.8 * words.length, `${l} covers at least 80% of the words`);
 
-for (const l of NON_LATIN_ROMAN) none(vocab.filter((i) => i.forms[l] && !i.readings[l]?.roman).map((i) => i.id), `${l} romanization on every card`);
+const unvoweledArabicPhrase = (i: (typeof vocab)[number], l: string) => l === "ar" && i.kind === "phrase" && !/[\u064B-\u0652]/.test(i.forms[l]);
+for (const l of NON_LATIN_ROMAN) none(vocab.filter((i) => i.forms[l] && !i.readings[l]?.roman && !unvoweledArabicPhrase(i, l)).map((i) => i.id), `${l} romanization on every card that can carry one`);
 none(vocab.filter((i) => i.forms.ja && !i.readings.ja?.kana).map((i) => i.id), "ja kana on every card");
 none(words.filter((w) => !/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(w.readings.zh?.roman ?? "")).map((w) => `${w.id} ${w.readings.zh?.roman}`), "pinyin carries tone marks");
 for (const l of IPA_LANGS) none(words.filter((w) => !w.readings[l]?.ipa).map((w) => w.id), `${l} IPA on every word`);
 
 const greekVowels = /[αεηιουωάέήίόύώϊϋΐΰ]/g;
-const GREEK_MONOSYLLABLES = new Set(["γεια", "μια", "γιος", "μου", "σου", "του", "πιο", "ποιος"]);
+const GREEK_MONOSYLLABLES = new Set(["γεια", "μια", "γιος", "μου", "σου", "του", "πιο", "ποιος", "ποιο", "ποια"]);
 const greekTonos = /[άέήίόύώΐΰ]/;
 const greekMissing: string[] = [];
 for (const i of vocab) {
   const f = i.forms.el;
   if (!f) continue;
-  for (const tok of f.split(/[\s,.;!?]+/).filter(Boolean)) {
+  for (const tok of f.toLowerCase().split(/[\s,.;!?]+/).filter(Boolean)) {
     const vowels = (tok.toLowerCase().match(greekVowels) ?? []).length;
     const diphthongOnly = /^[^αεηιουω]*(ου|αι|ει|οι)[^αεηιουω]*$/.test(tok);
     if (vowels >= 2 && !diphthongOnly && !GREEK_MONOSYLLABLES.has(tok) && !greekTonos.test(tok)) greekMissing.push(`${i.id}:${tok}`);
@@ -109,7 +110,7 @@ for (const l of LANG_CODES) {
     else seen.set(f, p.id);
   }
 }
-ok(equalGroups.some((g) => g.includes("good-evening") && g.includes("good-night")), "the validator sees equal phrase answers such as good evening and good night");
+ok(equalGroups.some((g) => g.includes("ph-hello") && g.includes("ph-good-morning")), "the validator sees equal phrase answers such as hello and good morning in French");
 
 for (const l of LANG_CODES.filter((x) => x !== "en" && !EXTRA.includes(x))) {
   const c = layers.meta.coverage[l];

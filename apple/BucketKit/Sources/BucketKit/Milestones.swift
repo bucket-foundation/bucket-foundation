@@ -9,8 +9,8 @@ public enum Skill: String, CaseIterable, Sendable {
         switch self {
         case .sentence: []
         case .count: ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
-        case .introduce: ["ph-hello", "ph-my-name-is", "ph-i-am-from", "ph-nice-to-meet-you"]
-        case .order: ["ph-menu-please", "ph-water-please", "ph-i-would-like", "ph-the-check-please"]
+        case .introduce: ["ph-hello", "ph-what-is-your-name", "ph-where-are-you-from", "ph-nice-to-meet-you"]
+        case .order: ["ph-menu-please", "ph-water-please", "ph-i-am-hungry", "ph-the-check-please"]
         }
     }
 }

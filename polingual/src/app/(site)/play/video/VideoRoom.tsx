@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button, Pill, ProgressRing } from "@/ui";
 import { learnEntry, learnHref } from "@/lib/lobby/learn-index";
-import { cleanTitle, clock, licenseLabel, toggleLang, words, type SavedWord, type Video } from "@/lib/video";
+import { cleanTitle, clock, licenseLabel, missingLangs, toggleLang, words, type SavedWord, type Video } from "@/lib/video";
 import { FlagSquare } from "../LearnWord";
 import { langName } from "../langs";
 import { useLearnIndex } from "../useLearn";
@@ -89,6 +89,11 @@ function Transcript({ video, failed, langs, setLangs, active, seek, saved, onWor
           <Button size="sm" variant={follow ? "secondary" : "quiet"} onClick={() => setFollow((v) => !v)} aria-pressed={follow}>Follow</Button>
         </div>
       </div>
+      {video && missingLangs(video).length ? (
+        <p className={s.hint} data-testid="video-missing-langs">
+          No human subtitles yet (beta): {missingLangs(video).map(langName).join(", ")}
+        </p>
+      ) : null}
       {failed ? <p className={s.hint}>This video could not load.</p> : null}
       <div className={s.heads} data-stacked={stacked} style={cols}>
         {langs.map((l) => <span key={l} className={s.label}>{langName(l)}</span>)}

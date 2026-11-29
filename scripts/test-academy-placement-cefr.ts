@@ -155,6 +155,29 @@ for (const lang of ["es", "fr", "de"]) {
   ok(BAND_ITEMS === 8 && cardId("es", "x") === "es:x", "constants hold");
 }
 
+{
+  const shared = path.resolve(__dirname, "../apple/Shared/Corpus");
+  const readShared = (f: string) => JSON.parse(fs.readFileSync(path.join(shared, f), "utf8"));
+  const full = buildLangCorpus(readShared("lang-core.json"), readShared("lang-cognates.json"), readShared("lang-phrases.json"), readShared("lang-layers.json"));
+  const t0 = 1_792_508_400_000;
+  for (const [lang, expected] of [["es", 118], ["fr", 122], ["de", 142]] as const) {
+    const system = createSystem("en", [lang], [], t0);
+    const src: PlacementSource = { system, corpus: full, lang, top: readShared(`top1000/${lang}.json`) };
+    const avail = bandsAvailable(src);
+    const rng = seededRng(5);
+    const answers: CefrAnswer[] = [];
+    const seen = new Set<string>();
+    for (let st = cefrStep(answers, avail); !st.done && st.next; st = cefrStep(answers, avail)) {
+      const q = cefrQuestion(src, st.next.band, st.next.task, seen, rng)!;
+      seen.add(q.ex.itemId);
+      answers.push({ band: st.next.band, task: q.task, itemId: q.ex.itemId, correct: true });
+    }
+    const st = cefrStep(answers, avail);
+    const placed = applyCefrPlacement(normalizeState(null), { ...system, placement: { [lang]: cefrPlacement(src, answers, st).floorTier } }, full, lang, cefrPlacement(src, answers, st), t0);
+    ok(st.level === "B2" && Object.keys(placed.cards).length === expected, `${lang}: a B2 pass on the full corpus places ${expected} cards, as CefrCorpusTests expects`);
+  }
+}
+
 if (failures) {
   console.error(`\n${failures} failure(s)`);
   process.exit(1);

@@ -15,6 +15,19 @@ import Testing
         #expect(cues[2].text == "Tom & Celia")
     }
 
+    @Test func shippedIndexCreditsEveryHumanTrack() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appending(path: "polingual/public/watch/index.json")
+        let index = try JSONDecoder().decode(WatchIndex.self, from: Data(contentsOf: url))
+        let sintel = try #require(index.films.first { $0.id == "sintel" })
+        let tos = try #require(index.films.first { $0.id == "tears-of-steel" })
+        #expect(index.films.allSatisfy { f in f.translation == "human" && f.langs.allSatisfy { f.track($0) != nil } })
+        #expect(["de", "es", "fi", "hi", "it", "pt"].allSatisfy { sintel.track($0)?.shareAlike == true })
+        #expect(tos.track("ar")?.shareAlike == true)
+        #expect(sintel.track("fr")?.shareAlike == false)
+        #expect(tos.missingLangs(for: ["ko", "es", "ta"]) == ["ko", "ta"])
+        #expect(tos.pending?.contains("ko") == true)
+    }
+
     @Test func skipsBrokenBlocks() {
         let cues = VTT.parse("WEBVTT\n\n00:00:05.000 --> 00:00:04.000\nbackwards\n\n00:00:06.000 --> nope\nbad\n\n00:00:07.000 --> 00:00:08.000\n\n00:00:09.000 --> 00:00:10.000\nkept")
         #expect(cues.map(\.text) == ["kept"])
