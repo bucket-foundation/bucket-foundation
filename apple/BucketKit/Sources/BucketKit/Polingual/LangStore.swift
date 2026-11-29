@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 import Observation
 
 public enum SaveResult: String, Sendable { case idle, saving, synced, localOnly, offline, failed, needsProfile, refused }
@@ -90,6 +91,7 @@ public final class LangStore {
     public static let heldTTL: Double = 30 * 24 * 3600 * 1000
     public static let unknownOwner = "unknown-owner"
     @ObservationIgnored private var reloadAfter = false
+    @ObservationIgnored var pullWait: Duration = .seconds(3)
     @ObservationIgnored private(set) var replacing: Set<String> = [] { didSet { if replacing != oldValue { saveReplacing() } } }
 
     public init(api: BucketAPI, disk: LangDisk = FileLangDisk(), cache: LangDisk? = nil, seed: @escaping @Sendable (String) -> Data? = LangStore.bundled, token: @escaping @MainActor () async -> String?, now: @escaping @MainActor () -> Double = { Date().timeIntervalSince1970 * 1000 }, studyPrefs: StudyPrefs = StudyPrefs()) {
@@ -161,7 +163,16 @@ public final class LangStore {
         let mine = epoch
         async let c = loadCorpus()
         async let clipIndex = loadClips()
-        let server = await pull()
+        let pulling = Task { await pull() }
+        let server: JSObject?
+        let late: Bool
+        if hasLocalSystems, let first = await Self.within(pullWait, pulling) {
+            (server, late) = (first, false)
+        } else if hasLocalSystems {
+            (server, late) = (nil, true)
+        } else {
+            (server, late) = (await pulling.value, false)
+        }
         guard epoch == mine else { return }
         let list = loadSystems(server)
         known = loadKnown(server)
@@ -186,11 +197,39 @@ public final class LangStore {
             await retryPending()
             guard epoch == mine else { return }
         }
+        if late { Task { await mergeLate(pulling, epoch: mine) } }
         if reloadAfter {
             reloadAfter = false
             status = .idle
             await load(force: true)
         }
+    }
+
+    final class FirstOnce: Sendable {
+        private let done = Mutex(false)
+        func take() -> Bool { done.withLock { d in defer { d = true }; return !d } }
+    }
+
+    static func within(_ wait: Duration, _ task: Task<JSObject?, Never>) async -> JSObject?? {
+        let first = FirstOnce()
+        return await withCheckedContinuation { (c: CheckedContinuation<JSObject??, Never>) in
+            Task {
+                let value = await task.value
+                if first.take() { c.resume(returning: .some(value)) }
+            }
+            Task {
+                try? await Task.sleep(for: wait)
+                if first.take() { c.resume(returning: .none) }
+            }
+        }
+    }
+
+    func mergeLate(_ pulling: Task<JSObject?, Never>, epoch mine: Int) async {
+        guard let server = await pulling.value, epoch == mine, status != .loading else { return }
+        await merge(server, epoch: mine)
+        guard epoch == mine else { return }
+        pulled = true
+        await healPlacements(epoch: mine)
     }
 
     public func retryPending() async {
@@ -257,9 +296,19 @@ public final class LangStore {
     }
 
     func loadClips() async -> [String: Set<String>] {
-        let fresh = try? await api.raw("\(LangAudio.base)/index.json")
-        if let fresh { cache.write("clip-index.json", fresh) }
-        guard let d = fresh ?? cache.read("clip-index.json"), let j = try? JSON.parse(d) else { return [:] }
+        let path = "\(LangAudio.base)/index.json"
+        let stored = cache.read("clip-index.json")
+        let fresh: Data?
+        if stored != nil {
+            let api = api
+            let cache = cache
+            Task.detached(priority: .background) { if let d = try? await api.raw(path) { cache.write("clip-index.json", d) } }
+            fresh = nil
+        } else {
+            fresh = try? await api.raw(path)
+            if let fresh { cache.write("clip-index.json", fresh) }
+        }
+        guard let d = fresh ?? stored, let j = try? JSON.parse(d) else { return [:] }
         var out: [String: Set<String>] = [:]
         for (l, keys) in j.object?.entries ?? [] { out[l] = Set(keys.stringArray ?? []) }
         return out
@@ -822,7 +871,12 @@ public final class LangStore {
 
     public func resync() async {
         let mine = epoch
-        guard status != .loading, let server = await pull(), let t = await token(), epoch == mine else { return }
+        guard status != .loading, let server = await pull(), epoch == mine else { return }
+        await merge(server, epoch: mine)
+    }
+
+    func merge(_ server: JSObject, epoch mine: Int) async {
+        guard let t = await token(), epoch == mine else { return }
         let remoteDoc = SystemsDoc(js: server[Self.systemsBranch]?["data"])
         let doc = mergeSystems(readLocalSystems(), remoteDoc)
         writeLocalSystems(doc)
