@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
 import argparse
+import copy
 import hashlib
 import html
+import io
 import json
 import os
 import re
 import shutil
+import subprocess
 import sys
+import tarfile
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urljoin, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalog_media
 import input_bundle as ib
 import input_provenance as prov
 import mojibake
@@ -28,13 +33,23 @@ SOURCE = "global-storybooks"
 LEVELS = {1: "A1", 2: "A1", 3: "A2", 4: "B1", 5: "B1"}
 CC = re.compile(r"creativecommons\.org/licenses/(by(?:-[a-z]+)*)/(\d\.\d)")
 TABLE_ROW = re.compile(r"^\[?(\d{4})\b.*$", re.M)
+HERE = Path(__file__).resolve().parent
+PINS, REVIEWS, RELEASE = (HERE / f"catalog_{n}.json" for n in ("pins", "reviews", "release"))
+LANGS = ("ang", "ar", "cs", "de", "el", "en", "es", "fa", "fi", "fr", "grc", "he", "hi", "id", "it", "ja", "ko", "la",
+         "nl", "pl", "pt", "ru", "sa", "sv", "ta", "th", "tr", "vi", "zh-Hans")
+MODES = ("read", "listen", "watch")
+BETA_BELOW = 20
+MAX_CATALOG = 2_000_000
+PROCESS_COMMIT = "52d214ca145b06295a4597e2fbeb98d6c06e4c83"
+PROCESS_TEXT = "individually completed by human translators"
+SITE_TEXT = "translated individually by human translators"
+EVIDENCE_FILES = ("evidence/gsn-imagebank.md", "evidence/gsn-audio.md", "evidence/storybookscanada-faq.html")
+TOKENS = "tokens.json"
+MEDIA_HOSTS = {"image": frozenset({"www.storybookscanada.ca"}), "audio": frozenset({"www.storybookscanada.ca"})}
 PROCESS_EVIDENCE = {
-    "statement": "each translation individually completed by a human translator; no machine translation",
-    "url": "https://github.com/global-asp/guidelines-process/blob/52d214ca145b06295a4597e2fbeb98d6c06e4c83/README.md",
-    "date": of.ATTESTED_UNTIL,
-}
-SITE_EVIDENCE = {"statement": "no machine translation; translated individually by human translators, then proofread",
-                 "url": "https://www.storybookscanada.ca/about/faq/"}
+    "kind": "dated-statement", "statement": PROCESS_TEXT, "date": of.ATTESTED_UNTIL,
+    "url": f"https://github.com/global-asp/guidelines-process/blob/{PROCESS_COMMIT}/README.md"}
+SITE_EVIDENCE = {"kind": "statement", "statement": SITE_TEXT, "url": "https://www.storybookscanada.ca/about/faq/"}
 CREDIT_LABELS = {
     "authors": ("Written by", "Skriven av"), "illustrators": ("Illustrated by", "Illustrerad av"),
     "translators": ("Translated by", "Översatt av"), "readers": ("Read by", "Uppläst av", "Läst av"),
@@ -50,7 +65,7 @@ def story(raw):
     text = text.replace("\r\n", "\n")
     head, *blocks = re.split(r"^##[ \t]*$", text, flags=re.M)
     title = head.strip().removeprefix("#").strip()
-    meta, pages = {}, []
+    meta, pages, blank = {}, [], False
     for block in blocks:
         lines = [line.strip() for line in block.strip().splitlines()]
         if any(line.startswith("* License:") for line in lines):
@@ -62,9 +77,11 @@ def story(raw):
         body = [line for line in lines if line and not line.startswith("![")]
         if body:
             pages.append(body)
+        else:
+            blank = True
     cjk = meta.get("language") in ("zh", "ja")
     pages = [("" if cjk else " ").join(lines) for lines in pages]
-    return {"title": title, "pages": pages, "meta": meta}
+    return {"title": title, "pages": pages, "meta": meta, "blank": blank}
 
 
 def people(value):
@@ -98,10 +115,11 @@ def site_page(raw):
     licences = sorted({f"{n.upper()} {v}" for n, v in CC.findall(tail)})
     pages = [plain(p) for p in re.findall(r'<div class="[^"]*-txt def">\s*<h\d[^>]*>(.*?)</h\d>', body, re.S)]
     title = re.search(r'<h1[^>]*>\s*<span class="def">(.*?)</span>', body, re.S)
+    images = re.findall(r'<div[^>]*id="text(\d+)"[^>]*>\s*<div[^>]*>\s*<img class="img-responsive" src="([^"]+)"', body)
     audio = re.findall(r'<audio id="audio(\d+)"[^>]*src="([^"]+)"', body)
     return {**{r: people(plain(pick(r))) for r in ("authors", "illustrators", "translators", "readers")},
             "level": int(level[1]) if level else None, "asb": origin[1] if origin else None, "licences": licences,
-            "pages": pages, "title": plain(title[1]) if title else "", "audio": audio}
+            "pages": pages, "title": plain(title[1]) if title else "", "audio": audio, "images": images}
 
 
 def licence_table(text):
@@ -113,11 +131,12 @@ def licence_table(text):
     return out
 
 
-def asb_item(raw_path):
-    if not raw_path.exists() or mojibake.decode(raw_path.read_bytes()) is None:
+def asb_item(raw):
+    text = mojibake.decode(raw) if raw else None
+    if text is None:
         return None
-    _, roles, copy = st.asb_page_html(raw_path)
-    lic = st.asb_licence(copy)
+    _, roles, lines = st.asb_page_text(text)
+    lic = st.asb_licence(lines)
     return {"authors": [n for k in ("author", "contributor") for v in roles.get(k, []) for n in people(v)],
             "translators": [n for v in roles.get("translation", []) for n in people(v)],
             "licence": f"BY {lic['version']}" if lic and lic["name"] == "CC BY" and lic["version"] else None}
@@ -181,15 +200,102 @@ def spans(text, tokens):
     return out
 
 
-def load_candidates():
-    found, current = {}, {}
+class SnapshotError(ValueError):
+    pass
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def repo_files(repo, commit):
+    run = subprocess.run(["git", "--no-replace-objects", "-C", str(of.SRC / "git" / repo), "archive", "--format=tar", commit],
+                         capture_output=True, check=True)
+    with tarfile.open(fileobj=io.BytesIO(run.stdout)) as tar:
+        return {m.name: tar.extractfile(m).read() for m in tar if m.isfile()}
+
+
+def tree_digest(files):
+    return sha256(json.dumps(sorted((n, sha256(d)) for n, d in files.items())).encode())
+
+
+def stories_in(files):
+    found = {}
+    for name, raw in sorted(files.items()):
+        m = re.fullmatch(r"([a-z]+)/(\d{4})_.*\.md", name)
+        if m and m[1] in st.POLINGUAL_LANGS:
+            found[(m[1], m[2])] = (name, raw)
+    return found
+
+
+class Snapshot:
+    def __init__(self, pins=None):
+        self.pins = pins or read_json(PINS)
+        self.trees = {}
+
+    def file(self, name):
+        if name not in self.pins["files"]:
+            return None
+        path = of.SRC / name
+        if not path.is_file() or sha256(path.read_bytes()) != self.pins["files"][name]:
+            raise SnapshotError(f"{name} differs from its pin")
+        return path.read_bytes()
+
+    def tree(self, repo, when):
+        pin = self.pins["trees"][f"{repo} {when}"]
+        key = (repo, pin["commit"])
+        if key not in self.trees:
+            self.trees[key] = repo_files(*key)
+        if tree_digest(self.trees[key]) != pin["sha256"]:
+            raise SnapshotError(f"{repo} differs from its pin")
+        return self.trees[key]
+
+    def dated_commit(self, repo, when):
+        commit = self.pins["trees"][f"{repo} {when}"]["commit"]
+        day = of.git(repo, "--no-replace-objects", "show", "-s", "--format=%cs", commit).decode().strip()
+        if day > of.ATTESTED_UNTIL:
+            raise SnapshotError(f"{repo} {when} is later than {of.ATTESTED_UNTIL}")
+        return commit
+
+    def check_statements(self):
+        if self.dated_commit("guidelines-process", "dated") != PROCESS_COMMIT:
+            raise SnapshotError("the process statement is pinned to another commit")
+        readme = self.tree("guidelines-process", "dated")["README.md"].decode("utf-8")
+        faq = plain((self.file("evidence/storybookscanada-faq.html") or b"").decode("utf-8"))
+        if PROCESS_TEXT not in readme or SITE_TEXT not in faq:
+            raise SnapshotError("a source statement is missing from its snapshot")
+
+
+def make_pins():
+    trees = {"guidelines-process dated": PROCESS_COMMIT}
     for repo in ("global-asp", "sbc-source"):
-        cut = of.commit_at(repo, of.ATTESTED_UNTIL)
-        for lang, num, name in of.story_files(repo, "HEAD"):
-            current[(lang, num)] = {"repo": repo, "name": name, "raw": of.git(repo, "show", f"HEAD:{name}")}
-        for lang, num, name in of.story_files(repo, cut):
-            found[(lang, num)] = {"repo": repo, "name": name, "commit": cut, "raw": of.git(repo, "show", f"{cut}:{name}")}
-    return current, found
+        trees[f"{repo} current"] = of.git(repo, "rev-parse", "HEAD").decode().strip()
+    trees["sbc-source dated"] = of.commit_at("sbc-source", of.ATTESTED_UNTIL)
+    names, originals = set(EVIDENCE_FILES) | {TOKENS}, set()
+    for path in (of.SRC / "site").glob("*/*/*.html"):
+        names.add(str(path.relative_to(of.SRC)))
+        page = site_page(path.read_bytes())
+        if page and page["asb"]:
+            originals.add(f"open-stories/asb/{page['asb']}.html")
+    names |= {n for n in originals if (of.SRC / n).exists()}
+    names |= {str(p.relative_to(of.SRC)) for p in (of.SRC / "media").glob("*") if p.is_file()}
+    return {"trees": {k: {"commit": c, "sha256": tree_digest(repo_files(k.split()[0], c))} for k, c in trees.items()},
+            "files": {n: sha256((of.SRC / n).read_bytes()) for n in sorted(names) if (of.SRC / n).exists()}}
+
+
+def load_candidates(snap):
+    current, dated = {}, {}
+    for repo in ("global-asp", "sbc-source"):
+        for key, (_, raw) in stories_in(snap.tree(repo, "current")).items():
+            current[key] = {"raw": raw}
+    commit = snap.dated_commit("sbc-source", "dated")
+    for key, (name, raw) in stories_in(snap.tree("sbc-source", "dated")).items():
+        dated[key] = {"repo": "sbc-source", "name": name, "commit": commit, "raw": raw}
+    return current, dated
 
 
 def check_story(lang, num, current, dated, page, images, audio, asb):
@@ -208,13 +314,17 @@ def check_story(lang, num, current, dated, page, images, audio, asb):
         reasons.append("dated text has no CC BY tag")
     if s["meta"].get("language") not in (None, lang):
         reasons.append("language tag differs from folder")
+    if s["blank"]:
+        reasons.append("a page has no text, so page numbers could shift")
     reasons += text_problems(s["title"], s["pages"])
+    if lang == "en":
+        reasons.append("human origin unproven: the dated statement covers translations, and this is an original")
     if lang == "zh" and han_script(s["title"] + "".join(s["pages"])) != "Hans":
         reasons.append("script not proven Simplified")
     if page is None:
         return s, reasons + ["no item page to check credits and licence"], None
     authors, translators = people(s["meta"].get("text")), people(s["meta"].get("translation"))
-    if not authors or (lang != "en" and not translators):
+    if not authors or not translators:
         reasons.append("human origin unproven: author or translator missing")
     if not same_people(authors, page["authors"]) or not same_people(translators, page["translators"]):
         reasons.append("author or translator differs between source text and item page")
@@ -222,8 +332,6 @@ def check_story(lang, num, current, dated, page, images, audio, asb):
         reasons.append("machine translation")
     if asb and not same_people(page["authors"], asb["authors"]):
         reasons.append("author differs from the African Storybook original")
-    if lang == "en" and asb and asb["translators"] and not same_people(asb["translators"], translators):
-        reasons.append("English text has a translator credit at African Storybook only")
     if asb and not credited(asb["translators"], page["authors"] + page["translators"]):
         reasons.append("the original's translator is not credited on the item page")
     if page["level"] not in LEVELS:
@@ -244,13 +352,14 @@ def text_right(lang, s, dated, page, r, url):
     licence = st.licence("CC BY", r["page"].split()[1])
     return {"license": licence["label"], "licenseUrl": licence["url"], "sourceUrl": url,
             "people": page["authors"] + people(s["meta"].get("translation")),
-            "licenseChecks": {k: r[k] for k in ("page", "image", "audio", "original")}, "humanStatus": "verified",
-            "humanEvidence": [{"statement": "this text existed by this date",
+            "licenseChecks": {k: r[k] for k in ("page", "image", "audio", "original")}, "humanStatus": "attested",
+            "changes": "line breaks joined; no words changed",
+            "humanEvidence": [{"kind": "dated-text", "statement": "this text existed by this date",
                                "url": f'https://github.com/global-asp/{dated["repo"]}/blob/{dated["commit"]}/{quote(dated["name"])}',
                                "date": of.ATTESTED_UNTIL}, PROCESS_EVIDENCE, SITE_EVIDENCE]}
 
 
-def book_file(lang, num, s, dated, page, r, tokenizer):
+def book_file(lang, num, s, dated, page, r, tokens):
     app = "zh-Hans" if lang == "zh" else lang
     url = f"{of.SITES['sv' if lang == 'sv' else 'sbc']}/stories/{lang}/{num}/"
     original = f'{st.ASB}/reader.php?id={page["asb"]}'
@@ -267,23 +376,105 @@ def book_file(lang, num, s, dated, page, r, tokenizer):
         "credits": {"line": line, "url": url, "original": original, "authors": page["authors"], "translators": translators,
                     "illustrators": [], "narrators": [], "speakers": [], "captioners": []},
         "rights": {"text": right},
-        "pages": [{"n": n, "text": text, "tokens": spans(text, tokenizer.tokens(text))}
-                  for n, text in enumerate(s["pages"], 1)],
+        "pages": [{"n": n, "text": text, "tokens": spans_}
+                  for n, (text, spans_) in enumerate(zip(s["pages"], tokens), 1)],
     }
 
 
-def add_english(items):
-    english = {i["id"].rsplit("-", 1)[1]: i for i in items if i["lang"] == "en"}
-    for item in items:
-        en = english.get(item["id"].rsplit("-", 1)[1])
-        if item["lang"] == "en" or not en:
+def page_stats(page):
+    counts = Counter(t["lemma"] for t in page["tokens"] if not t.get("unmapped"))
+    return {"tokens": len(page["tokens"]), "unmapped": sum("unmapped" in t for t in page["tokens"]),
+            "lemmas": dict(sorted(counts.items()))}
+
+
+def text_key(pages):
+    return sha256(json.dumps(pages, ensure_ascii=False).encode())
+
+
+def stored_tokens(store, lang, num, s):
+    saved = store.get(f"gsb-{lang}-{num}")
+    if not saved or saved["text"] != text_key(s["pages"]) or len(saved["pages"]) != len(s["pages"]):
+        return None
+    for text, tokens in zip(s["pages"], saved["pages"]):
+        if not tokens or span_problems("page", text, tokens) or uncovered(text, tokens):
+            return None
+    return saved["pages"]
+
+
+def uncovered(text, tokens):
+    raw, pos, left = text.encode("utf-16-le"), 0, ""
+    for t in tokens:
+        left += raw[pos * 2:t["start"] * 2].decode("utf-16-le")
+        pos = t["end"]
+    return bool(re.search(r"[^\W\d_]", left + raw[pos * 2:].decode("utf-16-le")))
+
+
+def table_people(text, num):
+    row = next((m[0] for m in TABLE_ROW.finditer(text) if m[1] == num), "")
+    bold = re.search(r"\*\*(.+?)\*\*", row)
+    return people(bold[1]) if bold else []
+
+
+def media_record(record, item, page, snap, reviews, licence):
+    kind, block, problems = record.get("kind"), record.get("block"), []
+    if kind not in MEDIA_HOSTS:
+        return None, ["no rule derives this media kind"]
+    reviewer = reviews["reviewers"].get(record.get("reviewer"))
+    if not reviewer:
+        problems.append("no reviewer in the registry")
+    elif kind == "audio" and item["lang"] not in reviewer["languages"]:
+        problems.append("the reviewer is not registered for this language")
+    if record.get("method") != {"image": "viewed", "audio": "listened"}[kind]:
+        problems.append("the review method does not fit")
+    if kind == "audio":
+        problems.append("no dated source statement covers this recording")
+    listed = {int(n): urljoin(item["credits"]["url"], u) for n, u in page["images" if kind == "image" else "audio"]}
+    url = listed.get(block)
+    if url is None or sorted(listed) != list(range(1, len(item["pages"]) + 2)):
+        problems.append("the item page does not give this block one file")
+    elif urlsplit(url).scheme != "https" or urlsplit(url).hostname not in MEDIA_HOSTS[kind]:
+        problems.append("the file is on a host this source does not use")
+    if not same_words(page["pages"], [p["text"] for p in item["pages"]]):
+        problems.append("the item page text differs, so the match is unproven")
+    table = snap.file(f"evidence/gsn-{'imagebank' if kind == 'image' else 'audio'}.md").decode("utf-8")
+    named = page["illustrators" if kind == "image" else "readers"]
+    if kind == "image" and (not named or not same_people(named, table_people(table, item["id"][-4:]))):
+        problems.append("the illustrator differs between sources")
+    digest = record.get("sha256", "")
+    name = f"media/{digest}.{'jpg' if kind == 'image' else 'mp3'}"
+    data = snap.file(name)
+    if data is None or sha256(data) != digest:
+        return None, problems + ["the file is not in the pinned snapshot"]
+    media_type = "image/jpeg" if kind == "image" else "audio/mpeg"
+    problems += catalog_media.problems(kind, media_type, data, record.get("durationMs"))
+    if problems:
+        return None, problems
+    ref = {"file": name, "sha256": digest, "bytes": len(data), "type": media_type, "sourceUrl": url, "block": block,
+           "match": {"status": "verified", "checkedBy": reviewer["name"], "method": record["method"]}}
+    right = {"license": licence["license"], "licenseUrl": licence["licenseUrl"], "people": named,
+             "sourceUrl": "https://github.com/global-asp/gsn-imagebank", "licenseChecks": licence["licenseChecks"],
+             "humanStatus": "reviewed", "reviewer": reviewer["name"], "changes": "none",
+             "humanEvidence": [{"kind": "statement", "statement": "illustrator named in the image table",
+                                "url": "https://github.com/global-asp/gsn-imagebank"}]}
+    return (ref, right, named), []
+
+
+def attach_media(item, page, snap, reviews):
+    refused = []
+    for record in (r for r in reviews["media"] if r.get("item") == item["id"]):
+        found, problems = media_record(record, item, page, snap, reviews, copy.deepcopy(item["rights"]["text"]))
+        if problems:
+            refused.append({"id": f"{item['id']} {record.get('kind')} {record.get('block')}", "lang": item["lang"],
+                            "source": SOURCE, "reasons": problems})
             continue
-        if not st.plausible([p["text"] for p in item["pages"]], [p["text"] for p in en["pages"]]):
-            continue
-        item["rights"]["translations"] = {"en": en["rights"]["text"]}
-        item["credits"]["line"] += f' English text: {en["credits"]["line"]}'
-        for page, source in zip(item["pages"], en["pages"]):
-            page["translations"] = {"en": source["text"]}
+        ref, right, named = found
+        if ref["block"] == 1:
+            item["titleImage"] = ref
+        else:
+            item["pages"][ref["block"] - 2]["image"] = ref
+        item["rights"]["image"] = right
+        item["credits"]["illustrators"] = named
+    return refused
 
 
 def modes(item):
@@ -293,18 +484,72 @@ def modes(item):
     return out + (["watch"] if "video" in item else [])
 
 
-def write_item(item, out):
+def encode_item(item):
     data = (json.dumps(item, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n").encode()
     if len(data) > MAX_BYTES:
         raise ValueError(f"{item['id']} is {len(data)} bytes")
-    digest = hashlib.sha256(data).hexdigest()
-    name = f"items/{item['lang']}/{item['id']}.{digest[:12]}.json"
-    (out / name).parent.mkdir(parents=True, exist_ok=True)
-    (out / name).write_bytes(data)
+    digest = sha256(data)
     main = item["rights"].get("text") or item["rights"]["video"]
-    return {**{k: item[k] for k in ENTRY_COPY if k in item}, "sourceBeta": True, "connected": True, "modes": modes(item),
-            "humanStatus": "verified", "license": main["license"], "pages": len(item["pages"]), "file": name,
-            "bytes": len(data), "sha256": digest}
+    entry = {**{k: item[k] for k in ENTRY_COPY if k in item}, "sourceBeta": True, "connected": True, "modes": modes(item),
+             "requires": [], "humanStatus": main["humanStatus"], "license": main["license"], "pages": len(item["pages"]),
+             "pageStats": [page_stats(p) for p in item["pages"]],
+             "file": f"items/{item['lang']}/{item['id']}.{digest[:12]}.json", "bytes": len(data), "sha256": digest}
+    return entry, data
+
+
+def write_item(item, out):
+    entry, data = encode_item(item)
+    (out / entry["file"]).parent.mkdir(parents=True, exist_ok=True)
+    (out / entry["file"]).write_bytes(data)
+    return entry
+
+
+def languages(entries):
+    counts = {lang: dict.fromkeys(MODES, 0) for lang in LANGS}
+    for e in entries:
+        for mode in e["modes"]:
+            counts[e["lang"]][mode] += 1
+    return [{"lang": lang, "counts": c, "beta": {m: n < BETA_BELOW for m, n in c.items()}} for lang, c in counts.items()]
+
+
+def assemble(entries, release):
+    return {"format": "polingual-catalog", "version": 1, "revision": release["revision"],
+            "withdrawn": release["withdrawn"], "languages": languages(entries), "items": entries}
+
+
+def pretty(value):
+    return (json.dumps(value, ensure_ascii=False, indent=1, sort_keys=True) + "\n").encode()
+
+
+def release_problems(release, ids):
+    found, withdrawn = [], release["withdrawn"]
+    if not isinstance(release["revision"], int) or release["revision"] <= release["publishedRevision"]:
+        found.append("revision does not rise")
+    if withdrawn != sorted(set(withdrawn)):
+        found.append("withdrawn ids are not sorted and unique")
+    if set(withdrawn) & ids:
+        found.append("a withdrawn id is listed again")
+    if set(release["publishedIds"]) - ids - set(withdrawn):
+        found.append("a published id left without being withdrawn")
+    return found
+
+
+def expected_files(snap=None):
+    snap, release = snap or Snapshot(), read_json(RELEASE)
+    ready, excluded, listen = gsb(snap, read_json(REVIEWS))
+    found = release_problems(release, {i["id"] for i in ready})
+    if found:
+        raise SnapshotError("; ".join(found))
+    files, entries = {}, []
+    for item in ready:
+        entry, data = encode_item(item)
+        files[entry["file"]] = data
+        entries.append(entry)
+        files.update({ref["file"]: snap.file(ref["file"]) for _, _, ref in media_refs(item)})
+    files["catalog.json"] = pretty(assemble(entries, release))
+    if len(files["catalog.json"]) > MAX_CATALOG:
+        raise ValueError("catalog.json is over its size cap")
+    return files, entries, excluded, listen
 
 
 class Words:
@@ -330,31 +575,54 @@ def listen_row(lang, num, page, s, audio, reasons):
             "textMatchesDated": same, "firstAudio": page["audio"][0][1] if page["audio"] else None, "textReasons": reasons}
 
 
-def gsb(a):
-    images = licence_table((of.SRC / "evidence/gsn-imagebank.md").read_text(encoding="utf-8"))
-    audio = licence_table((of.SRC / "evidence/gsn-audio.md").read_text(encoding="utf-8"))
-    current, dated = load_candidates()
-    ready, excluded, listen = [], [], []
-    tokenizers = {}
+def judged(snap):
+    snap.check_statements()
+    images = licence_table(snap.file("evidence/gsn-imagebank.md").decode("utf-8"))
+    audio = licence_table(snap.file("evidence/gsn-audio.md").decode("utf-8"))
+    current, dated = load_candidates(snap)
     for lang, num in sorted(set(current) | set(dated)):
-        path = of.site_path("sv" if lang == "sv" else "sbc", lang, num)
-        page = site_page(path.read_bytes()) if path.exists() else None
-        asb = asb_item(st.CACHE / "asb" / f"{page['asb']}.html") if page and page["asb"] else None
+        raw = snap.file(f"site/{'sv' if lang == 'sv' else 'sbc'}/{lang}/{num}.html")
+        page = site_page(raw) if raw else None
+        asb = asb_item(snap.file(f"open-stories/asb/{page['asb']}.html")) if page and page["asb"] else None
         s, reasons, r = check_story(lang, num, current.get((lang, num)), dated.get((lang, num)), page,
                                     images.get(num), audio.get(num), asb)
-        if page:
-            listen.append(listen_row(lang, num, page, s, audio.get(num), list(reasons)))
         if lang in UNLISTED:
             reasons.append("language is unlisted")
+        yield lang, num, dated.get((lang, num)), page, s, reasons, r, audio.get(num)
+
+
+def gsb(snap, reviews):
+    ready, excluded, listen = [], [], []
+    store = json.loads(snap.file(TOKENS) or b"{}")
+    for lang, num, dated, page, s, reasons, r, audio in judged(snap):
+        tokens = stored_tokens(store, lang, num, s) if not reasons else None
+        if not reasons and tokens is None:
+            reasons.append("no complete word tokens for this text")
+        if page:
+            listen.append(listen_row(lang, num, page, s, audio, list(reasons)))
         if reasons:
             excluded.append({"id": f"gsb-{lang}-{num}", "lang": lang, "source": SOURCE, "reasons": reasons,
                              **({"licences": r} if r else {})})
             continue
-        if lang not in tokenizers:
-            tokenizers[lang] = Words(lang, a)
-        ready.append(book_file(lang, num, s, dated[(lang, num)], page, r, tokenizers[lang]))
-    add_english(ready)
+        item = book_file(lang, num, s, dated, page, r, tokens)
+        excluded += attach_media(item, page, snap, reviews)
+        ready.append(item)
+    known = {i["id"] for i in ready}
+    excluded += [{"id": str(m.get("item")), "lang": "", "source": SOURCE, "reasons": ["media review names no cleared item"]}
+                 for m in reviews["media"] if m.get("item") not in known]
     return ready, excluded, listen
+
+
+def tokenize(a):
+    store, words = {}, {}
+    for lang, num, _, _, s, reasons, _, _ in judged(Snapshot()):
+        if reasons:
+            continue
+        if lang not in words:
+            words[lang] = Words(lang, a)
+        store[f"gsb-{lang}-{num}"] = {"text": text_key(s["pages"]),
+                                      "pages": [spans(t, words[lang].tokens(t)) for t in s["pages"]]}
+    (of.SRC / TOKENS).write_bytes(pretty(store))
 
 
 def sw_reasons(lang, num, s):
@@ -460,6 +728,9 @@ def media_problems(item, out):
             found.append(f"{kind} file is missing")
             continue
         data = path.read_bytes()
+        found += catalog_media.problems(kind, ref["type"], data, ref.get("durationMs"))
+        if kind != "image" and item["rights"].get(kind, {}).get("humanStatus") != "reviewed":
+            found.append(f"{kind} is not reviewed")
         if len(data) != ref["bytes"] or hashlib.sha256(data).hexdigest() != ref["sha256"]:
             found.append(f"{kind} size or hash")
     if any(k == "audio" for k, _, _ in media_refs(item)):
@@ -516,28 +787,72 @@ def item_problems(item, out):
     return found + language_problems(item) + media_problems(item, out)
 
 
-def verify(out):
+def strict(schema):
+    if isinstance(schema, list):
+        return [strict(x) for x in schema]
+    if not isinstance(schema, dict):
+        return schema
+    out = {k: strict(v) for k, v in schema.items()}
+    if out.get("type") == "object" and "properties" in out:
+        out.setdefault("additionalProperties", False)
+    return out
+
+
+def contract_problems(out):
     import jsonschema
-    schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
-    catalog = json.loads((out / "catalog.json").read_text(encoding="utf-8"))
-    jsonschema.validate(catalog, schema)
+    schema = strict(read_json(SCHEMA))
+    catalog = read_json(out / "catalog.json")
+    try:
+        jsonschema.validate(catalog, schema)
+    except jsonschema.ValidationError as e:
+        return [f"catalog schema: {e.message[:200]}"]
     ids = [e["id"] for e in catalog["items"]]
     problems = ["duplicate id"] if len(ids) != len(set(ids)) else []
+    if set(ids) & set(catalog["withdrawn"]):
+        problems.append("a withdrawn id is listed")
+    if catalog["languages"] != languages(catalog["items"]):
+        problems.append("language table differs from items")
     for e in catalog["items"]:
-        data = (out / e["file"]).read_bytes()
+        path = out / e["file"]
+        if not path.is_file():
+            problems.append(f"{e['id']}: file is missing")
+            continue
+        data = path.read_bytes()
         item = json.loads(data)
-        jsonschema.validate(item, {"$ref": "#/$defs/item", "$defs": schema["$defs"]})
-        if len(data) != e["bytes"] or len(data) > MAX_BYTES or hashlib.sha256(data).hexdigest() != e["sha256"]:
-            problems.append(f"{e['id']}: size or hash")
-        if any(item.get(k) != e.get(k) for k in ENTRY_COPY) or (len(item["pages"]), modes(item)) != (e["pages"], e["modes"]) \
-                or (item["rights"].get("text") or item["rights"].get("video"))["license"] != e["license"]:
+        try:
+            jsonschema.validate(item, {"$ref": "#/$defs/item", "$defs": schema["$defs"]})
+        except jsonschema.ValidationError as err:
+            problems.append(f"{e['id']}: item schema: {err.message[:200]}")
+            continue
+        if encode_item(item) != (e, data):
             problems.append(f"{e['id']}: catalog differs from file")
         problems += [f"{e['id']}: {p}" for p in item_problems(item, out)]
     return problems
 
 
+def derived_problems(out, snap=None):
+    try:
+        files = expected_files(snap)[0]
+    except (SnapshotError, ValueError, KeyError, OSError, subprocess.CalledProcessError) as e:
+        return [f"sources: {type(e).__name__}: {str(e)[:200]}"]
+    present = {str(p.relative_to(out)) for top in ("items", "media") for p in (out / top).rglob("*") if not p.is_dir()}
+    present |= {"catalog.json"}
+    found = [f"{n}: not derived from the pinned sources" for n in sorted(present - set(files))]
+    for name, data in sorted(files.items()):
+        path = out / name
+        if path.is_symlink() or not path.is_file() or path.read_bytes() != data:
+            found.append(f"{name}: differs from the pinned sources")
+    return found
+
+
+def verify(out):
+    return derived_problems(out) + contract_problems(out)
+
+
 def summary(entries, excluded):
     by = defaultdict(lambda: {"cleared": 0, "excluded": 0, "firstReason": Counter()})
+    for lang in LANGS:
+        by[lang]
     for e in entries:
         by[e["lang"]]["cleared"] += 1
     for e in excluded:
@@ -547,19 +862,19 @@ def summary(entries, excluded):
     return {k: {**v, "firstReason": dict(v["firstReason"].most_common())} for k, v in sorted(by.items())}
 
 
-def build(a):
+def build():
     st.CACHE = of.SRC / "open-stories"
     if OUT.resolve() in [p.resolve() for p in LEGACY.values()]:
         sys.exit("open_catalog: output folder is an input cache")
     st.check_bundles_dir(OUT)
-    ready, excluded, listen = gsb(a)
+    files, entries, excluded, listen = expected_files()
     excluded += storyweaver() + african_storybook() + news()
-    shutil.rmtree(OUT / "items", ignore_errors=True)
-    OUT.mkdir(parents=True, exist_ok=True)
-    entries = [write_item(i, OUT) for i in ready]
-    dump = lambda name, value: (OUT / name).write_text(
-        json.dumps(value, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    dump("catalog.json", {"format": "polingual-catalog", "version": 1, "items": entries})
+    for old in ("items", "media"):
+        shutil.rmtree(OUT / old, ignore_errors=True)
+    for name, data in files.items():
+        (OUT / name).parent.mkdir(parents=True, exist_ok=True)
+        (OUT / name).write_bytes(data)
+    dump = lambda name, value: (OUT / name).write_bytes(pretty(value))
     dump("excluded.json", excluded)
     dump("summary.json", summary(entries, excluded))
     dump("listen-candidates.json", listen)
@@ -572,7 +887,7 @@ def build(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["build", "verify"])
+    ap.add_argument("cmd", choices=["tokenize", "pin", "build", "verify"])
     ap.add_argument("--packs")
     ap.add_argument("--index")
     ap.add_argument("--scratch", type=Path, default=of.SRC / "scratch")
@@ -581,10 +896,16 @@ def main(argv=None):
         found = verify(OUT)
         print(found or "ok")
         sys.exit(bool(found))
+    if a.cmd == "pin":
+        PINS.write_bytes(pretty(make_pins()))
+        return
+    if a.cmd == "build":
+        build()
+        return
     a.packs = ib.env_path(a.packs, "POLINGUAL_PACKS_DIR")
     a.index = ib.env_path(a.index, "PHOTONS_INDEX")
     a.scratch.mkdir(parents=True, exist_ok=True)
-    build(a)
+    tokenize(a)
 
 
 if __name__ == "__main__":

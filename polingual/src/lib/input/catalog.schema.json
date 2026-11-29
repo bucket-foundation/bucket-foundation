@@ -5,9 +5,11 @@
  "required": [
   "format",
   "version",
+  "revision",
+  "withdrawn",
+  "languages",
   "items"
  ],
- "additionalProperties": false,
  "properties": {
   "format": {
    "const": "polingual-catalog"
@@ -19,6 +21,24 @@
    "type": "array",
    "items": {
     "$ref": "#/$defs/entry"
+   }
+  },
+  "revision": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "withdrawn": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "uniqueItems": true
+  },
+  "languages": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/language"
    }
   }
  },
@@ -50,7 +70,6 @@
     "speakers",
     "captioners"
    ],
-   "additionalProperties": false,
    "properties": {
     "line": {
      "type": "string",
@@ -88,9 +107,9 @@
    "type": "object",
    "required": [
     "statement",
-    "url"
+    "url",
+    "kind"
    ],
-   "additionalProperties": false,
    "properties": {
     "statement": {
      "type": "string",
@@ -103,8 +122,34 @@
     "date": {
      "type": "string",
      "minLength": 1
+    },
+    "kind": {
+     "enum": [
+      "dated-text",
+      "dated-statement",
+      "statement"
+     ]
     }
-   }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "enum": [
+         "dated-text",
+         "dated-statement"
+        ]
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "date"
+      ]
+     }
+    }
+   ]
   },
   "right": {
    "type": "object",
@@ -117,7 +162,6 @@
     "humanStatus",
     "humanEvidence"
    ],
-   "additionalProperties": false,
    "properties": {
     "license": {
      "type": "string",
@@ -148,7 +192,7 @@
      }
     },
     "humanStatus": {
-     "const": "verified"
+     "$ref": "#/$defs/humanStatus"
     },
     "humanEvidence": {
      "type": "array",
@@ -156,13 +200,35 @@
       "$ref": "#/$defs/evidence"
      },
      "minItems": 1
+    },
+    "reviewer": {
+     "type": "string",
+     "minLength": 1
+    },
+    "changes": {
+     "type": "string"
     }
-   }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "humanStatus": {
+        "const": "reviewed"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "reviewer"
+      ]
+     }
+    }
+   ]
   },
   "rights": {
    "type": "object",
    "required": [],
-   "additionalProperties": false,
    "properties": {
     "text": {
      "$ref": "#/$defs/right"
@@ -202,7 +268,6 @@
      "end",
      "lemma"
     ],
-    "additionalProperties": false,
     "properties": {
      "start": {
       "type": "integer",
@@ -243,11 +308,10 @@
     "block",
     "match"
    ],
-   "additionalProperties": false,
    "properties": {
     "file": {
      "type": "string",
-     "pattern": "^media/[A-Za-z0-9/._-]+$"
+     "pattern": "^media/[0-9a-f]{64}\\.jpg$"
     },
     "sha256": {
      "$ref": "#/$defs/sha"
@@ -255,7 +319,7 @@
     "bytes": {
      "type": "integer",
      "minimum": 1,
-     "maximum": 4000000
+     "maximum": 500000
     },
     "type": {
      "type": "string",
@@ -277,7 +341,6 @@
       "checkedBy",
       "method"
      ],
-     "additionalProperties": false,
      "properties": {
       "status": {
        "const": "verified"
@@ -303,13 +366,13 @@
     "type",
     "sourceUrl",
     "block",
-    "match"
+    "match",
+    "durationMs"
    ],
-   "additionalProperties": false,
    "properties": {
     "file": {
      "type": "string",
-     "pattern": "^media/[A-Za-z0-9/._-]+$"
+     "pattern": "^media/[0-9a-f]{64}\\.mp3$"
     },
     "sha256": {
      "$ref": "#/$defs/sha"
@@ -317,7 +380,7 @@
     "bytes": {
      "type": "integer",
      "minimum": 1,
-     "maximum": 4000000
+     "maximum": 2000000
     },
     "type": {
      "type": "string",
@@ -339,7 +402,6 @@
       "checkedBy",
       "method"
      ],
-     "additionalProperties": false,
      "properties": {
       "status": {
        "const": "verified"
@@ -367,7 +429,6 @@
     "text",
     "tokens"
    ],
-   "additionalProperties": false,
    "properties": {
     "n": {
      "type": "integer",
@@ -402,18 +463,18 @@
     "sourceUrl",
     "durationMs"
    ],
-   "additionalProperties": false,
    "properties": {
     "file": {
      "type": "string",
-     "pattern": "^media/[A-Za-z0-9/._-]+$"
+     "pattern": "^media/[0-9a-f]{64}\\.mp4$"
     },
     "sha256": {
      "$ref": "#/$defs/sha"
     },
     "bytes": {
      "type": "integer",
-     "minimum": 1
+     "minimum": 1,
+     "maximum": 50000000
     },
     "type": {
      "type": "string",
@@ -437,7 +498,6 @@
     "role",
     "cues"
    ],
-   "additionalProperties": false,
    "properties": {
     "id": {
      "type": "string",
@@ -463,7 +523,6 @@
        "text",
        "tokens"
       ],
-      "additionalProperties": false,
       "properties": {
        "startMs": {
         "type": "integer",
@@ -513,9 +572,9 @@
     "pages",
     "file",
     "bytes",
-    "sha256"
+    "sha256",
+    "pageStats"
    ],
-   "additionalProperties": false,
    "properties": {
     "id": {
      "type": "string",
@@ -529,13 +588,8 @@
      "minLength": 1
     },
     "source": {
-     "enum": [
-      "global-storybooks",
-      "coerll",
-      "librivox",
-      "voa-learning-english",
-      "wikitongues"
-     ]
+     "type": "string",
+     "minLength": 1
     },
     "kind": {
      "enum": [
@@ -583,7 +637,7 @@
      "uniqueItems": true
     },
     "humanStatus": {
-     "const": "verified"
+     "$ref": "#/$defs/humanStatus"
     },
     "license": {
      "type": "string",
@@ -595,7 +649,7 @@
     },
     "file": {
      "type": "string",
-     "pattern": "^items/[A-Za-z-]+/[A-Za-z0-9.-]+\\.json$"
+     "pattern": "^items/[A-Za-z-]+/[A-Za-z0-9-]+\\.[0-9a-f]{12}\\.json$"
     },
     "bytes": {
      "type": "integer",
@@ -604,6 +658,18 @@
     },
     "sha256": {
      "$ref": "#/$defs/sha"
+    },
+    "pageStats": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/pageStats"
+     }
+    },
+    "requires": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
     }
    },
    "allOf": [
@@ -640,7 +706,6 @@
     "captionLanguages",
     "pages"
    ],
-   "additionalProperties": false,
    "properties": {
     "format": {
      "const": "polingual-catalog-item"
@@ -660,13 +725,8 @@
      "minLength": 1
     },
     "source": {
-     "enum": [
-      "global-storybooks",
-      "coerll",
-      "librivox",
-      "voa-learning-english",
-      "wikitongues"
-     ]
+     "type": "string",
+     "minLength": 1
     },
     "kind": {
      "enum": [
@@ -704,7 +764,6 @@
       "scale",
       "value"
      ],
-     "additionalProperties": false,
      "properties": {
       "scale": {
        "type": "string",
@@ -780,6 +839,94 @@
      }
     }
    ]
+  },
+  "language": {
+   "type": "object",
+   "required": [
+    "lang",
+    "counts",
+    "beta"
+   ],
+   "properties": {
+    "lang": {
+     "$ref": "#/$defs/lang"
+    },
+    "counts": {
+     "type": "object",
+     "required": [
+      "read",
+      "listen",
+      "watch"
+     ],
+     "properties": {
+      "read": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "listen": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "watch": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "beta": {
+     "type": "object",
+     "required": [
+      "read",
+      "listen",
+      "watch"
+     ],
+     "properties": {
+      "read": {
+       "type": "boolean"
+      },
+      "listen": {
+       "type": "boolean"
+      },
+      "watch": {
+       "type": "boolean"
+      }
+     },
+     "description": "true when the mode has fewer than 20 cleared items"
+    }
+   }
+  },
+  "humanStatus": {
+   "enum": [
+    "attested",
+    "reviewed"
+   ]
+  },
+  "pageStats": {
+   "type": "object",
+   "required": [
+    "tokens",
+    "unmapped",
+    "lemmas"
+   ],
+   "properties": {
+    "tokens": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "unmapped": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "lemmas": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 1
+     }
+    }
+   },
+   "description": "tokens equals unmapped plus the sum of lemmas"
   }
- }
+ },
+ "description": "Readers ignore unknown fields, skip an item that fails #/$defs/entry or requires an unknown feature, reject an unknown version and reject a lower revision. Publishers refuse unknown fields."
 }

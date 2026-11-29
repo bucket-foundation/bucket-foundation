@@ -171,8 +171,10 @@ def asb_licence(copy_lines):
 
 def asb_page_html(path):
     h = read_source(path)
-    if h is None:
-        return [], {}, []
+    return ([], {}, []) if h is None else asb_page_text(h)
+
+
+def asb_page_text(h):
     pages = []
     for m in re.finditer(r'<div class="page-wrapper"[^>]*><div class="[^"]*page-borders">(.*?)<div class="page-number">', h, re.S):
         body = m.group(1)
