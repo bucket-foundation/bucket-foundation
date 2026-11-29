@@ -79,7 +79,6 @@ fun Onboarding(graph: Graph) {
     var busy by remember { mutableStateOf(false) }
     var word by remember { mutableStateOf<Pair<String, String>?>(null) }
     val scope = rememberCoroutineScope()
-    val p = LocalPalette.current
     LaunchedEffect(step, pause) { graph.track("onboarding_view", screenFor(step, pause)) }
     fun next() { step += 1 }
     fun finish(lessonDone: Boolean) = scope.launch {

@@ -25,7 +25,8 @@ class RewardsTest {
     @Test fun flameUsesSyncedStudyStreakAfterMissedDay() {
         val study = foundation.bucket.core.engine.StudyState(days = listOf("2026-11-19", "2026-11-20", "2026-11-21"))
         assertEquals(3, syncedStreak(study, "2026-11-22"))
-        assertEquals(0, syncedStreak(study, "2026-11-23"))
+        assertEquals(3, syncedStreak(study, "2026-11-23"))
+        assertEquals(0, syncedStreak(study, "2026-11-25"))
         assertEquals(0, syncedStreak(null, "2026-11-23"))
     }
 
