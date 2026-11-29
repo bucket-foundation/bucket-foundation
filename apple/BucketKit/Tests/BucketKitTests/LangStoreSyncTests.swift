@@ -48,10 +48,10 @@ final class LangServer: @unchecked Sendable {
         LangStore(api: api ?? server.api, disk: disk, cache: MemoryLangDisk(), seed: { _ in nil }, token: { signedIn.value ? "t" : nil }, now: { clock.value })
     }
 
-    func reading(_ seconds: Int, at: Double, raw: Double? = nil) -> [LogRow] {
+    func reading(_ seconds: Int, at: Double) -> [LogRow] {
         let meta = LogRow.Meta(id: UUID().uuidString, at: at, device: "d", tz: "UTC", systemId: "s1")
         return [
-            .exposure(.init(meta: meta, lang: "es", item: "i", unit: "u", lemmasSeen: [], taps: [], seconds: seconds, coveragePred: 1, completed: true, rawCoverage: raw)),
+            .exposure(.init(meta: meta, lang: "es", item: "i", unit: "u", lemmasSeen: [], taps: [], seconds: seconds, coveragePred: 1, completed: true)),
             .session(.init(meta: meta, lang: "es", sessionId: UUID().uuidString, started: at - 600_000, ended: at, cards: 0)),
         ]
     }
@@ -66,8 +66,6 @@ final class LangServer: @unchecked Sendable {
         await s.load()
         let before = s.state("s1")
         s.log(reading(299, at: now))
-        #expect(s.state("s1") == before)
-        s.log(reading(600, at: now, raw: 0.5))
         #expect(s.state("s1") == before)
         s.log(reading(300, at: now))
         let after = s.state("s1")
