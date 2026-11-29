@@ -276,10 +276,10 @@ struct TodayView: View {
     func goalCard(done: Int, later: Bool) -> StreakGoalCard {
         #if DEBUG
         if let days = TodayDemo.uncountedDay {
-            return StreakGoalCard(streak: days, pending: days > 0, share: later, expected: expectedLearning(days))
+            return StreakGoalCard(streak: days, pending: days > 0, share: later, expected: expectedLearning(days), freezes: TodayDemo.freezes)
         }
         #endif
-        return StreakGoalCard(streak: streak, pending: live.pending && done == 0, share: later, expected: expectedLearning(streak))
+        return StreakGoalCard(streak: streak, pending: live.pending && done == 0, share: later, expected: expectedLearning(streak), freezes: live.days >= streak ? live.freezes : nil)
     }
 
     func hero(_ date: Date, studied: Bool, pending: [Item], planned: [Item], now: Double) -> some View {

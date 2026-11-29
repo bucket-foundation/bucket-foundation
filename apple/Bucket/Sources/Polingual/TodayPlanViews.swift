@@ -379,6 +379,7 @@ enum TodayRoute: Hashable {
 #if DEBUG
 enum TodayDemo {
     static var name: String? { Launch.value("-todayDemo") }
+    static var freezes: Int? { Launch.value("-streakFreezes").flatMap(Int.init) }
     static var uncountedDay: Double? { Launch.value("-uncountedDay").flatMap(Double.init).map { max(0, $0 - 1) } }
 
     static func status(_ real: TodayStatus, now: Date) -> TodayStatus {

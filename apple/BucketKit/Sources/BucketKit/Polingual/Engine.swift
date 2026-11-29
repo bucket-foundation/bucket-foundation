@@ -414,11 +414,14 @@ public func freezeStreak(days: [String], today: String) -> FrozenStreak {
     return FrozenStreak(streak: streak, studiedToday: studiedToday, freezes: freezes - missedNow)
 }
 
+public func liveFrozen(_ state: EngineState, now: Double, tz: TimeZone = .current) -> FrozenStreak? {
+    guard !state.history.keys.isEmpty else { return nil }
+    let days = state.history.keys + (state.lastStudyDay.map { [$0] } ?? [])
+    return freezeStreak(days: days, today: dayKey(now, tz: tz))
+}
+
 public func liveStreak(_ state: EngineState, now: Double, tz: TimeZone = .current) -> Double {
-    if !state.history.keys.isEmpty {
-        let days = state.history.keys + (state.lastStudyDay.map { [$0] } ?? [])
-        return Double(freezeStreak(days: days, today: dayKey(now, tz: tz)).streak)
-    }
+    if let frozen = liveFrozen(state, now: now, tz: tz) { return Double(frozen.streak) }
     guard let last = state.lastStudyDay else { return 0 }
     var cal = Calendar(identifier: .gregorian)
     cal.timeZone = tz

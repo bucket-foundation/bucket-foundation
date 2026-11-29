@@ -131,7 +131,7 @@ struct ProgressServer: Sendable {
         #expect(server.posts.value.isEmpty)
     }
 
-    @Test func summaryStreakLapsesAfterAMissedDay() throws {
+    @Test func summaryStreakLapsesOnceFreezesRunOut() throws {
         let clock = LockedBox<Double>(1_761_566_400_000)
         let store = ScienceStore(api: BucketAPI(transport: ProgressServer().transport), disk: MemoryLangDisk(), token: { nil }, now: { clock.value }, tz: { TimeZone(identifier: "UTC")! })
         let d = try deck()
@@ -139,6 +139,8 @@ struct ProgressServer: Sendable {
         store.grade(d, id: first.id, rating: 3, level: "recall")
         #expect(store.summary(d).streak == 1)
         clock.mutate { $0 += 86_400_000 }
+        #expect(store.summary(d).streak == 1)
+        clock.mutate { $0 += 2 * 86_400_000 }
         #expect(store.summary(d).streak == 1)
         clock.mutate { $0 += 86_400_000 }
         #expect(store.summary(d).streak == 0)

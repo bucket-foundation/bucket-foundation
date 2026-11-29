@@ -48,4 +48,23 @@ import Testing
         #expect(broken.days == 0 && !broken.pending)
         #expect(!LiveStreak([], now: now, tz: utc).pending)
     }
+
+    func studied(_ offsets: [Double]) -> EngineState {
+        var s = EngineState()
+        for o in offsets { s.history[dayKey(now - o * day, tz: utc)] = DayStats(new: 1, reviews: 0) }
+        s.lastStudyDay = offsets.min().map { dayKey(now - $0 * day, tz: utc) }
+        return s
+    }
+
+    @Test func freezesLeftFollowTheLongestStreak() {
+        let fresh = LiveStreak([studied([1, 2, 3])], now: now, tz: utc)
+        #expect(fresh.days == 3 && fresh.freezes == 2)
+        let oneMissed = LiveStreak([studied([2, 3, 4])], now: now, tz: utc)
+        #expect(oneMissed.days == 3 && oneMissed.freezes == 1 && oneMissed.pending)
+        let mixed = LiveStreak([studied([0, 2, 3, 4]), studied([0])], now: now, tz: utc)
+        #expect(mixed.days == 4 && mixed.freezes == 1 && mixed.countsToday)
+        let gone = LiveStreak([studied([4, 5])], now: now, tz: utc)
+        #expect(gone.days == 0 && gone.freezes == nil)
+        #expect(LiveStreak([state(27, last: now - day)], now: now, tz: utc).freezes == nil)
+    }
 }
