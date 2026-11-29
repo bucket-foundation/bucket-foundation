@@ -173,7 +173,7 @@ class Gate(unittest.TestCase):
     def test_english_original_is_not_covered_by_the_translation_statement(self):
         english = MD.replace("Language: de", "Language: en")
         reasons = self.reasons(md=english, dated=english, lang="en")
-        self.assertTrue(any("covers translations" in r for r in reasons))
+        self.assertTrue(any("no dated evidence for this original" in r for r in reasons))
 
     def test_licence_conflict_or_gap_stays_uncleared(self):
         conflict = "licence version conflict between sources"
@@ -224,7 +224,7 @@ def run(*args, cwd, day="2018-01-01"):
                           cwd=cwd, env=env, check=True, capture_output=True, text=True).stdout.strip()
 
 
-class Pinned(unittest.TestCase):
+class Fixture(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -286,6 +286,8 @@ class Pinned(unittest.TestCase):
             (self.out / name).write_bytes(data)
         return entries, excluded
 
+
+class Pinned(Fixture):
     def test_derived_catalog_passes_and_is_attested(self):
         entries, _ = self.write()
         self.assertEqual(oc.verify(self.out), [])
@@ -409,6 +411,138 @@ class Pinned(unittest.TestCase):
         self.assertIn("the file is on a host this source does not use", self.image()[1][-1]["reasons"])
         self.put("site/sbc/de/0001.html", page.replace("I. Maler", "Someone"))
         self.assertIn("the illustrator differs between sources", self.image()[1][-1]["reasons"])
+
+
+def ld(*items):
+    return "".join(f'<script type="application/ld+json">{json.dumps(i)}</script>' for i in items)
+
+
+class Original(Fixture):
+    BOOK, EVENT = "https://bookdash.org/books/x/", "https://bookdash.org/events/y/"
+    COMMIT = "a" * 40
+
+    def setUp(self):
+        super().setUp()
+        self.english = MD.replace("* Translation: Lisa Birkner\n", "").replace("Language: de", "Language: en")
+        d = self.src / "git/sbc-source"
+        (d / "en").mkdir()
+        (d / "en/0001_ein-mann.md").write_text(self.english, encoding="utf-8")
+        run("add", ".", cwd=d)
+        run("commit", "-qm", "en", cwd=d)
+        page = (self.src / "site/sbc/de/0001.html").read_text()
+        line = '<h5><span class="colophon-heading">Translated by:</span> Lisa Birkner</h5>\n'
+        self.assertIn(line, page)
+        self.put("site/sbc/en/0001.html", page.replace(line, ""))
+        s = oc.story(self.english.encode())
+        store = json.loads((self.src / "tokens.json").read_text())
+        store["gsb-en-0001"] = {"text": oc.text_key(s["pages"]), "pages": plain_tokens(s)}
+        self.put("tokens.json", json.dumps(store))
+        self.rule = {"book": self.BOOK, "event": self.EVENT, "statement": "Each team wrote a story",
+                     "repo": "bookdash/books", "path": "x/en/index.md", "commit": self.COMMIT}
+        self.book = {"@type": "Book", "url": self.BOOK, "inLanguage": "en", "author": [{"name": "A. Autor"}],
+                     "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"name": "Book Dash"}}
+        self.page = {"@graph": [{"@type": "WebPage", "url": self.EVENT, "dateModified": "2020-12-17T17:04:01+00:00"}]}
+        self.commits = [{"sha": self.COMMIT, "commit": {"committer": {"date": "2016-06-10T00:00:00Z"}}},
+                        {"sha": "b" * 40, "commit": {"committer": {"date": "2016-01-01T00:00:00Z"}}}]
+        self.text = "---\ntitle: Ein Mann\n---\n# Ein Mann\n![a](1.jpg)\nSie sagte: „Komm!“\n\nEr kam.\n![b](2.jpg)\nEnde.\n"
+        self.book_link = f'<a href="{self.EVENT}">event</a>'
+        self.event_body = f'<p>Each team wrote a story.</p><a href="{self.BOOK}">book</a>'
+        p = mock.patch.object(oc, "ORIGINALS", {"0001": self.rule})
+        p.start()
+        self.addCleanup(p.stop)
+
+    def built(self):
+        self.put("originals/0001/book.html", ld(self.book) + self.book_link)
+        self.put("originals/0001/event.html", ld(self.page) + self.event_body)
+        self.put("originals/0001/commits.json", json.dumps(self.commits))
+        self.put("originals/0001/text.md", self.text)
+        self.save()
+        entries, excluded = self.write()
+        items = {e["lang"]: json.loads((self.out / e["file"]).read_text()) for e in entries}
+        return items, {e["id"]: e["reasons"] for e in excluded}
+
+    def test_complete_evidence_attests_the_original_and_its_matching_translation(self):
+        items, _ = self.built()
+        right = items["en"]["rights"]["text"]
+        self.assertEqual([e["kind"] for e in right["humanEvidence"]],
+                         ["dated-text", "dated-text", "dated-statement", "statement"])
+        self.assertEqual([e.get("date") for e in right["humanEvidence"]], ["2018-11-28", "2016-06-10", "2020-12-17", None])
+        self.assertNotIn(oc.PROCESS_TEXT, json.dumps(right))
+        self.assertEqual(right["licenseChecks"]["publisher"], "BY 4.0")
+        self.assertEqual(items["de"]["rights"]["translations"]["en"], right)
+        self.assertEqual([p["translations"]["en"] for p in items["de"]["pages"]], [p["text"] for p in items["en"]["pages"]])
+        self.assertIn("English text:", items["de"]["credits"]["line"])
+        self.assertEqual(oc.verify(self.out), [])
+
+    def refused(self, reason, **changes):
+        for key, value in changes.items():
+            setattr(self, key, value)
+        items, reasons = self.built()
+        self.assertNotIn("en", items)
+        self.assertNotIn("translations", items["de"]["rights"])
+        self.assertIn(reason, " ".join(reasons["gsb-en-0001"]))
+
+    def test_wrong_author_language_book_publisher_or_licence_is_refused(self):
+        good = dict(self.book)
+        for change, reason in (({"author": [{"name": "Someone"}]}, "writer"), ({"author": []}, "writer"),
+                               ({"author": [{"name": "A. Autor"}, {"name": "B"}]}, "writer"), ({"inLanguage": "af"}, "book record"),
+                               ({"url": self.EVENT}, "book record"), ({"publisher": {"name": "Other"}}, "book record"),
+                               ({"license": "https://creativecommons.org/licenses/by/3.0/"}, "conflict"),
+                               ({"license": "https://creativecommons.org/licenses/by-nc/4.0/"}, "conflict"),
+                               ({"license": None}, "unverified")):
+            with self.subTest(change):
+                self.refused(reason, book={**good, **change})
+
+    def test_event_must_state_human_writing_and_link_both_ways(self):
+        body, link = self.event_body, self.book_link
+        for changes in ({"event_body": body.replace("wrote", "made")}, {"event_body": body.replace(self.BOOK, "x")},
+                        {"event_body": f"<!-- {body} -->"}, {"event_body": f"<script>{body}</script>"},
+                        {"book_link": ""}, {"book_link": f"<!-- {link} -->"}):
+            with self.subTest(changes):
+                self.refused("event", **{"event_body": body, "book_link": link, **changes})
+
+    def test_undated_late_or_forged_dates_are_refused(self):
+        for date in (None, "", "soon", "2022-12-01T00:00:00+00:00", "2015-01-01T00:00:00+00:00", "2020-99-99T00:00:00+00:00"):
+            with self.subTest(date):
+                self.refused("date", page={"@graph": [{"@type": "WebPage", "url": self.EVENT, "dateModified": date}]})
+        self.refused("date", page={"@graph": [{"@type": "WebPage", "url": self.BOOK, "dateModified": "2020-12-17"}]})
+
+    def test_text_history_must_match_the_pinned_commit(self):
+        late = [{"sha": "c" * 40, "commit": {"committer": {"date": "2021-01-01T00:00:00Z"}}}]
+        for commits in ([], late + self.commits, self.commits[1:], {"message": "Not Found"}, [{"sha": self.COMMIT}],
+                        [{"sha": self.COMMIT, "commit": {"committer": {"date": "2021-01-01T00:00:00Z"}}}]):
+            with self.subTest(str(commits)[:60]):
+                self.refused("publisher text", commits=commits)
+
+    def test_changed_missing_or_reordered_text_is_refused(self):
+        text = self.text
+        for bad in (text.replace("Er kam", "Er ging"), text.replace("![b](2.jpg)\nEnde.\n", ""),
+                    text.replace("# Ein Mann", "# Zwei"), text.replace("![b](2.jpg)\n", ""), ""):
+            with self.subTest(bad[-40:]):
+                self.refused("publisher text", text=bad)
+
+    def test_original_without_a_rule_or_with_a_translator_is_refused(self):
+        with mock.patch.object(oc, "ORIGINALS", {}):
+            self.refused("no dated evidence for this original")
+
+    def test_changed_evidence_fails_its_pin_and_forged_evidence_fails_verify(self):
+        self.built()
+        for name in ("book.html", "event.html", "commits.json", "text.md"):
+            raw = (self.src / f"originals/0001/{name}").read_bytes()
+            self.put(f"originals/0001/{name}", raw + b" ")
+            self.assertIn("differs from its pin", oc.derived_problems(self.out)[0])
+            self.put(f"originals/0001/{name}", raw)
+        changes = {
+            "date": lambda i, e, o: i["rights"]["text"]["humanEvidence"][1].update(date="2010-01-01"),
+            "url": lambda i, e, o: i["rights"]["text"]["humanEvidence"][2].update(url="https://evil.example/"),
+            "translation": lambda i, e, o: i["pages"][0].update(translations={"en": "Forged."}),
+            "dropped": lambda i, e, o: i["rights"]["text"]["humanEvidence"].pop(),
+        }
+        for name, change in changes.items():
+            with self.subTest(name):
+                self.built()
+                forgeries.forge(self.out, change)
+                self.assertTrue(any("pinned sources" in p for p in oc.derived_problems(self.out)))
 
 
 class Bytes(unittest.TestCase):

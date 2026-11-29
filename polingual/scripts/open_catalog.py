@@ -13,6 +13,7 @@ import sys
 import tarfile
 import unicodedata
 from collections import Counter, defaultdict
+from datetime import date
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlsplit
 
@@ -50,6 +51,14 @@ PROCESS_EVIDENCE = {
     "kind": "dated-statement", "statement": PROCESS_TEXT, "date": of.ATTESTED_UNTIL,
     "url": f"https://github.com/global-asp/guidelines-process/blob/{PROCESS_COMMIT}/README.md"}
 SITE_EVIDENCE = {"kind": "statement", "statement": SITE_TEXT, "url": "https://www.storybookscanada.ca/about/faq/"}
+ORIGINALS = {"0110": {
+    "book": "https://bookdash.org/books/a-tiny-seed/",
+    "event": "https://bookdash.org/events/book-dash-cape-town-august2014/",
+    "statement": "Each team wrote a biography of an inspiring African woman.",
+    "repo": "bookdash/bookdash-books", "path": "a-tiny-seed/en/index.md",
+    "commit": "5a55d6ec720bba50e2792417a18187428a7f581c"}}
+ORIGINAL_FILES = ("book.html", "event.html", "commits.json", "text.md")
+ORIGINAL_STATED_BEFORE = "2022-11-30"
 CREDIT_LABELS = {
     "authors": ("Written by", "Skriven av"), "illustrators": ("Illustrated by", "Illustrerad av"),
     "translators": ("Translated by", "Översatt av"), "readers": ("Read by", "Uppläst av", "Läst av"),
@@ -282,6 +291,7 @@ def make_pins():
         if page and page["asb"]:
             originals.add(f"open-stories/asb/{page['asb']}.html")
     names |= {n for n in originals if (of.SRC / n).exists()}
+    names |= {f"originals/{num}/{name}" for num in ORIGINALS for name in ORIGINAL_FILES}
     names |= {str(p.relative_to(of.SRC)) for p in (of.SRC / "media").glob("*") if p.is_file()}
     return {"trees": {k: {"commit": c, "sha256": tree_digest(repo_files(k.split()[0], c))} for k, c in trees.items()},
             "files": {n: sha256((of.SRC / n).read_bytes()) for n in sorted(names) if (of.SRC / n).exists()}}
@@ -298,7 +308,99 @@ def load_candidates(snap):
     return current, dated
 
 
-def check_story(lang, num, current, dated, page, images, audio, asb):
+def visible(text):
+    return re.sub(r"<!--.*?-->|<(script|style|template|noscript)\b.*?</\1\s*>", " ", text, flags=re.S | re.I)
+
+
+def linked_data(text):
+    found = []
+    for raw in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, re.S):
+        try:
+            data = json.loads(raw)
+        except ValueError:
+            continue
+        if isinstance(data, dict):
+            graph = data.get("@graph")
+            found += [x for x in (graph if isinstance(graph, list) else [data]) if isinstance(x, dict)]
+    return found
+
+
+def links(text):
+    return {html.unescape(u) for u in re.findall(r'<a\b[^>]*?\bhref="([^"]*)"', visible(text), re.I)}
+
+
+def day(value):
+    try:
+        return date.fromisoformat(value[:10]).isoformat() if isinstance(value, str) else None
+    except ValueError:
+        return None
+
+
+def publisher_pages(raw):
+    text = mojibake.decode(raw) or ""
+    body = re.sub(r"\A---\n.*?\n---\n", "", text.replace("\r\n", "\n"), flags=re.S)
+    title, *pages = re.split(r"^!\[[^\n]*$", body, flags=re.M)
+    return title.strip().removeprefix("#").strip(), [" ".join(p.split()) for p in pages]
+
+
+def last_change(raw, commit):
+    try:
+        history = json.loads(raw)
+        dates = [day(c["commit"]["committer"]["date"]) for c in history]
+        return dates[0] if history[0]["sha"] == commit and all(dates) and dates[0] == max(dates) else None
+    except (ValueError, KeyError, TypeError, IndexError):
+        return None
+
+
+def original_evidence(snap, num):
+    rule = ORIGINALS.get(num)
+    files = {n: snap.file(f"originals/{num}/{n}") for n in ORIGINAL_FILES} if rule else {}
+    if not rule or None in files.values():
+        return None
+    book_page, event_page = (files[n].decode("utf-8", "strict") for n in ("book.html", "event.html"))
+    books = [b for b in linked_data(book_page) if b.get("@type") == "Book"]
+    stated = [p.get("dateModified") for p in linked_data(event_page)
+              if p.get("@type") == "WebPage" and p.get("url") == rule["event"]]
+    title, pages = publisher_pages(files["text.md"])
+    return {"rule": rule, "book": books[0] if len(books) == 1 else {}, "title": title, "pages": pages,
+            "stated": day(stated[0]) if len(stated) == 1 else None, "changed": last_change(files["commits.json"], rule["commit"]),
+            "event": rule["event"] in links(book_page) and rule["book"] in links(event_page)
+            and rule["statement"].rstrip(".") in plain(visible(event_page))}
+
+
+def original_licence(evidence):
+    found = CC.search(str(evidence["book"].get("license") or ""))
+    return f"{found[1].upper()} {found[2]}" if found else None
+
+
+def original_problems(evidence, s, page):
+    if evidence is None:
+        return ["human origin unproven: no dated evidence for this original"]
+    rule, book, out = evidence["rule"], evidence["book"], []
+    publisher = book.get("publisher")
+    if book.get("url") != rule["book"] or book.get("inLanguage") != "en" \
+            or not isinstance(publisher, dict) or publisher.get("name") != "Book Dash":
+        out.append("human origin unproven: the publisher's book record does not match")
+    authors = book.get("author")
+    writers = [a.get("name") for a in authors if isinstance(a, dict)] if isinstance(authors, list) else []
+    if not writers or not all(isinstance(w, str) for w in writers) or not same_people(writers, page["authors"]):
+        out.append("human origin unproven: the publisher names another writer")
+    if page["translators"] or s["meta"].get("translation"):
+        out.append("human origin unproven: an original has a translator credit")
+    if not evidence["event"]:
+        out.append("human origin unproven: the event does not state that people wrote this book")
+    if not evidence["changed"]:
+        out.append("human origin unproven: the publisher text history does not match its pin")
+    if evidence["title"] != s["title"] or not same_words(evidence["pages"], s["pages"]):
+        out.append("human origin unproven: the publisher text differs")
+    if not evidence["stated"] or evidence["stated"] >= ORIGINAL_STATED_BEFORE:
+        out.append("human origin unproven: the event statement has no early enough date")
+    elif evidence["changed"] and evidence["changed"] > evidence["stated"]:
+        out.append("human origin unproven: publisher text changed after the statement date")
+    return out
+
+
+def check_story(lang, num, current, dated, page, images, audio, asb, original=None):
     reasons, now = [], story(current["raw"]) if current else None
     if current and now is None:
         reasons.append("source bytes are not UTF-8")
@@ -317,14 +419,14 @@ def check_story(lang, num, current, dated, page, images, audio, asb):
     if s["blank"]:
         reasons.append("a page has no text, so page numbers could shift")
     reasons += text_problems(s["title"], s["pages"])
-    if lang == "en":
-        reasons.append("human origin unproven: the dated statement covers translations, and this is an original")
     if lang == "zh" and han_script(s["title"] + "".join(s["pages"])) != "Hans":
         reasons.append("script not proven Simplified")
     if page is None:
         return s, reasons + ["no item page to check credits and licence"], None
     authors, translators = people(s["meta"].get("text")), people(s["meta"].get("translation"))
-    if not authors or not translators:
+    if lang == "en":
+        reasons += original_problems(original, s, page)
+    if not authors or (lang != "en" and not translators):
         reasons.append("human origin unproven: author or translator missing")
     if not same_people(authors, page["authors"]) or not same_people(translators, page["translators"]):
         reasons.append("author or translator differs between source text and item page")
@@ -337,6 +439,8 @@ def check_story(lang, num, current, dated, page, images, audio, asb):
     if page["level"] not in LEVELS:
         reasons.append("no source level")
     r = rights(page, images, audio, asb)
+    if lang == "en" and original:
+        r["publisher"] = original_licence(original)
     problem = rights_problem(r)
     if problem:
         reasons.append(problem)
@@ -348,22 +452,31 @@ def level_basis(level):
             "the CEFR band is our estimate, unchecked by a reviewer")
 
 
-def text_right(lang, s, dated, page, r, url):
+def human_evidence(lang, dated, original):
+    text = {"kind": "dated-text", "statement": "this text existed by this date", "date": of.ATTESTED_UNTIL,
+            "url": f'https://github.com/global-asp/{dated["repo"]}/blob/{dated["commit"]}/{quote(dated["name"])}'}
+    if lang != "en":
+        return [text, PROCESS_EVIDENCE, SITE_EVIDENCE]
+    rule = original["rule"]
+    return [text, {"kind": "dated-text", "statement": "the publisher's text matches and last changed on this date",
+                   "url": f'https://github.com/{rule["repo"]}/blob/{rule["commit"]}/{rule["path"]}', "date": original["changed"]},
+            {"kind": "dated-statement", "statement": rule["statement"], "url": rule["event"], "date": original["stated"]},
+            {"kind": "statement", "statement": "the publisher names this writer and event for this book", "url": rule["book"]}]
+
+
+def text_right(lang, s, dated, page, r, url, original):
     licence = st.licence("CC BY", r["page"].split()[1])
     return {"license": licence["label"], "licenseUrl": licence["url"], "sourceUrl": url,
             "people": page["authors"] + people(s["meta"].get("translation")),
-            "licenseChecks": {k: r[k] for k in ("page", "image", "audio", "original")}, "humanStatus": "attested",
-            "changes": "line breaks joined; no words changed",
-            "humanEvidence": [{"kind": "dated-text", "statement": "this text existed by this date",
-                               "url": f'https://github.com/global-asp/{dated["repo"]}/blob/{dated["commit"]}/{quote(dated["name"])}',
-                               "date": of.ATTESTED_UNTIL}, PROCESS_EVIDENCE, SITE_EVIDENCE]}
+            "licenseChecks": dict(r), "humanStatus": "attested",
+            "changes": "line breaks joined; no words changed", "humanEvidence": human_evidence(lang, dated, original)}
 
 
-def book_file(lang, num, s, dated, page, r, tokens):
+def book_file(lang, num, s, dated, page, r, tokens, evidence=None):
     app = "zh-Hans" if lang == "zh" else lang
     url = f"{of.SITES['sv' if lang == 'sv' else 'sbc']}/stories/{lang}/{num}/"
     original = f'{st.ASB}/reader.php?id={page["asb"]}'
-    right = text_right(lang, s, dated, page, r, url)
+    right = text_right(lang, s, dated, page, r, url, evidence)
     translators = people(s["meta"].get("translation"))
     line = f'"{s["title"]}", written by {", ".join(page["authors"])}'
     line += f', translated by {", ".join(translators)}' if translators else ""
@@ -379,6 +492,19 @@ def book_file(lang, num, s, dated, page, r, tokens):
         "pages": [{"n": n, "text": text, "tokens": spans_}
                   for n, (text, spans_) in enumerate(zip(s["pages"], tokens), 1)],
     }
+
+
+def add_english(items):
+    english = {i["id"][-4:]: i for i in items if i["lang"] == "en"}
+    for item in items:
+        en = english.get(item["id"][-4:])
+        if item["lang"] == "en" or not en or \
+                not st.plausible([p["text"] for p in item["pages"]], [p["text"] for p in en["pages"]]):
+            continue
+        item["rights"]["translations"] = {"en": copy.deepcopy(en["rights"]["text"])}
+        item["credits"]["line"] += f' English text: {en["credits"]["line"]}'
+        for page, source in zip(item["pages"], en["pages"]):
+            page["translations"] = {"en": source["text"]}
 
 
 def page_stats(page):
@@ -584,17 +710,18 @@ def judged(snap):
         raw = snap.file(f"site/{'sv' if lang == 'sv' else 'sbc'}/{lang}/{num}.html")
         page = site_page(raw) if raw else None
         asb = asb_item(snap.file(f"open-stories/asb/{page['asb']}.html")) if page and page["asb"] else None
+        original = original_evidence(snap, num) if lang == "en" else None
         s, reasons, r = check_story(lang, num, current.get((lang, num)), dated.get((lang, num)), page,
-                                    images.get(num), audio.get(num), asb)
+                                    images.get(num), audio.get(num), asb, original)
         if lang in UNLISTED:
             reasons.append("language is unlisted")
-        yield lang, num, dated.get((lang, num)), page, s, reasons, r, audio.get(num)
+        yield lang, num, dated.get((lang, num)), page, s, reasons, r, audio.get(num), original
 
 
 def gsb(snap, reviews):
     ready, excluded, listen = [], [], []
     store = json.loads(snap.file(TOKENS) or b"{}")
-    for lang, num, dated, page, s, reasons, r, audio in judged(snap):
+    for lang, num, dated, page, s, reasons, r, audio, original in judged(snap):
         tokens = stored_tokens(store, lang, num, s) if not reasons else None
         if not reasons and tokens is None:
             reasons.append("no complete word tokens for this text")
@@ -604,9 +731,10 @@ def gsb(snap, reviews):
             excluded.append({"id": f"gsb-{lang}-{num}", "lang": lang, "source": SOURCE, "reasons": reasons,
                              **({"licences": r} if r else {})})
             continue
-        item = book_file(lang, num, s, dated, page, r, tokens)
+        item = book_file(lang, num, s, dated, page, r, tokens, original)
         excluded += attach_media(item, page, snap, reviews)
         ready.append(item)
+    add_english(ready)
     known = {i["id"] for i in ready}
     excluded += [{"id": str(m.get("item")), "lang": "", "source": SOURCE, "reasons": ["media review names no cleared item"]}
                  for m in reviews["media"] if m.get("item") not in known]
@@ -615,7 +743,7 @@ def gsb(snap, reviews):
 
 def tokenize(a):
     store, words = {}, {}
-    for lang, num, _, _, s, reasons, _, _ in judged(Snapshot()):
+    for lang, num, _, _, s, reasons, *_ in judged(Snapshot()):
         if reasons:
             continue
         if lang not in words:
