@@ -76,6 +76,8 @@ public struct GameLedger: Sendable, Equatable {
         if let points = game.points { ledger.best[game.game] = max(ledger.best[game.game] ?? 0, points) }
         if let pattern = game.dailyPattern, ledger.daily[day] == nil { ledger.daily[day] = pattern }
         for id in game.missed where next.cards.started(id) { ledger.misses[id] = now }
+        let played = Set(ledger.days.filter { $0.value > 0 }.keys).union(game.hits > 0 ? [day] : [])
+        for key in played.sorted() where !next.history.has(key) { next.history[key] = DayStats(new: 0, reviews: 0) }
         ledger.prune(next)
         next.settingsExtra[key] = ledger.js
         return next

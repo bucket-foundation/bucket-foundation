@@ -94,4 +94,33 @@ import Testing
             #expect(LiveStreak([s], now: at("2026-11-28"), tz: utc).days == 2)
         }
     }
+
+    @Test func sixtyGameDaysKeepTheStreak() {
+        var sets = twoSets()
+        for i in 1...60 {
+            let now = at("2026-11-28") + Double(i) * day
+            sets[0] = GameLedger.finishing(sets[0], GameResult(game: "flags", hits: 3, missed: []), now: now, tz: "UTC")
+            #expect(LiveStreak(sets, now: now, tz: utc).days == Double(40 + i))
+        }
+        #expect(GameLedger(sets[0]).days.count == GameLedger.keptDays)
+    }
+
+    @Test func savingGameDaysKeepsReviewCounts() {
+        let before = twoSets()[0]
+        let after = GameLedger.finishing(before, GameResult(game: "flags", hits: 3, missed: []), now: at("2026-11-29"), tz: "UTC")
+        for key in before.history.keys { #expect(after.history[key] == before.history[key]) }
+        let added = Set(after.history.keys).subtracting(before.history.keys)
+        #expect(added == ["2026-11-19", "2026-11-21", "2026-11-22", "2026-11-25", "2026-11-27", "2026-11-29"])
+        for key in added { #expect(after.history[key] == DayStats(new: 0, reviews: 0)) }
+        for merged in [mergeState(before, after), mergeState(after, before)] {
+            for key in after.history.keys { #expect(merged.history[key] == after.history[key]) }
+        }
+    }
+
+    @Test func aMissOnlyGameSavesNoDay() {
+        let before = state(1, last: "2026-11-26", from: "2026-11-26", to: "2026-11-26")
+        let after = GameLedger.finishing(before, GameResult(game: "flags", hits: 0, missed: ["es:agua"]), now: at("2026-11-27"), tz: "UTC")
+        #expect(after.history.keys == before.history.keys)
+        #expect(after.streak == before.streak && after.lastStudyDay == before.lastStudyDay)
+    }
 }
