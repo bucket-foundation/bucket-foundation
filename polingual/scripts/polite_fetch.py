@@ -245,7 +245,9 @@ class Fetcher:
         if host in self.rules:
             return self.rules[host]
         status, _, body = self.attempt(host, f"https://{host}/robots.txt", DELAY)
-        if status != 200 or len(body) > MAX_ROBOTS:
+        if status in GONE:
+            body = b""
+        elif status != 200 or len(body) > MAX_ROBOTS:
             self.stop(host, f"robots.txt could not be read ({status})")
         try:
             rules = Rules(body.decode("utf-8-sig"))

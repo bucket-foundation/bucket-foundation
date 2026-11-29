@@ -208,7 +208,7 @@ class RobotsFile(Case):
         self.assertEqual(web.calls, ["https://a.org/robots.txt"])
 
     def test_unreadable_or_unparsable_robots_stops_the_host(self):
-        bad = [(404, {}, b""), (410, {}, b""), (302, {"Location": "https://b.org/robots.txt"}, b""), (500, {}, b""),
+        bad = [(400, {}, b""), (401, {}, b""), (403, {}, b""), (418, {}, b""), (429, {}, b""), (503, {}, b""), (302, {"Location": "https://b.org/robots.txt"}, b""), (500, {}, b""),
                (200, {}, b"<!DOCTYPE html>\n<html>"), (200, {}, b"\xff\xfe"), (200, {}, b"Disallow: /\n"),
                (200, {}, b"User-agent:\nDisallow: /\n"), (200, {}, b"User-agent: *\nCrawl-delay: soon\n"),
                (200, {}, b"User-agent: *\nCrawl-delay: nan\n"), (200, {}, b"User-agent: *\nDisallow: no-slash\n"),
@@ -221,6 +221,25 @@ class RobotsFile(Case):
                 self.refused(f, "https://a.org/x")
                 self.refused(f, "https://a.org/y")
                 self.assertEqual(set(web.calls), {"https://a.org/robots.txt"})
+
+    def test_missing_robots_means_the_host_is_allowed(self):
+        for status in (404, 410):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as d:
+                self.dir = Path(d)
+                web = Web({"https://a.org/robots.txt": (status, {}, b"<html>not here")})
+                f = self.run_with(web)
+                self.assertEqual(f.read("https://a.org/x"), (200, b"ok"))
+                f.read("https://a.org/y")
+                self.assertEqual(web.calls, ["https://a.org/robots.txt", "https://a.org/x", "https://a.org/y"])
+                self.assertTrue(all(b - a >= pf.DELAY for a, b in zip(web.times, web.times[1:])))
+
+    def test_missing_robots_does_not_open_a_blocked_or_stopped_host(self):
+        web = Web({"https://a.org/robots.txt": (404, {}, b""), "https://a.org/x": (429, {}, b"")})
+        f = self.run_with(web)
+        self.refused(f, "https://librivox.org/x")
+        self.refused(f, "https://a.org/x")
+        self.refused(self.run_with(web), "https://a.org/y")
+        self.assertEqual(len(web.calls), 2)
 
     def test_rules_aimed_at_claude_apply_even_when_star_allows(self):
         for agent in ("ClaudeBot", "Claude-Web/1.0", "Claude-User", "anthropic-ai"):
