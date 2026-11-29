@@ -382,16 +382,23 @@ public struct FrozenStreak: Equatable, Sendable {
 
 private func dayNumber(_ key: String) -> Int? {
     let p = key.split(separator: "-").compactMap { Int($0) }
-    guard p.count == 3 else { return nil }
-    var cal = Calendar(identifier: .gregorian)
-    cal.timeZone = TimeZone(identifier: "UTC")!
-    guard let d = cal.date(from: DateComponents(year: p[0], month: p[1], day: p[2])) else { return nil }
-    return Int((d.timeIntervalSince1970 / 86_400).rounded())
+    guard p.count == 3, (1...12).contains(p[1]), (1...31).contains(p[2]) else { return nil }
+    let y = p[1] <= 2 ? p[0] - 1 : p[0]
+    let era = (y >= 0 ? y : y - 399) / 400
+    let yoe = y - era * 400
+    let mp = (p[1] + 9) % 12
+    let doy = (153 * mp + 2) / 5 + p[2] - 1
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy
+    return era * 146_097 + doe - 719_468
 }
 
 public func freezeStreak(days: [String], today: String) -> FrozenStreak {
     guard let t = dayNumber(today) else { return FrozenStreak(streak: 0, studiedToday: false, freezes: freeStreakFreezes) }
-    let sorted = Set(days.compactMap(dayNumber).filter { $0 <= t }).sorted()
+    return freezeStreak(dayNumbers: Set(days.compactMap(dayNumber)), today: t)
+}
+
+func freezeStreak(dayNumbers: Set<Int>, today t: Int) -> FrozenStreak {
+    let sorted = dayNumbers.filter { $0 <= t }.sorted()
     var streak = 0
     var freezes = freeStreakFreezes
     var prev = 0
@@ -414,6 +421,21 @@ public func freezeStreak(days: [String], today: String) -> FrozenStreak {
     return FrozenStreak(streak: streak, studiedToday: studiedToday, freezes: freezes - missedNow)
 }
 
+let maxCountedStreak = 3650
+
+func studyDayNumbers(_ state: EngineState) -> Set<Int> {
+    var days = Set(state.history.keys.compactMap(dayNumber))
+    guard let lastKey = state.lastStudyDay, let last = dayNumber(lastKey) else { return days }
+    let firstLogged = days.min() ?? last
+    let run = state.streak.isFinite ? min(max(Int(state.streak), 1), maxCountedStreak) : 1
+    for i in 0..<run {
+        let d = last - i
+        if d >= firstLogged && d != last && !days.contains(d) { break }
+        days.insert(d)
+    }
+    return days
+}
+
 public func liveFrozen(_ state: EngineState, now: Double, tz: TimeZone = .current) -> FrozenStreak? {
     guard !state.history.keys.isEmpty else { return nil }
     let days = state.history.keys + (state.lastStudyDay.map { [$0] } ?? [])
@@ -422,6 +444,24 @@ public func liveFrozen(_ state: EngineState, now: Double, tz: TimeZone = .curren
 
 public func liveStreak(_ state: EngineState, now: Double, tz: TimeZone = .current) -> Double {
     if let frozen = liveFrozen(state, now: now, tz: tz) { return Double(frozen.streak) }
+    return storedStreak(state, now: now, tz: tz)
+}
+
+public struct CombinedStreak: Equatable, Sendable {
+    public let days: Double
+    public let studiedToday: Bool
+    public let freezes: Int?
+}
+
+public func combinedStreak(_ states: [EngineState], now: Double, tz: TimeZone = .current) -> CombinedStreak {
+    let today = dayKey(now, tz: tz)
+    let days = states.reduce(into: Set<Int>()) { $0.formUnion(studyDayNumbers($1)) }
+    guard let t = dayNumber(today), !days.isEmpty else { return CombinedStreak(days: 0, studiedToday: false, freezes: nil) }
+    let frozen = freezeStreak(dayNumbers: days, today: t)
+    return CombinedStreak(days: Double(frozen.streak), studiedToday: frozen.studiedToday, freezes: frozen.streak > 0 ? frozen.freezes : nil)
+}
+
+func storedStreak(_ state: EngineState, now: Double, tz: TimeZone) -> Double {
     guard let last = state.lastStudyDay else { return 0 }
     var cal = Calendar(identifier: .gregorian)
     cal.timeZone = tz
