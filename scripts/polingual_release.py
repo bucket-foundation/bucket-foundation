@@ -16,6 +16,7 @@ PROJECT = "polingual"
 DEPLOYMENT_ID = re.compile(r"^dpl_[A-Za-z0-9]+$")
 DEPLOYMENT_HOST = re.compile(r"^polingual-[a-z0-9-]+\.vercel\.app$")
 MAX_PAGES = 200
+NO_PROMOTION = "No deployment promotion in progress"
 KEY_HEADER = "x-vercel-protection-bypass"
 KEY_VALUE = re.compile(rb"[A-Za-z0-9]{32}\n?")
 KEY_PATH = Path(".config/bucket/polingual-deploy-check-key")
@@ -73,6 +74,8 @@ def read_key(path, checkout):
         info = os.fstat(fd)
         require(stat.S_ISREG(info.st_mode), "the check key file is not a regular file")
         require(info.st_uid == os.geteuid(), "the check key file belongs to another user")
+        require(info.st_nlink == 1, "the check key file has another hard link")
+        require(real.parent.stat().st_mode & 0o022 == 0, "the check key folder lets group or others write to it")
         require(info.st_mode & 0o077 == 0, "the check key file allows group or other access; run chmod 600 on it")
         value = os.read(fd, 64)
     finally:
@@ -118,7 +121,7 @@ def list_deployments():
         rows, page = data.get("deployments"), data.get("pagination")
         require(isinstance(rows, list) and isinstance(page, dict) and "next" in page, "deployment list is incomplete")
         for row in rows:
-            require(isinstance(row, dict) and DEPLOYMENT_ID.match(str(row.get("id"))), "deployment list has a row with no id")
+            require(isinstance(row, dict) and DEPLOYMENT_ID.fullmatch(str(row.get("id"))), "deployment list has a row with no id")
             out[row["id"]] = row
         cursor = page["next"]
         if cursor is None:
@@ -130,14 +133,14 @@ def list_deployments():
 
 def live_id(site):
     found = vercel_json("inspect", host(site), timeout=120).get("id")
-    require(DEPLOYMENT_ID.match(str(found)), f"cannot tell which deployment {host(site)} uses")
+    require(DEPLOYMENT_ID.fullmatch(str(found)), f"cannot tell which deployment {host(site)} uses")
     return found
 
 
 def identify(created, before, started):
     new, name = created.get("id"), host(created.get("url"))
-    require(DEPLOYMENT_ID.match(str(new)), "deploy output has no deployment id")
-    require(DEPLOYMENT_HOST.match(name), "deploy output has no polingual deployment URL")
+    require(DEPLOYMENT_ID.fullmatch(str(new)), "deploy output has no deployment id")
+    require(DEPLOYMENT_HOST.fullmatch(name), "deploy output has no polingual deployment URL")
     require(new not in before, f"{new} existed before this run")
     require(created.get("target") == "production", f"{new} is not a production deployment")
     info = vercel_json("inspect", new, timeout=300)
@@ -198,7 +201,7 @@ def check_site(origin, public_input, attempt, key=None):
 class Attempt:
     def __init__(self, state, commit):
         self.state, self.id = state, f"{int(time.time())}-{os.getpid()}"
-        self.data = {"id": self.id, "commit": commit, "deployment": "", "url": "", "domain_before": "", "reason": "", "next": ""}
+        self.data = {"id": self.id, "commit": commit, "deployment": "", "url": "", "domain_before": "", "allowed": "", "reason": "", "next": ""}
         self.hide = str
 
     def record(self, reason, **data):
@@ -218,10 +221,26 @@ class Attempt:
         (self.state / "failed-attempt").unlink()
 
 
+def check_ack(state, ack, site):
+    path = state / "failed-attempt"
+    if not path.is_file():
+        require(not ack, "there is no failed attempt to acknowledge")
+        return
+    saved = dict(line.split("=", 1) for line in path.read_text().splitlines() if "=" in line)
+    require(ack and saved.get("id") == ack, "--ack-failed does not match the failed attempt")
+    allowed = saved.get("allowed", "").split()
+    require(allowed and all(DEPLOYMENT_ID.fullmatch(i) for i in allowed), "the failed attempt does not say which deployment may be live")
+    done = run(["vercel", "promote", "status", PROJECT, "--timeout", "30s"], 60)
+    lines = [line.strip().removeprefix("> ") for line in (done.stdout + done.stderr).splitlines()]
+    require(done.returncode == 0 and NO_PROMOTION in lines, "cannot confirm that no promotion is pending or recent; wait 3 minutes and check again")
+    live = live_id(site)
+    require(live in allowed, f"{host(site)} uses {live}, but the failed attempt allows only {' or '.join(allowed)}")
+
+
 def promote(new, site, attempt, tries, wait):
-    attempt.record("promotion started and did not finish",
+    attempt.record("promotion started and did not finish", allowed=f"{attempt.data['domain_before']} {new}",
                    next=f"The promotion outcome is uncertain and {host(site)} may still move. Before --ack-failed, run vercel inspect {host(site)} "
-                        f"and vercel promote status {PROJECT}. Confirm which deployment is live and that no promotion is pending")
+                        f"and vercel promote status {PROJECT}. Confirm which deployment is live and that no promotion is pending. The script checks both again")
     problem = ""
     try:
         done = run(["vercel", "promote", new, "--timeout", "3m"], 240)
@@ -247,11 +266,12 @@ def release(a, attempt):
     check_cli()
     key = read_key(key_path(), a.input.parents[2])
     attempt.hide = key.hide
+    check_ack(a.state, a.ack, a.site)
     before = list_deployments()
     domain = live_id(a.site)
     require(domain in before, "the live deployment is not in this project's list")
     started = int(time.time() * 1000)
-    attempt.record("upload started and did not finish", domain_before=domain)
+    attempt.record("upload started and did not finish", domain_before=domain, allowed=domain)
     created = vercel_json("deploy", "--prebuilt", "--prod", "--skip-domain", "--archive=tgz")
     attempt.record("uploaded, not identified", deployment=created.get("id", ""), url=created.get("url", ""))
     new, name = identify(created, before, started)
@@ -261,7 +281,7 @@ def release(a, attempt):
     check_site(f"https://{name}", a.input, attempt.id, key)
     require(live_id(a.site) == domain, "the domain moved before promotion")
     promote(new, a.site, attempt, a.tries, a.wait)
-    attempt.record("promoted, live checks not finished", next="")
+    attempt.record("promoted, live checks not finished", allowed=new, next="")
     check_site(a.site, a.input, attempt.id)
     require(live_id(a.site) == new, "the domain moved after promotion")
     attempt.succeed()
@@ -275,20 +295,24 @@ def main(argv=None):
     ap.add_argument("--state", type=Path)
     ap.add_argument("--site")
     ap.add_argument("--commit")
+    ap.add_argument("--ack", default="")
     ap.add_argument("--tries", type=int, default=12)
     ap.add_argument("--wait", type=float, default=10)
     a = ap.parse_args(argv)
     a.input = a.input.resolve()
+    if not (a.state and a.site):
+        ap.error("--state and --site are required")
     if a.preflight:
         try:
             read_key(key_path(), a.input.parents[2])
             check_cli()
+            check_ack(a.state, a.ack, a.site)
         except Exception as e:
             print(f"polingual-deploy: {e if isinstance(e, Stop) else type(e).__name__}. Nothing was built or uploaded", file=sys.stderr)
             return 1
         return 0
-    if not (a.state and a.site and a.commit):
-        ap.error("--state, --site and --commit are required")
+    if not a.commit:
+        ap.error("--commit is required")
     attempt = Attempt(a.state, a.commit)
     try:
         release(a, attempt)

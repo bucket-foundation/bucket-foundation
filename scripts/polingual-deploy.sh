@@ -70,7 +70,7 @@ python3 -B "$CHECK" --static "$APP/public" --manifest "$MANIFEST" || fail "publi
 echo "polingual-deploy: checks pass for $APP"
 [ "$CHECK_ONLY" != 1 ] || exit 0
 
-python3 -B "$RELEASE" --preflight --input "$APP/public/input" || exit 1
+python3 -B "$RELEASE" --preflight --input "$APP/public/input" --state "$STAMP_DIR" --site "$SITE" --ack "$ACK" || exit 1
 
 cd "$APP"
 trap 'rm -rf "$APP/.vercel" "$APP/.next"' EXIT
@@ -86,5 +86,5 @@ if grep -q "research-os" .vercel/output/config.json; then fail "build output hol
 python3 -B "$CHECK" --static .vercel/output/static --tree .vercel/output --manifest "$MANIFEST" || fail "build output failed the input check"
 
 commit="$(git -C "$CHECKOUT" rev-parse HEAD 2>/dev/null || echo unknown)"
-python3 -B "$RELEASE" --input "$APP/public/input" --state "$STAMP_DIR" --site "$SITE" --commit "$commit" \
+python3 -B "$RELEASE" --input "$APP/public/input" --state "$STAMP_DIR" --site "$SITE" --commit "$commit" --ack "$ACK" \
   --tries "${POLINGUAL_DEPLOY_TRIES:-12}" --wait "${POLINGUAL_DEPLOY_WAIT:-10}"

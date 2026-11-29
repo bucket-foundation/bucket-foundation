@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
-import { chmodSync, cpSync, existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, existsSync, linkSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
@@ -86,6 +86,7 @@ const NEW = "dpl_new";
 const OLD_ID = "dpl_old";
 const KEY = "FAKEfake0123456789FAKEfake012345";
 const HEADER = `x-vercel-protection-bypass: ${KEY}\n`;
+const STATUS = "promote status polingual --timeout 30s";
 const HOST = "polingual-new1-team.vercel.app";
 const OLD_HOST = "polingual-old1-team.vercel.app";
 
@@ -94,13 +95,14 @@ import json, os, shutil, signal, subprocess, sys, time
 E, C, A = os.environ.get, os.environ["CALLS"], sys.argv[1:]
 case = E("CASE", "ok")
 S = C + ".state"
-st = json.load(open(S)) if os.path.exists(S) else {"live": "dpl_old", "made": 0}
+FIRST, N = E("LIVE", "dpl_old"), E("NEW_ID", "dpl_new")
+st = json.load(open(S)) if os.path.exists(S) else {"live": FIRST, "made": 0}
 save = lambda: json.dump(st, open(S, "w"))
 open(C, "a").write(" ".join(A) + "\n")
 open(C + ".seen", "a").write(json.dumps({"cmd": "vercel", "args": A, "env": dict(os.environ)}) + "\n")
 def out(v): print(json.dumps(v)); sys.exit(0)
 def row(i):
-    new = i == "dpl_new"
+    new = i == N
     at = st["made"] if new else (2000 if i == "dpl_old" else 1000)
     return {"id": i, "name": "polingual", "url": "${HOST}" if new else "polingual-old1-team.vercel.app", "target": "production", "readyState": "READY", "createdAt": at}
 if A[0] == "--version":
@@ -117,8 +119,8 @@ elif A[0] == "list":
     if case == "list-no-paging": out({"deployments": []})
     if case == "list-stuck": out({"deployments": [], "pagination": {"next": 5}})
     if "--next" in A: out({"deployments": [row("dpl_older")], "pagination": {"next": None}})
-    rows = [row("dpl_old")]
-    if st["made"] and case != "missing-after": rows.insert(0, row("dpl_new"))
+    rows = [row("dpl_old")] + ([row(FIRST)] if FIRST != "dpl_old" else [])
+    if st["made"] and case != "missing-after": rows.insert(0, row(N))
     if st["made"] and case == "two-new": rows.insert(0, row("dpl_other"))
     out({"deployments": rows, "pagination": {"next": 1500}})
 elif A[0] == "deploy":
@@ -132,7 +134,7 @@ elif A[0] == "deploy":
     if case == "old-url-first": urls.reverse()
     print("\n".join(urls), file=sys.stderr)
     if case == "text-before-json": print(urls[1])
-    v = {"id": "dpl_new", "url": urls[0] if case != "old-url-first" else urls[1], "target": "production", "readyState": "READY"}
+    v = {"id": N, "url": urls[0] if case != "old-url-first" else urls[1], "target": "production", "readyState": "READY"}
     if case == "returns-old": v.update(id="dpl_old", url="https://polingual-old1-team.vercel.app")
     if case == "returns-older": v.update(id="dpl_older", url="https://polingual-old1-team.vercel.app")
     if case == "url-mismatch": v["url"] = "https://polingual-old1-team.vercel.app"
@@ -143,6 +145,8 @@ elif A[0] == "deploy":
     out(v)
 elif A[0] == "inspect":
     if A[1] == "www.polingual.com":
+        if case == "live-late" and any(c.startswith("build") for c in open(C)): out(row("dpl_older"))
+        if case == "live-error": sys.exit(1)
         if case == "domain-unknown" : out({})
         out(row(st["live"]))
     if case == "inspect-error": sys.exit(1)
@@ -151,6 +155,14 @@ elif A[0] == "inspect":
     if case == "no-created": del v["createdAt"]
     if case == "not-ready": v["readyState"] = "ERROR"
     out(v)
+elif A[:2] == ["promote", "status"]:
+    mode = E("STATUS", "none")
+    if mode == "error": sys.exit(1)
+    if mode == "error-none": print("> No deployment promotion in progress", file=sys.stderr); sys.exit(1)
+    if mode == "late": mode = "pending" if any(c.startswith("build") for c in open(C)) else "none"
+    said = {"none": "> No deployment promotion in progress", "pending": "The promotion exceeded its deadline", "rolling": "Rolling Release serving traffic at initial percentage 5",
+            "recent": "Success! polingual was promoted", "empty": "", "near": "> No deployment promotion in progress yet"}[mode]
+    print("> Checking promotion status of polingual\n" + said, file=sys.stderr)
 elif A[0] == "promote":
     if case == "promote-error": sys.exit(1)
     if case == "promote-error-moved": st["live"] = "dpl_new"; save(); sys.exit(1)
@@ -238,9 +250,11 @@ function deploy(root, state, env = {}, extra = []) {
 }
 
 const fresh = () => [checkout({ name: "polingual" }), mkdtempSync(join(tmpdir(), "pol-state-"))];
-const promotions = (r) => r.calls.filter((c) => c.startsWith("promote"));
+const promotions = (r) => r.calls.filter((c) => c.startsWith("promote") && c !== STATUS);
 const uploads = (r) => r.calls.filter((c) => c.startsWith("deploy --prebuilt"));
 const failedId = (state) => readFileSync(join(state, "failed-attempt"), "utf8").match(/^id=(.*)$/m)[1];
+
+const allowedIds = (state) => readFileSync(join(state, "failed-attempt"), "utf8").match(/^allowed=(.*)$/m)[1].split(" ");
 
 function safe(r, promoted) {
   assert.ok(!r.calls.some((c) => /^(rollback|alias|redeploy|domains|rolling-release)\b/.test(c)));
@@ -257,8 +271,11 @@ function locked(root, state) {
     assert.match(again.err, /did not finish/);
     assert.deepEqual(again.calls, [""]);
   }
-  const retry = deploy(root, state, {}, ["--ack-failed", id]);
+  const live = allowedIds(state).at(-1);
+  const retry = deploy(root, state, { LIVE: live, NEW_ID: "dpl_retry" }, ["--ack-failed", id]);
   assert.equal(retry.code, 0, retry.err);
+  assert.equal(retry.calls.filter((c) => c === STATUS).length, 2);
+  assert.deepEqual(promotions(retry), ["promote dpl_retry --timeout 3m"]);
   assert.match(retry.err, /another production deploy/);
   assert.ok(!existsSync(join(state, "failed-attempt")));
 }
@@ -369,13 +386,16 @@ except p.Stop as e:
 
 test("promote is the only command here that can move the domain", () => {
   const source = readFileSync(SCRIPT, "utf8") + readFileSync(join(HERE, "polingual_release.py"), "utf8");
-  assert.equal(source.match(/\["vercel", "promote"/g).length, 1);
+  assert.equal(source.match(/\["vercel", "promote", new, /g).length, 1);
+  assert.equal(source.match(/\["vercel", "promote", "status", PROJECT, /g).length, 1);
+  assert.equal(source.match(/\["vercel", "promote"/g).length, 2);
   assert.equal(source.match(/vercel_json\("deploy"/g).length, 1);
   const allowed = 'KEY_HEADER = "x-vercel-protection-bypass"\n';
   assert.equal(source.split(allowed).length, 2);
   assert.equal(source.match(/KEY_HEADER/g).length, 2);
   assert.match(source, /return f"\{KEY_HEADER\}: \{self\._value\}\\n"\.encode\(\)/);
   const rest = source.replace(allowed, "");
+  assert.doesNotMatch(rest, /protection[\W_]{0,12}bypass/i);
   assert.doesNotMatch(rest, /bypass-cookie|samesitenone|BYPASS_SECRET/i);
   assert.doesNotMatch(rest, /"(alias|rollback|redeploy|rolling-release)"|vercel (alias|rollback|promote |deploy |redeploy)[^f{]*\$|protection-bypass|"--yes"/);
 });
@@ -429,6 +449,21 @@ const refusals = {
     const link = join(mkdtempSync(join(tmpdir(), "pol-key-")), "link");
     symlinkSync(keyFile(), link);
     return link;
+  },
+  "hard link": () => {
+    const file = keyFile();
+    linkSync(file, join(mkdtempSync(join(tmpdir(), "pol-key-")), "link"));
+    return file;
+  },
+  "group-writable folder": () => {
+    const file = keyFile();
+    chmodSync(dirname(file), 0o770);
+    return file;
+  },
+  "folder others can write": () => {
+    const file = keyFile();
+    chmodSync(dirname(file), 0o702);
+    return file;
   },
   directory: () => mkdtempSync(join(tmpdir(), "pol-key-")),
   "named pipe": () => {
@@ -655,4 +690,105 @@ print(p.fetch("https://www.polingual.com/live"))
   } finally {
     server.kill();
   }
+});
+
+test("the real release hides the key in its saved record and errors", () => {
+  const r = python(`
+p.check_cli = lambda: None
+p.check_ack = lambda *a: None
+p.list_deployments = lambda: {"dpl_old": {}}
+p.live_id = lambda site: "dpl_old"
+def boom(*a, **k): raise ValueError("header " + KEY)
+p.vercel_json = boom
+state = pathlib.Path(tempfile.mkdtemp())
+code = p.main(["--input", "/nonexistent/polingual/public/input", "--state", str(state), "--site", "https://www.polingual.com", "--commit", "c"])
+print(code, (state / "failed-attempt").read_text())
+`);
+  assert.match(r.stdout, /^1 /, r.stderr);
+  assert.match(r.stdout, /^reason=unexpected ValueError: header \[check key\]$/m);
+  assert.match(r.stderr, /unexpected ValueError: header \[check key\]/);
+  assert.ok(!`${r.stdout}${r.stderr}`.includes(KEY));
+});
+
+const stages = {
+  "before promotion": [{ CASE: "deploy-error" }, ["dpl_old"]],
+  "uncertain promotion": [{ CASE: "promote-queued" }, ["dpl_old", NEW]],
+  "killed promotion": [{ CASE: "promote-kill" }, ["dpl_old", NEW]],
+  "after promotion": [{ HTTP: "live:title" }, [NEW]],
+};
+for (const [name, [env, allowed]] of Object.entries(stages)) {
+  test(`ack after a failure in stage "${name}" accepts only ${allowed.join(" or ")}`, () => {
+    for (const live of ["dpl_old", NEW, "dpl_older"]) {
+      const [root, state] = fresh();
+      deploy(root, state, env);
+      assert.deepEqual(allowedIds(state), allowed);
+      const before = readFileSync(join(state, "failed-attempt"), "utf8");
+      const r = deploy(root, state, { LIVE: live, NEW_ID: "dpl_retry" }, ["--ack-failed", failedId(state)]);
+      if (allowed.includes(live)) assert.equal(r.code, 0, r.err);
+      else {
+        refusedAck(r, state, before);
+        assert.match(r.err, /the failed attempt allows only/);
+      }
+    }
+  });
+}
+
+function refusedAck(r, state, before) {
+  assert.equal(r.code, 1);
+  assert.ok(!r.calls.some((c) => /^(link|pull|build|deploy --prebuilt)/.test(c)));
+  assert.deepEqual(promotions(r), []);
+  assert.equal(readFileSync(join(state, "failed-attempt"), "utf8"), before);
+}
+
+for (const [name, env] of Object.entries({
+  ...Object.fromEntries(["error", "error-none", "pending", "rolling", "recent", "empty", "near"].map((s) => [`promote status ${s}`, { STATUS: s }])),
+  "live check fails": { CASE: "live-error" },
+  "live check has no id": { CASE: "domain-unknown" },
+})) {
+  test(`ack is refused when ${name}`, () => {
+    const [root, state] = fresh();
+    deploy(root, state, { CASE: "promote-queued" });
+    const before = readFileSync(join(state, "failed-attempt"), "utf8");
+    refusedAck(deploy(root, state, env, ["--ack-failed", failedId(state)]), state, before);
+  });
+}
+
+for (const [name, edit] of Object.entries({
+  missing: (t) => t.replace(/^allowed=.*\n/m, ""),
+  empty: (t) => t.replace(/^allowed=.*$/m, "allowed="),
+  invalid: (t) => t.replace(/^allowed=.*$/m, "allowed=dpl_old *"),
+})) {
+  test(`ack is refused when the record's allowed line is ${name}`, () => {
+    const [root, state] = fresh();
+    deploy(root, state, { CASE: "promote-queued" });
+    const before = edit(readFileSync(join(state, "failed-attempt"), "utf8"));
+    writeFileSync(join(state, "failed-attempt"), before);
+    const r = deploy(root, state, {}, ["--ack-failed", failedId(state)]);
+    refusedAck(r, state, before);
+    assert.match(r.err, /does not say which deployment may be live/);
+  });
+}
+
+for (const env of [{ STATUS: "late" }, { CASE: "live-late" }]) {
+  test(`${JSON.stringify(env)}: a change during the build stops the retry before the upload`, () => {
+    const [root, state] = fresh();
+    deploy(root, state, { CASE: "promote-queued" });
+    const before = readFileSync(join(state, "failed-attempt"), "utf8");
+    const r = deploy(root, state, env, ["--ack-failed", failedId(state)]);
+    assert.equal(r.code, 1);
+    assert.ok(r.calls.some((c) => c.startsWith("build")));
+    assert.equal(uploads(r).length, 0);
+    assert.equal(readFileSync(join(state, "failed-attempt"), "utf8"), before);
+  });
+}
+
+test("ids and hosts with a trailing newline are refused", () => {
+  const r = python(`
+for made in [{"id": "dpl_new\\n", "url": HOST}, {"id": "dpl_new", "url": HOST + "\\n"}]:
+    try:
+        p.identify(made, {}, 0)
+    except p.Stop as e:
+        print(e)
+`);
+  assert.equal(r.stdout, "deploy output has no deployment id\ndeploy output has no polingual deployment URL\n", r.stderr);
 });
