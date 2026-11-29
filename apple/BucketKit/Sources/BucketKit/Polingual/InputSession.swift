@@ -65,7 +65,7 @@ extension InputStage {
     }
 
     public static func logRow(_ e: ExposureInput, lang: String, meta: LogRow.Meta) -> LogRow {
-        .exposure(.init(meta: meta, lang: lang, item: e.item, unit: e.unit, lemmasSeen: e.lemmasSeen, taps: e.taps, seconds: e.seconds, coveragePred: e.coveragePred, completed: e.completed, revealed: e.revealed, playback: e.playback))
+        .exposure(.init(meta: meta, lang: lang, item: e.item, unit: e.unit, lemmasSeen: e.lemmasSeen, taps: e.taps, seconds: e.seconds, coveragePred: e.coveragePred, completed: e.completed, revealed: e.revealed, playback: e.playback, rawCoverage: e.rawCoverage))
     }
 }
 
@@ -80,6 +80,8 @@ public enum InputMode: Equatable, Sendable {
         default: debug ? .on : .off
         }
     }
+
+    public static func offered(_ flag: String?, debug: Bool) -> Bool { flag != nil && of(flag, debug: debug) != .off }
 }
 
 public final class InputPlanState {
@@ -185,6 +187,22 @@ public enum InputManifest {
         return b.hasSuffix("/") ? String(b.dropLast()) : b
     }
 
+    public static let blockedVideos = ["-TcPOLkccaI", "D1kHs14kcw4", "GVwdwoC5Lvk"]
+
+    public static func allowed(_ data: Data) -> Bool { blockedVideos.allSatisfy { data.range(of: Data($0.utf8)) == nil } }
+
+    public static func tag(_ lang: String) -> String { lang == "zh" ? "zh-Hans" : lang }
+
+    public static func bands(_ data: Data, lang: String) -> [Int] {
+        InputStage.bandRanks.filter { !bandFiles(data, lang: lang, bands: [$0]).isEmpty }
+    }
+
+    public static func info(_ data: Data, lang: String) -> InputInfo? {
+        guard file(data, lang: lang) != nil, let o = langs(data)?[lang] as? [String: Any] else { return nil }
+        let share = ((o["coverage"] as? [String: Any])?["tokenShare"] as? NSNumber)?.doubleValue
+        return InputInfo(beta: o["status"] as? String != "stable", share: share.flatMap { (0...1).contains($0) ? $0 : nil }, bands: bands(data, lang: lang))
+    }
+
     public static func isBand(_ data: Data, lang: String) -> Bool {
         guard let o = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return false }
         return o["format"] as? String == "polingual-input-band" && o["lang"] as? String == lang && o["items"] is [Any] && o["units"] is [Any]
@@ -213,6 +231,72 @@ public enum InputManifest {
     }
 }
 
+public enum InputFetch: Sendable {
+    case data(Data), offline, failed
+}
+
+public enum InputLevel: Hashable, Sendable {
+    case starter
+    case band(Int)
+}
+
+public struct InputInfo: Hashable, Sendable {
+    public var beta: Bool
+    public var share: Double?
+    public var bands: [Int]
+
+    public var percent: Int? { share.map { Int(($0 * 10_000).rounded(.down) / 100) } }
+}
+
+public struct InputLevelList: Hashable, Sendable {
+    public var levels: [InputLevel]
+    public var info: InputInfo
+}
+
+public struct InputPage: Sendable {
+    public var part = 0
+    public var parts = 0
+    public var info: InputInfo?
+    public var sets: InputLoad<InputBundle>
+}
+
+public struct InputPager: Equatable, Sendable {
+    public private(set) var part = 0
+    public private(set) var parts = 0
+    public private(set) var loading = true
+    public private(set) var request = 0
+
+    public init() {}
+
+    public var canNext: Bool { !loading && part + 1 < parts }
+    public var canPrevious: Bool { !loading && part > 0 }
+
+    public mutating func next() { if canNext { go(part + 1) } }
+
+    public mutating func previous() { if canPrevious { go(part - 1) } }
+
+    public mutating func retry() { if !loading { go(part) } }
+
+    public mutating func begin() { loading = true }
+
+    public mutating func finish(_ page: InputPage) {
+        loading = false
+        guard page.parts > 0 else { return }
+        part = page.part
+        parts = page.parts
+    }
+
+    mutating func go(_ index: Int) {
+        part = index
+        loading = true
+        request += 1
+    }
+}
+
+public enum InputLoad<Value: Sendable>: Sendable {
+    case ready(Value), empty, offline, badData
+}
+
 public final class InputRepo: @unchecked Sendable {
     public static let maxManifestBytes = 512 * 1024
     public static let maxFileBytes = 8 * 1024 * 1024
@@ -225,10 +309,14 @@ public final class InputRepo: @unchecked Sendable {
     let base: String
     let bandBase: String?
     let debug: Bool
-    let fetch: @Sendable (URL) async -> Data?
+    let load: @Sendable (URL) async -> InputFetch
 
-    public init(dir: URL, base: String, bandBase: String? = nil, debug: Bool = false, cacheCap: Int = InputRepo.maxCacheBytes, fetch: @escaping @Sendable (URL) async -> Data?) {
-        self.dir = dir; self.base = base; self.bandBase = bandBase; self.debug = debug; self.cacheCap = cacheCap; self.fetch = fetch
+    public init(load: @escaping @Sendable (URL) async -> InputFetch, dir: URL, base: String, bandBase: String? = nil, debug: Bool = false, cacheCap: Int = InputRepo.maxCacheBytes) {
+        self.dir = dir; self.base = base; self.bandBase = bandBase; self.debug = debug; self.cacheCap = cacheCap; self.load = load
+    }
+
+    public convenience init(dir: URL, base: String, bandBase: String? = nil, debug: Bool = false, cacheCap: Int = InputRepo.maxCacheBytes, fetch: @escaping @Sendable (URL) async -> Data?) {
+        self.init(load: { url in await fetch(url).map(InputFetch.data) ?? .offline }, dir: dir, base: base, bandBase: bandBase, debug: debug, cacheCap: cacheCap)
     }
 
     static let session: URLSession = {
@@ -240,14 +328,16 @@ public final class InputRepo: @unchecked Sendable {
     }()
 
     public convenience init(dir: URL, base: String, bandBase: String?, debug: Bool) {
-        self.init(dir: dir, base: base, bandBase: bandBase, debug: debug) { url in
-            guard let (d, r) = try? await InputRepo.session.data(from: url), (r as? HTTPURLResponse)?.statusCode == 200, d.count <= InputRepo.maxFileBytes else { return nil }
-            return d
-        }
+        self.init(load: { url in
+            do {
+                let (d, r) = try await InputRepo.session.data(from: url)
+                return (r as? HTTPURLResponse)?.statusCode == 200 && d.count <= InputRepo.maxFileBytes ? .data(d) : .failed
+            } catch { return .offline }
+        }, dir: dir, base: base, bandBase: bandBase, debug: debug)
     }
 
     func get(_ url: URL, max: Int) async -> Data? {
-        guard let d = await fetch(url), d.count <= max else { return nil }
+        guard case .data(let d) = await load(url), d.count <= max, InputManifest.allowed(d) else { return nil }
         return d
     }
 
@@ -255,7 +345,7 @@ public final class InputRepo: @unchecked Sendable {
 
     func verified(_ name: String) -> Data? {
         guard let d = cached(name) else { return nil }
-        if d.count <= Self.maxFileBytes && InputManifest.digestOk(name, d) { return d }
+        if d.count <= Self.maxFileBytes && InputManifest.digestOk(name, d) && InputManifest.allowed(d) { return d }
         try? FileManager.default.removeItem(at: dir.appendingPathComponent(name))
         return nil
     }
@@ -290,6 +380,100 @@ public final class InputRepo: @unchecked Sendable {
     }
 
     func url(_ name: String) -> URL? { URL(string: "\(base.hasSuffix("/") ? String(base.dropLast()) : base)/\(name)") }
+
+    func manifest() async -> InputLoad<Data> {
+        var result: InputLoad<Data> = .badData
+        if let u = url("manifest.json") {
+            switch await load(u) {
+            case .data(let d) where d.count <= Self.maxManifestBytes && !InputManifest.files(d).isEmpty && InputManifest.allowed(d):
+                if d != cached("manifest.json") {
+                    store("manifest.json", d)
+                    prune(d)
+                }
+                return .ready(d)
+            case .data, .failed: result = .badData
+            case .offline: result = .offline
+            }
+        }
+        if let d = cached("manifest.json"), !InputManifest.files(d).isEmpty { return .ready(d) }
+        return result
+    }
+
+    func file(_ name: String, at url: URL?, valid: (Data) -> Bool) async -> InputLoad<Data> {
+        if let d = verified(name), valid(d) { return .ready(d) }
+        guard let url else { return .badData }
+        switch await load(url) {
+        case .data(let d) where d.count <= Self.maxFileBytes && InputManifest.digestOk(name, d) && InputManifest.allowed(d) && valid(d):
+            store(name, d)
+            return .ready(d)
+        case .data, .failed: return .badData
+        case .offline: return .offline
+        }
+    }
+
+    public func catalog(_ codes: [String]) async -> InputLoad<[String: InputInfo]> {
+        switch await manifest() {
+        case .ready(let m):
+            return .ready(Dictionary(uniqueKeysWithValues: Set(codes).compactMap { code in InputManifest.info(m, lang: InputManifest.tag(code)).map { (code, $0) } }))
+        case .empty: return .empty
+        case .offline: return .offline
+        case .badData: return .badData
+        }
+    }
+
+    public func levels(_ lang: String) async -> InputLoad<InputLevelList> {
+        switch await manifest() {
+        case .ready(let m):
+            guard let info = InputManifest.info(m, lang: InputManifest.tag(lang)) else { return .empty }
+            let bands = InputManifest.bandBase(bandBase, debug: debug) == nil ? [] : info.bands
+            return .ready(InputLevelList(levels: [.starter] + bands.map(InputLevel.band), info: info))
+        case .empty: return .empty
+        case .offline: return .offline
+        case .badData: return .badData
+        }
+    }
+
+    public func sets(_ lang: String, level: InputLevel, part: Int = 0) async -> InputPage {
+        let tag = InputManifest.tag(lang)
+        let manifest: Data
+        switch await self.manifest() {
+        case .ready(let m): manifest = m
+        case .empty: return InputPage(sets: .empty)
+        case .offline: return InputPage(sets: .offline)
+        case .badData: return InputPage(sets: .badData)
+        }
+        guard let info = InputManifest.info(manifest, lang: tag) else { return InputPage(sets: .empty) }
+        let names: [String]
+        let root: String?
+        switch level {
+        case .starter:
+            names = InputManifest.file(manifest, lang: tag).map { [$0] } ?? []
+            root = nil
+        case .band(let rank):
+            root = InputManifest.bandBase(bandBase, debug: debug)
+            names = root == nil ? [] : InputManifest.bandFiles(manifest, lang: tag, bands: [rank])
+        }
+        guard !names.isEmpty else { return InputPage(info: info, sets: .empty) }
+        let at = min(max(0, part), names.count - 1)
+        let name = names[at]
+        let got = await file(name, at: root.map { URL(string: "\($0)/\(name)") } ?? url(name)) {
+            level == .starter ? InputStage.parseBundle($0) != nil : InputManifest.isBand($0, lang: tag)
+        }
+        return InputPage(part: at, parts: names.count, info: info, sets: Self.shown(got, level: level, tag: tag))
+    }
+
+    static func shown(_ got: InputLoad<Data>, level: InputLevel, tag: String) -> InputLoad<InputBundle> {
+        switch got {
+        case .ready(let d):
+            let whole = level == .starter ? InputStage.parseBundle(d) : InputStage.mergeBands(InputBundle(lang: tag, items: [], units: []), bands: [d])
+            guard let whole, whole.lang == tag else { return .badData }
+            let sets = InputStage.sentenceSets(whole)
+            return sets.units.isEmpty ? .empty : .ready(sets)
+        case .empty: return .empty
+        case .offline: return .offline
+        case .badData: return .badData
+        }
+    }
 
     public func bundle(_ lang: String, bands: [Int] = []) async -> InputBundle? {
         guard let (manifest, b) = await base(lang) else { return nil }

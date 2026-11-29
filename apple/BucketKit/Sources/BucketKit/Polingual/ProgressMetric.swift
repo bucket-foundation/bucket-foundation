@@ -11,6 +11,7 @@ public struct MetricRow: Equatable, Sendable {
     public var ended: Double?
     public var lemmasSeen: [String]
     public var taps: [String]
+    public var rawCoverage: Double? = nil
     public init(kind: String? = nil, lang: String? = nil, reviewedAt: Double, tz: String? = nil, seconds: Double? = nil, coveragePred: Double? = nil, started: Double? = nil, ended: Double? = nil, lemmasSeen: [String] = [], taps: [String] = []) {
         self.kind = kind; self.lang = lang; self.reviewedAt = reviewedAt; self.tz = tz; self.seconds = seconds; self.coveragePred = coveragePred
         self.started = started; self.ended = ended; self.lemmasSeen = lemmasSeen; self.taps = taps
@@ -43,7 +44,7 @@ public enum ProgressMetric {
     }
 
     public static func inputSeconds(_ rows: [MetricRow], lang: String) -> Double {
-        rows.filter { countsAsInput($0, lang: lang) }.reduce(0) { $0 + ($1.seconds ?? 0) }
+        rows.filter { countsAsInput($0, lang: lang) && ($0.rawCoverage ?? 1) >= inputCoverage }.reduce(0) { $0 + ($1.seconds ?? 0) }
     }
 
     public static func dayKey(_ at: Double, tz: String?) -> String {
@@ -93,6 +94,12 @@ public enum ProgressMetric {
         streakFromDays(studyDays + langs.flatMap { inputDays(log, lang: $0) }, today: today)
     }
 
+    static func withRaw(_ raw: Double?, _ row: MetricRow) -> MetricRow {
+        var out = row
+        out.rawCoverage = raw
+        return out
+    }
+
     public static func inputDays(_ log: [LogRow], langs: Set<String>) -> [String] {
         let all = rows(log)
         return Set(langs.flatMap { inputDays(all, lang: $0) }).sorted()
@@ -102,7 +109,7 @@ public enum ProgressMetric {
         log.compactMap { r in
             switch r {
             case .vocabTest: nil
-            case .exposure(let e): MetricRow(kind: "exposure", lang: e.lang, reviewedAt: e.meta.at, tz: e.meta.tz, seconds: Double(e.seconds), coveragePred: e.coveragePred, lemmasSeen: e.lemmasSeen, taps: e.taps)
+            case .exposure(let e): withRaw(e.rawCoverage, MetricRow(kind: "exposure", lang: e.lang, reviewedAt: e.meta.at, tz: e.meta.tz, seconds: Double(e.seconds), coveragePred: e.coveragePred, lemmasSeen: e.lemmasSeen, taps: e.taps))
             case .session(let s): MetricRow(kind: "session", lang: s.lang, reviewedAt: s.meta.at, tz: s.meta.tz, started: s.started, ended: s.ended)
             case .review(let v): MetricRow(kind: "review", reviewedAt: v.meta.at, tz: v.meta.tz)
             }
