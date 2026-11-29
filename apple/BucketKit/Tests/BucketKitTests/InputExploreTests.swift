@@ -278,37 +278,74 @@ private var cleanInput: URL {
     return root.appending(path: "polingual/public/input")
 }
 
-@Test func cleanBundlesLinkEverySentenceFromEitherCreditField() throws {
-    let manifest = try Data(contentsOf: cleanInput.appending(path: "manifest.json"))
-    let names = try #require(InputManifest.langs(manifest)).keys.compactMap { InputManifest.file(manifest, lang: $0) }
-    #expect(names.count == 29)
+private func checkCredits(_ data: Data, _ name: String) throws -> (sentences: Int, english: Int, bandNote: Bool) {
+    let raw = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+    let bundle = try #require(InputStage.parseBundle(data))
+    #expect(bundle.attribution == raw["attribution"] as? [String])
+    #expect(InputStage.sentenceSets(bundle).attribution == bundle.attribution)
+    let items = bundle.byId
+    var bad: [String] = []
+    var sentences = 0
     var english = 0
-    var bandNotes = 0
-    for name in names {
-        let data = try Data(contentsOf: cleanInput.appending(path: name))
-        let raw = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
-        let bundle = try #require(InputStage.parseBundle(data))
-        #expect(bundle.attribution == raw["attribution"] as? [String])
-        #expect(InputStage.sentenceSets(bundle).attribution == bundle.attribution)
-        if bundle.attribution.contains(where: { $0.contains("wordfreq") && $0.contains("CC-BY-SA") }) { bandNotes += 1 }
-        let items = bundle.byId
-        var missing: [String] = []
-        for unit in bundle.units {
-            var lineOnly = unit
-            lineOnly.credits = []
-            for item in unit.itemIds.compactMap({ items[$0] }) {
-                let credit = InputStage.credit(item, in: unit)
-                if credit != InputStage.credit(item, in: lineOnly) || credit.sentences.isEmpty { missing.append(item.id) }
-                for s in credit.sentences {
-                    let listed = unit.credits.first { $0.lang == s.lang && $0.sentenceId == s.sentenceId }
-                    if s.url == nil || s.url != listed?.url || s.author != listed?.author { missing.append("\(item.id) \(s.lang)") }
-                    if s.lang == "en" { english += 1 }
-                }
+    for unit in bundle.units {
+        var lineOnly = unit
+        lineOnly.credits = []
+        for item in unit.itemIds.compactMap({ items[$0] }) {
+            let credit = InputStage.credit(item, in: unit)
+            if credit != InputStage.credit(item, in: lineOnly) || credit.sentences.isEmpty { bad.append(item.id) }
+            for s in credit.sentences {
+                let listed = unit.credits.first { $0.lang == s.lang && $0.sentenceId == s.sentenceId }
+                if s.url == nil || s.url != listed?.url || s.author != listed?.author { bad.append("\(item.id) \(s.lang)") }
+                sentences += 1
+                if s.lang == "en" { english += 1 }
             }
         }
-        #expect(missing.isEmpty, "\(name): \(missing.prefix(3))")
     }
-    #expect(english > 20_000)
+    #expect(bad.isEmpty, "\(name): \(bad.prefix(3))")
+    let bandNote = bundle.attribution.contains { $0.contains("wordfreq") && $0.contains("CC-BY-SA") }
+    return (sentences, english, bandNote)
+}
+
+private func cleanNames() throws -> [String] {
+    let manifest = try Data(contentsOf: cleanInput.appending(path: "manifest.json"))
+    return try #require(InputManifest.langs(manifest)).keys.sorted().compactMap { InputManifest.file(manifest, lang: $0) }
+}
+
+private let cleanFilesExist = ((try? cleanNames()) ?? []).count == 29 && ((try? cleanNames()) ?? []).allSatisfy {
+    FileManager.default.fileExists(atPath: cleanInput.appending(path: $0).path)
+}
+
+@Test func realUnitsFromEveryCleanBundleLinkEachSentence() throws {
+    let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appending(path: "Fixtures/input-clean-units.json")
+    let all = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [[String: Any]])
+    #expect(try all.compactMap { $0["file"] as? String } == cleanNames())
+    var english = 0
+    var bandNotes = 0
+    for entry in all {
+        let name = try #require(entry["file"] as? String)
+        let got = try checkCredits(JSONSerialization.data(withJSONObject: try #require(entry["bundle"])), name)
+        #expect(got.sentences > 0)
+        english += got.english
+        if got.bandNote { bandNotes += 1 }
+    }
+    #expect(english > 28)
+    #expect(bandNotes == 27)
+}
+
+@Test(.enabled(if: cleanFilesExist, "the full clean bundles are not in git"))
+func fullCleanBundlesLinkEverySentence() throws {
+    var english = 0
+    var sentences = 0
+    var bandNotes = 0
+    for name in try cleanNames() {
+        let data = try Data(contentsOf: cleanInput.appending(path: name))
+        #expect(InputManifest.digestOk(name, data))
+        let got = try checkCredits(data, name)
+        sentences += got.sentences
+        english += got.english
+        if got.bandNote { bandNotes += 1 }
+    }
+    #expect(sentences == 40_130 && english == 20_748)
     #expect(bandNotes == 27)
 }
 
