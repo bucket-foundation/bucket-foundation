@@ -164,8 +164,7 @@
    ],
    "properties": {
     "license": {
-     "type": "string",
-     "pattern": "^(CC BY \\d\\.\\d|CC BY-SA \\d\\.\\d|CC0 1\\.0|Public Domain)$"
+     "$ref": "#/$defs/license"
     },
     "licenseUrl": {
      "type": "string",
@@ -588,8 +587,7 @@
      "minLength": 1
     },
     "source": {
-     "type": "string",
-     "minLength": 1
+     "$ref": "#/$defs/source"
     },
     "kind": {
      "enum": [
@@ -619,7 +617,7 @@
      "uniqueItems": true
     },
     "sourceBeta": {
-     "type": "boolean"
+     "const": true
     },
     "connected": {
      "const": true
@@ -640,8 +638,7 @@
      "$ref": "#/$defs/humanStatus"
     },
     "license": {
-     "type": "string",
-     "minLength": 1
+     "$ref": "#/$defs/license"
     },
     "pages": {
      "type": "integer",
@@ -684,7 +681,32 @@
      "then": {
       "required": [
        "spokenLanguage"
-      ]
+      ],
+      "properties": {
+       "modes": {
+        "const": [
+         "watch"
+        ]
+       }
+      }
+     },
+     "else": {
+      "properties": {
+       "pages": {
+        "minimum": 1
+       },
+       "modes": {
+        "enum": [
+         [
+          "read"
+         ],
+         [
+          "read",
+          "listen"
+         ]
+        ]
+       }
+      }
      }
     }
    ]
@@ -725,8 +747,7 @@
      "minLength": 1
     },
     "source": {
-     "type": "string",
-     "minLength": 1
+     "$ref": "#/$defs/source"
     },
     "kind": {
      "enum": [
@@ -926,7 +947,18 @@
     }
    },
    "description": "tokens equals unmapped plus the sum of lemmas"
+  },
+  "license": {
+   "enum": [
+    "CC BY 3.0",
+    "CC BY 4.0"
+   ]
+  },
+  "source": {
+   "enum": [
+    "global-storybooks"
+   ]
   }
  },
- "description": "Readers ignore unknown fields, skip an item that fails #/$defs/entry or requires an unknown feature, reject an unknown version and reject a lower revision. Publishers refuse unknown fields."
+ "description": "Readers ignore unknown fields. They reject an unknown version or a lower revision. They skip an entry that fails #/$defs/entry, is withdrawn or repeated, or requires an unknown feature. A source or licence outside the lists fails. Before opening an item, readers check its size and sha256, then #/$defs/item, then that it matches its entry. catalog-vectors.json holds the shared cases. Publishers refuse unknown fields."
 }

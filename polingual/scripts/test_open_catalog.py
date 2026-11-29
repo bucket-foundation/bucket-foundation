@@ -173,7 +173,7 @@ class Gate(unittest.TestCase):
     def test_english_original_is_not_covered_by_the_translation_statement(self):
         english = MD.replace("Language: de", "Language: en")
         reasons = self.reasons(md=english, dated=english, lang="en")
-        self.assertTrue(any("no dated evidence for this original" in r for r in reasons))
+        self.assertTrue(any("no rule clears an English original" in r for r in reasons))
 
     def test_licence_conflict_or_gap_stays_uncleared(self):
         conflict = "licence version conflict between sources"
@@ -252,6 +252,10 @@ class Fixture(unittest.TestCase):
                  '<div class="backcover_copyright">x<br>Creative Commons: Attribution 4.0</div>')
         s = oc.story(MD.encode())
         self.put("tokens.json", json.dumps({"gsb-de-0001": {"text": oc.text_key(s["pages"]), "pages": plain_tokens(s)}}))
+        self.approved = {}
+        approval = mock.patch.object(oc, "APPROVED", self.approved, create=True)
+        approval.start()
+        self.addCleanup(approval.stop)
         self.reviews = {"reviewers": {}, "media": []}
         self.release = {"revision": 3, "publishedRevision": 2, "publishedIds": [], "withdrawn": ["old"]}
         self.save()
@@ -272,10 +276,31 @@ class Fixture(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data if isinstance(data, bytes) else data.encode())
 
-    def save(self):
+    def save(self, approve=True):
         oc.REVIEWS.write_text(json.dumps(self.reviews))
         oc.RELEASE.write_text(json.dumps(self.release))
         oc.PINS.write_bytes(oc.pretty(oc.make_pins()))
+        if approve:
+            self.approve()
+
+    def approve(self):
+        for name, path in (("pins", oc.PINS), ("reviews", oc.REVIEWS), ("release", oc.RELEASE)):
+            self.approved[name] = oc.sha256(path.read_bytes())
+
+    def picture(self, data=None, receipt={}, **kw):
+        data = data or jpeg(400)
+        digest = oc.sha256(data)
+        for old in (self.src / "media").glob("*"):
+            old.unlink()
+        self.put(f"media/{digest}.jpg", data)
+        url = kw.pop("url", "https://www.storybookscanada.ca/images/02.jpg")
+        if receipt is not None:
+            self.put(f"media/{digest}.jpg.receipt.json", json.dumps(
+                {"url": url, "finalUrl": url, "status": 200, "sha256": digest, "fetchedAt": "2026-01-02T03:04:05+00:00", **receipt}))
+        self.reviews["media"] = [{"item": "gsb-de-0001", "kind": "image", "block": 2, "sha256": digest,
+                                  "reviewer": "r1", "method": "viewed", **kw}]
+        self.save()
+        return self.write()
 
     def write(self):
         import shutil
@@ -338,12 +363,14 @@ class Pinned(Fixture):
         pins = json.loads(oc.PINS.read_text())
         pins["trees"]["sbc-source dated"]["sha256"] = "0" * 64
         oc.PINS.write_text(json.dumps(pins))
+        self.approve()
         self.assertIn("differs from its pin", oc.derived_problems(self.out)[0])
 
     def test_unpinned_page_is_not_used(self):
         pins = json.loads(oc.PINS.read_text())
         del pins["files"]["site/sbc/de/0001.html"]
         oc.PINS.write_text(json.dumps(pins))
+        self.approve()
         self.assertEqual(self.write()[0], [])
 
     def test_late_text_or_missing_statement_is_refused(self):
@@ -352,6 +379,7 @@ class Pinned(Fixture):
         pins = json.loads(oc.PINS.read_text())
         pins["trees"]["sbc-source dated"]["commit"] = run("rev-parse", "HEAD", cwd=d)
         oc.PINS.write_text(json.dumps(pins))
+        self.approve()
         with self.assertRaisesRegex(oc.SnapshotError, "later than"):
             oc.expected_files()
         self.put("evidence/storybookscanada-faq.html", "nothing")
@@ -366,17 +394,8 @@ class Pinned(Fixture):
             self.assertTrue(oc.release_problems({**good, **change}, {"a"}), change)
         self.assertEqual(oc.release_problems({**good, "publishedIds": ["gone"], "withdrawn": ["gone"]}, {"a"}), [])
 
-    def image(self, **kw):
-        data = jpeg(8)
-        digest = oc.sha256(data)
-        self.put(f"media/{digest}.jpg", data)
-        self.reviews["media"] = [{"item": "gsb-de-0001", "kind": "image", "block": 2, "sha256": digest,
-                                  "reviewer": "r1", "method": "viewed", **kw}]
-        self.save()
-        return self.write()
-
     def test_media_without_a_registered_reviewer_never_clears(self):
-        entries, excluded = self.image()
+        entries, excluded = self.picture()
         item = json.loads((self.out / entries[0]["file"]).read_text())
         self.assertNotIn("image", item["pages"][0])
         self.assertIn("no reviewer in the registry", excluded[-1]["reasons"])
@@ -384,14 +403,14 @@ class Pinned(Fixture):
 
     def test_registered_image_review_is_derived_from_pinned_facts(self):
         self.reviews["reviewers"] = {"r1": {"name": "Test Reviewer", "languages": ["de"]}}
-        entries, _ = self.image()
+        entries, _ = self.picture()
         item = json.loads((self.out / entries[0]["file"]).read_text())
         self.assertEqual(item["pages"][0]["image"]["sourceUrl"], "https://www.storybookscanada.ca/images/02.jpg")
         self.assertEqual((item["credits"]["illustrators"], item["rights"]["image"]["people"]), (["I. Maler"], ["I. Maler"]))
         self.assertEqual(oc.verify(self.out), [])
         for bad, reason in (({"method": "listened"}, "method"), ({"block": 9}, "block"), ({"kind": "video"}, "no rule"),
                             ({"sha256": "0" * 64}, "pinned snapshot")):
-            self.assertIn(reason, " ".join(self.image(**bad)[1][-1]["reasons"]))
+            self.assertIn(reason, " ".join(self.picture(**bad)[1][-1]["reasons"]))
 
     def test_audio_needs_a_speaker_and_a_dated_statement(self):
         digest = oc.sha256(MP3)
@@ -408,141 +427,174 @@ class Pinned(Fixture):
         self.reviews["reviewers"] = {"r1": {"name": "Test Reviewer", "languages": ["de"]}}
         page = (self.src / "site/sbc/de/0001.html").read_text()
         self.put("site/sbc/de/0001.html", page.replace("/images/02.jpg", "https://evil.example/02.jpg"))
-        self.assertIn("the file is on a host this source does not use", self.image()[1][-1]["reasons"])
+        self.assertIn("the file is on a host this source does not use", self.picture()[1][-1]["reasons"])
         self.put("site/sbc/de/0001.html", page.replace("I. Maler", "Someone"))
-        self.assertIn("the illustrator differs between sources", self.image()[1][-1]["reasons"])
+        self.assertIn("the illustrator differs between sources", self.picture()[1][-1]["reasons"])
 
 
-def ld(*items):
-    return "".join(f'<script type="application/ld+json">{json.dumps(i)}</script>' for i in items)
+class RoundTwo(Fixture):
+    def test_changed_source_with_a_matching_pin_is_refused(self):
+        self.write()
+        for name, old, new in (("site/sbc/de/0001.html", "Level 2", "Level 4"), ("evidence/gsn-audio.md", "| x |", "| y |"),
+                               ("tokens.json", '"lemma": "Komm"', '"lemma": "forged"')):
+            with self.subTest(name):
+                raw = (self.src / name).read_bytes()
+                changed = raw.replace(old.encode(), new.encode())
+                self.assertNotEqual(raw, changed)
+                self.put(name, changed)
+                self.save(approve=False)
+                with self.assertRaisesRegex(oc.SnapshotError, "approved"):
+                    self.write()
+                self.assertIn("approved", oc.derived_problems(self.out)[0])
+                self.put(name, raw)
+                self.save()
+                self.write()
 
+    def test_invented_reviewer_picture_and_pin_are_refused_without_code_approval(self):
+        self.picture()
+        self.reviews["reviewers"] = {"r1": {"name": "Invented", "languages": ["de"]}}
+        self.save(approve=False)
+        with self.assertRaisesRegex(oc.SnapshotError, "approved"):
+            self.write()
 
-class Original(Fixture):
-    BOOK, EVENT = "https://bookdash.org/books/x/", "https://bookdash.org/events/y/"
-    COMMIT = "a" * 40
+    def test_release_edit_is_refused_without_code_approval(self):
+        self.release["withdrawn"] = []
+        self.save(approve=False)
+        with self.assertRaisesRegex(oc.SnapshotError, "approved"):
+            self.write()
 
-    def setUp(self):
-        super().setUp()
-        self.english = MD.replace("* Translation: Lisa Birkner\n", "").replace("Language: de", "Language: en")
+    def test_tiny_picture_is_refused_even_when_approved(self):
+        self.reviews["reviewers"] = {"r1": {"name": "Test Reviewer", "languages": ["de"]}}
+        _, excluded = self.picture(jpeg(1))
+        self.assertIn("image bytes are not a supported picture", excluded[-1]["reasons"])
+
+    def test_picture_needs_a_receipt_for_its_exact_source(self):
+        self.reviews["reviewers"] = {"r1": {"name": "Test Reviewer", "languages": ["de"]}}
+        for change in ({"url": "https://www.storybookscanada.ca/images/03.jpg"}, {"finalUrl": "https://evil.example/x"},
+                       {"status": 404}, {"sha256": "0" * 64}, {"fetchedAt": "soon"}, {"fetchedAt": None}, None):
+            with self.subTest(change):
+                _, excluded = self.picture(receipt=change)
+                self.assertIn("no receipt ties these bytes to the item page's file", excluded[-1]["reasons"])
+
+    def test_pin_command_cannot_approve_itself(self):
+        before = dict(self.approved)
+        self.put("evidence/gsn-audio.md", "changed")
+        oc.main(["pin"])
+        self.assertEqual(self.approved, before)
+        with self.assertRaisesRegex(oc.SnapshotError, "approved"):
+            oc.expected_files()
+
+    def test_repo_hashes_match_the_reviewed_code(self):
+        import catalog_approved
+        here = Path(oc.__file__).resolve().parent
+        self.assertEqual({n: oc.sha256((here / f"catalog_{n}.json").read_bytes()) for n in ("pins", "reviews", "release")},
+                         catalog_approved.APPROVED)
+
+    def english_source(self):
+        english = MD.replace("* Translation: Lisa Birkner\n", "").replace("Language: de", "Language: en")
         d = self.src / "git/sbc-source"
         (d / "en").mkdir()
-        (d / "en/0001_ein-mann.md").write_text(self.english, encoding="utf-8")
+        (d / "en/0001_ein-mann.md").write_text(english, encoding="utf-8")
         run("add", ".", cwd=d)
         run("commit", "-qm", "en", cwd=d)
         page = (self.src / "site/sbc/de/0001.html").read_text()
-        line = '<h5><span class="colophon-heading">Translated by:</span> Lisa Birkner</h5>\n'
-        self.assertIn(line, page)
-        self.put("site/sbc/en/0001.html", page.replace(line, ""))
-        s = oc.story(self.english.encode())
+        self.put("site/sbc/en/0001.html",
+                 page.replace('<h5><span class="colophon-heading">Translated by:</span> Lisa Birkner</h5>\n', ""))
+        s = oc.story(english.encode())
         store = json.loads((self.src / "tokens.json").read_text())
         store["gsb-en-0001"] = {"text": oc.text_key(s["pages"]), "pages": plain_tokens(s)}
         self.put("tokens.json", json.dumps(store))
-        self.rule = {"book": self.BOOK, "event": self.EVENT, "statement": "Each team wrote a story",
-                     "repo": "bookdash/books", "path": "x/en/index.md", "commit": self.COMMIT}
-        self.book = {"@type": "Book", "url": self.BOOK, "inLanguage": "en", "author": [{"name": "A. Autor"}],
-                     "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"name": "Book Dash"}}
-        self.page = {"@graph": [{"@type": "WebPage", "url": self.EVENT, "dateModified": "2020-12-17T17:04:01+00:00"}]}
-        self.commits = [{"sha": self.COMMIT, "commit": {"committer": {"date": "2016-06-10T00:00:00Z"}}},
-                        {"sha": "b" * 40, "commit": {"committer": {"date": "2016-01-01T00:00:00Z"}}}]
-        self.text = "---\ntitle: Ein Mann\n---\n# Ein Mann\n![a](1.jpg)\nSie sagte: „Komm!“\n\nEr kam.\n![b](2.jpg)\nEnde.\n"
-        self.book_link = f'<a href="{self.EVENT}">event</a>'
-        self.event_body = f'<p>Each team wrote a story.</p><a href="{self.BOOK}">book</a>'
-        p = mock.patch.object(oc, "ORIGINALS", {"0001": self.rule})
-        p.start()
-        self.addCleanup(p.stop)
 
-    def built(self):
-        self.put("originals/0001/book.html", ld(self.book) + self.book_link)
-        self.put("originals/0001/event.html", ld(self.page) + self.event_body)
-        self.put("originals/0001/commits.json", json.dumps(self.commits))
-        self.put("originals/0001/text.md", self.text)
+    def test_no_evidence_file_clears_an_english_original_even_when_approved(self):
+        self.english_source()
+        for name in ("book.html", "event.html", "commits.json", "text.md"):
+            self.put(f"originals/0001/{name}", '{"dateModified": "2017-01-01"} Each team wrote a biography.')
         self.save()
         entries, excluded = self.write()
-        items = {e["lang"]: json.loads((self.out / e["file"]).read_text()) for e in entries}
-        return items, {e["id"]: e["reasons"] for e in excluded}
+        self.assertEqual([e["id"] for e in entries], ["gsb-de-0001"])
+        reasons = {e["id"]: e["reasons"] for e in excluded}["gsb-en-0001"]
+        self.assertIn("human origin unproven: no rule clears an English original", reasons)
+        self.assertFalse(hasattr(oc, "ORIGINALS"))
 
-    def test_complete_evidence_attests_the_original_and_its_matching_translation(self):
-        items, _ = self.built()
-        right = items["en"]["rights"]["text"]
-        self.assertEqual([e["kind"] for e in right["humanEvidence"]],
-                         ["dated-text", "dated-text", "dated-statement", "statement"])
-        self.assertEqual([e.get("date") for e in right["humanEvidence"]], ["2018-11-28", "2016-06-10", "2020-12-17", None])
-        self.assertNotIn(oc.PROCESS_TEXT, json.dumps(right))
-        self.assertEqual(right["licenseChecks"]["publisher"], "BY 4.0")
-        self.assertEqual(items["de"]["rights"]["translations"]["en"], right)
-        self.assertEqual([p["translations"]["en"] for p in items["de"]["pages"]], [p["text"] for p in items["en"]["pages"]])
-        self.assertIn("English text:", items["de"]["credits"]["line"])
-        self.assertEqual(oc.verify(self.out), [])
+    def test_english_item_and_translation_added_back_are_refused_by_both_checks(self):
+        def english(i, e, o):
+            i.update(id="gsb-en-0001", lang="en")
+            e.update(id="gsb-en-0001", lang="en")
+            (o / "items/en").mkdir(parents=True, exist_ok=True)
 
-    def refused(self, reason, **changes):
-        for key, value in changes.items():
-            setattr(self, key, value)
-        items, reasons = self.built()
-        self.assertNotIn("en", items)
-        self.assertNotIn("translations", items["de"]["rights"])
-        self.assertIn(reason, " ".join(reasons["gsb-en-0001"]))
+        def translation(i, e, o):
+            i["rights"]["translations"] = {"en": json.loads(json.dumps(i["rights"]["text"]))}
+            for p in i["pages"]:
+                p["translations"] = {"en": "Added back."}
 
-    def test_wrong_author_language_book_publisher_or_licence_is_refused(self):
-        good = dict(self.book)
-        for change, reason in (({"author": [{"name": "Someone"}]}, "writer"), ({"author": []}, "writer"),
-                               ({"author": [{"name": "A. Autor"}, {"name": "B"}]}, "writer"), ({"inLanguage": "af"}, "book record"),
-                               ({"url": self.EVENT}, "book record"), ({"publisher": {"name": "Other"}}, "book record"),
-                               ({"license": "https://creativecommons.org/licenses/by/3.0/"}, "conflict"),
-                               ({"license": "https://creativecommons.org/licenses/by-nc/4.0/"}, "conflict"),
-                               ({"license": None}, "unverified")):
-            with self.subTest(change):
-                self.refused(reason, book={**good, **change})
-
-    def test_event_must_state_human_writing_and_link_both_ways(self):
-        body, link = self.event_body, self.book_link
-        for changes in ({"event_body": body.replace("wrote", "made")}, {"event_body": body.replace(self.BOOK, "x")},
-                        {"event_body": f"<!-- {body} -->"}, {"event_body": f"<script>{body}</script>"},
-                        {"book_link": ""}, {"book_link": f"<!-- {link} -->"}):
-            with self.subTest(changes):
-                self.refused("event", **{"event_body": body, "book_link": link, **changes})
-
-    def test_undated_late_or_forged_dates_are_refused(self):
-        for date in (None, "", "soon", "2022-12-01T00:00:00+00:00", "2015-01-01T00:00:00+00:00", "2020-99-99T00:00:00+00:00"):
-            with self.subTest(date):
-                self.refused("date", page={"@graph": [{"@type": "WebPage", "url": self.EVENT, "dateModified": date}]})
-        self.refused("date", page={"@graph": [{"@type": "WebPage", "url": self.BOOK, "dateModified": "2020-12-17"}]})
-
-    def test_text_history_must_match_the_pinned_commit(self):
-        late = [{"sha": "c" * 40, "commit": {"committer": {"date": "2021-01-01T00:00:00Z"}}}]
-        for commits in ([], late + self.commits, self.commits[1:], {"message": "Not Found"}, [{"sha": self.COMMIT}],
-                        [{"sha": self.COMMIT, "commit": {"committer": {"date": "2021-01-01T00:00:00Z"}}}]):
-            with self.subTest(str(commits)[:60]):
-                self.refused("publisher text", commits=commits)
-
-    def test_changed_missing_or_reordered_text_is_refused(self):
-        text = self.text
-        for bad in (text.replace("Er kam", "Er ging"), text.replace("![b](2.jpg)\nEnde.\n", ""),
-                    text.replace("# Ein Mann", "# Zwei"), text.replace("![b](2.jpg)\n", ""), ""):
-            with self.subTest(bad[-40:]):
-                self.refused("publisher text", text=bad)
-
-    def test_original_without_a_rule_or_with_a_translator_is_refused(self):
-        with mock.patch.object(oc, "ORIGINALS", {}):
-            self.refused("no dated evidence for this original")
-
-    def test_changed_evidence_fails_its_pin_and_forged_evidence_fails_verify(self):
-        self.built()
-        for name in ("book.html", "event.html", "commits.json", "text.md"):
-            raw = (self.src / f"originals/0001/{name}").read_bytes()
-            self.put(f"originals/0001/{name}", raw + b" ")
-            self.assertIn("differs from its pin", oc.derived_problems(self.out)[0])
-            self.put(f"originals/0001/{name}", raw)
-        changes = {
-            "date": lambda i, e, o: i["rights"]["text"]["humanEvidence"][1].update(date="2010-01-01"),
-            "url": lambda i, e, o: i["rights"]["text"]["humanEvidence"][2].update(url="https://evil.example/"),
-            "translation": lambda i, e, o: i["pages"][0].update(translations={"en": "Forged."}),
-            "dropped": lambda i, e, o: i["rights"]["text"]["humanEvidence"].pop(),
-        }
-        for name, change in changes.items():
-            with self.subTest(name):
-                self.built()
+        for change, reason in ((english, "no rule clears an English original"), (translation, "no rule clears a translation")):
+            with self.subTest(reason):
+                self.write()
                 forgeries.forge(self.out, change)
                 self.assertTrue(any("pinned sources" in p for p in oc.derived_problems(self.out)))
+                self.assertTrue(any(reason in p for p in oc.contract_problems(self.out)))
+
+    def test_stray_files_and_links_anywhere_are_refused(self):
+        for name in ("stray.txt", "excluded.json", "other/x.json", "items/x"):
+            with self.subTest(name):
+                self.write()
+                (self.out / name).parent.mkdir(exist_ok=True)
+                (self.out / name).write_text("{}")
+                self.assertIn(f"{name}: not derived from the pinned sources", oc.derived_problems(self.out))
+        self.write()
+        (self.out / "link").symlink_to(self.root)
+        self.assertIn("link: not derived from the pinned sources", oc.derived_problems(self.out))
+
+    def test_boolean_revisions_are_refused(self):
+        for change in ({"revision": True, "publishedRevision": 0}, {"publishedRevision": False}, {"revision": 3.0}):
+            self.assertIn("revision is not a whole number", oc.release_problems({**self.release, **change}, set()))
+        self.write()
+        path = self.out / "catalog.json"
+        path.write_bytes(path.read_bytes().replace(b'"revision": 3', b'"revision": true'))
+        self.assertTrue(oc.derived_problems(self.out))
+
+    def test_edge_punctuation_stays_outside_tokens(self):
+        cases = {"family's": [("family'", "family", False), ("s", "s", False)], "l’eau": [("l’", "le", False), ("eau", "eau", False)],
+                 "Wangari's": [("Wangari'", "Wangari'", True), ("s", "s", False)], "-x-": [("-x-", "-x-", True)],
+                 "grand-mère": [("grand-mère", "grand-mère", False)], "😀 don't'": [("don't'", "don't", False)]}
+        want = {"family's": ["family", "s"], "l’eau": ["l", "eau"], "Wangari's": ["Wangari", "s"], "-x-": ["x"],
+                "grand-mère": ["grand-mère"], "😀 don't'": ["don't"]}
+        for text, words in cases.items():
+            spans = oc.spans(text, [{"surface": w, "lemma": m, **({"unmapped": True} if u else {})} for w, m, u in words])
+            store = {"gsb-de-1": {"text": oc.text_key([text]), "pages": [spans]}}
+            got = oc.stored_tokens(store, "de", "1", {"pages": [text]})[0]
+            raw = text.encode("utf-16-le")
+            self.assertEqual([raw[t["start"] * 2:t["end"] * 2].decode("utf-16-le") for t in got], want[text])
+            self.assertEqual([t["lemma"] for t in got], [m.strip("'-") if u else m for _, m, u in words])
+
+
+class Vectors(unittest.TestCase):
+    DATA = Path(oc.__file__).resolve().parent.parent / "src/lib/input/catalog-vectors.json"
+
+    def test_shared_catalog_vectors(self):
+        cases = json.loads(self.DATA.read_text(encoding="utf-8"))["catalogs"]
+        self.assertGreaterEqual(len(cases), 20)
+        for case in cases:
+            with self.subTest(case["name"]):
+                args = (json.dumps(case["catalog"]), case["lastRevision"], frozenset(case["features"]))
+                if case["expect"].get("rejected"):
+                    with self.assertRaises(catalog_reader.CatalogRejected):
+                        catalog_reader.read(*args)
+                else:
+                    kept, skipped = catalog_reader.read(*args)
+                    self.assertEqual(([e["id"] for e in kept["items"]], skipped),
+                                     (case["expect"]["kept"], case["expect"]["skipped"]))
+
+    def test_shared_item_vectors(self):
+        cases = json.loads(self.DATA.read_text(encoding="utf-8"))["items"]
+        self.assertGreaterEqual(len(cases), 15)
+        for case in cases:
+            with self.subTest(case["name"]):
+                if case["opens"]:
+                    self.assertEqual(catalog_reader.read_item(case["entry"], case["body"].encode())["id"], case["entry"]["id"])
+                else:
+                    with self.assertRaises(catalog_reader.ItemRejected):
+                        catalog_reader.read_item(case["entry"], case["body"].encode())
 
 
 class Bytes(unittest.TestCase):
@@ -551,7 +603,7 @@ class Bytes(unittest.TestCase):
         self.assertEqual(ms, 313)
         self.assertEqual(catalog_media.problems("audio", "audio/mpeg", MP3, ms), [])
         self.assertTrue(catalog_media.problems("audio", "audio/mpeg", MP3, ms + 1000))
-        self.assertEqual(catalog_media.problems("image", "image/jpeg", jpeg(8)), [])
+        self.assertEqual(catalog_media.problems("image", "image/jpeg", jpeg(400)), [])
         for kind, media_type, data in (("audio", "audio/mpeg", b"not audio"), ("audio", "audio/mpeg", MP3_FRAME[:100]),
                                        ("audio", "audio/mpeg", MP3 + b"junk"), ("image", "image/png", b"\x89PNG\r"),
                                        ("image", "image/jpeg", b"\xff\xd8\xff\xff\xd9"), ("video", "video/mp4", b"x")):
@@ -570,13 +622,16 @@ class Reader(unittest.TestCase):
         kept, skipped = catalog_reader.read(json.dumps({**self.catalog, **kw}), last_revision=5)
         return [e["id"] for e in kept["items"]], skipped
 
-    def test_unknown_fields_and_sources_are_ignored(self):
-        new = {**self.entry, "source": "new-source", "extra": {"a": 1}, "credits": {**self.entry["credits"], "x": 1}}
+    def test_unknown_fields_are_ignored(self):
+        new = {**self.entry, "extra": {"a": 1}, "credits": {**self.entry["credits"], "x": 1}}
         self.assertEqual(self.read(items=[new], future=True), ([self.entry["id"]], []))
 
     def test_unknown_feature_mode_status_kind_and_bad_items_are_skipped_alone(self):
         for change in ({"requires": ["holograms"]}, {"modes": ["smell"]}, {"humanStatus": "certified"}, {"kind": "game"},
-                       {"bytes": -1}, {"file": "items/de/../../x.0123456789ab.json"}, {"sha256": 5}):
+                       {"bytes": -1}, {"license": "CC BY-NC 4.0"}, {"license": "CC BY-ND 4.0"}, {"license": "CC BY-SA 4.0"},
+                       {"license": "all rights reserved"}, {"license": "CC BY 9.9"}, {"source": "new-source"},
+                       {"source": "librivox"}, {"sourceBeta": False}, {"kind": "article", "pages": 0, "pageStats": []},
+                       {"pages": 9}, {"modes": ["read", "watch"]}, {"modes": ["listen"]}, {"file": "items/de/../../x.0123456789ab.json"}, {"sha256": 5}):
             bad = {**self.entry, "id": "bad", **change}
             self.assertEqual(self.read(items=[bad, None, self.entry]), ([self.entry["id"]], ["bad", None]), change)
 
@@ -634,7 +689,7 @@ class Media(unittest.TestCase):
         self.reviewed = {**self.right, "humanStatus": "reviewed", "reviewer": "Tester"}
 
     def ref(self, kind, block):
-        data = {"image": jpeg(block + 8), "audio": MP3 + MP3_FRAME * block, "video": b"video"}[kind]
+        data = {"image": jpeg(block + 400), "audio": MP3 + MP3_FRAME * block, "video": b"video"}[kind]
         digest = oc.sha256(data)
         name = f"media/{digest}.{ {'image': 'jpg', 'audio': 'mp3', 'video': 'mp4'}[kind] }"
         (self.out / "media").mkdir(exist_ok=True)
@@ -650,10 +705,9 @@ class Media(unittest.TestCase):
         i["titleAudio"] = self.ref("audio", 1)
         for p in i["pages"]:
             p["audio"], p["image"] = self.ref("audio", p["n"] + 1), self.ref("image", p["n"] + 1)
-            p["translations"] = {"en": "Human English."}
         i["spokenLanguage"] = "de"
         i["credits"].update(narrators=["Jula Eberth"], illustrators=["I. Maler"])
-        i["rights"].update(audio=self.reviewed, image=self.reviewed, translations={"en": self.right})
+        i["rights"].update(audio=self.reviewed, image=self.reviewed)
         return i
 
     def video(self):
@@ -699,7 +753,8 @@ class Media(unittest.TestCase):
 
     def test_media_needs_rights_and_people(self):
         item = self.full()
-        del item["rights"]["audio"], item["rights"]["translations"]
+        del item["rights"]["audio"]
+        item["pages"][0]["translations"] = {"en": "Added."}
         item["credits"].update(narrators=[], illustrators=[])
         found = oc.item_problems(item, self.out)
         for expected in ("audio has no rights record", "translation en has no rights record",

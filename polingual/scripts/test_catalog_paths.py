@@ -75,7 +75,7 @@ class Paths(unittest.TestCase):
         self.assertIsNone(cp.words_needed(text, {"k"}, 0.95, {"b"}))
         self.assertEqual(cp.measure(text, {"k"}, {"b"}, set())["0.95"],
                          {"words": 2, "inPageOrder": 2, "haveCard": 1, "haveClearedMeaning": 0, "onlyCards": None,
-                          "onlyClearedMeanings": None, "lessons": {"5": 2, "10": 2}})
+                          "onlyClearedMeanings": None, "lessonsLowerBound": {"5": 2, "10": 2}})
 
     def test_one_showing_never_makes_a_word_known(self):
         self.assertEqual([cp.lessons(n, 5) for n in (None, 0, 1, 5, 6)], [None, 0, 2, 2, 3])
@@ -88,6 +88,19 @@ class Paths(unittest.TestCase):
     def test_runs_are_whole_pages_of_40_to_120_tokens(self):
         pages = [[("word", "k")] * 30, [("word", "k")] * 20, [("word", "k")] * 100]
         self.assertEqual([(a, b, len(t)) for a, b, t in cp.spans(pages)], [(1, 2, 50), (2, 3, 120), (3, 3, 100)])
+
+
+class Report(unittest.TestCase):
+    def test_every_lesson_column_says_lower_bound(self):
+        columns = [c for c in cp.COLUMNS.split("|") if "lesson" in c]
+        self.assertEqual(len(columns), 2)
+        self.assertTrue(all("lower bound" in c for c in columns))
+
+    def test_both_runs_must_cover_the_same_catalog(self):
+        text = "# Gate\n\nCatalog: 1 item, sha256 `abc`.\n" + cp.MARK + "old"
+        self.assertNotIn("old", cp.original_section(text, "abc"))
+        with self.assertRaises(SystemExit):
+            cp.original_section(text, "def")
 
 
 class Meanings(unittest.TestCase):

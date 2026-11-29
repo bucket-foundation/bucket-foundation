@@ -1,5 +1,6 @@
 import email.utils
 import fcntl
+import hashlib
 import http.client
 import json
 import math
@@ -10,7 +11,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from contextlib import contextmanager
-from datetime import timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 STATE = Path(os.environ.get("POLINGUAL_FETCH_STATE", Path.home() / ".cache/polingual-fetch-state"))
@@ -21,6 +22,7 @@ BLOCKED_HOSTS = ("librivox.org", "wikimedia.org", "wiktionary.org", "polingual.c
 BLOCKED_WORD = "librivox"
 DELAY = 1.0
 DAY = 86400.0
+SHORTEST = 3600.0
 LONGEST = 3650 * DAY
 TRIES = 3
 HOPS = 5
@@ -229,7 +231,7 @@ class Fetcher:
         if status in REFUSED:
             now = self.clock()
             until = retry_after(headers, now)
-            self.stop(host, f"answered {status}", until if status == 429 else max(until, now + DAY))
+            self.stop(host, f"answered {status}", max(until, now + SHORTEST) if status == 429 else max(until, now + DAY))
         data["last"] = self.clock()
         self.save(host, data)
         return status, headers, body
@@ -272,10 +274,14 @@ class Fetcher:
         return safe, status, headers, body
 
     def read(self, url):
+        _, status, body = self.follow(url)
+        return status, body
+
+    def follow(self, url):
         for _ in range(HOPS + 1):
             safe, status, headers, body = self.hop(url)
             if status not in REDIRECTS:
-                return status, body
+                return safe, status, body
             where = next((v for k, v in headers.items() if k.lower() == "location"), "")
             if not where:
                 raise HostStopped(f"redirect without an address from {safe}")
@@ -285,10 +291,13 @@ class Fetcher:
     def get(self, url, dest):
         if dest.exists() and dest.stat().st_size > 0:
             return dest
-        status, body = self.read(url)
+        final, status, body = self.follow(url)
         if status != 200:
             return None
         dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.with_name(f"{dest.name}.receipt.json").write_text(json.dumps({
+            "url": url, "finalUrl": final, "status": status, "sha256": hashlib.sha256(body).hexdigest(),
+            "fetchedAt": datetime.fromtimestamp(self.clock(), timezone.utc).isoformat()}) + "\n", encoding="utf-8")
         part = dest.with_suffix(f"{dest.suffix}.{os.getpid()}.part")
         part.write_bytes(body)
         part.replace(dest)

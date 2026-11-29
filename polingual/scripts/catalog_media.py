@@ -3,6 +3,7 @@ import struct
 BITRATES = {1: (0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320),
             2: (0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160)}
 RATES = {3: (44100, 48000, 32000), 2: (22050, 24000, 16000), 0: (11025, 12000, 8000)}
+MIN_SIDE = 200
 CAPS = {"image": 500_000, "audio": 2_000_000, "video": 50_000_000}
 
 
@@ -33,7 +34,7 @@ def jpeg_size(data):
         kind, length = data[pos + 1], int.from_bytes(data[pos + 2:pos + 4], "big")
         if 0xC0 <= kind <= 0xCF and kind not in (0xC4, 0xC8, 0xCC):
             height, width = struct.unpack(">HH", data[pos + 5:pos + 9])
-            return (width, height) if width and height else None
+            return (width, height) if min(width, height) >= MIN_SIDE else None
         if length < 2:
             return None
         pos += 2 + length

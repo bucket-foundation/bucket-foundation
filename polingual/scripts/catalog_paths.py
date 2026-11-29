@@ -155,7 +155,7 @@ def measure(tokens, known, with_card, cleared):
             "haveClearedMeaning": None if need is None else sum(w in cleared for w in need),
             "onlyCards": size(words_needed(tokens, known, target, with_card)),
             "onlyClearedMeanings": size(words_needed(tokens, known, target, cleared)),
-            "lessons": {str(per): lessons(size(need), per) for per in PER_LESSON}}
+            "lessonsLowerBound": {str(per): lessons(size(need), per) for per in PER_LESSON}}
     return row
 
 
@@ -247,20 +247,21 @@ def summary_row(rows, target):
     return (f"{show(median(need))} | {show(median([c['inPageOrder'] for c in cells]))} | {len(reached)}/{len(cells)} | "
             f"{sum(c['haveCard'] for c in reached)}/{total} | {sum(c['haveClearedMeaning'] for c in reached)}/{total} | "
             f"{sum(c['onlyCards'] is not None for c in cells)} | {sum(c['onlyClearedMeanings'] is not None for c in cells)} | "
-            + " | ".join(show(median([c["lessons"][str(p)] for c in cells])) for p in PER_LESSON))
+            + " | ".join(show(median([c["lessonsLowerBound"][str(p)] for c in cells])) for p in PER_LESSON))
 
 
 COLUMNS = ("Median words | Median words in page order | Reachable | Needed words with a card | Needed words with a cleared "
-           "meaning | Reachable with existing cards | Reachable with cleared meanings | Median lessons, 5 words | "
-           "Median lessons, 10 words |")
+           "meaning | Reachable with existing cards | Reachable with cleared meanings | Median lessons at 5 words, lower bound | "
+           "Median lessons at 10 words, lower bound |")
 
 
-def report(results, data):
+def report(results, data, digest):
     stories = [r for v in results.values() for r in v["stories"]]
     runs = [r for v in results.values() for r in v["runs"]]
     pick = lambda rows, **kw: [r for r in rows if all(r[k] == v for k, v in kw.items())]
     total = lambda model, n, key: sum(v["gate"][model][n][key] for v in results.values())
-    lines = ["Measurement only. It tests no learning and approves no design. Thresholds are unchanged. "
+    count = len({r["id"] for r in stories})
+    lines = [f"Catalog: {count} items in {len(results)} languages, sha256 `{digest}`.", "", "Measurement only. It tests no learning and approves no design. Thresholds are unchanged. "
              f"Every story and run is in `{data}`.", "",
              "Original means the word list and matching used above. Corrected means the fixed list described under "
              "Matching Check. Unmapped words stay unknown in both.", "", "### Gate With the Corrected List", "",
@@ -270,7 +271,7 @@ def report(results, data):
         cells = [total(m, n, k) for k in ("itemsMatched", "itemsWithUnit", "units") for m in ("original", "corrected")]
         lines.append(f"| {n} | " + " | ".join(map(str, cells)) + " |")
     for title, rows, note in (
-            ("Whole Stories", stories, "Each of the 104 stories counts once."),
+            ("Whole Stories", stories, f"Each of the {count} stories counts once."),
             ("Page Runs", runs, "Every run of whole pages with 40 to 120 tokens counts. Runs overlap, so long stories count more.")):
         lines += ["", f"### {title}", note, "", "| Words known | List | Target | " + COLUMNS,
                   "|---:|---|---:|" + "---:|" * 9]
@@ -312,8 +313,10 @@ def report(results, data):
               "forms, such as German eine and einen, carry their group's rank and take places in N. This makes the "
               "corrected result lower. The list was not changed again for this.",
               "- The first corrected draft gave words with a bad lemma their group's rank. German lost 970 known tokens "
-              "at 500 words. The code now follows the rule set before the run, and those words use their own wordfreq "
-              "rank. No result from that draft is kept.",
+              "at 500 words. The fix makes the code follow the rule set before the run: those words use their own "
+              "wordfreq rank. It was made after the draft results were seen and it raises the German results, so it is a "
+              "disclosed bug fix and the corrected run is not blind. The draft was not kept, so its effect cannot be "
+              "audited. A test covers the fix.",
               "- Chinese: lemmas are in Traditional characters and the wordfreq list is in Simplified. The corrected run "
               "matches the Simplified story text to wordfreq. Words split differently from wordfreq can still miss.",
               "- Korean: wordfreq counts word parts, and lemmas are dictionary forms. The corrected run also tries a verb "
@@ -328,7 +331,7 @@ def report(results, data):
               "The page-order column teaches missing words as they appear, as the proposal says. Lesson counts use the "
               "smallest number, so page order can need more.",
               "- A taught word becomes known only after a second showing in a later lesson. Lessons = words divided by "
-              "5 or 10, rounded up, plus one. This is the fewest possible lessons, leaves out review time and "
+              "5 or 10, rounded up, plus one. Every lesson count is a lower bound. It leaves out review time and "
               "assumes no forgetting.",
               "- Reachable counts include stories and runs already at the target, which need 0 words. Every one "
               "reachable with cleared meanings is of this kind.",
@@ -342,17 +345,26 @@ def report(results, data):
     return MARK + "\n" + "\n".join(lines) + "\n"
 
 
+def original_section(text, digest):
+    original = text.split(MARK)[0].rstrip("\n") + "\n"
+    if f"sha256 `{digest}`" not in original:
+        sys.exit("catalog_paths: the original run covers another catalog; run catalog_feasibility.py first")
+    return original
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--catalog", type=Path, default=oc.OUT)
     ap.add_argument("--report", type=Path, required=True)
-    ap.add_argument("--data", type=Path, default=oc.OUT / "story-paths.json")
+    ap.add_argument("--data", type=Path, default=oc.REPORTS / "story-paths.json")
     a = ap.parse_args(argv)
+    digest = oc.sha256((a.catalog / "catalog.json").read_bytes())
+    original = original_section(a.report.read_text(encoding="utf-8"), digest)
     results = collect(a.catalog)
-    a.data.write_text(json.dumps(results, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    a.data.parent.mkdir(parents=True, exist_ok=True)
+    a.data.write_text(json.dumps({"catalogSha256": digest, "languages": results}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     shown = str(a.data).replace(os.path.expanduser("~"), "~")
-    original = a.report.read_text(encoding="utf-8").split(MARK)[0].rstrip("\n") + "\n"
-    a.report.write_text(original + report(results, shown), encoding="utf-8")
+    a.report.write_text(original + report(results, shown, digest), encoding="utf-8")
 
 
 if __name__ == "__main__":

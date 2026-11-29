@@ -1,5 +1,7 @@
 import ast
+import hashlib
 import http.client
+import json
 import multiprocessing
 import sys
 import tempfile
@@ -104,6 +106,21 @@ class TooManyRequests(Case):
             with self.subTest(headers=headers), tempfile.TemporaryDirectory() as d:
                 self.dir = Path(d)
                 self.restart(headers, pf.DAY - 1, pf.DAY + 1)
+
+    def test_short_or_past_retry_after_waits_for_the_floor(self):
+        for value in ("0", "1", formatdate(1, usegmt=True)):
+            with self.subTest(value=value), tempfile.TemporaryDirectory() as d:
+                self.dir = Path(d)
+                self.restart({"Retry-After": value}, 3599, 3601)
+
+    def test_download_receipt_names_the_exact_source(self):
+        web = Web({"https://a.org/1": (302, {"Location": "/2"}, b"")})
+        path = self.run_with(web).get("https://a.org/1", self.dir / "out/x.jpg")
+        receipt = json.loads(path.with_name("x.jpg.receipt.json").read_text())
+        self.assertEqual({k: receipt[k] for k in ("url", "finalUrl", "status", "sha256")},
+                         {"url": "https://a.org/1", "finalUrl": "https://a.org/2", "status": 200,
+                          "sha256": hashlib.sha256(b"ok").hexdigest()})
+        self.assertRegex(receipt["fetchedAt"], r"^1970-01-1\dT.*\+00:00$")
 
     def test_huge_retry_after_stays_stopped(self):
         self.assertEqual(pf.retry_after({"Retry-After": "9" * 400}, 5), 5 + pf.LONGEST)
