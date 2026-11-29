@@ -425,14 +425,17 @@ let maxCountedStreak = 3650
 
 func studyDayNumbers(_ state: EngineState) -> Set<Int> {
     var days = Set(state.history.keys.compactMap(dayNumber))
-    guard let lastKey = state.lastStudyDay, let last = dayNumber(lastKey) else { return days }
-    let firstLogged = days.min() ?? last
-    let run = state.streak.isFinite ? min(max(Int(state.streak), 1), maxCountedStreak) : 1
-    for i in 0..<run {
-        let d = last - i
-        if d >= firstLogged && d != last && !days.contains(d) { break }
-        days.insert(d)
-    }
+    days.formUnion(GameLedger(state).days.filter { $0.value > 0 }.keys.compactMap(dayNumber))
+    guard let last = state.lastStudyDay.flatMap(dayNumber) else { return days }
+    days.insert(last)
+    let run = state.streak >= 1 && state.streak <= Double(maxCountedStreak) ? Int(state.streak) : 1
+    let start = last - run + 1
+    let recorded = days.sorted()
+    let gaps = zip(recorded, recorded.dropFirst()).filter { $0 >= start && $1 <= last }.map { $1 - $0 - 1 }
+    let trusted = start < recorded[0]
+        ? gaps.allSatisfy { $0 == 0 }
+        : days.contains(start) && !days.contains(start - 1) && gaps.allSatisfy { $0 <= freeStreakFreezes }
+    if trusted, start < last { days.formUnion(start..<last) }
     return days
 }
 

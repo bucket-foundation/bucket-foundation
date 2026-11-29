@@ -309,20 +309,20 @@ struct StudyView: View {
                                 FirstLesson.mark(graded: graded)
                             }
                         Text("Session done").font(PL.script(30, .bold))
-                        SessionTally(correct: correct, graded: graded, met: met, xp: Int(state.xp - xpStart), streak: Int(state.streak))
+                        SessionTally(correct: correct, graded: graded, met: met, xp: Int(state.xp - xpStart), streak: langStreak(store))
                             .foregroundStyle(PL.inkDim)
                             .monospacedDigit()
                         StudyLeaveLink()
                         if vertical == .compact {
                             FeedbackLink()
-                            ShareObjectButton(sessionShare(system, corpus, Int(state.streak)), wide: true)
+                            ShareObjectButton(sessionShare(system, corpus, langStreak(store)), wide: true)
                         }
                     }
                     .frame(maxWidth: .infinity)
                     VStack(spacing: gap) {
                         if vertical != .compact {
                             FeedbackLink()
-                            ShareObjectButton(sessionShare(system, corpus, Int(state.streak)), wide: true)
+                            ShareObjectButton(sessionShare(system, corpus, langStreak(store)), wide: true)
                         }
                         Button("Next lesson") {
                             let now = Date().timeIntervalSince1970 * 1000
@@ -363,7 +363,7 @@ struct StudyView: View {
                 path.replaceTop(with: LangRoute.study(other.id))
             }
             #endif
-            .modifier(EnjoyPrompt(streak: Int(state.streak), graded: graded, correct: correct))
+            .modifier(EnjoyPrompt(streak: langStreak(store), graded: graded, correct: correct))
         } else if let ex = current {
             let maps = readingMaps(ex, corpus)
             let page = VStack(alignment: .leading, spacing: 12) {

@@ -1,0 +1,97 @@
+import Foundation
+import Testing
+@testable import BucketKit
+
+@Suite struct AccountStreakDisplayTests {
+    let utc = TimeZone(identifier: "UTC")!
+    let day = 86_400_000.0
+
+    func at(_ key: String) -> Double {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = utc
+        f.dateFormat = "yyyy-MM-dd HH"
+        return f.date(from: "\(key) 12")!.timeIntervalSince1970 * 1000
+    }
+
+    func state(_ streak: Double, last: String, from: String, to: String, missing: Set<String> = [], games: [String: Int] = [:]) -> EngineState {
+        var s = EngineState()
+        s.streak = streak
+        s.lastStudyDay = dayKey(at(last), tz: utc)
+        let skip = Set(missing.map { dayKey(at($0), tz: utc) })
+        var t = at(from)
+        while t <= at(to) {
+            let key = dayKey(t, tz: utc)
+            if !skip.contains(key) { s.history[key] = DayStats(new: 0, reviews: 1) }
+            t += day
+        }
+        var ledger = GameLedger(s)
+        for (key, hits) in games { ledger.days[dayKey(at(key), tz: utc)] = hits }
+        s.settingsExtra[GameLedger.key] = ledger.js
+        return s
+    }
+
+    func november(_ days: [Int]) -> [String: Int] {
+        Dictionary(uniqueKeysWithValues: days.map { (String(format: "2026-11-%02d", $0), 1) })
+    }
+
+    func twoSets() -> [EngineState] {
+        [
+            state(39, last: "2026-11-28", from: "2026-10-21", to: "2026-11-28",
+                  missing: ["2026-11-05", "2026-11-19", "2026-11-21", "2026-11-22", "2026-11-25", "2026-11-27"],
+                  games: november([6, 7, 8, 11, 15, 16, 19, 21, 22, 23, 24, 25, 27, 28])),
+            state(28, last: "2026-11-24", from: "2026-10-20", to: "2026-11-19",
+                  missing: ["2026-10-26", "2026-11-14"], games: november([7, 11, 23, 24])),
+        ]
+    }
+
+    @Test func gameDaysAcrossSetsKeepAFortyDayStreak() {
+        let sets = twoSets()
+        let before = sets
+        let last = LiveStreak(sets, now: at("2026-11-28"), tz: utc)
+        #expect(last.days == 40 && last.countsToday)
+        let pending = LiveStreak(sets, now: at("2026-11-29"), tz: utc)
+        #expect(pending.days == 40 && pending.pending)
+        #expect(sets == before)
+        for i in sets.indices {
+            var next = sets
+            next[i] = markStudyDay(next[i], now: at("2026-11-29"), tz: "UTC")
+            let studied = LiveStreak(next, now: at("2026-11-29"), tz: utc)
+            #expect(studied.days == 41 && studied.countsToday)
+        }
+    }
+
+    @Test func widgetsAndRemindersShowTheSameStreak() {
+        let sets = twoSets()
+        let now = Date(timeIntervalSince1970: at("2026-11-29") / 1000)
+        #expect(combinedStreak(sets, now: at("2026-11-29"), tz: utc).days == 40)
+        #expect(ReminderPlan.streak(sets, at: now, tz: utc) == 40)
+    }
+
+    @Test func aGameWithNoHitsAddsNoDay() {
+        let one = state(1, last: "2026-11-26", from: "2026-11-26", to: "2026-11-26", games: ["2026-11-27": 0])
+        #expect(LiveStreak([one], now: at("2026-11-27"), tz: utc).countsToday == false)
+        let hit = state(1, last: "2026-11-26", from: "2026-11-26", to: "2026-11-26", games: ["2026-11-27": 1])
+        #expect(LiveStreak([hit], now: at("2026-11-27"), tz: utc).days == 2)
+    }
+
+    @Test func aValidSavedCountKeepsItsFullLength() {
+        let holes: Set<String> = ["2026-11-10", "2026-11-15", "2026-11-20"]
+        let cases: [(Double, String, Set<String>)] = [
+            (100, "2026-11-15", []), (300, "2026-08-21", []), (39, "2026-10-21", holes),
+            (100, "2026-08-21", holes), (20, "2026-11-09", holes), (10, "2026-11-19", ["2026-11-23"]),
+        ]
+        for (run, from, missing) in cases {
+            let s = state(run, last: "2026-11-28", from: from, to: "2026-11-28", missing: missing)
+            #expect(LiveStreak([s], now: at("2026-11-28"), tz: utc).days == run)
+        }
+    }
+
+    @Test func anImpossibleSavedCountAddsNothing() {
+        for bad in [Double.nan, .infinity, -5, 0, 3651] {
+            let s = state(bad, last: "2026-11-28", from: "2026-11-27", to: "2026-11-28")
+            #expect(LiveStreak([s], now: at("2026-11-28"), tz: utc).days == 2)
+        }
+    }
+}
