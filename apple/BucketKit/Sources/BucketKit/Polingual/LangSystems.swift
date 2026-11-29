@@ -1193,6 +1193,44 @@ public func planSession(_ system: LangSystem, _ corpus: LangCorpus, _ state: Eng
     return newFloor > 0 ? blendNew(reviews, fresh) : reviews + fresh
 }
 
+public struct TodayWords: Equatable, Sendable {
+    public let due: Int
+    public let new: Int
+    public var words: Int { due + new }
+    public var lessons: Int { (words + SessionMix.roundSize - 1) / SessionMix.roundSize }
+
+    public init(due: Int, new: Int) {
+        self.due = due
+        self.new = new
+    }
+}
+
+public func todayWords(_ system: LangSystem, _ corpus: LangCorpus, _ state: EngineState, now: Double, tz: TimeZone = .current) -> TodayWords {
+    let due = state.cards.entries.compactMap { e -> Card? in
+        let id = parseCardId(e.key)
+        guard system.targets.contains(id.lang), corpus.byId[id.itemId] != nil, let d = e.value.due, d <= now else { return nil }
+        return e.value
+    }
+    let placed = due.filter(isPlacedReview).count
+    let placedRoom = max(0, PLACED_PER_DAY - placedReviewedToday(state, now: now, tz: tz))
+    return TodayWords(due: due.count - placed + min(placed, placedRoom), new: newReady(system, corpus, state, now: now, tz: tz))
+}
+
+func newReady(_ system: LangSystem, _ corpus: LangCorpus, _ state: EngineState, now: Double, tz: TimeZone) -> Int {
+    system.targets.reduce(0) { total, l in
+        let budget = max(0, Lang.newPerLangPerDay - newToday(state, l, now: now, tz: tz))
+        guard budget > 0 else { return total }
+        let unlocked = Set(unitStatus(system, corpus, state, l).filter(\.unlocked).map(\.unit.index))
+        var ready = 0
+        for item in corpus.items where ready < budget {
+            guard usable(item, system.root, l), unlocked.contains(item.unit), !state.cards.started(cardId(l, item.id)) else { continue }
+            if isVocab(item) ? item.tier < (system.placement[l] ?? 0) : !grammarReady(item, l, state) { continue }
+            ready += 1
+        }
+        return total + ready
+    }
+}
+
 public func blendNew(_ reviews: [SessionCard], _ fresh: [SessionCard]) -> [SessionCard] {
     guard !reviews.isEmpty, !fresh.isEmpty else { return reviews + fresh }
     let total = reviews.count + fresh.count

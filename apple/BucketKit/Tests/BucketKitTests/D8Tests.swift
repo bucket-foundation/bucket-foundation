@@ -518,3 +518,42 @@ func placedSpreadFillsEveryDayToTheCapBeforeOverflowing(count: Int) {
     #expect(choiceGrade(ex, picked: "carro", slow: false) == ChoiceGrade(rating: 3, slip: nil))
     #expect(choiceGrade(ex, picked: "casa", slow: false) == ChoiceGrade(rating: 1, slip: nil))
 }
+
+@Test func todayWordsMatchesWhatLessonsCanServeToday() throws {
+    let corpus = buildLangCorpus(core: try langFixture("core"), cognates: try langFixture("cognates"), phrases: try langFixture("phrases"), layers: try langFixture("layers"))
+    let utc = TimeZone(identifier: "UTC")!
+    let now = 1_792_508_400_000.0
+    let sys = try createSystem("en", ["fr"], [], now: now)
+    let items = corpus.items.filter { $0.form("fr") != nil }.prefix(40)
+    var st = EngineState()
+    for (i, item) in items.enumerated() {
+        var c = Card(state: "review")
+        c.reps = i < 3 ? 4 : 1
+        c.placed = i < 3 ? nil : true
+        c.due = i < 38 ? now - 60_000 : now + DAY_MS
+        st.cards[cardId("fr", item.id)] = c
+    }
+    let words = todayWords(sys, corpus, st, now: now, tz: utc)
+    #expect(words.due == 3 + PLACED_PER_DAY)
+    #expect(words.new <= langNewLeft(sys, st, now: now, tz: utc))
+    let served = planSession(sys, corpus, st, now: now, size: 1_000, tz: utc).filter { !st.cards.started(cardId($0.lang, $0.itemId)) }.count
+    #expect(words.new == served)
+}
+
+@Test func todayWordsCountsOnlyNewWordsALessonCanReach() throws {
+    let corpus = buildLangCorpus(core: try langFixture("core"), cognates: try langFixture("cognates"), phrases: try langFixture("phrases"), layers: try langFixture("layers"))
+    let utc = TimeZone(identifier: "UTC")!
+    let now = 1_792_508_400_000.0
+    var sys = try createSystem("en", ["fr"], [], now: now)
+    sys.placement["fr"] = 1_000
+    let words = todayWords(sys, corpus, EngineState(), now: now, tz: utc)
+    let served = planSession(sys, corpus, EngineState(), now: now, size: 1_000, tz: utc).count
+    #expect(words.new == served)
+    #expect(words.new < langNewLeft(sys, EngineState(), now: now, tz: utc))
+    #expect(words.lessons == (words.words + SessionMix.roundSize - 1) / SessionMix.roundSize)
+}
+
+@Test(arguments: [(0, 0), (1, 1), (14, 1), (15, 2), (153, 11)])
+func lessonsRoundUpToWholeLessons(words: Int, lessons: Int) {
+    #expect(TodayWords(due: words, new: 0).lessons == lessons)
+}
