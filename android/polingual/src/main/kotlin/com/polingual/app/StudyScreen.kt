@@ -51,7 +51,7 @@ fun StudyScreen(graph: Graph, done: () -> Unit) {
         val system = app.system ?: return@LaunchedEffect
         val corpus = foundation.bucket.core.engine.InputExperiment.withoutHeldOut(graph.corpus.load(), graph.heldOut(system.targets))
         val heritage = StudyHeritage.of(system.targets, com.polingual.app.play.PlayAssets.alphabets(graph.context).first)
-        session = StudySession(corpus, system.root, system.targets, app.study[system.id] ?: StudyState(), today(), System.currentTimeMillis(), SeededRandom(System.nanoTime().toULong()), heritage = heritage, freq = graph.corpus.frequency(system.targets))
+        session = StudySession(corpus, system.root, system.targets, app.study[system.id] ?: StudyState(), today(), System.currentTimeMillis(), SeededRandom(System.nanoTime().toULong()), heritage = heritage, freq = graph.corpus.frequency(system.targets), limit = Quiz.lessonLimit(Quiz.read(graph.kv)))
     }
     val s = session
     val input = rememberInputPlan(graph, s)

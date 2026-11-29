@@ -71,6 +71,7 @@ class StudySession(
     freq: FrequencyRank? = null,
     private val roll: (() -> Double)? = null,
     private val device: String = ReviewLog.deviceHash("", "android"),
+    limit: Int? = null,
 ) {
     val tally = SoundTally()
     private var planned = 0
@@ -97,7 +98,7 @@ class StudySession(
                 .map { GameWord(it.itemId, l, it.form, it.gloss, root, GameWords.STARTER_RANK) }.toList()
         }
         val ordered = SessionMix.alternate(GameWords.balanced(due) + GameWords.balanced(fresh), { it.lang })
-        ordered.forEach { queue.addLast(exercise(it, isNew = it.rank == GameWords.STARTER_RANK)) }
+        (if (limit != null && limit > 0) ordered.take(limit) else ordered).forEach { queue.addLast(exercise(it, isNew = it.rank == GameWords.STARTER_RANK)) }
         total = queue.size
     }
 

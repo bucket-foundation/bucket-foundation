@@ -37,4 +37,5 @@ export const appHref = {
   create: "/app/new",
   place: (id: string, lang?: string) => `/app/${encodeURIComponent(id)}/place${lang ? `?lang=${encodeURIComponent(lang)}` : ""}`,
   study: (id: string) => `/app/${encodeURIComponent(id)}/study`,
+  plan: (id: string) => `/app/${encodeURIComponent(id)}/plan`,
 };
