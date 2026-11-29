@@ -346,6 +346,8 @@ public func mergeState(_ a: EngineState?, _ b: EngineState?) -> EngineState {
         let y = b.history[d] ?? DayStats(new: 0, reviews: 0)
         out.history[d] = DayStats(new: max(x.new, y.new), reviews: max(x.reviews, y.reviews))
     }
+    GameLedger(a).keepPlayedDays(&out)
+    GameLedger(b).keepPlayedDays(&out)
     return out
 }
 
@@ -382,7 +384,7 @@ public struct FrozenStreak: Equatable, Sendable {
 
 private func dayNumber(_ key: String) -> Int? {
     let p = key.split(separator: "-").compactMap { Int($0) }
-    guard p.count == 3, (1...12).contains(p[1]), (1...31).contains(p[2]) else { return nil }
+    guard p.count == 3, (1000...9999).contains(p[0]), (1...12).contains(p[1]), (1...31).contains(p[2]) else { return nil }
     let y = p[1] <= 2 ? p[0] - 1 : p[0]
     let era = (y >= 0 ? y : y - 399) / 400
     let yoe = y - era * 400
@@ -456,11 +458,14 @@ public struct CombinedStreak: Equatable, Sendable {
     public let freezes: Int?
 }
 
-public func combinedStreak(_ states: [EngineState], now: Double, tz: TimeZone = .current) -> CombinedStreak {
+public func combinedStreak(_ states: [EngineState], inputDays: [String] = [], now: Double, tz: TimeZone = .current) -> CombinedStreak {
     let today = dayKey(now, tz: tz)
-    let days = states.reduce(into: Set<Int>()) { $0.formUnion(studyDayNumbers($1)) }
+    let studied = states.reduce(into: Set<Int>()) { $0.formUnion(studyDayNumbers($1)) }
+    let days = studied.union(inputDays.compactMap(dayNumber))
     guard let t = dayNumber(today), !days.isEmpty else { return CombinedStreak(days: 0, studiedToday: false, freezes: nil) }
-    let frozen = freezeStreak(dayNumbers: days, today: t)
+    let all = freezeStreak(dayNumbers: days, today: t)
+    let studyOnly = freezeStreak(dayNumbers: studied, today: t)
+    let frozen = studyOnly.streak > all.streak ? studyOnly : all
     return CombinedStreak(days: Double(frozen.streak), studiedToday: frozen.studiedToday, freezes: frozen.streak > 0 ? frozen.freezes : nil)
 }
 

@@ -69,9 +69,9 @@ public enum ReminderPlan {
         return fire > now ? RiskAlert(date: fire, streak: streak) : nil
     }
 
-    public static func studied(_ states: [EngineState], at date: Date, tz: TimeZone = .current) -> Bool {
+    public static func studied(_ states: [EngineState], inputDays: [String] = [], at date: Date, tz: TimeZone = .current) -> Bool {
         let today = dayKey(date.timeIntervalSince1970 * 1000, tz: tz)
-        return states.contains { $0.lastStudyDay == today }
+        return states.contains { $0.lastStudyDay == today } || inputDays.contains(today)
     }
 
     public static func forecast(due: [(due: Double, label: String?)], at date: Date, streak: Int, studiedToday: Bool = false) -> ReviewForecast {
@@ -81,8 +81,8 @@ public enum ReminderPlan {
         return ReviewForecast(count: ready.count, example: first?.label, streak: streak, studiedToday: studiedToday)
     }
 
-    public static func streak(_ states: [EngineState], at date: Date, tz: TimeZone = .current) -> Int {
-        StreakGoal(streak: combinedStreak(states, now: date.timeIntervalSince1970 * 1000, tz: tz).days).day
+    public static func streak(_ states: [EngineState], inputDays: [String] = [], at date: Date, tz: TimeZone = .current) -> Int {
+        StreakGoal(streak: combinedStreak(states, inputDays: inputDays, now: date.timeIntervalSince1970 * 1000, tz: tz).days).day
     }
 
     public static func median(_ minutes: [Int], fallback: Int) -> Int {

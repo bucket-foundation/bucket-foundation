@@ -93,6 +93,8 @@ func words(_ n: Int) -> [GameWord] {
         let other = GameLedger.finishing(state, GameResult(game: "match", hits: 12, missed: [], countsForGroup: false), now: now, tz: "UTC")
         #expect(other.streak == 5)
         #expect(GameLedger(other).days.isEmpty)
+        #expect(other.history.keys == [dayKey(now, tzName: "UTC")])
+        #expect(other.history[dayKey(now, tzName: "UTC")] == DayStats(new: 0, reviews: 0))
         let ledger = GameLedger(next)
         #expect(ledger.best["match"] == 12)
         #expect(ledger.days[dayKey(now, tzName: "UTC")] == GameLedger.dayCredit)

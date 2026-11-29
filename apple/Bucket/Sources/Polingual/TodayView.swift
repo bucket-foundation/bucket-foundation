@@ -130,16 +130,10 @@ struct TodayView: View {
     }
 
     var live: LiveStreak {
-        LiveStreak(deckStates + langs.systems.map { langs.state($0.id) }, now: Date().timeIntervalSince1970 * 1000)
+        LiveStreak(deckStates + langs.systems.map { langs.state($0.id) }, inputDays: langs.streakInputDays, now: Date().timeIntervalSince1970 * 1000)
     }
 
-    var inputStreak: InputStreak {
-        let states = deckStates + langs.systems.map { langs.state($0.id) }
-        let langCodes = Array(Set(langs.systems.flatMap(\.targets))).sorted()
-        return ProgressMetric.streak(studyDays: states.flatMap { Array($0.history.keys) }, log: ProgressMetric.rows(langs.reviewLog), langs: langCodes, today: dayKey(Date().timeIntervalSince1970 * 1000))
-    }
-
-    var streak: Double { max(live.days, Double(inputStreak.streak)) }
+    var streak: Double { live.days }
 
     func startNext() {
         guard let next = nextUp(Date().timeIntervalSince1970 * 1000) ?? items.first else { return }
@@ -292,7 +286,7 @@ struct TodayView: View {
             return StreakGoalCard(streak: days, pending: days > 0, share: later, expected: expectedLearning(days), freezes: TodayDemo.freezes)
         }
         #endif
-        return StreakGoalCard(streak: streak, pending: live.pending && done == 0, share: later, expected: expectedLearning(streak), freezes: live.days >= streak ? live.freezes : nil)
+        return StreakGoalCard(streak: streak, pending: live.pending && done == 0, share: later, expected: expectedLearning(streak), freezes: live.freezes)
     }
 
     func hero(_ date: Date, studied: Bool, pending: [Item], planned: [Item], now: Double) -> some View {

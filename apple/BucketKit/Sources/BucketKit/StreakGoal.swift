@@ -27,8 +27,8 @@ public struct LiveStreak: Equatable, Sendable {
     public let countsToday: Bool
     public let freezes: Int?
 
-    public init(_ states: [EngineState], now: Double, tz: TimeZone = .current) {
-        let combined = combinedStreak(states, now: now, tz: tz)
+    public init(_ states: [EngineState], inputDays: [String] = [], now: Double, tz: TimeZone = .current) {
+        let combined = combinedStreak(states, inputDays: inputDays, now: now, tz: tz)
         days = combined.days
         countsToday = combined.studiedToday
         freezes = combined.freezes

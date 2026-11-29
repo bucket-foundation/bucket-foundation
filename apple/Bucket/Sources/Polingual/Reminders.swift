@@ -38,12 +38,16 @@ func langDue(_ store: LangStore) -> [(due: Double, label: String?)] {
 
 @MainActor
 func langStreak(_ store: LangStore, now: Date = .now) -> Int {
-    ReminderPlan.streak(store.systems.map { store.state($0.id) }, at: now)
+    ReminderPlan.streak(store.systems.map { store.state($0.id) }, inputDays: store.streakInputDays, at: now)
+}
+
+extension LangStore {
+    var streakInputDays: [String] { ProgressMetric.inputDays(reviewLog, langs: Set(systems.flatMap(\.targets))) }
 }
 
 @MainActor
 func langForecast(_ store: LangStore, at date: Date) -> ReviewForecast {
-    ReminderPlan.forecast(due: langDue(store), at: date, streak: langStreak(store, now: date), studiedToday: ReminderPlan.studied(store.systems.map { store.state($0.id) }, at: date))
+    ReminderPlan.forecast(due: langDue(store), at: date, streak: langStreak(store, now: date), studiedToday: ReminderPlan.studied(store.systems.map { store.state($0.id) }, inputDays: store.streakInputDays, at: date))
 }
 
 @MainActor

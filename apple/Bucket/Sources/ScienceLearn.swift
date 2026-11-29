@@ -366,7 +366,7 @@ func bucketForecast(_ library: Library, _ science: ScienceStore, _ langs: LangSt
         }
     }
     let states = langs.systems.map { langs.state($0.id) } + library.scienceDecks.map { science.state($0.id) }
-    return ReminderPlan.forecast(due: due, at: date, streak: ReminderPlan.streak(states, at: date), studiedToday: ReminderPlan.studied(states, at: date))
+    return ReminderPlan.forecast(due: due, at: date, streak: ReminderPlan.streak(states, inputDays: langs.streakInputDays, at: date), studiedToday: ReminderPlan.studied(states, inputDays: langs.streakInputDays, at: date))
 }
 
 @MainActor

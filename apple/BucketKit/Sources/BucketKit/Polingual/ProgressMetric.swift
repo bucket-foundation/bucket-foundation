@@ -93,6 +93,11 @@ public enum ProgressMetric {
         streakFromDays(studyDays + langs.flatMap { inputDays(log, lang: $0) }, today: today)
     }
 
+    public static func inputDays(_ log: [LogRow], langs: Set<String>) -> [String] {
+        let all = rows(log)
+        return Set(langs.flatMap { inputDays(all, lang: $0) }).sorted()
+    }
+
     public static func rows(_ log: [LogRow]) -> [MetricRow] {
         log.compactMap { r in
             switch r {

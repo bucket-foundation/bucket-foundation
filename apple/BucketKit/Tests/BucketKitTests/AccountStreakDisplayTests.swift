@@ -123,4 +123,55 @@ import Testing
         #expect(after.history.keys == before.history.keys)
         #expect(after.streak == before.streak && after.lastStudyDay == before.lastStudyDay)
     }
+
+    @Test func readingDaysCountTheSameEverywhere() {
+        let s = state(1, last: "2026-11-28", from: "2026-11-20", to: "2026-11-28", missing: ["2026-11-22", "2026-11-23", "2026-11-24"])
+        let reading = ["2026-11-22", "2026-11-23", "2026-11-24", "2026-11-29"]
+        let now = at("2026-11-29")
+        let date = Date(timeIntervalSince1970: now / 1000)
+        let live = LiveStreak([s], inputDays: reading, now: now, tz: utc)
+        #expect(live.days == 10 && live.countsToday)
+        #expect(combinedStreak([s], inputDays: reading, now: now, tz: utc).days == 10)
+        #expect(ReminderPlan.streak([s], inputDays: reading, at: date, tz: utc) == 10)
+        #expect(ReminderPlan.studied([s], inputDays: reading, at: date, tz: utc))
+        #expect(!ReminderPlan.studied([s], at: date, tz: utc))
+    }
+
+    @Test func readingDaysNeverShortenTheStreak() {
+        let s = state(1, last: "2026-11-10", from: "2026-11-01", to: "2026-11-10", missing: ["2026-11-04", "2026-11-05"])
+        let now = at("2026-11-10")
+        let alone = LiveStreak([s], now: now, tz: utc).days
+        #expect(alone == 8)
+        #expect(LiveStreak([s], inputDays: ["2026-10-30"], now: now, tz: utc).days == alone)
+    }
+
+    @Test func syncKeepsGameDaysItPrunes() {
+        func ledger(_ days: ClosedRange<Int>) -> EngineState {
+            var s = EngineState()
+            var l = GameLedger(s)
+            for d in days { l.days["2026-11-\(d)"] = 2 }
+            s.settingsExtra[GameLedger.key] = l.js
+            return s
+        }
+        var web = ledger(1...14)
+        web.history["2026-11-3"] = DayStats(new: 1, reviews: 4)
+        let phone = ledger(15...28)
+        for merged in [mergeState(web, phone), mergeState(phone, web)] {
+            #expect(GameLedger(merged).days.count == GameLedger.keptDays)
+            #expect(Set(merged.history.keys) == Set((1...28).map { "2026-11-\($0)" }))
+            #expect(merged.history["2026-11-3"] == DayStats(new: 1, reviews: 4))
+            #expect(merged.history["2026-11-4"] == DayStats(new: 0, reviews: 0))
+            #expect(LiveStreak([merged], now: at("2026-11-28"), tz: utc).days == 28)
+            let again = mergeState(merged, web)
+            #expect(Set(again.history.keys) == Set(merged.history.keys))
+            #expect(again.history["2026-11-3"] == DayStats(new: 1, reviews: 4))
+        }
+    }
+
+    @Test func badDayKeysAreIgnored() {
+        var s = state(1, last: "2026-11-28", from: "2026-11-27", to: "2026-11-28")
+        s.history["99999999999999999-11-28"] = DayStats(new: 1, reviews: 0)
+        s.history["12-11-28"] = DayStats(new: 1, reviews: 0)
+        #expect(LiveStreak([s], now: at("2026-11-28"), tz: utc).days == 2)
+    }
 }
