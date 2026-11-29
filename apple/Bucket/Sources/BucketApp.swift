@@ -23,7 +23,7 @@ struct BucketApp: App {
         let account = Account(api: BucketAPI(), store: KeychainSessionStore(accessGroup: "QQ6D6A2LLS.foundation.bucket.shared"), lock: FileRefreshLock(appGroup: WidgetSnapshot.group))
         PushRegistry.shared.token = { await account.freshToken() }
         PushRegistry.shared.user = { account.session?.userId }
-        let langs = LangStore(api: BucketAPI(), token: { await account.freshToken() })
+        let langs = LangStore(api: BucketAPI(), user: { account.session?.userId }, token: { await account.freshToken() })
         LangVoice.shared.store = langs
         _account = State(initialValue: account)
         Beta.shared.account = account
