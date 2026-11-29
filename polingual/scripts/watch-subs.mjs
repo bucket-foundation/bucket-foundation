@@ -17,7 +17,7 @@ const commons = { license: "CC BY-SA 4.0", credit: "Wikimedia Commons contributo
 export const SOURCES = {
   sintel: {
     ar: { file: "sintel_ar.srt", encoding: "windows-1256", url: `${BLENDER_SINTEL}sintel_ar.srt`, ...blender },
-    cs: { file: "sintel_cz.srt", url: `${BLENDER_SINTEL}sintel_cz.srt`, ...blender },
+    cs: { file: "sintel_cz.srt", url: `${BLENDER_SINTEL}sintel_cz.srt`, ...blender, credit: "Michal Breškovec, Blender Foundation community translators" },
     de: { file: "commons.de.srt", url: `${COMMONS}Sintel_movie_4K.webm.de.srt`, ...commons },
     el: { file: "sintel_gr.srt", url: `${BLENDER_SINTEL}sintel_gr.srt`, ...blender },
     es: { file: "commons.es.srt", url: `${COMMONS}Sintel_movie_4K.webm.es.srt`, ...commons },
@@ -67,14 +67,14 @@ function decode(buf, encoding) {
 }
 
 function stamp(s) {
-  const [h, m, rest] = s.trim().replace(",", ".").split(":");
+  const [h, m, rest] = s.trim().replace(",", ".").replace(/^00:(?=\d+:\d+:\d)/, "").split(":");
   const [sec, ms = "0"] = rest.split(".");
   return `${h.padStart(2, "0")}:${m.padStart(2, "0")}:${sec.padStart(2, "0")}.${ms.padEnd(3, "0").slice(0, 3)}`;
 }
 
 export function srtToCues(text) {
   const lines = text.replace(/^\uFEFF/, "").replace(/\r/g, "").split("\n").map((l) => l.trim());
-  const isTime = (l) => /^\d+:\d+:\d+(?:[.,]\d+)?\s*-{1,2}>/.test(l);
+  const isTime = (l) => /^(?:00:)?\d+:\d+:\d+(?:[.,]\d+)?\s*-{1,2}>/.test(l);
   const nextTime = (i) => {
     for (let j = i + 1; j < lines.length; j++) if (lines[j]) return isTime(lines[j]);
     return true;
@@ -88,7 +88,7 @@ export function srtToCues(text) {
       cues.push(cur);
     } else if (cur && l && !(/^\d+$/.test(l) && nextTime(i))) cur.lines.push(l.replace(/<[^>]+>/g, ""));
   });
-  return cues.map(({ start, end, lines: body }) => ({ start, end, text: body.join("\n").trim() })).filter((c) => c.text);
+  return cues.map(({ start, end, lines: body }) => ({ start, end, text: body.join("\n").trim() })).filter((c) => c.text && c.start !== c.end);
 }
 
 export function toVtt(cues) {
