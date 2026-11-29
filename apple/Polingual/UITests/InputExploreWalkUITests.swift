@@ -52,18 +52,15 @@ final class InputExploreWalkUITests: XCTestCase {
         }
     }
 
-    private func startOnboarding(speaks: [String]) {
+    private func onboardAsEnglishSpeaker() {
         app.launch()
         answerPrompts()
         XCTAssertTrue(app.buttons["Get started"].waitForExistence(timeout: 60))
         shot("first-launch")
         tap(app.buttons["Get started"], "heard-about")
         tap(app.buttons["heard-friend"], "languages-you-speak")
-        for name in speaks { tap(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", name)).firstMatch, "speaks-\(name)") }
         tap(app.buttons["Continue"], "choose-languages")
-    }
-
-    private func finishOnboarding() {
+        tap(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Romance")).firstMatch, "preset-picked")
         tap(app.buttons["Continue"], "reason")
         tap(app.buttons["quiz-travel"], "level")
         tap(app.buttons["quiz-new"], "motivation")
@@ -77,7 +74,28 @@ final class InputExploreWalkUITests: XCTestCase {
         shot("after-setup")
     }
 
-    private func explore(_ codes: [String]) throws {
+    private func createSet(_ names: [String]) -> Bool {
+        tap(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "New set")).firstMatch, "new-set")
+        for name in names { tap(app.buttons.matching(NSPredicate(format: "label == %@", name)).firstMatch, "picked-\(name)") }
+        tap(app.buttons["Create my set"], "create-tapped")
+        if app.buttons["Create my set"].waitForNonExistence(timeout: 10) == false || signInShown {
+            shot("BLOCKED-set-not-created")
+            XCTFail("The set was not created; a guest who already has a set must sign in first")
+            return false
+        }
+        shot("set-created")
+        for _ in 0..<3 where !app.buttons["input-entry"].exists {
+            let back = app.navigationBars.buttons.firstMatch
+            if back.exists && back.isHittable { back.tap() }
+        }
+        return true
+    }
+
+    private var signInShown: Bool {
+        app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "Sign in with Apple")).firstMatch.exists || app.textFields["Email"].exists
+    }
+
+    private func explore(_ names: [String], _ codes: [String]) throws {
         for _ in 0..<4 {
             answerPrompts()
             let close = app.buttons["Close"]
@@ -93,6 +111,7 @@ final class InputExploreWalkUITests: XCTestCase {
             XCTFail("Learn needs a subscription, so this walk did not reach Explore")
             return
         }
+        guard createSet(names) else { return }
         for code in codes {
             tap(app.buttons["input-entry"], "read-with-help-\(code)")
             tap(app.buttons["input-lang-\(code)"], "levels-\(code)")
@@ -101,28 +120,19 @@ final class InputExploreWalkUITests: XCTestCase {
             tap(app.buttons["input-word"].firstMatch, "word-\(code)")
             XCTAssertTrue(app.staticTexts["input-meaning"].waitForExistence(timeout: 5))
             tap(app.buttons["input-close"], "closed-\(code)")
-            for _ in 0..<4 { app.navigationBars.buttons.firstMatch.tap() }
+            for _ in 0..<4 where !app.buttons["input-entry"].exists { app.navigationBars.buttons.firstMatch.tap() }
         }
     }
 
-    func testSpanishOnlyForAPortugueseSpeaker() throws {
+    func testSpanishOnlySetMadeInLearn() throws {
         walk = "es"
-        startOnboarding(speaks: ["Portuguese"])
-        tap(app.buttons["Iberian"], "spanish-only-picked")
-        finishOnboarding()
-        try explore(["es"])
+        onboardAsEnglishSpeaker()
+        try explore(["Spanish"], ["es"])
     }
 
-    func testFiveLanguages() throws {
+    func testFiveLanguageSetMadeInLearn() throws {
         walk = "five"
-        startOnboarding(speaks: [])
-        guard app.buttons["German"].exists, app.buttons["Dutch"].exists else {
-            shot("BLOCKED-no-way-to-pick-these-five")
-            XCTFail("Onboarding offers preset groups only; custom sets are inside Learn")
-            return
-        }
-        for name in ["German", "Dutch", "Italian", "Spanish", "French"] { tap(app.buttons[name], "picked-\(name)") }
-        finishOnboarding()
-        try explore(["de", "nl", "it", "es", "fr"])
+        onboardAsEnglishSpeaker()
+        try explore(["German", "Dutch", "Italian", "Spanish", "French"], ["de", "nl", "it", "es", "fr"])
     }
 }
