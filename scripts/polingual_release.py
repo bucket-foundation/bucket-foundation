@@ -4,17 +4,22 @@ import hashlib
 import json
 import os
 import re
+import stat
 import subprocess
 import sys
-import tempfile
 import time
 from pathlib import Path
+from urllib.parse import urlsplit
 
 CLI_VERSION = "50.26.1"
 PROJECT = "polingual"
 DEPLOYMENT_ID = re.compile(r"^dpl_[A-Za-z0-9]+$")
 DEPLOYMENT_HOST = re.compile(r"^polingual-[a-z0-9-]+\.vercel\.app$")
 MAX_PAGES = 200
+KEY_HEADER = "x-vercel-protection-bypass"
+KEY_VALUE = re.compile(rb"[A-Za-z0-9]{32}\n?")
+KEY_PATH = Path(".config/bucket/polingual-deploy-check-key")
+CURL_ENV_DROP = {"sslkeylogfile", "curl_home", "curl_ca_bundle", "ssl_cert_file", "ssl_cert_dir", "http_proxy", "https_proxy", "all_proxy"}
 VIDEO_IDS = ("-TcPOLkccaI", "D1kHs14kcw4", "GVwdwoC5Lvk")
 OLD_BASES = ("de.e629bd0b92cd.json", "en.7c1b1e9995cf.json", "es.32b6f1d49094.json", "fr.87921aeb706c.json",
              "it.eef23380c0ae.json", "ja.85391d7a3d4b.json", "pt.94af632f546f.json")
@@ -29,9 +34,56 @@ def require(ok, message):
         raise Stop(message)
 
 
-def run(args, timeout=1800):
+class CheckKey:
+    __slots__ = ("_value", "_host")
+
+    def __init__(self, value):
+        self._value, self._host = value, None
+
+    def __repr__(self):
+        return "<check key>"
+
+    def allow(self, name):
+        require(DEPLOYMENT_HOST.fullmatch(name), "the check key needs a polingual deployment host")
+        self._host = name
+
+    def header(self, url):
+        parts = urlsplit(url)
+        require(self._host and parts.scheme == "https" and parts.netloc == self._host, "the check key may only go to the new deployment over https")
+        return f"{KEY_HEADER}: {self._value}\n".encode()
+
+    def hide(self, text):
+        return text.replace(self._value, "[check key]")
+
+
+def key_path():
+    return Path(os.environ.get("POLINGUAL_DEPLOY_KEY_FILE") or Path.home() / KEY_PATH)
+
+
+def read_key(path, checkout):
+    path = Path(os.path.abspath(path))
+    real = path.parent.resolve() / path.name
+    inside = checkout.resolve() in real.parents or any((p / ".git").exists() for p in real.parents)
+    require(not inside, "the check key file must be outside every repo")
     try:
-        return subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+        fd = os.open(real, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+    except OSError:
+        raise Stop("the check key file is missing, unreadable or a symlink") from None
+    try:
+        info = os.fstat(fd)
+        require(stat.S_ISREG(info.st_mode), "the check key file is not a regular file")
+        require(info.st_uid == os.geteuid(), "the check key file belongs to another user")
+        require(info.st_mode & 0o077 == 0, "the check key file allows group or other access; run chmod 600 on it")
+        value = os.read(fd, 64)
+    finally:
+        os.close(fd)
+    require(KEY_VALUE.fullmatch(value), "the check key must be 32 letters and digits")
+    return CheckKey(value.decode("ascii").strip())
+
+
+def run(args, timeout=1800, **options):
+    try:
+        return subprocess.run(args, capture_output=True, timeout=timeout, **{"text": True, **options})
     except subprocess.TimeoutExpired:
         raise Stop(f"{' '.join(args[:2])} timed out")
 
@@ -102,38 +154,43 @@ def identify(created, before, started):
     return new, name
 
 
-def fetch(url):
-    with tempfile.TemporaryDirectory() as d:
-        body = Path(d) / "body"
-        done = run(["curl", "-sS", "--max-time", "30", "-o", str(body), "-w", "%{http_code}", url], 60)
-        require(done.returncode == 0, f"{url} did not load")
-        return done.stdout.strip(), body.read_bytes() if body.is_file() else b""
+def fetch(url, key=None):
+    args = ["curl", "-q", "-sS", "--proto", "=https", "--max-redirs", "0", "--max-time", "30", "-o", "-", "-w", "%{stderr}%{http_code}"]
+    sent, env = b"", None
+    if key is not None:
+        sent = key.header(url)
+        args += ["--noproxy", "*", "-H", "@-"]
+        env = {k: v for k, v in os.environ.items() if k.lower() not in CURL_ENV_DROP}
+    done = run([*args, url], 60, text=False, input=sent, env=env)
+    code = done.stderr.decode("ascii", "replace").strip()
+    require(done.returncode == 0 and re.fullmatch(r"[0-9]{3}", code), f"{url} did not load")
+    return code, done.stdout
 
 
-def fetch_ok(url):
-    code, body = fetch(url)
+def fetch_ok(url, key=None):
+    code, body = fetch(url, key)
     require(code not in ("301", "302", "303", "307", "308", "401", "403"),
             f"{url} returned {code}; deployment protection or a redirect blocks this check, and it was not bypassed")
     require(code == "200", f"{url} returned {code}")
     return body
 
 
-def check_site(origin, public_input, attempt):
+def check_site(origin, public_input, attempt, key=None):
     manifest = (public_input / "manifest.json").read_bytes()
     for suffix in ("", f"?deploy={attempt}"):
-        require(fetch_ok(f"{origin}/input/manifest.json{suffix}") == manifest, f"{origin} manifest{suffix} does not match this build")
+        require(fetch_ok(f"{origin}/input/manifest.json{suffix}", key) == manifest, f"{origin} manifest{suffix} does not match this build")
     names = [e["file"] for e in json.loads(manifest)["langs"].values()]
     require(len(set(names)) == len(names) == 29, "manifest does not name 29 bases")
     for name in names:
-        body = fetch_ok(f"{origin}/input/{name}")
+        body = fetch_ok(f"{origin}/input/{name}", key)
         require(hashlib.sha256(body).hexdigest()[:12] == name.split(".")[-2], f"{origin}/input/{name} does not match its hash")
     gone = [f"input/{n}" for n in OLD_BASES]
     for v in VIDEO_IDS:
         gone += [f"videos/{v}.json", f"videos/{v}.jpg", f"play/video/{v}"]
     for path in gone:
-        code, _ = fetch(f"{origin}/{path}")
+        code, _ = fetch(f"{origin}/{path}", key)
         require(code == "404", f"{origin}/{path} returned {code}, not 404")
-    page = fetch_ok(f"{origin}/play").decode("utf-8", "replace")
+    page = fetch_ok(f"{origin}/play", key).decode("utf-8", "replace")
     title = re.search(r"<title>([^<]*)", page)
     require(title and "Polingual" in title.group(1), f"{origin}/play has the wrong title")
 
@@ -141,14 +198,15 @@ def check_site(origin, public_input, attempt):
 class Attempt:
     def __init__(self, state, commit):
         self.state, self.id = state, f"{int(time.time())}-{os.getpid()}"
-        self.data = {"id": self.id, "commit": commit, "deployment": "", "url": "", "domain_before": "", "reason": ""}
+        self.data = {"id": self.id, "commit": commit, "deployment": "", "url": "", "domain_before": "", "reason": "", "next": ""}
+        self.hide = str
 
     def record(self, reason, **data):
         self.data.update(data, reason=reason)
         self.state.mkdir(parents=True, exist_ok=True)
         tmp = self.state / "failed-attempt.tmp"
         with open(tmp, "w") as f:
-            f.write("".join(f"{k}={' '.join(str(v).split())}\n" for k, v in self.data.items()))
+            f.write("".join(f"{k}={self.hide(' '.join(str(v).split()))}\n" for k, v in self.data.items()))
             f.flush()
             os.fsync(f.fileno())
         tmp.replace(self.state / "failed-attempt")
@@ -161,7 +219,9 @@ class Attempt:
 
 
 def promote(new, site, attempt, tries, wait):
-    attempt.record("promotion started and did not finish")
+    attempt.record("promotion started and did not finish",
+                   next=f"The promotion outcome is uncertain and {host(site)} may still move. Before --ack-failed, run vercel inspect {host(site)} "
+                        f"and vercel promote status {PROJECT}. Confirm which deployment is live and that no promotion is pending")
     problem = ""
     try:
         done = run(["vercel", "promote", new, "--timeout", "3m"], 240)
@@ -185,6 +245,8 @@ def promote(new, site, attempt, tries, wait):
 
 def release(a, attempt):
     check_cli()
+    key = read_key(key_path(), a.input.parents[2])
+    attempt.hide = key.hide
     before = list_deployments()
     domain = live_id(a.site)
     require(domain in before, "the live deployment is not in this project's list")
@@ -195,10 +257,11 @@ def release(a, attempt):
     new, name = identify(created, before, started)
     require(live_id(a.site) == domain, "the domain moved before promotion")
     attempt.record("uploaded, not verified")
-    check_site(f"https://{name}", a.input, attempt.id)
+    key.allow(name)
+    check_site(f"https://{name}", a.input, attempt.id, key)
     require(live_id(a.site) == domain, "the domain moved before promotion")
     promote(new, a.site, attempt, a.tries, a.wait)
-    attempt.record("promoted, live checks not finished")
+    attempt.record("promoted, live checks not finished", next="")
     check_site(a.site, a.input, attempt.id)
     require(live_id(a.site) == new, "the domain moved after promotion")
     attempt.succeed()
@@ -208,20 +271,32 @@ def release(a, attempt):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", type=Path, required=True)
-    ap.add_argument("--state", type=Path, required=True)
-    ap.add_argument("--site", required=True)
-    ap.add_argument("--commit", required=True)
+    ap.add_argument("--preflight", action="store_true")
+    ap.add_argument("--state", type=Path)
+    ap.add_argument("--site")
+    ap.add_argument("--commit")
     ap.add_argument("--tries", type=int, default=12)
     ap.add_argument("--wait", type=float, default=10)
     a = ap.parse_args(argv)
+    a.input = a.input.resolve()
+    if a.preflight:
+        try:
+            read_key(key_path(), a.input.parents[2])
+            check_cli()
+        except Exception as e:
+            print(f"polingual-deploy: {e if isinstance(e, Stop) else type(e).__name__}. Nothing was built or uploaded", file=sys.stderr)
+            return 1
+        return 0
+    if not (a.state and a.site and a.commit):
+        ap.error("--state, --site and --commit are required")
     attempt = Attempt(a.state, a.commit)
     try:
         release(a, attempt)
     except Exception as e:
-        reason = str(e) if isinstance(e, Stop) else f"unexpected {type(e).__name__}: {e}"
+        reason = attempt.hide(str(e) if isinstance(e, Stop) else f"unexpected {type(e).__name__}: {e}")
         if attempt.data["reason"]:
             attempt.record(reason)
-            reason += f". Deployment: {attempt.data['deployment'] or 'unknown'}. Inspect it, then pass --ack-failed {attempt.id}"
+            reason += f". Deployment: {attempt.data['deployment'] or 'unknown'}. {attempt.data['next'] or 'Inspect it'}, then pass --ack-failed {attempt.id}"
         print(f"polingual-deploy: {reason}. Nothing was rolled back. Never restore an earlier deployment", file=sys.stderr)
         return 1
     return 0

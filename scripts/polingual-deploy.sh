@@ -45,7 +45,7 @@ if [ -f "$FAILED" ]; then
   failed_id="$(sed -n 's/^id=//p' "$FAILED")"
   if [ -z "$failed_id" ] || [ "$ACK" != "$failed_id" ]; then
     cat "$FAILED" >&2
-    fail "an earlier attempt did not finish; inspect it, then pass --ack-failed ${failed_id:-ID}"
+    fail "an earlier attempt did not finish; inspect it and do what its next= line says, then pass --ack-failed ${failed_id:-ID}"
   fi
   echo "polingual-deploy: this retry spends another production deploy. Check that Vercel usage is under 70% first." >&2
 elif [ -n "$ACK" ]; then
@@ -69,6 +69,8 @@ python3 -B "$CHECK" --static "$APP/public" --manifest "$MANIFEST" || fail "publi
 
 echo "polingual-deploy: checks pass for $APP"
 [ "$CHECK_ONLY" != 1 ] || exit 0
+
+python3 -B "$RELEASE" --preflight --input "$APP/public/input" || exit 1
 
 cd "$APP"
 trap 'rm -rf "$APP/.vercel" "$APP/.next"' EXIT
