@@ -12,6 +12,57 @@ public struct InputMedia: Equatable, Sendable {
     public var end: Double
 }
 
+public struct InputSource: Equatable, Hashable, Sendable {
+    public var name: String?
+    public var url: URL?
+    public var authors: [String: String]
+    public var sentenceIds: [String: String]
+
+    public init(name: String? = nil, url: URL? = nil, authors: [String: String] = [:], sentenceIds: [String: String] = [:]) {
+        self.name = name; self.url = url; self.authors = authors; self.sentenceIds = sentenceIds
+    }
+
+    static func text(_ v: Any?) -> String? {
+        guard let s = (v as? String)?.trimmingCharacters(in: .whitespacesAndNewlines), !s.isEmpty else { return nil }
+        return s
+    }
+
+    static func link(_ v: Any?) -> URL? {
+        guard let s = text(v), let u = URL(string: s), u.scheme == "https", u.host != nil else { return nil }
+        return u
+    }
+
+    static func parse(_ v: Any?) -> InputSource? {
+        guard let o = v as? [String: Any] else { return nil }
+        func strings(_ key: String) -> [String: String] { (o[key] as? [String: Any] ?? [:]).compactMapValues { text($0) } }
+        return InputSource(name: text(o["name"]), url: link(o["url"]), authors: strings("authors"), sentenceIds: strings("sentenceIds"))
+    }
+}
+
+public struct InputSentenceCredit: Equatable, Hashable, Sendable {
+    public var lang: String
+    public var sentenceId: String
+    public var author: String?
+    public var url: URL?
+}
+
+public struct InputCredit: Equatable, Hashable, Sendable {
+    public var source: String?
+    public var license: String?
+    public var licenseURL: URL?
+    public var url: URL?
+    public var sentences: [InputSentenceCredit]
+}
+
+public enum InputOrigin: Hashable, Sendable {
+    case human, unknown
+}
+
+public struct InputMeaning: Equatable, Hashable, Sendable {
+    public var text: String
+    public var origin: InputOrigin
+}
+
 public struct InputItem: Equatable, Sendable {
     public var id: String
     public var tokens: [InputToken]
@@ -19,7 +70,10 @@ public struct InputItem: Equatable, Sendable {
     public var translation: String?
     public var translationSource: String?
     public var media: InputMedia?
-    public init(id: String, tokens: [InputToken], text: String = "", translation: String? = nil, translationSource: String? = nil, media: InputMedia? = nil) {
+    public var source: InputSource?
+    public var license: String?
+    public init(id: String, tokens: [InputToken], text: String = "", translation: String? = nil, translationSource: String? = nil, media: InputMedia? = nil, source: InputSource? = nil, license: String? = nil) {
+        self.source = source; self.license = license
         self.id = id; self.tokens = tokens; self.text = text; self.translation = translation; self.translationSource = translationSource; self.media = media
     }
 }
@@ -29,12 +83,14 @@ public struct InputUnitRef: Equatable, Sendable {
     public var kind: String
     public var itemIds: [String]
     public var targetLemmas: [String]
+    public var credits: [InputSentenceCredit] = []
 }
 
 public struct InputBundle: Sendable {
     public var lang: String
     public var items: [InputItem]
     public var units: [InputUnitRef]
+    public var attribution: [String] = []
     public var byId: [String: InputItem] { Dictionary(items.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a }) }
     public func lemmas(_ u: InputUnitRef) -> [String] {
         let map = byId
@@ -84,25 +140,49 @@ public enum InputStage {
                 guard let v = m["videoId"] as? String, let s = (m["start"] as? NSNumber)?.doubleValue, let e = (m["end"] as? NSNumber)?.doubleValue else { return nil }
                 return InputMedia(videoId: v, start: s, end: e)
             }
-            items.append(InputItem(id: id, tokens: toks.compactMap { t in (t["surface"] as? String).flatMap { s in (t["lemma"] as? String).map { InputToken(surface: s, lemma: $0) } } }, text: i["text"] as? String ?? "", translation: i["translation"] as? String, translationSource: i["translationSource"] as? String, media: media))
+            items.append(InputItem(id: id, tokens: toks.compactMap { t in (t["surface"] as? String).flatMap { s in (t["lemma"] as? String).map { InputToken(surface: s, lemma: $0) } } }, text: i["text"] as? String ?? "", translation: i["translation"] as? String, translationSource: i["translationSource"] as? String, media: media, source: InputSource.parse(i["source"]), license: InputSource.text(i["license"])))
         }
         let units = rawUnits.compactMap { u -> InputUnitRef? in
             guard let id = u["id"] as? String, let kind = u["kind"] as? String, let ids = u["itemIds"] as? [String] else { return nil }
-            return InputUnitRef(id: id, kind: kind, itemIds: ids, targetLemmas: u["targetLemmas"] as? [String] ?? [])
+            return InputUnitRef(id: id, kind: kind, itemIds: ids, targetLemmas: u["targetLemmas"] as? [String] ?? [], credits: sentenceCredits(u))
         }
-        return InputBundle(lang: lang, items: items, units: units)
+        return InputBundle(lang: lang, items: items, units: units, attribution: attribution(o))
+    }
+
+    static func attribution(_ o: [String: Any]) -> [String] { (o["attribution"] as? [Any] ?? []).compactMap { InputSource.text($0) } }
+
+    static func sentenceCredits(_ u: [String: Any]) -> [InputSentenceCredit] {
+        (u["credits"] as? [[String: Any]] ?? []).compactMap { c in
+            guard let lang = InputSource.text(c["lang"]), let id = InputSource.text(c["sentenceId"]) else { return nil }
+            return InputSentenceCredit(lang: lang, sentenceId: id, author: InputSource.text(c["author"]), url: InputSource.link(c["url"]))
+        }
+    }
+
+    static let licenseURLs = ["CC-BY 2.0 FR": URL(string: "https://creativecommons.org/licenses/by/2.0/fr/")!]
+
+    public static func credit(_ item: InputItem, in unit: InputUnitRef) -> InputCredit {
+        let source = item.source
+        let sentences = (source?.sentenceIds ?? [:]).sorted { $0.key < $1.key }.map { lang, id in
+            let listed = unit.credits.first { $0.lang == lang && $0.sentenceId == id }
+            return InputSentenceCredit(lang: lang, sentenceId: id, author: source?.authors[lang] ?? listed?.author, url: listed?.url)
+        }
+        return InputCredit(source: source?.name, license: item.license, licenseURL: item.license.flatMap { licenseURLs[$0] }, url: source?.url, sentences: sentences)
     }
 
     public static func sentenceSets(_ b: InputBundle) -> InputBundle {
         let items = b.items.filter { $0.media == nil && !$0.text.isEmpty && !$0.tokens.isEmpty }
         let ids = Set(items.map(\.id))
         let units = b.units.filter { ["sentence_set", "passage"].contains($0.kind) && !$0.itemIds.isEmpty && $0.itemIds.allSatisfy(ids.contains) }
-        return InputBundle(lang: b.lang, items: items, units: units)
+        return InputBundle(lang: b.lang, items: items, units: units, attribution: b.attribution)
     }
 
-    public static func humanMeaning(_ item: InputItem) -> String? {
-        guard item.media == nil, item.translationSource == nil || item.translationSource == "human", let t = item.translation, !t.isEmpty else { return nil }
-        return t
+    public static func meaning(_ item: InputItem) -> InputMeaning? {
+        guard item.media == nil, let text = InputSource.text(item.translation) else { return nil }
+        switch item.translationSource {
+        case "human": return InputMeaning(text: text, origin: .human)
+        case nil, "", "unknown": return InputMeaning(text: text, origin: .unknown)
+        default: return nil
+        }
     }
 
     public static func bestFirst(_ b: InputBundle, learner: InputLearner) -> [(unit: InputUnitRef, coverage: Double)] {
@@ -136,7 +216,7 @@ public enum InputStage {
             guard let v = m["videoId"] as? String, let s = (m["start"] as? NSNumber)?.doubleValue, let e = (m["end"] as? NSNumber)?.doubleValue else { return nil }
             return InputMedia(videoId: v, start: s, end: e)
         }
-        return InputItem(id: id, tokens: tokens, text: text, translation: o["translation"] as? String, translationSource: o["translationSource"] as? String, media: media)
+        return InputItem(id: id, tokens: tokens, text: text, translation: o["translation"] as? String, translationSource: o["translationSource"] as? String, media: media, source: InputSource.parse(o["source"]), license: InputSource.text(o["license"]))
     }
 
     public static func mergeBands(_ b: InputBundle, bands: [Data?]) -> InputBundle {
@@ -144,9 +224,11 @@ public enum InputStage {
         var have = Set(items.map(\.id))
         var unitIds = Set(b.units.map(\.id))
         var units = b.units
+        var notes = b.attribution
         for data in bands {
             guard let data, let o = try? JSONSerialization.jsonObject(with: data) as? [String: Any], o["format"] as? String == "polingual-input-band",
                   o["lang"] as? String == b.lang, let rawItems = o["items"] as? [[String: Any]], let rawUnits = o["units"] as? [[String: Any]] else { continue }
+            for note in attribution(o) where !notes.contains(note) { notes.append(note) }
             var fresh: [String: InputItem] = [:]
             for i in rawItems {
                 if let id = i["id"] as? String, have.contains(id) { continue }
@@ -160,10 +242,10 @@ public enum InputStage {
                     have.insert(i)
                 }
                 unitIds.insert(id)
-                units.append(InputUnitRef(id: id, kind: kind, itemIds: ids, targetLemmas: u["targetLemmas"] as? [String] ?? []))
+                units.append(InputUnitRef(id: id, kind: kind, itemIds: ids, targetLemmas: u["targetLemmas"] as? [String] ?? [], credits: sentenceCredits(u)))
             }
         }
-        return InputBundle(lang: b.lang, items: items, units: units)
+        return InputBundle(lang: b.lang, items: items, units: units, attribution: notes)
     }
 
     public static func choose(_ b: InputBundle, learner l: InputLearner, allowFallback: Bool) -> StageChoice? {

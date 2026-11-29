@@ -26,7 +26,7 @@ enum InputConfig {
         #endif
     }
 
-    static var offered: Bool { Bundle.main.object(forInfoDictionaryKey: "PolingualInputStage") != nil }
+    static var offered: Bool { InputMode.offered(Bundle.main.object(forInfoDictionaryKey: "PolingualInputStage") as? String, debug: debug) }
 
     static var base: String {
         let v = Bundle.main.object(forInfoDictionaryKey: "PolingualInputBase") as? String ?? ""
@@ -223,7 +223,7 @@ private struct SentenceRow: View {
                     let on = view.taps[item.id]?.contains(t.lemma) == true
                     Button {
                         view = InputStage.toggleTap(view, item: item.id, lemma: t.lemma)
-                        meaning = InputWord(surface: t.surface, lemma: t.lemma, sentence: item.text, meaning: InputStage.humanMeaning(item))
+                        meaning = InputWord(surface: t.surface, lemma: t.lemma, sentence: item.text, meaning: InputStage.meaning(item))
                     } label: {
                         Text(t.surface)
                             .font(PL.text(20))
@@ -239,9 +239,10 @@ private struct SentenceRow: View {
                 }
             }
             .environment(\.layoutDirection, Lang.isRTL(lang) ? .rightToLeft : .leftToRight)
-            if let tr = InputStage.humanMeaning(item) {
+            if let tr = InputStage.meaning(item) {
                 if view.revealed.contains(item.id) {
-                    Text(tr).font(PL.text(14)).foregroundStyle(PL.inkDim)
+                    Text(verbatim: tr.text).font(PL.text(14)).foregroundStyle(PL.inkDim)
+                    if tr.origin == .unknown { InputOriginNote() }
                 } else {
                     Button(InputStageCopy.showMeaning) { view = InputStage.reveal(view, item: item.id) }
                         .font(PL.text(13)).foregroundStyle(PL.lapis).buttonStyle(.plain)

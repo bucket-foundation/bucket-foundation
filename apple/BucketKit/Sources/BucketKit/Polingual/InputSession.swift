@@ -80,6 +80,8 @@ public enum InputMode: Equatable, Sendable {
         default: debug ? .on : .off
         }
     }
+
+    public static func offered(_ flag: String?, debug: Bool) -> Bool { flag != nil && of(flag, debug: debug) != .off }
 }
 
 public final class InputPlanState {
@@ -195,6 +197,12 @@ public enum InputManifest {
         InputStage.bandRanks.filter { !bandFiles(data, lang: lang, bands: [$0]).isEmpty }
     }
 
+    public static func info(_ data: Data, lang: String) -> InputInfo? {
+        guard file(data, lang: lang) != nil, let o = langs(data)?[lang] as? [String: Any] else { return nil }
+        let share = ((o["coverage"] as? [String: Any])?["tokenShare"] as? NSNumber)?.doubleValue
+        return InputInfo(beta: o["status"] as? String == "beta", share: share.flatMap { (0...1).contains($0) ? $0 : nil }, bands: bands(data, lang: lang))
+    }
+
     public static func isBand(_ data: Data, lang: String) -> Bool {
         guard let o = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return false }
         return o["format"] as? String == "polingual-input-band" && o["lang"] as? String == lang && o["items"] is [Any] && o["units"] is [Any]
@@ -230,6 +238,35 @@ public enum InputFetch: Sendable {
 public enum InputLevel: Hashable, Sendable {
     case starter
     case band(Int)
+}
+
+public struct InputInfo: Hashable, Sendable {
+    public enum Gap: Hashable, Sendable {
+        case noBands, someBands
+    }
+
+    public var beta: Bool
+    public var share: Double?
+    public var bands: [Int]
+
+    public var percent: Int? { share.map { Int(($0 * 10_000).rounded(.down) / 100) } }
+
+    public var gap: Gap? {
+        if bands.isEmpty { return .noBands }
+        return bands.count < InputStage.bandRanks.count ? .someBands : nil
+    }
+}
+
+public struct InputLevelList: Hashable, Sendable {
+    public var levels: [InputLevel]
+    public var info: InputInfo
+}
+
+public struct InputPage: Sendable {
+    public var part = 0
+    public var parts = 0
+    public var info: InputInfo?
+    public var sets: InputLoad<InputBundle>
 }
 
 public enum InputLoad<Value: Sendable>: Sendable {
@@ -350,42 +387,64 @@ public final class InputRepo: @unchecked Sendable {
         }
     }
 
-    public func levels(_ lang: String) async -> InputLoad<[InputLevel]> {
-        let tag = InputManifest.tag(lang)
+    public func catalog(_ codes: [String]) async -> InputLoad<[String: InputInfo]> {
         switch await manifest() {
         case .ready(let m):
-            guard InputManifest.file(m, lang: tag) != nil else { return .empty }
-            let bands = InputManifest.bandBase(bandBase, debug: debug) == nil ? [] : InputManifest.bands(m, lang: tag)
-            return .ready([.starter] + bands.map(InputLevel.band))
+            return .ready(Dictionary(uniqueKeysWithValues: Set(codes).compactMap { code in InputManifest.info(m, lang: InputManifest.tag(code)).map { (code, $0) } }))
         case .empty: return .empty
         case .offline: return .offline
         case .badData: return .badData
         }
     }
 
-    public func sets(_ lang: String, level: InputLevel) async -> InputLoad<InputBundle> {
-        let tag = InputManifest.tag(lang)
-        let got: InputLoad<Data>
+    public func levels(_ lang: String) async -> InputLoad<InputLevelList> {
         switch await manifest() {
         case .ready(let m):
-            switch level {
-            case .starter:
-                guard let name = InputManifest.file(m, lang: tag) else { return .empty }
-                got = await file(name, at: url(name)) { InputStage.parseBundle($0) != nil }
-            case .band(let rank):
-                guard let root = InputManifest.bandBase(bandBase, debug: debug), let name = InputManifest.bandFiles(m, lang: tag, bands: [rank]).first else { return .empty }
-                got = await file(name, at: URL(string: "\(root)/\(name)")) { InputManifest.isBand($0, lang: tag) }
-            }
+            guard let info = InputManifest.info(m, lang: InputManifest.tag(lang)) else { return .empty }
+            let bands = InputManifest.bandBase(bandBase, debug: debug) == nil ? [] : info.bands
+            return .ready(InputLevelList(levels: [.starter] + bands.map(InputLevel.band), info: info))
         case .empty: return .empty
         case .offline: return .offline
         case .badData: return .badData
         }
+    }
+
+    public func sets(_ lang: String, level: InputLevel, part: Int = 0) async -> InputPage {
+        let tag = InputManifest.tag(lang)
+        let manifest: Data
+        switch await self.manifest() {
+        case .ready(let m): manifest = m
+        case .empty: return InputPage(sets: .empty)
+        case .offline: return InputPage(sets: .offline)
+        case .badData: return InputPage(sets: .badData)
+        }
+        guard let info = InputManifest.info(manifest, lang: tag) else { return InputPage(sets: .empty) }
+        let names: [String]
+        let root: String?
+        switch level {
+        case .starter:
+            names = InputManifest.file(manifest, lang: tag).map { [$0] } ?? []
+            root = nil
+        case .band(let rank):
+            root = InputManifest.bandBase(bandBase, debug: debug)
+            names = root == nil ? [] : InputManifest.bandFiles(manifest, lang: tag, bands: [rank])
+        }
+        guard !names.isEmpty else { return InputPage(info: info, sets: .empty) }
+        let at = min(max(0, part), names.count - 1)
+        let name = names[at]
+        let got = await file(name, at: root.map { URL(string: "\($0)/\(name)") } ?? url(name)) {
+            level == .starter ? InputStage.parseBundle($0) != nil : InputManifest.isBand($0, lang: tag)
+        }
+        return InputPage(part: at, parts: names.count, info: info, sets: Self.shown(got, level: level, tag: tag))
+    }
+
+    static func shown(_ got: InputLoad<Data>, level: InputLevel, tag: String) -> InputLoad<InputBundle> {
         switch got {
         case .ready(let d):
             let whole = level == .starter ? InputStage.parseBundle(d) : InputStage.mergeBands(InputBundle(lang: tag, items: [], units: []), bands: [d])
             guard let whole, whole.lang == tag else { return .badData }
-            let shown = InputStage.sentenceSets(whole)
-            return shown.units.isEmpty ? .empty : .ready(shown)
+            let sets = InputStage.sentenceSets(whole)
+            return sets.units.isEmpty ? .empty : .ready(sets)
         case .empty: return .empty
         case .offline: return .offline
         case .badData: return .badData

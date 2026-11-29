@@ -114,14 +114,90 @@ final class InputExploreWalkUITests: XCTestCase {
         guard createSet(names) else { return }
         for code in codes {
             tap(app.buttons["input-entry"], "read-with-help-\(code)")
-            tap(app.buttons["input-lang-\(code)"], "levels-\(code)")
-            tap(app.buttons["input-level-starter"], "sets-\(code)")
-            tap(app.buttons["input-set"].firstMatch, "set-\(code)")
-            tap(app.buttons["input-word"].firstMatch, "word-\(code)")
-            XCTAssertTrue(app.staticTexts["input-meaning"].waitForExistence(timeout: 5))
-            tap(app.buttons["input-close"], "closed-\(code)")
-            for _ in 0..<4 where !app.buttons["input-entry"].exists { app.navigationBars.buttons.firstMatch.tap() }
+            let row = app.buttons["input-lang-\(code)"]
+            XCTAssertTrue(row.waitForExistence(timeout: 20))
+            waitForLoad()
+            let beta = row.label.contains("Beta")
+            tap(row, "levels-\(code)")
+            waitForLoad()
+            XCTAssertTrue(app.staticTexts["input-measured"].waitForExistence(timeout: 20))
+            XCTAssertEqual(app.staticTexts["input-beta"].exists, beta)
+            readSet(app.buttons["input-level-starter"], "starter-\(code)", beta: beta)
+            let band = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "input-level-band-")).firstMatch
+            readSet(band, "band-\(code)", beta: beta)
+            back(to: app.buttons["input-entry"])
         }
+    }
+
+    private func waitForLoad() {
+        let loading = app.descendants(matching: .any).matching(identifier: "input-loading").firstMatch
+        XCTAssertTrue(loading.waitForNonExistence(timeout: 60), "still loading")
+        noFailure()
+    }
+
+    private func noFailure() {
+        for id in ["input-offline", "input-error", "input-empty"] {
+            XCTAssertFalse(app.staticTexts[id].exists, id)
+        }
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "story")).firstMatch.exists)
+    }
+
+    private func back(to target: XCUIElement) {
+        for _ in 0..<5 where !target.exists { app.navigationBars.buttons.firstMatch.tap() }
+        XCTAssertTrue(target.waitForExistence(timeout: 5))
+    }
+
+    private func reveal(_ e: XCUIElement, _ name: String) {
+        for _ in 0..<8 where !e.exists { app.swipeUp() }
+        XCTAssertTrue(e.exists, name)
+    }
+
+    private func readSet(_ level: XCUIElement, _ name: String, beta: Bool) {
+        tap(level, "sets-\(name)")
+        let set = app.buttons["input-set"].firstMatch
+        XCTAssertTrue(set.waitForExistence(timeout: 60), "no sets for \(name)")
+        waitForLoad()
+        XCTAssertTrue(set.label.contains("Sentence set"))
+        XCTAssertEqual(app.staticTexts["input-beta"].exists, beta)
+        tap(set, "set-\(name)")
+        XCTAssertTrue(app.staticTexts["Sentence set"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.staticTexts["input-beta"].exists, beta)
+        noFailure()
+        readMeaning(name)
+        reveal(app.staticTexts["input-no-audio"], "no audio label")
+        reveal(app.staticTexts["input-credit-source"].firstMatch, "source")
+        reveal(app.descendants(matching: .any).matching(identifier: "input-credit-license").firstMatch, "licence")
+        XCTAssertFalse(app.staticTexts["input-credit-unknown"].exists)
+        shot("credits-\(name)")
+        back(to: app.buttons["input-level-starter"])
+    }
+
+    private func readMeaning(_ name: String) {
+        let words = app.buttons.matching(identifier: "input-word")
+        XCTAssertTrue(words.firstMatch.waitForExistence(timeout: 10))
+        XCTAssertGreaterThan(words.count, 3)
+        for i in 0..<words.count {
+            let word = words.element(boundBy: i)
+            for _ in 0..<4 where !word.isHittable { app.swipeUp() }
+            XCTAssertTrue(word.label.contains { $0.isLetter })
+            word.tap()
+            XCTAssertTrue(app.buttons["input-close"].waitForExistence(timeout: 10))
+            let meaning = app.staticTexts["input-meaning"]
+            let found = meaning.exists
+            if found {
+                XCTAssertTrue(meaning.label.contains { $0.isLetter })
+                XCTAssertTrue(app.staticTexts["Sentence meaning in English"].exists)
+                shot("meaning-\(name)")
+            } else {
+                XCTAssertTrue(app.staticTexts["input-no-meaning"].exists)
+            }
+            let close = app.buttons["input-close"]
+            for _ in 0..<3 where !close.isHittable { app.swipeUp() }
+            close.tap()
+            XCTAssertTrue(close.waitForNonExistence(timeout: 5))
+            if found { return }
+        }
+        XCTFail("no sentence meaning in \(name)")
     }
 
     func testSpanishOnlySetMadeInLearn() throws {
