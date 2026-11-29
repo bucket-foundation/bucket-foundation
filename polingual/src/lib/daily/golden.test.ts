@@ -37,10 +37,10 @@ const MINI: Record<string, string> = {
 };
 
 const GROUPS: Record<string, string> = {
-  "es,fr|2026-11-12": "es/number=thousand,one,nine,zero;es/family=daughter,man,mother,father;fr/family=friend,woman,brother,baby;fr/number=seven,three,nine,number tiles=zero,one,brother,thousand,friend,nine,three,man,seven,mother,nine,woman,number,father,daughter,baby",
+  "es,fr|2026-11-12": "fr/number=seven,three,nine,number;es/number=thousand,one,nine,zero;fr/family=friend,woman,brother,baby;es/family=daughter,man,mother,father tiles=number,mother,friend,daughter,nine,baby,three,nine,seven,man,father,one,brother,zero,thousand,woman",
   "es,fr|2026-11-13": "fr/number=four,number,eight,zero;fr/family=mother,name,father,people;es/family=child,father,daughter,baby;es/number=seven,nine,eight,number tiles=eight,number,eight,name,number,baby,nine,daughter,child,father,father,zero,mother,seven,people,four",
-  "de,it,pt|2026-11-12": "de/family=mother,people,woman,father;de/number=hundred,nine,three,one;it/number=ten,two,half,four;it/family=woman,friend,people,mother tiles=mother,friend,nine,two,ten,father,four,three,hundred,people,people,one,woman,mother,half,woman",
-  "de,it,pt|2026-11-13": "de/family=man,daughter,people,woman;de/number=zero,three,nine,four;pt/number=hundred,half,six,ten;pt/family=husband,mother,people,son tiles=half,six,four,man,woman,people,hundred,ten,son,people,nine,husband,zero,daughter,mother,three",
+  "de,it,pt|2026-11-12": "it/family=woman,friend,people,mother;pt/family=sister,child,people,son;pt/number=thousand,four,five,hundred;de/family=mother,people,woman,father tiles=hundred,four,woman,mother,father,child,people,thousand,son,people,woman,five,mother,friend,people,sister",
+  "de,it,pt|2026-11-13": "de/family=man,daughter,people,woman;it/family=man,brother,daughter,child;pt/family=husband,mother,people,son;it/number=hundred,four,one,number tiles=four,mother,hundred,people,brother,man,people,daughter,son,man,daughter,child,woman,number,one,husband",
 };
 
 for (const targets of [["es", "fr"], ["de", "it", "pt"]]) {

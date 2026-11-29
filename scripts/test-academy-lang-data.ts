@@ -35,13 +35,13 @@ none(words.filter((w) => !/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.t
 for (const l of IPA_LANGS) none(words.filter((w) => !w.readings[l]?.ipa).map((w) => w.id), `${l} IPA on every word`);
 
 const greekVowels = /[αεηιουωάέήίόύώϊϋΐΰ]/g;
-const GREEK_MONOSYLLABLES = new Set(["γεια", "μια", "γιος", "μου", "σου", "του", "πιο", "ποιος"]);
+const GREEK_MONOSYLLABLES = new Set(["γεια", "μια", "γιος", "μου", "σου", "του", "πιο", "ποιος", "ποιο", "ποια"]);
 const greekTonos = /[άέήίόύώΐΰ]/;
 const greekMissing: string[] = [];
 for (const i of vocab) {
   const f = i.forms.el;
   if (!f) continue;
-  for (const tok of f.split(/[\s,.;!?]+/).filter(Boolean)) {
+  for (const tok of f.toLowerCase().split(/[\s,.;!?]+/).filter(Boolean)) {
     const vowels = (tok.toLowerCase().match(greekVowels) ?? []).length;
     const diphthongOnly = /^[^αεηιουω]*(ου|αι|ει|οι)[^αεηιουω]*$/.test(tok);
     if (vowels >= 2 && !diphthongOnly && !GREEK_MONOSYLLABLES.has(tok) && !greekTonos.test(tok)) greekMissing.push(`${i.id}:${tok}`);
@@ -109,7 +109,7 @@ for (const l of LANG_CODES) {
     else seen.set(f, p.id);
   }
 }
-ok(equalGroups.some((g) => g.includes("good-evening") && g.includes("good-night")), "the validator sees equal phrase answers such as good evening and good night");
+none(equalGroups, "no two phrases share one answer in a language");
 
 for (const l of LANG_CODES.filter((x) => x !== "en" && !EXTRA.includes(x))) {
   const c = layers.meta.coverage[l];
