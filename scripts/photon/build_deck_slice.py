@@ -98,6 +98,27 @@ COLS = ("id,kind,lang,surface,meaning_en,tier,branch_csv,pos,ipa,semantic_row,"
         "provenance_source,provenance_uri,captured_at")
 
 
+def list_counts(photons: list) -> dict:
+    counts: dict = {}
+    for p in photons:
+        for key in ("means_like", "means_like_same"):
+            if p.get(key):
+                counts[(p["lang"], key)] = counts.get((p["lang"], key), 0) + 1
+    return counts
+
+
+def assert_lists_kept(base: list, photons: list) -> None:
+    before = list_counts(base)
+    after = list_counts(photons)
+    dropped = {f"{lang}:{key}": [n, after.get((lang, key), 0)] for (lang, key), n in before.items() if after.get((lang, key), 0) < n}
+    if dropped:
+        raise SystemExit(f"neighbour lists dropped: {json.dumps(dropped, ensure_ascii=False)}")
+    by_id = {p["id"]: p for p in photons}
+    changed = [p["id"] for p in base if by_id[p["id"]] != p]
+    if changed:
+        raise SystemExit(f"{len(changed)} existing entries changed, first {changed[0]}")
+
+
 def build(corpus_dir: str, db_path: str, sem_bin: str, base_json: str, out_json: str) -> dict:
     import numpy as np
 
@@ -158,19 +179,17 @@ def build(corpus_dir: str, db_path: str, sem_bin: str, base_json: str, out_json:
 
     base = json.load(open(base_json, encoding="utf-8")) if os.path.exists(base_json) else []
     out: dict = {p["id"]: p for p in base}
-    for p in out.values():
-        p.pop("means_like", None)
-        p.pop("means_like_same", None)
+    base_ids = set(out)
 
     def ensure(pid: str) -> dict:
         if pid not in out:
             out[pid] = row_to_photon(by_id[pid])
         return out[pid]
 
-    for pid in set(matched.values()):
+    for pid in sorted(set(matched.values())):
         p = ensure(pid)
         nb = neighbors.get(pid)
-        if nb:
+        if nb and pid not in base_ids:
             p["means_like"] = nb["cross"]
             p["means_like_same"] = nb["same"]
             for nid, _ in nb["cross"] + nb["same"]:
@@ -197,6 +216,7 @@ def build(corpus_dir: str, db_path: str, sem_bin: str, base_json: str, out_json:
         out[pid] = p
 
     photons = list(out.values())
+    assert_lists_kept(base, photons)
     body = json.dumps(photons, ensure_ascii=False, separators=(",", ":"))
     size = len(body.encode("utf-8"))
     if size > MAX_BYTES:
