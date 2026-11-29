@@ -6,7 +6,7 @@ struct InputReading: Hashable {
     let level: InputLevel
     let unit: String
     let beta: Bool
-    let wordCredits: [String]
+    let attribution: [String]
     let items: [InputReadingItem]
 }
 
@@ -36,7 +36,7 @@ struct InputWord: Identifiable {
     let surface: String
     let lemma: String
     let item: InputReadingItem
-    var wordCredits: [String]?
+    var attribution: [String]
 }
 
 func inputLevelName(_ level: InputLevel) -> String {
@@ -58,9 +58,16 @@ struct InputEntrySection: View {
 
     var body: some View {
         Section {
-            LearnTile(title: String(localized: "Read with help"), detail: "", face: PL.malachite, lip: PL.malachiteDeep, open: open) {
-                LearnSymbol(name: "text.magnifyingglass")
+            Button(action: open) {
+                VStack(alignment: .leading, spacing: 6) {
+                    LearnSymbol(name: "text.magnifyingglass").frame(height: 34)
+                    Text("Read with help").font(PL.wordFont(19)).foregroundStyle(PL.paper)
+                }
+                .padding(14)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .modifier(GameLip(face: PL.malachite, lip: PL.malachiteDeep))
             }
+            .buttonStyle(.plain)
             .accessibilityIdentifier("input-entry")
             .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
             .listRowSeparator(.hidden)
@@ -295,7 +302,7 @@ struct InputSets: View {
             let learner = InputStage.learner(state, lang: lang, resolve: resolve, now: Date().timeIntervalSince1970 * 1000, tier: tier, due: [], freq: freq)
             let map = bundle.byId
             return .ready(InputStage.bestFirst(bundle, learner: learner).map { row in
-                InputReading(lang: lang, level: level, unit: row.unit.id, beta: page.info?.beta == true, wordCredits: bundle.attribution.filter { $0.hasPrefix("Lemmas from ") }, items: row.unit.itemIds.compactMap { map[$0] }.map { InputReadingItem($0, in: row.unit) })
+                InputReading(lang: lang, level: level, unit: row.unit.id, beta: page.info?.beta == true, attribution: bundle.attribution, items: row.unit.itemIds.compactMap { map[$0] }.map { InputReadingItem($0, in: row.unit) })
             })
         }
     }
@@ -314,7 +321,7 @@ struct InputReader: View {
                     ForEach(reading.items) { item in
                         FlowLayout(spacing: 2) {
                             ForEach(Array(item.words.enumerated()), id: \.offset) { _, w in
-                                Button { word = InputWord(surface: w.surface, lemma: w.lemma, item: item, wordCredits: reading.wordCredits) } label: {
+                                Button { word = InputWord(surface: w.surface, lemma: w.lemma, item: item, attribution: reading.attribution) } label: {
                                     Text(w.surface).font(PL.text(20)).foregroundStyle(PL.ink)
                                         .padding(.horizontal, 3).frame(minHeight: 44)
                                 }
@@ -324,7 +331,7 @@ struct InputReader: View {
                         }
                         .environment(\.layoutDirection, Lang.isRTL(reading.lang) ? .rightToLeft : .leftToRight)
                     }
-                    InputSourceRow(items: reading.items, wordCredits: reading.wordCredits)
+                    InputSourceRow(items: reading.items, attribution: reading.attribution)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -356,7 +363,7 @@ struct InputMeaningText: View {
 
 struct InputSourceRow: View {
     let items: [InputReadingItem]
-    var wordCredits: [String]?
+    var attribution: [String]
     @State private var shown = false
 
     var body: some View {
@@ -373,25 +380,23 @@ struct InputSourceRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("input-source")
-        .sheet(isPresented: $shown) { InputCredits(items: items, wordCredits: wordCredits) }
+        .sheet(isPresented: $shown) { InputCredits(items: items, attribution: attribution) }
     }
 }
 
 struct InputCredits: View {
     @Environment(\.dismiss) private var dismiss
     let items: [InputReadingItem]
-    let wordCredits: [String]?
+    let attribution: [String]
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: PL.Space.s3) {
                 ForEach(items) { InputItemCredit(item: $0) }
-                if let wordCredits {
-                    if wordCredits.isEmpty {
-                        InputLabel(.wordSourceUnknown).accessibilityIdentifier("input-credit-words")
-                    }
-                    ForEach(wordCredits, id: \.self) { InputLabel(InputCopy.english($0)).accessibilityIdentifier("input-credit-words") }
+                if !attribution.contains(where: { $0.hasPrefix("Lemmas from ") }) {
+                    InputLabel(.wordSourceUnknown).accessibilityIdentifier("input-credit-unknown")
                 }
+                ForEach(attribution, id: \.self) { InputLabel(InputCopy.english($0)).accessibilityIdentifier("input-credit-bundle") }
                 Button("Close") { dismiss() }.buttonStyle(PLButtonStyle()).accessibilityIdentifier("input-source-close")
             }
             .font(PL.text(13))
@@ -410,7 +415,7 @@ private struct InputItemCredit: View {
         VStack(alignment: .leading, spacing: PL.Space.s1) {
             Text(verbatim: item.text).lineLimit(1)
             if let source = item.credit.source {
-                InputLabel(.source, source).accessibilityIdentifier("input-credit-source")
+                InputLabel(.source, InputCopy.sourceName(source)).accessibilityIdentifier("input-credit-source")
             } else {
                 InputLabel(.sourceUnknown).accessibilityIdentifier("input-credit-unknown")
             }
@@ -467,7 +472,7 @@ struct InputMeaningSheet: View {
                 } else {
                     Text("No meaning available").foregroundStyle(PL.inkDim).accessibilityIdentifier("input-no-meaning")
                 }
-                InputSourceRow(items: [word.item], wordCredits: word.wordCredits)
+                InputSourceRow(items: [word.item], attribution: word.attribution)
                 Button("Close") { dismiss() }.buttonStyle(PLButtonStyle()).accessibilityIdentifier("input-close")
             }
             .frame(maxWidth: .infinity, alignment: .leading)

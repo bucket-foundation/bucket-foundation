@@ -132,11 +132,27 @@ struct InputCopyTests {
             String(InputCopy.joined(InputCopy.sourceParts(items), in: lang) { table[$0] }.characters)
         }
         let known = item("tatoeba", "CC-BY 2.0 FR", "human")
-        #expect(row([known, known]) == "Source: tatoeba · Licence: CC-BY 2.0 FR")
-        #expect(row([item("tatoeba", "CC-BY 2.0 FR", nil)]) == "Source: tatoeba · Licence: CC-BY 2.0 FR · Translation origin unknown")
-        #expect(row([known, item(nil, nil, "human")]) == "Source: tatoeba · Source unknown · Licence: CC-BY 2.0 FR · Licence unknown")
-        #expect(row([known], "es") == "Source: tatoeba · Licence: CC-BY 2.0 FR (English)")
+        #expect(row([known, known]) == "Source: Tatoeba · Licence: CC-BY 2.0 FR")
+        #expect(row([item("tatoeba", "CC-BY 2.0 FR", nil)]) == "Source: Tatoeba · Licence: CC-BY 2.0 FR · Translation origin unknown")
+        #expect(row([known, item(nil, nil, "human")]) == "Source: Tatoeba · Source unknown · Licence: CC-BY 2.0 FR · Licence unknown")
+        #expect(row([known], "es") == "Source: Tatoeba · Licence: CC-BY 2.0 FR (English)")
         #expect(row([known], "es", ["Source: %@": "S %@"]).hasSuffix("(English)"))
-        #expect(row([known], "es", ["Source: %@": "S %@", "Licence: %@": "L %@"]) == "S tatoeba · L CC-BY 2.0 FR")
+        #expect(row([known], "es", ["Source: %@": "S %@", "Licence: %@": "L %@"]) == "S Tatoeba · L CC-BY 2.0 FR")
+    }
+
+    @Test func detailsShowEveryAttributionLineAndTheTileHasNoEmptyText() throws {
+        let view = try Self.source("InputLibraryView")
+        #expect(view.contains("attribution: bundle.attribution,"))
+        #expect(view.contains("ForEach(attribution, id: \\.self) { InputLabel(InputCopy.english($0))"))
+        #expect(!view.contains("bundle.attribution.filter"))
+        #expect(!view.contains("LearnTile"))
+        #expect(InputCopy.sourceName("tatoeba") == "Tatoeba" && InputCopy.sourceName("other") == "other")
+    }
+
+    @Test func theSessionShowsCreditsBeforeTheMeaning() throws {
+        let view = try Self.source("InputStageView")
+        let row = try #require(view.range(of: "            InputSourceRow(items: [item], attribution: attribution)\n        }\n        .sheet(item: $meaning)"))
+        #expect(view.components(separatedBy: "InputSourceRow(").count == 2)
+        #expect(view[..<row.lowerBound].hasSuffix("                }\n            }\n"))
     }
 }

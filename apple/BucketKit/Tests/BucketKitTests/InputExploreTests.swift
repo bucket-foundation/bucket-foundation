@@ -121,12 +121,14 @@ private func label<T>(_ l: InputLoad<T>) -> String {
         "ta":{"file":"ta.aa47c54ac63a.json","status":"beta","coverage":{"tokenShare":0.4816},"graded":{"bands":{},"files":{}}},
         "la":{"file":"la.aa47c54ac63a.json","status":"beta","graded":{"files":{\#(bands("la", [500, 1000, 2000, 8000]))}}},
         "fr":{"file":"fr.8eef16590328.json","status":"stable","coverage":{"tokenShare":0.9999},"graded":{"files":{\#(bands("fr", InputStage.bandRanks))}}},
-        "zh-Hans":{"file":"zh-Hans.aa47c54ac63a.json","status":"beta"}}}
+        "zh-Hans":{"file":"zh-Hans.aa47c54ac63a.json","status":"beta"},
+        "nl":{"file":"nl.aa47c54ac63a.json"},
+        "it":{"file":"it.aa47c54ac63a.json","status":"new"}}}
         """#.utf8)
     }
-    let codes = ["sa", "ta", "la", "fr", "zh", "de"]
+    let codes = ["sa", "ta", "la", "fr", "zh", "de", "nl", "it"]
     guard case .ready(let found) = await repo(dir, ["manifest.json": .data(manifest(sa: "beta"))]).catalog(codes) else { Issue.record("no catalog"); return }
-    #expect(Set(found.filter { $0.value.beta }.keys) == ["sa", "ta", "la", "zh"])
+    #expect(Set(found.filter { $0.value.beta }.keys) == ["sa", "ta", "la", "zh", "nl", "it"])
     #expect(found["de"] == nil)
     #expect(found["sa"]?.percent == 33)
     #expect(found["fr"]?.percent == 99)
@@ -268,4 +270,63 @@ private func label<T>(_ l: InputLoad<T>) -> String {
     let rows = ProgressMetric.rows([log])
     #expect(ProgressMetric.inputSeconds(rows, lang: "es") == 0)
     #expect(ProgressMetric.countsAsInput(rows[0], lang: "es"))
+}
+
+private var cleanInput: URL {
+    var root = URL(fileURLWithPath: #filePath)
+    for _ in 0..<5 { root.deleteLastPathComponent() }
+    return root.appending(path: "polingual/public/input")
+}
+
+@Test func cleanBundlesLinkEverySentenceFromEitherCreditField() throws {
+    let manifest = try Data(contentsOf: cleanInput.appending(path: "manifest.json"))
+    let names = try #require(InputManifest.langs(manifest)).keys.compactMap { InputManifest.file(manifest, lang: $0) }
+    #expect(names.count == 29)
+    var english = 0
+    var bandNotes = 0
+    for name in names {
+        let data = try Data(contentsOf: cleanInput.appending(path: name))
+        let raw = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let bundle = try #require(InputStage.parseBundle(data))
+        #expect(bundle.attribution == raw["attribution"] as? [String])
+        #expect(InputStage.sentenceSets(bundle).attribution == bundle.attribution)
+        if bundle.attribution.contains(where: { $0.contains("wordfreq") && $0.contains("CC-BY-SA") }) { bandNotes += 1 }
+        let items = bundle.byId
+        var missing: [String] = []
+        for unit in bundle.units {
+            var lineOnly = unit
+            lineOnly.credits = []
+            for item in unit.itemIds.compactMap({ items[$0] }) {
+                let credit = InputStage.credit(item, in: unit)
+                if credit != InputStage.credit(item, in: lineOnly) || credit.sentences.isEmpty { missing.append(item.id) }
+                for s in credit.sentences {
+                    let listed = unit.credits.first { $0.lang == s.lang && $0.sentenceId == s.sentenceId }
+                    if s.url == nil || s.url != listed?.url || s.author != listed?.author { missing.append("\(item.id) \(s.lang)") }
+                    if s.lang == "en" { english += 1 }
+                }
+            }
+        }
+        #expect(missing.isEmpty, "\(name): \(missing.prefix(3))")
+    }
+    #expect(english > 20_000)
+    #expect(bandNotes == 27)
+}
+
+@Test func creditLineNeverGuesses() {
+    func read(_ line: String?) -> [String?] {
+        let got = InputStage.lineCredit(line, id: "5")
+        return [got.author, got.url?.absoluteString]
+    }
+    #expect(read("Tatoeba sentences #5 by ana (https://x.test/5), CC") == ["ana", "https://x.test/5"])
+    #expect(read("Tatoeba sentences #5 by unknown (https://x.test/5), CC") == [nil, "https://x.test/5"])
+    for bad in [nil, "", "#55 by ana (https://x.test/55), CC", "#5 by ana, CC", "#5 by ana, #6 by bo (https://x.test/6), CC", "#5 by ana (http://x.test/5), CC",
+                "#5 by ana (https://x.test/5), #5 by bo (https://x.test/6), CC"] as [String?] {
+        #expect(read(bad) == [nil, nil])
+    }
+}
+
+@Test func bandFilesKeepEveryAttributionLine() {
+    let base = InputBundle(lang: "es", items: [], units: [], attribution: ["Lemmas from X"])
+    let band = Data(#"{"format":"polingual-input-band","lang":"es","attribution":["Lemmas from X","Frequency bands from wordfreq, CC-BY-SA 4.0."],"items":[],"units":[]}"#.utf8)
+    #expect(InputStage.mergeBands(base, bands: [band]).attribution == ["Lemmas from X", "Frequency bands from wordfreq, CC-BY-SA 4.0."])
 }

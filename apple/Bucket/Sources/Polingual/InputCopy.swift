@@ -45,9 +45,11 @@ enum InputCopy: String, CaseIterable {
         return found == missing ? nil : found
     }
 
+    static func sourceName(_ name: String) -> String { name == "tatoeba" ? "Tatoeba" : name }
+
     static func sourceParts(_ items: [InputReadingItem]) -> [(InputCopy, [CVarArg])] {
         func unique(_ values: [String?]) -> [String] { Set(values.compactMap { $0 }).sorted() }
-        let sources = items.map(\.credit.source)
+        let sources = items.map { $0.credit.source.map(sourceName) }
         let licenses = items.map(\.credit.license)
         var out: [(InputCopy, [CVarArg])] = []
         if !unique(sources).isEmpty { out.append((.source, [unique(sources).joined(separator: ", ")])) }

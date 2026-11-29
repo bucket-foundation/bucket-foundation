@@ -84,6 +84,7 @@ public struct InputUnitRef: Equatable, Sendable {
     public var itemIds: [String]
     public var targetLemmas: [String]
     public var credits: [InputSentenceCredit] = []
+    public var creditLine: String?
 }
 
 public struct InputBundle: Sendable {
@@ -103,6 +104,7 @@ public struct StageChoice: Sendable {
     public var items: [InputItem]
     public var plan: InputPlan
     public var fallback: Bool
+    public var attribution: [String] = []
 }
 
 public struct Viewing: Equatable, Sendable {
@@ -144,7 +146,7 @@ public enum InputStage {
         }
         let units = rawUnits.compactMap { u -> InputUnitRef? in
             guard let id = u["id"] as? String, let kind = u["kind"] as? String, let ids = u["itemIds"] as? [String] else { return nil }
-            return InputUnitRef(id: id, kind: kind, itemIds: ids, targetLemmas: u["targetLemmas"] as? [String] ?? [], credits: sentenceCredits(u))
+            return InputUnitRef(id: id, kind: kind, itemIds: ids, targetLemmas: u["targetLemmas"] as? [String] ?? [], credits: sentenceCredits(u), creditLine: InputSource.text(u["credit"]))
         }
         return InputBundle(lang: lang, items: items, units: units, attribution: attribution(o))
     }
@@ -160,11 +162,27 @@ public enum InputStage {
 
     static let licenseURLs = ["CC-BY 2.0 FR": URL(string: "https://creativecommons.org/licenses/by/2.0/fr/")!]
 
+    static func lineCredit(_ line: String?, id: String) -> (author: String?, url: URL?) {
+        guard let line else { return (nil, nil) }
+        var found: [(author: String, url: URL)] = []
+        for part in line.components(separatedBy: "#\(id) by ").dropFirst() {
+            guard let open = part.range(of: " ("), let close = part[open.upperBound...].firstIndex(of: ")"),
+                  let url = InputSource.link(String(part[open.upperBound..<close])) else { return (nil, nil) }
+            let author = String(part[..<open.lowerBound])
+            let rest = part[part.index(after: close)...]
+            guard !author.isEmpty, !author.contains(where: { $0 == "#" || $0 == "," }), rest.isEmpty || rest.hasPrefix(", ") else { return (nil, nil) }
+            found.append((author, url))
+        }
+        guard let first = found.first, found.allSatisfy({ $0 == first }) else { return (nil, nil) }
+        return (first.author == "unknown" ? nil : first.author, first.url)
+    }
+
     public static func credit(_ item: InputItem, in unit: InputUnitRef) -> InputCredit {
         let source = item.source
         let sentences = (source?.sentenceIds ?? [:]).sorted { $0.key < $1.key }.map { lang, id in
             let listed = unit.credits.first { $0.lang == lang && $0.sentenceId == id }
-            return InputSentenceCredit(lang: lang, sentenceId: id, author: source?.authors[lang] ?? listed?.author, url: listed?.url)
+            let line = listed?.url == nil ? lineCredit(unit.creditLine, id: id) : (nil, nil)
+            return InputSentenceCredit(lang: lang, sentenceId: id, author: source?.authors[lang] ?? listed?.author ?? line.author, url: listed?.url ?? line.url)
         }
         return InputCredit(source: source?.name, license: item.license, licenseURL: item.license.flatMap { licenseURLs[$0] }, url: source?.url, sentences: sentences)
     }
@@ -242,7 +260,7 @@ public enum InputStage {
                     have.insert(i)
                 }
                 unitIds.insert(id)
-                units.append(InputUnitRef(id: id, kind: kind, itemIds: ids, targetLemmas: u["targetLemmas"] as? [String] ?? [], credits: sentenceCredits(u)))
+                units.append(InputUnitRef(id: id, kind: kind, itemIds: ids, targetLemmas: u["targetLemmas"] as? [String] ?? [], credits: sentenceCredits(u), creditLine: InputSource.text(u["credit"])))
             }
         }
         return InputBundle(lang: b.lang, items: items, units: units, attribution: notes)
@@ -253,7 +271,7 @@ public enum InputStage {
         let byId = Dictionary(b.units.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         let plans = b.units.map { u in InputSelector.plan(u.id, lemmas: b.lemmas(u), targets: u.targetLemmas, media: u.kind == "episode", video: u.itemIds.first.flatMap { map[$0]?.media?.videoId }, learner: l) }
         guard let pick = InputSelector.select(plans, learner: l, lemmasOf: { b.lemmas(byId[$0]!) }), allowFallback || !pick.fallback, let unit = byId[pick.plan.unit] else { return nil }
-        return StageChoice(unit: unit, items: unit.itemIds.compactMap { map[$0] }, plan: pick.plan, fallback: pick.fallback)
+        return StageChoice(unit: unit, items: unit.itemIds.compactMap { map[$0] }, plan: pick.plan, fallback: pick.fallback, attribution: b.attribution)
     }
 
     public static func toggleTap(_ v: Viewing, item: String, lemma: String) -> Viewing {

@@ -200,7 +200,7 @@ public enum InputManifest {
     public static func info(_ data: Data, lang: String) -> InputInfo? {
         guard file(data, lang: lang) != nil, let o = langs(data)?[lang] as? [String: Any] else { return nil }
         let share = ((o["coverage"] as? [String: Any])?["tokenShare"] as? NSNumber)?.doubleValue
-        return InputInfo(beta: o["status"] as? String == "beta", share: share.flatMap { (0...1).contains($0) ? $0 : nil }, bands: bands(data, lang: lang))
+        return InputInfo(beta: o["status"] as? String != "stable", share: share.flatMap { (0...1).contains($0) ? $0 : nil }, bands: bands(data, lang: lang))
     }
 
     public static func isBand(_ data: Data, lang: String) -> Bool {

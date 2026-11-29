@@ -112,6 +112,7 @@ final class InputExploreWalkUITests: XCTestCase {
             return
         }
         guard createSet(names) else { return }
+        if codes.count == 1 { openNextPart(codes[0]) }
         for code in codes {
             tap(app.buttons["input-entry"], "read-with-help-\(code)")
             let row = app.buttons["input-lang-\(code)"]
@@ -129,6 +130,24 @@ final class InputExploreWalkUITests: XCTestCase {
             readSet(band, "band-\(code)", beta: beta)
             back(to: app.buttons["input-entry"])
         }
+    }
+
+    private func openNextPart(_ code: String) {
+        tap(app.buttons["input-entry"], "parts-languages")
+        tap(app.buttons["input-lang-\(code)"], "parts-levels")
+        tap(app.buttons["input-level-band-8000"], "parts-first")
+        waitForLoad()
+        let part = app.staticTexts["input-part"]
+        XCTAssertTrue(part.waitForExistence(timeout: 20))
+        XCTAssertTrue(part.label.hasPrefix("Part 1 of "))
+        tap(app.buttons["input-next"], "parts-next")
+        waitForLoad()
+        XCTAssertTrue(part.label.hasPrefix("Part 2 of "))
+        let set = app.buttons["input-set"].firstMatch
+        XCTAssertTrue(set.waitForExistence(timeout: 60))
+        XCTAssertTrue(set.label.contains("Sentence set"))
+        XCTAssertTrue(app.buttons["input-previous"].isEnabled)
+        back(to: app.buttons["input-entry"])
     }
 
     private func waitForLoad() {
@@ -168,10 +187,11 @@ final class InputExploreWalkUITests: XCTestCase {
         readMeaning(name)
         let source = app.buttons["input-source"]
         reveal(source, "source row")
-        XCTAssertTrue(source.label.contains("Source: ") && source.label.contains("Licence: "))
+        XCTAssertTrue(source.label.contains("Source: Tatoeba") && source.label.contains("Licence: "))
         tap(source, "source-\(name)")
         reveal(app.staticTexts["input-credit-source"].firstMatch, "source")
         reveal(app.descendants(matching: .any).matching(identifier: "input-credit-license").firstMatch, "licence")
+        reveal(app.staticTexts.matching(NSPredicate(format: "identifier == %@ AND label CONTAINS %@", "input-credit-bundle", "wordfreq")).firstMatch, "wordfreq credit")
         XCTAssertFalse(app.staticTexts["input-credit-unknown"].exists)
         shot("credits-\(name)")
         let close = app.buttons["input-source-close"]
