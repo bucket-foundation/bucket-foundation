@@ -195,7 +195,8 @@ struct StudyView: View {
             current = matchExercise(corpus, system, item, &rng)
         } else {
             let made = exerciseFor(corpus, system, item, entry.lang, state.cards[cardId(entry.lang, entry.itemId)], &rng, speech: LangListener.shared.supported, afterIntro: entry.stage == .check, level: learnerLevel(state, entry.lang), heritage: HeritageMode.on(systemId), mix: SessionMix.exerciseMix(system, item, entry.lang, state, tally: tally))
-            let crossed = !Beta.shared.flags.crossLanguageOptions ? made : crossLanguageOptions(made, item, system, &rng)
+            let banked = phraseBank(corpus, item, made, system.root, &rng)
+            let crossed = !Beta.shared.flags.crossLanguageOptions ? banked : crossLanguageOptions(banked, item, system, &rng)
             current = crossed
             tally.record(crossed.kind, key: "\(i)")
         }
@@ -480,7 +481,8 @@ struct StudyView: View {
             card.reps = Double(rng.index(6))
             card.lapses = Double(rng.index(2))
             let made = exerciseFor(corpus, system, item, lang, kind == .intro ? nil : card, &rng, speech: true, afterIntro: false, level: 3, heritage: kind == .spellHeard)
-            if made.kind == kind { return crossLanguageOptions(made, item, system, &rng) }
+            let banked = phraseBank(corpus, item, made, system.root, &rng)
+            if banked.kind == kind { return crossLanguageOptions(banked, item, system, &rng) }
         }
         return nil
     }

@@ -22,7 +22,15 @@ struct CardHeader: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            if let lang { FlagTile(lang: lang, size: flagSize) }
+            if let lang {
+                (flagSize < 44 ? AnyLayout(HStackLayout(spacing: 6)) : AnyLayout(VStackLayout(spacing: 2))) {
+                    FlagTile(lang: lang, size: flagSize)
+                    Text(langName(lang)).font(PL.text(12, .bold)).foregroundStyle(PL.inkDim)
+                        .lineLimit(1).minimumScaleFactor(0.7).fixedSize()
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel(langName(lang))
+            }
             Text(text).font(PL.text(15)).foregroundStyle(PL.inkDim)
         }
     }
@@ -190,11 +198,13 @@ struct AnswerRow: View {
     var flag = true
     var reading: Reading?
     var say: String?
-    var tag: String?
+    var foreign = false
+    var meaning: String?
+    var meaningLang = "en"
 
     var body: some View {
         let spoken = say ?? word
-        let canSay = state == .right && LangVoice.shared.canSpeak(spoken, lang)
+        let canSay = LangVoice.shared.canSpeak(spoken, lang)
         row(canSay, spoken)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(word), \(langName(lang))\(state == .right ? ", right answer" : state == .wrong ? ", your pick, wrong" : "")")
@@ -208,7 +218,6 @@ struct AnswerRow: View {
                 HStack(spacing: 6) {
                     Text(tapText(word, lang)).font(PL.heading.font(scale: (state == .right ? 19 : 17) / PL.heading.size))
                         .strikethrough(state == .wrong, color: PL.vermilion).lineLimit(2).layoutPriority(1)
-                    if let tag { Text(tag).font(PL.text(12, .semibold)).foregroundStyle(PL.inkDim) }
                     if canSay {
                         Button { LangVoice.shared.speak(spoken, lang) } label: {
                             PLGlyphView(.speaker, size: 15).foregroundStyle(PL.inkDim).frame(minWidth: FitScale.naturalTarget, minHeight: FitScale.naturalTarget).contentShape(.rect).padding(.vertical, -9)
@@ -219,6 +228,7 @@ struct AnswerRow: View {
                 }
                 .environment(\.layoutDirection, Lang.isRTL(lang) ? .rightToLeft : .leftToRight)
                 if state == .right, let r = readingText(reading) { Text(r).font(PL.text(12)).foregroundStyle(PL.inkDim) }
+                if let meaning, !meaning.isEmpty { Text(tapText(meaning, meaningLang, color: PL.inkDim)).font(PL.text(13)).lineLimit(2) }
             }
             Spacer(minLength: 0)
             if state != .other {
@@ -233,7 +243,7 @@ struct AnswerRow: View {
         .overlay {
             if state != .other { RoundedRectangle(cornerRadius: PL.Radius.md).strokeBorder(state == .right ? PL.malachite : PL.vermilion, lineWidth: 2) }
         }
-        .opacity(state != .other ? 1 : tag == nil ? 0.38 : 0.75)
+        .opacity(state != .other ? 1 : foreign || meaning != nil ? 0.75 : 0.38)
     }
 
 }

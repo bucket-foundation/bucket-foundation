@@ -36,7 +36,7 @@ final class SpeechPlaybackTests: XCTestCase {
 
     func testABusyVoiceIsNotSpokenTwice() async throws {
         _ = try XCTUnwrap(LangVoice.shared.voice("it"))
-        LangVoice.shared.speak("precipitevolissimevolmente, quattrocentoquarantaquattro", "it", slow: true)
+        LangVoice.shared.speak("precipitevolissimevolmente, quattrocentoquarantaquattro, precipitevolissimevolmente, quattrocentoquarantaquattro", "it")
         try await Task.sleep(for: .milliseconds(300))
         let first = ObjectIdentifier(LangVoice.shared.synth)
         try await Task.sleep(for: LangVoice.startWait + .milliseconds(800))

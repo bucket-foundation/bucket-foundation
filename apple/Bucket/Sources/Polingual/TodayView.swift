@@ -210,9 +210,9 @@ struct TodayView: View {
     func detail(_ item: Item, _ now: Double) -> String {
         if let c = cards(item, now) {
             if c.due + c.new == 0 { return String(localized: "\(masteredPercent(item, now))% mastered · \(studied(item, now)) today") }
-            if c.new == 0 { return String(localized: "\(c.due) review") }
-            if c.due == 0 { return String(localized: "\(c.new) new") }
-            return String(localized: "\(c.due) review · \(c.new) new")
+            if c.new == 0 { return String(localized: "\(c.due) words to review") }
+            if c.due == 0 { return String(localized: "\(c.new) new words") }
+            return String(localized: "\(c.due) words to review · \(c.new) new words")
         }
         switch item {
         case .game: return String(localized: "Play one round")
