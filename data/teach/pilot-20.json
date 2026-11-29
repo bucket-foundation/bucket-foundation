@@ -1,0 +1,1186 @@
+{
+ "plan": "bkt-pj8is plan v2: review item = topic, section, excerpt range, TASL, figure exclusions",
+ "judgementKind": "proxy: agent judgement standing in for a reviewer; the human pilot comes later",
+ "built": "2026-11-27",
+ "pick": "first N slice sections by weight per family: {\"ap\": 8, \"faa\": 8, \"isaca\": 4}",
+ "prepSecondsTotal": 0.5,
+ "summary": {
+  "items": 20,
+  "judged": 20,
+  "approve": 9,
+  "reject": 5,
+  "wrongTopic": 6
+ },
+ "estimate": {
+  "assumption": "5.0 minutes per item to read the excerpt against the source and check TASL, 7 review hours a day; rejects that a script can catch (landing pages, stubs, summary and intro pages) are filtered before review",
+  "rejectRate": 0.55,
+  "itemsReviewedPerDay": 84,
+  "approvedPerDayAsDrawn": 38,
+  "approvedPerDayAfterMechanicalFilters": 50,
+  "reviewerDaysFor150AsDrawn": 4.0,
+  "reviewerDaysFor150AfterFilters": 3.0,
+  "planAssumed": "60 items per reviewer-day, 4 reviewer-days"
+ },
+ "items": [
+  {
+   "section": {
+    "url": "https://phys.libretexts.org/Courses/Kettering_University/Electricity_and_Magnetism_with_Applications_to_Amateur_Radio_and_Wireless_Technology/03%3A_The_Electric_Potential/3.03%3A_Electric_Potential_Energy",
+    "sourceId": "libretexts:phys-97428",
+    "title": "3.3: Electric Potential Energy",
+    "heading": "3.3: Electric Potential Energy",
+    "family": "ap"
+   },
+   "topic": {
+    "cert": "ap-physics-c-mechanics",
+    "domain": "Work, Energy, and Power",
+    "topic": "Potential Energy",
+    "weight": 9.302
+   },
+   "certs": [
+    "ap-physics-1",
+    "ap-physics-c-electricity-and-magnetism",
+    "ap-physics-c-mechanics"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "html",
+    "textSha256": "8543097a98a68da829536153695fe3214af779b0035fb9cb4d41f72bfc0202d1",
+    "range": [
+     0,
+     6000
+    ],
+    "excerptSha256": "c5aa30efb97d154aa4a4b1850eafff4f6696ea7da3ef19a5206968b8c18a4856",
+    "chars": 6000,
+    "figureExclusions": []
+   },
+   "tasl": {
+    "title": "Electricity and Magnetism with Applications to Amateur Radio and Wireless Technology: 3.3: Electric Potential Energy",
+    "author": "LibreTexts, Ronald Kumon",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://phys.libretexts.org/Courses/Kettering_University/Electricity_and_Magnetism_with_Applications_to_Amateur_Radio_and_Wireless_Technology/03%3A_The_Electric_Potential/3.03%3A_Electric_Potential_Energy",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "retrieved": "2026-11-27",
+    "contentHash": "8543097a98a68da829536153695fe3214af779b0035fb9cb4d41f72bfc0202d1",
+    "changes": [
+     "excerpted"
+    ],
+    "bySa": true
+   },
+   "prepSeconds": 0.0,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "Electric potential energy excerpt teaches the matched topic; BY-SA pack",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "section": {
+    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/08%3A_Potential_Energy_and_Conservation_of_Energy/8.E%3A_Potential_Energy_and_Conservation_of_Energy_(Exercises)",
+    "sourceId": "libretexts:phys-3963",
+    "title": "8.E: Potential Energy and Conservation of Energy (Exercises)",
+    "heading": "8.E: Potential Energy and Conservation of Energy (Exercises)",
+    "family": "ap"
+   },
+   "topic": {
+    "cert": "ap-physics-c-mechanics",
+    "domain": "Work, Energy, and Power",
+    "topic": "Potential Energy",
+    "weight": 9.302
+   },
+   "certs": [
+    "ap-physics-1",
+    "ap-physics-c-mechanics"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "html",
+    "textSha256": "3407a505446fcef94c95aa76dca68cf8dd8bee1a0736e1234b69cff56497933c",
+    "range": [
+     0,
+     6000
+    ],
+    "excerptSha256": "ef860f829f53f36a54dfb9430c85243e5876a856d4142faf66bccc88eed493ef",
+    "chars": 6000,
+    "figureExclusions": [
+     [
+      4530,
+      4659
+     ],
+     [
+      5029,
+      5040
+     ]
+    ]
+   },
+   "tasl": {
+    "title": "University Physics I: Mechanics, Sound, Oscillations, and Waves: 8.E: Potential Energy and Conservation of Energy (Exercises)",
+    "author": "LibreTexts, OpenStax",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/08%3A_Potential_Energy_and_Conservation_of_Energy/8.E%3A_Potential_Energy_and_Conservation_of_Energy_(Exercises)",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-27",
+    "contentHash": "3407a505446fcef94c95aa76dca68cf8dd8bee1a0736e1234b69cff56497933c",
+    "changes": [
+     "excerpted",
+     "figure omitted, not openly licensed"
+    ],
+    "bySa": false
+   },
+   "prepSeconds": 0.0,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "End-of-chapter conceptual questions for the topic; usable as question item, no answers shown",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "section": {
+    "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/08%3A_Potential_Energy_and_Conservation_of_Energy/8.S%3A_Potential_Energy_and_Conservation_of_Energy_(Summary)",
+    "sourceId": "libretexts:phys-3963",
+    "title": "8.S: Potential Energy and Conservation of Energy (Summary)",
+    "heading": "8.S: Potential Energy and Conservation of Energy (Summary)",
+    "family": "ap"
+   },
+   "topic": {
+    "cert": "ap-physics-c-mechanics",
+    "domain": "Work, Energy, and Power",
+    "topic": "Potential Energy",
+    "weight": 9.302
+   },
+   "certs": [
+    "ap-physics-1",
+    "ap-physics-c-mechanics"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "html",
+    "textSha256": "90ce1a6c88e9d5b9c57004b5fab70347c01da4ca7bba9c7cd20c944085a0e7f0",
+    "range": [
+     0,
+     2053
+    ],
+    "excerptSha256": "7409216b54ecc54bfc92365081f19b948fed910b7487c3f8d3a88744ba121aca",
+    "chars": 2053,
+    "figureExclusions": []
+   },
+   "tasl": {
+    "title": "University Physics I: Mechanics, Sound, Oscillations, and Waves: 8.S: Potential Energy and Conservation of Energy (Summary)",
+    "author": "LibreTexts, OpenStax",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/08%3A_Potential_Energy_and_Conservation_of_Energy/8.S%3A_Potential_Energy_and_Conservation_of_Energy_(Summary)",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-27",
+    "contentHash": "90ce1a6c88e9d5b9c57004b5fab70347c01da4ca7bba9c7cd20c944085a0e7f0",
+    "changes": [
+     "excerpted"
+    ],
+    "bySa": false
+   },
+   "prepSeconds": 0.0,
+   "judgement": {
+    "verdict": "reject",
+    "reason": "Summary and key terms page; no teaching text, use the section page instead",
+    "kind": "proxy",
+    "mechanicallyDetectable": true
+   }
+  },
+  {
+   "section": {
+    "url": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/08%3A_Conservation_of_Energy/8.03%3A_Potential_Energy",
+    "sourceId": "libretexts:phys-165671",
+    "title": "8.3: Potential Energy",
+    "heading": "8.3: Potential Energy",
+    "family": "ap"
+   },
+   "topic": {
+    "cert": "ap-physics-c-mechanics",
+    "domain": "Work, Energy, and Power",
+    "topic": "Potential Energy",
+    "weight": 9.302
+   },
+   "certs": [
+    "ap-physics-1",
+    "ap-physics-c-mechanics"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "html",
+    "textSha256": "7a74fbac2acf82ade553d71d8aeb757cd6dbb20c173a6d67ece8c4037a24c725",
+    "range": [
+     0,
+     6000
+    ],
+    "excerptSha256": "b8dd8b4425a0904356ff93881f24b0bc88a8323c75d1e37320b0684c062c28cc",
+    "chars": 6000,
+    "figureExclusions": [
+     [
+      3054,
+      3068
+     ]
+    ]
+   },
+   "tasl": {
+    "title": "Physics: A Foundation for Scientists and Engineers: 8.3: Potential Energy",
+    "author": "LibreTexts, Michael Ragsdale",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/08%3A_Conservation_of_Energy/8.03%3A_Potential_Energy",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-27",
+    "contentHash": "7a74fbac2acf82ade553d71d8aeb757cd6dbb20c173a6d67ece8c4037a24c725",
+    "changes": [
+     "excerpted",
+     "figure omitted, not openly licensed"
+    ],
+    "bySa": false
+   },
+   "prepSeconds": 0.0,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "Section teaches gravitational and elastic potential energy",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "section": {
+    "url": "https://phys.libretexts.org/Courses/HACC_Central_Pennsylvania's_Community_College/Introduction_to_Physical_Science/03%3A_Work_and_Momentum/3.02%3A_Lecture_2_-_Potential_Energy",
+    "sourceId": "libretexts:phys-66064",
+    "title": "3.2: Lecture 2 - Potential Energy",
+    "heading": "3.2: Lecture 2 - Potential Energy",
+    "family": "ap"
+   },
+   "topic": {
+    "cert": "ap-physics-c-mechanics",
+    "domain": "Work, Energy, and Power",
+    "topic": "Potential Energy",
+    "weight": 9.302
+   },
+   "certs": [
+    "ap-physics-1",
+    "ap-physics-c-mechanics"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "html",
+    "textSha256": "e64b89572f5447f2c1bdaf15798b659f15a30eb7bfb24a813f9c7597a4139fac",
+    "range": [
+     0,
+     154
+    ],
+    "excerptSha256": "e64b89572f5447f2c1bdaf15798b659f15a30eb7bfb24a813f9c7597a4139fac",
+    "chars": 154,
+    "figureExclusions": []
+   },
+   "tasl": {
+    "title": "Introduction to Physical Science: 3.2: Lecture 2 - Potential Energy",
+    "author": "LibreTexts, Robert M Wagner",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://phys.libretexts.org/Courses/HACC_Central_Pennsylvania's_Community_College/Introduction_to_Physical_Science/03%3A_Work_and_Momentum/3.02%3A_Lecture_2_-_Potential_Energy",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-27",
+    "contentHash": "e64b89572f5447f2c1bdaf15798b659f15a30eb7bfb24a813f9c7597a4139fac",
+    "changes": [
+     "excerpted"
+    ],
+    "bySa": false
+   },
+   "prepSeconds": 0.0,
+   "judgement": {
+    "verdict": "reject",
+    "reason": "Lecture stub of 154 characters pointing to slides; no content",
+    "kind": "proxy",
+    "mechanicallyDetectable": true
+   }
+  },
+  {
+   "section": {
+    "url": "https://openstax.org/books/college-physics/pages/22-introduction-to-magnetism",
+    "sourceId": "openstax:college-physics",
+    "title": "Introduction to Magnetism",
+    "heading": "Introduction to Magnetism",
+    "family": "ap"
+   },
+   "topic": {
+    "cert": "ap-physics-c-electricity-and-magnetism",
+    "domain": "Magnetic Fields and Electromagnetism",
+    "topic": "Magnetism and Moving",
+    "weight": 7.692
+   },
+   "certs": [
+    "ap-physics-2",
+    "ap-physics-c-electricity-and-magnetism"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "html",
+    "textSha256": "63e92d52363c86bb40ac6de4223ee0901dcd58c7e372c07bdfc0b8cc360ee83d",
+    "range": [
+     2351,
+     5133
+    ],
+    "excerptSha256": "0075caceeb5378c548571b1ee89d8cddc092384675bc9710601bcf00aace1f30",
+    "chars": 2782,
+    "figureExclusions": [
+     [
+      4969,
+      4980
+     ],
+     [
+      5080,
+      5107
+     ]
+    ]
+   },
+   "tasl": {
+    "title": "College Physics: Introduction to Magnetism",
+    "author": "OpenStax, Rice University",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://openstax.org/books/college-physics/pages/22-introduction-to-magnetism",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-27",
+    "contentHash": "63e92d52363c86bb40ac6de4223ee0901dcd58c7e372c07bdfc0b8cc360ee83d",
+    "changes": [
+     "excerpted",
+     "figure omitted, not openly licensed"
+    ],
+    "bySa": false
+   },
+   "prepSeconds": 0.0,
+   "judgement": {
+    "verdict": "reject",
+    "reason": "Chapter introduction narrative only; topic content sits in later sections",
+    "kind": "proxy",
+    "mechanicallyDetectable": true
+   }
+  },
+  {
+   "section": {
+    "url": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/22%3A_The_Nature_of_Magnetic_Fields/22.01%3A_Magnetic_Fields",
+    "sourceId": "libretexts:phys-165671",
+    "title": "22.1: Magnetic Fields",
+    "heading": "22.1: Magnetic Fields",
+    "family": "ap"
+   },
+   "topic": {
+    "cert": "ap-physics-c-electricity-and-magnetism",
+    "domain": "Magnetic Fields and Electromagnetism",
+    "topic": "Magnetic Fields",
+    "weight": 7.692
+   },
+   "certs": [
+    "ap-physics-2",
+    "ap-physics-c-electricity-and-magnetism"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "html",
+    "textSha256": "9f11e53b2f112deee001331c2fbc6ffe2dccae14301fe92eecc7ed00198ded98",
+    "range": [
+     0,
+     6000
+    ],
+    "excerptSha256": "c8b4b6ebea1c643ee98054d14d7dcfdeccf1267df098e504c3b14005fb0ba0da",
+    "chars": 6000,
+    "figureExclusions": [
+     [
+      1013,
+      1185
+     ],
+     [
+      2420,
+      2584
+     ],
+     [
+      2585,
+      2645
+     ],
+     [
+      4124,
+      4137
+     ],
+     [
+      5624,
+      5796
+     ]
+    ]
+   },
+   "tasl": {
+    "title": "Physics: A Foundation for Scientists and Engineers: 22.1: Magnetic Fields",
+    "author": "LibreTexts, Michael Ragsdale",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/22%3A_The_Nature_of_Magnetic_Fields/22.01%3A_Magnetic_Fields",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-27",
+    "contentHash": "9f11e53b2f112deee001331c2fbc6ffe2dccae14301fe92eecc7ed00198ded98",
+    "changes": [
+     "excerpted",
+     "figure omitted, not openly licensed"
+    ],
+    "bySa": false
+   },
+   "prepSeconds": 0.0,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "Section teaches magnetic fields and poles",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "section": {
+    "url": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/22%3A_The_Nature_of_Magnetic_Fields/22.E%3A_The_Nature_of_Magnetic_Fields_(Problems)",
+    "sourceId": "libretexts:phys-165671",
+    "title": "22.E: The Nature of Magnetic Fields (Problems)",
+    "heading": "22.E: The Nature of Magnetic Fields (Problems)",
+    "family": "ap"
+   },
+   "topic": {
+    "cert": "ap-physics-c-electricity-and-magnetism",
+    "domain": "Magnetic Fields and Electromagnetism",
+    "topic": "Magnetic Fields",
+    "weight": 7.692
+   },
+   "certs": [
+    "ap-physics-2",
+    "ap-physics-c-electricity-and-magnetism"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "html",
+    "textSha256": "e83250d08f6dba8ba82566f0df88cd6acaf3ff80d75d0d4a31972fe47f464255",
+    "range": [
+     0,
+     6000
+    ],
+    "excerptSha256": "11adcef6a2a4d7a4aee659f8c8da749d623c361a276d25f372a5d868d07e0739",
+    "chars": 6000,
+    "figureExclusions": []
+   },
+   "tasl": {
+    "title": "Physics: A Foundation for Scientists and Engineers: 22.E: The Nature of Magnetic Fields (Problems)",
+    "author": "LibreTexts, Michael Ragsdale",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/22%3A_The_Nature_of_Magnetic_Fields/22.E%3A_The_Nature_of_Magnetic_Fields_(Problems)",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-27",
+    "contentHash": "e83250d08f6dba8ba82566f0df88cd6acaf3ff80d75d0d4a31972fe47f464255",
+    "changes": [
+     "excerpted"
+    ],
+    "bySa": false
+   },
+   "prepSeconds": 0.0,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "Problem set for the topic; question item, answers not checked",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "section": {
+    "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/bfh_chapter_5.pdf",
+    "sourceId": "faa:Balloon_Flying_Handbook",
+    "title": "Chapter 5: The National Airspace System",
+    "heading": "Chapter 5: The National Airspace System",
+    "family": "faa"
+   },
+   "topic": {
+    "cert": "faa-part-107",
+    "domain": "Operations",
+    "topic": "Radio Communications Procedures",
+    "weight": 9.07
+   },
+   "certs": [
+    "faa-cfi",
+    "faa-commercial-pilot",
+    "faa-part-107",
+    "faa-private-pilot"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "pdf",
+    "textSha256": "ce133aa6218e23be7bd6ca6c50cde3e7e36d58696c185021a3588fc24da3393a",
+    "range": [
+     0,
+     1565
+    ],
+    "excerptSha256": "3b931112c0f672837b3245ba85a2d52fb14170466359310e178225b04346e62e",
+    "chars": 1565,
+    "figureExclusions": [
+     [
+      1239,
+      1250
+     ]
+    ]
+   },
+   "tasl": {
+    "title": "Balloon Flying Handbook: Chapter 5: The National Airspace System",
+    "author": "Federal Aviation Administration",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/bfh_chapter_5.pdf",
+    "licence": "Public domain, U.S. government work",
+    "licenceUrl": "https://www.copyright.gov/title17/92chap1.html#105",
+    "retrieved": "2026-11-27",
+    "contentHash": "ce133aa6218e23be7bd6ca6c50cde3e7e36d58696c185021a3588fc24da3393a",
+    "changes": [
+     "excerpted",
+     "figure omitted, not openly licensed"
+    ],
+    "bySa": false
+   },
+   "prepSeconds": 0.12,
+   "judgement": {
+    "verdict": "wrong topic",
+    "reason": "Balloon handbook airspace chapter matched to radio communications procedures",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "section": {
+    "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook/gfh_chapter_8.pdf",
+    "sourceId": "faa:glider_handbook",
+    "title": "Chapter 08: Abnormal and Emergency Procedures",
+    "heading": "Altimeter Malfunctions",
+    "family": "faa"
+   },
+   "topic": {
+    "cert": "faa-part-107",
+    "domain": "Operations",
+    "topic": "Emergency Procedures",
+    "weight": 9.07
+   },
+   "certs": [
+    "faa-amt",
+    "faa-atp",
+    "faa-cfi",
+    "faa-commercial-pilot",
+    "faa-part-107",
+    "faa-private-pilot"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "pdf",
+    "textSha256": "22dbfd096740f43858bdd3fdbed2ed9473c7c8ec8fb7e3cf2fd56fbbfb036b53",
+    "range": [
+     42115,
+     42812
+    ],
+    "excerptSha256": "c3d383b3c640f3ab2009d19441f6f4b1ef336e45566f8a9a3235c1f40c9585a4",
+    "chars": 697,
+    "figureExclusions": []
+   },
+   "tasl": {
+    "title": "Glider Flying Handbook: Chapter 08: Abnormal and Emergency Procedures",
+    "author": "Federal Aviation Administration",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook/gfh_chapter_8.pdf",
+    "licence": "Public domain, U.S. government work",
+    "licenceUrl": "https://www.copyright.gov/title17/92chap1.html#105",
+    "retrieved": "2026-11-27",
+    "contentHash": "22dbfd096740f43858bdd3fdbed2ed9473c7c8ec8fb7e3cf2fd56fbbfb036b53",
+    "changes": [
+     "excerpted"
+    ],
+    "bySa": false
+   },
+   "prepSeconds": 0.13,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "Glider handbook altimeter malfunction subsection fits emergency procedures",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "section": {
+    "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-14-airport-operations",
+    "sourceId": "faa:phak",
+    "title": "Chapter 14: Airport Operations",
+    "heading": "Chapter 14: Airport Operations",
+    "family": "faa"
+   },
+   "topic": {
+    "cert": "faa-part-107",
+    "domain": "Operations",
+    "topic": "Airport Operations",
+    "weight": 9.07
+   },
+   "certs": [
+    "faa-part-107"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "html",
+    "textSha256": "a4d2a825e3a45df96fe371404c3abc1d40094dae0c33ea3eb7c5de49640512c8",
+    "range": [
+     0,
+     96
+    ],
+    "excerptSha256": "a4d2a825e3a45df96fe371404c3abc1d40094dae0c33ea3eb7c5de49640512c8",
+    "chars": 96,
+    "figureExclusions": []
+   },
+   "tasl": {
+    "title": "Pilot’s Handbook of Aeronautical Knowledge: Chapter 14: Airport Operations",
+    "author": "Federal Aviation Administration",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-14-airport-operations",
+    "licence": "Public domain, U.S. government work",
+    "licenceUrl": "https://www.copyright.gov/title17/92chap1.html#105",
+    "retrieved": "2026-11-27",
+    "contentHash": "a4d2a825e3a45df96fe371404c3abc1d40094dae0c33ea3eb7c5de49640512c8",
+    "changes": [
+     "excerpted"
+    ],
+    "bySa": false
+   },
+   "prepSeconds": 0.0,
+   "judgement": {
+    "verdict": "reject",
+    "reason": "Index URL is the FAA landing page; excerpt is 96 characters of file metadata, chapter PDF needed",
+    "kind": "proxy",
+    "mechanicallyDetectable": true
+   }
+  },
+  {
+   "section": {
+    "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+    "sourceId": "faa:phak",
+    "title": "Chapter 2: Aeronautical Decision-Making",
+    "heading": "Chapter 2: Aeronautical Decision-Making",
+    "family": "faa"
+   },
+   "topic": {
+    "cert": "faa-part-107",
+    "domain": "Operations",
+    "topic": "Aeronautical Decision-Making",
+    "weight": 9.07
+   },
+   "certs": [
+    "faa-part-107"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "html",
+    "textSha256": "4de152370b1cb8422044020ef619a4208cf65042650f19e1f55c8cdcafb068a0",
+    "range": [
+     0,
+     102
+    ],
+    "excerptSha256": "4de152370b1cb8422044020ef619a4208cf65042650f19e1f55c8cdcafb068a0",
+    "chars": 102,
+    "figureExclusions": []
+   },
+   "tasl": {
+    "title": "Pilot’s Handbook of Aeronautical Knowledge: Chapter 2: Aeronautical Decision-Making",
+    "author": "Federal Aviation Administration",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-2-aeronautical-decision-making",
+    "licence": "Public domain, U.S. government work",
+    "licenceUrl": "https://www.copyright.gov/title17/92chap1.html#105",
+    "retrieved": "2026-11-27",
+    "contentHash": "4de152370b1cb8422044020ef619a4208cf65042650f19e1f55c8cdcafb068a0",
+    "changes": [
+     "excerpted"
+    ],
+    "bySa": false
+   },
+   "prepSeconds": 0.0,
+   "judgement": {
+    "verdict": "reject",
+    "reason": "Index URL is the FAA landing page; excerpt is 102 characters of file metadata, chapter PDF needed",
+    "kind": "proxy",
+    "mechanicallyDetectable": true
+   }
+  },
+  {
+   "section": {
+    "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/09_afh_ch8.pdf",
+    "sourceId": "faa:airplane_handbook",
+    "title": "Chapter 8: Airport Traffic Patterns",
+    "heading": "Airport Traffic Patterns and Operations",
+    "family": "faa"
+   },
+   "topic": {
+    "cert": "faa-part-107",
+    "domain": "Operations",
+    "topic": "Airport Operations",
+    "weight": 9.07
+   },
+   "certs": [
+    "faa-cfi",
+    "faa-commercial-pilot",
+    "faa-part-107",
+    "faa-private-pilot"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "pdf",
+    "textSha256": "1ba8cf6a2888a892a008fafeba3d9bf0c12a73e8b69f4822735b446d64479ad7",
+    "range": [
+     580,
+     3638
+    ],
+    "excerptSha256": "2c074febb836f402324f2341983f74ad2b4af44e792a63fcd0788ca4cb62280d",
+    "chars": 3058,
+    "figureExclusions": []
+   },
+   "tasl": {
+    "title": "Airplane Flying Handbook: Chapter 8: Airport Traffic Patterns",
+    "author": "Federal Aviation Administration",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/09_afh_ch8.pdf",
+    "licence": "Public domain, U.S. government work",
+    "licenceUrl": "https://www.copyright.gov/title17/92chap1.html#105",
+    "retrieved": "2026-11-27",
+    "contentHash": "1ba8cf6a2888a892a008fafeba3d9bf0c12a73e8b69f4822735b446d64479ad7",
+    "changes": [
+     "excerpted"
+    ],
+    "bySa": false
+   },
+   "prepSeconds": 0.03,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "AFH chapter 8 traffic patterns fits airport operations",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "section": {
+    "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/19_afh_ch18.pdf",
+    "sourceId": "faa:airplane_handbook",
+    "title": "Chapter 18: Emergency Procedures",
+    "heading": "Airplane Configuration",
+    "family": "faa"
+   },
+   "topic": {
+    "cert": "faa-part-107",
+    "domain": "Operations",
+    "topic": "Emergency Procedures",
+    "weight": 9.07
+   },
+   "certs": [
+    "faa-amt",
+    "faa-atp",
+    "faa-cfi",
+    "faa-commercial-pilot",
+    "faa-instrument-rating",
+    "faa-part-107",
+    "faa-private-pilot"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "pdf",
+    "textSha256": "207259832acf43af85538f10cf565b7973fbf8300aefd96e0b955cb7b58b07b4",
+    "range": [
+     11475,
+     13324
+    ],
+    "excerptSha256": "786d25ae07ceacc9dad60fc30383f01100bf08df6cfa9b7ef6bb934d76294b51",
+    "chars": 1849,
+    "figureExclusions": [
+     [
+      12574,
+      12628
+     ]
+    ]
+   },
+   "tasl": {
+    "title": "Airplane Flying Handbook: Chapter 18: Emergency Procedures",
+    "author": "Federal Aviation Administration",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/19_afh_ch18.pdf",
+    "licence": "Public domain, U.S. government work",
+    "licenceUrl": "https://www.copyright.gov/title17/92chap1.html#105",
+    "retrieved": "2026-11-27",
+    "contentHash": "207259832acf43af85538f10cf565b7973fbf8300aefd96e0b955cb7b58b07b4",
+    "changes": [
+     "excerpted",
+     "figure omitted, not openly licensed"
+    ],
+    "bySa": false
+   },
+   "prepSeconds": 0.06,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "AFH chapter 18 emergency landing configuration fits emergency procedures",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "section": {
+    "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook/hfh_ch08.pdf",
+    "sourceId": "faa:helicopter_flying_handbook",
+    "title": "Chapter 08: Ground Procedures and Flight Preparations",
+    "heading": "Chapter 08: Ground Procedures and Flight Preparations",
+    "family": "faa"
+   },
+   "topic": {
+    "cert": "faa-part-107",
+    "domain": "Operations",
+    "topic": "Emergency Procedures",
+    "weight": 9.07
+   },
+   "certs": [
+    "faa-amt",
+    "faa-atp",
+    "faa-cfi",
+    "faa-commercial-pilot",
+    "faa-part-107",
+    "faa-private-pilot"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "pdf",
+    "textSha256": "3df2e117d504682dffef67bc89facead0f3d2291c6e03f6f354d8c12c12ec605",
+    "range": [
+     53,
+     6053
+    ],
+    "excerptSha256": "717608a4cfc0af6ff60cf63828c621b89da6b2714ccf751865abad66e05283cc",
+    "chars": 6000,
+    "figureExclusions": [
+     [
+      942,
+      964
+     ],
+     [
+      3998,
+      4063
+     ]
+    ]
+   },
+   "tasl": {
+    "title": "Helicopter Flying Handbook: Chapter 08: Ground Procedures and Flight Preparations",
+    "author": "Federal Aviation Administration",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook/hfh_ch08.pdf",
+    "licence": "Public domain, U.S. government work",
+    "licenceUrl": "https://www.copyright.gov/title17/92chap1.html#105",
+    "retrieved": "2026-11-27",
+    "contentHash": "3df2e117d504682dffef67bc89facead0f3d2291c6e03f6f354d8c12c12ec605",
+    "changes": [
+     "excerpted",
+     "figure omitted, not openly licensed"
+    ],
+    "bySa": false
+   },
+   "prepSeconds": 0.06,
+   "judgement": {
+    "verdict": "wrong topic",
+    "reason": "Helicopter ground procedures chapter matched to airplane emergency procedures",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "section": {
+    "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook/FAA-H-8083-16B_Appendix_A.pdf",
+    "sourceId": "faa:instrument_procedures_handbook",
+    "title": "Appendix: A. Emergency Procedures",
+    "heading": "Appendix: A. Emergency Procedures",
+    "family": "faa"
+   },
+   "topic": {
+    "cert": "faa-part-107",
+    "domain": "Operations",
+    "topic": "Emergency Procedures",
+    "weight": 9.07
+   },
+   "certs": [
+    "faa-amt",
+    "faa-atp",
+    "faa-cfi",
+    "faa-commercial-pilot",
+    "faa-instrument-rating",
+    "faa-part-107",
+    "faa-private-pilot"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "pdf",
+    "textSha256": "9562f7f2cf4119a3be0a08929ed8597e78df0f09323e663164c164b1f0aabd13",
+    "range": [
+     33,
+     6033
+    ],
+    "excerptSha256": "f032f64f4314c7deca7633046177243ae386d09837df50f381f0739a8db122d4",
+    "chars": 6000,
+    "figureExclusions": []
+   },
+   "tasl": {
+    "title": "Instrument Procedures Handbook: Appendix: A. Emergency Procedures",
+    "author": "Federal Aviation Administration",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook/FAA-H-8083-16B_Appendix_A.pdf",
+    "licence": "Public domain, U.S. government work",
+    "licenceUrl": "https://www.copyright.gov/title17/92chap1.html#105",
+    "retrieved": "2026-11-27",
+    "contentHash": "9562f7f2cf4119a3be0a08929ed8597e78df0f09323e663164c164b1f0aabd13",
+    "changes": [
+     "excerpted"
+    ],
+    "bySa": false
+   },
+   "prepSeconds": 0.02,
+   "judgement": {
+    "verdict": "approve",
+    "reason": "IFH appendix on emergencies fits emergency procedures",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "section": {
+    "url": "https://biz.libretexts.org/Under_Construction/Purgatory/Baker_College/Information_Governance_Modern_OER_Textbook_-_Gregory_Hess/04%3A_Identifying_and_Managing_Information_Risks",
+    "sourceId": "libretexts:biz-157148",
+    "title": "4: Identifying and Managing Information Risks",
+    "heading": "4: Identifying and Managing Information Risks",
+    "family": "isaca"
+   },
+   "topic": {
+    "cert": "isaca-cgeit",
+    "domain": "DOMAIN 3 – BENEFITS REALIZATION",
+    "topic": "Governance Monitoring",
+    "weight": 2.6
+   },
+   "certs": [
+    "isaca-cgeit",
+    "isaca-crisc"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "html",
+    "textSha256": "0650556eb610c087f918311aa9f3bcdcc98f8bfdbf8447358acb2b2cd31a8c71",
+    "range": [
+     0,
+     6000
+    ],
+    "excerptSha256": "c5be9236cd9bce229cfcce8712d2bdeda3e063e50d67ec2fba8b1c9260d207b7",
+    "chars": 6000,
+    "figureExclusions": []
+   },
+   "tasl": {
+    "title": "Information Governance Modern OER Textbook: 4: Identifying and Managing Information Risks",
+    "author": "LibreTexts, Gregory Hess",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://biz.libretexts.org/Under_Construction/Purgatory/Baker_College/Information_Governance_Modern_OER_Textbook_-_Gregory_Hess/04%3A_Identifying_and_Managing_Information_Risks",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "retrieved": "2026-11-27",
+    "contentHash": "0650556eb610c087f918311aa9f3bcdcc98f8bfdbf8447358acb2b2cd31a8c71",
+    "changes": [
+     "excerpted"
+    ],
+    "bySa": true
+   },
+   "prepSeconds": 0.0,
+   "judgement": {
+    "verdict": "wrong topic",
+    "reason": "General information risk chapter for governance monitoring; does not address governance monitoring",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "section": {
+    "url": "https://biz.libretexts.org/Courses/Reedley_College/Operation_of_a_Small_Business_for_College_Students/16%3A_Risk_Management_and_Launching_the_Venture/16.03%3A_Crisis_and_Contingency_Planning",
+    "sourceId": "libretexts:biz-157793",
+    "title": "16.3: Crisis and Contingency Planning",
+    "heading": "16.3: Crisis and Contingency Planning",
+    "family": "isaca"
+   },
+   "topic": {
+    "cert": "isaca-crisc",
+    "domain": "DOMAIN 2 – RISK ASSESSMENT",
+    "topic": "Business Impact Analysis (BIA)",
+    "weight": 2.75
+   },
+   "certs": [
+    "isaca-cisa",
+    "isaca-cism",
+    "isaca-crisc"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "html",
+    "textSha256": "71dadc77dfd6b3b9f1cebeb0d7b758edd5a25968b256d1225d52e7b496b3fbde",
+    "range": [
+     0,
+     3657
+    ],
+    "excerptSha256": "3b465f456e0fe00e3e390879d8b110227ea21b0ac0083756d005b5e91d4c4dbe",
+    "chars": 3657,
+    "figureExclusions": []
+   },
+   "tasl": {
+    "title": "Operation of a Small Business for College Students: 16.3: Crisis and Contingency Planning",
+    "author": "LibreTexts, Sarah Maokosy",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://biz.libretexts.org/Courses/Reedley_College/Operation_of_a_Small_Business_for_College_Students/16%3A_Risk_Management_and_Launching_the_Venture/16.03%3A_Crisis_and_Contingency_Planning",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-27",
+    "contentHash": "71dadc77dfd6b3b9f1cebeb0d7b758edd5a25968b256d1225d52e7b496b3fbde",
+    "changes": [
+     "excerpted"
+    ],
+    "bySa": false
+   },
+   "prepSeconds": 0.0,
+   "judgement": {
+    "verdict": "wrong topic",
+    "reason": "Small business crisis planning; no business impact analysis method",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "section": {
+    "url": "https://biz.libretexts.org/Courses/Reedley_College/Operation_of_a_Small_Business_for_College_Students/09%3A_Organizational_Planning_and_Total_Quality_Management/9.01%3A_Organizational_Structures",
+    "sourceId": "libretexts:biz-157793",
+    "title": "9.1: Organizational Structures",
+    "heading": "9.1: Organizational Structures",
+    "family": "isaca"
+   },
+   "topic": {
+    "cert": "isaca-cism",
+    "domain": "DOMAIN 1 – INFORMATION SECURITY GOVERNANCE",
+    "topic": "Organizational Structures, Roles, and Responsibilities",
+    "weight": 2.571
+   },
+   "certs": [
+    "isaca-cgeit",
+    "isaca-cism",
+    "isaca-crisc"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "html",
+    "textSha256": "9ed58a3228d95931b9cc50bf560133a7d30cf9f3e379f1f99fb313b3f510c559",
+    "range": [
+     0,
+     3848
+    ],
+    "excerptSha256": "6b8c835d9a08f8bd2c3d979cd0edaa8416dab4c2dc69da86b4e3e3cf0de3248e",
+    "chars": 3848,
+    "figureExclusions": [
+     [
+      2796,
+      2848
+     ]
+    ]
+   },
+   "tasl": {
+    "title": "Operation of a Small Business for College Students: 9.1: Organizational Structures",
+    "author": "LibreTexts, Sarah Maokosy",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://biz.libretexts.org/Courses/Reedley_College/Operation_of_a_Small_Business_for_College_Students/09%3A_Organizational_Planning_and_Total_Quality_Management/9.01%3A_Organizational_Structures",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-27",
+    "contentHash": "9ed58a3228d95931b9cc50bf560133a7d30cf9f3e379f1f99fb313b3f510c559",
+    "changes": [
+     "excerpted",
+     "figure omitted, not openly licensed"
+    ],
+    "bySa": false
+   },
+   "prepSeconds": 0.0,
+   "judgement": {
+    "verdict": "wrong topic",
+    "reason": "Small business org structures; ISACA topic is IT governance roles",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  },
+  {
+   "section": {
+    "url": "https://biz.libretexts.org/Courses/Reedley_College/Operation_of_a_Small_Business_for_College_Students/15%3A_Human_Relations_and_Personnel_Management/15.04%3A_Developing_a_Personnel_Plan",
+    "sourceId": "libretexts:biz-157793",
+    "title": "15.4: Developing a Personnel Plan",
+    "heading": "15.4: Developing a Personnel Plan",
+    "family": "isaca"
+   },
+   "topic": {
+    "cert": "isaca-cism",
+    "domain": "DOMAIN 1 – INFORMATION SECURITY GOVERNANCE",
+    "topic": "Organizational Structures, Roles, and Responsibilities",
+    "weight": 2.571
+   },
+   "certs": [
+    "isaca-cgeit",
+    "isaca-cism",
+    "isaca-crisc"
+   ],
+   "fetch": "cache",
+   "excerpt": {
+    "format": "html",
+    "textSha256": "90900f6c45f13155a7ee08852a3a781574e744c5adadab931d13d03e2efaf5b2",
+    "range": [
+     0,
+     3841
+    ],
+    "excerptSha256": "764a25c8352f78cb26a706086e20cb90e4bf7fbf6e80aba39d8761853ba25875",
+    "chars": 3841,
+    "figureExclusions": []
+   },
+   "tasl": {
+    "title": "Operation of a Small Business for College Students: 15.4: Developing a Personnel Plan",
+    "author": "LibreTexts, Sarah Maokosy",
+    "authorField": "publisher only",
+    "licenceVersionOnPage": null,
+    "source": "https://biz.libretexts.org/Courses/Reedley_College/Operation_of_a_Small_Business_for_College_Students/15%3A_Human_Relations_and_Personnel_Management/15.04%3A_Developing_a_Personnel_Plan",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-27",
+    "contentHash": "90900f6c45f13155a7ee08852a3a781574e744c5adadab931d13d03e2efaf5b2",
+    "changes": [
+     "excerpted"
+    ],
+    "bySa": false
+   },
+   "prepSeconds": 0.0,
+   "judgement": {
+    "verdict": "wrong topic",
+    "reason": "Small business personnel plan; ISACA topic is IT governance roles",
+    "kind": "proxy",
+    "mechanicallyDetectable": false
+   }
+  }
+ ]
+}

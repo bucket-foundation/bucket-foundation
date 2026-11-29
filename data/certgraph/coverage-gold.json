@@ -1,0 +1,1613 @@
+{
+ "date": "2026-11-28",
+ "note": "precision items are labelled matches; recall items are topics with a known teaching section or atom. Agent labels from the seed-7 sample, critic labels from bkt-5hm1y notes.",
+ "precision": [
+  {
+   "cert": "ap-statistics",
+   "topic": "Tabular and Graphical Representations for the Distributions of Two Categorical Variables",
+   "kind": "open-section",
+   "match": "libretexts:stats-58224",
+   "title": "2.3: Other Graphical Representations of Data",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-european-history",
+   "topic": "Art of the 16th Century: Mannerism and Baroque Art",
+   "kind": "open-section",
+   "match": "libretexts:human-134954",
+   "title": "3.4: Mannerism Art",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-united-states-history",
+   "topic": "Election of 1860 and Secession",
+   "kind": "open-section",
+   "match": "libretexts:human-22721",
+   "title": "9.2: The Election of 1860 and Secession",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ms-az-400",
+   "topic": "Interrogate logs using basic Kusto Query Language (KQL) queries",
+   "kind": "open-section",
+   "match": "wikibooks:en:Structured Query Language",
+   "title": "Data Query Language",
+   "correct": false,
+   "by": "agent",
+   "reason": "SQL DQL for Kusto queries"
+  },
+  {
+   "cert": "ap-calculus-ab",
+   "topic": "The Fundamental Theorem of Calculus and Definite Integrals",
+   "kind": "open-section",
+   "match": "libretexts:math-91460",
+   "title": "0.8: Definite and Indefinite Integrals",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "topic": "Logistic Models with Differential Equations bc only",
+   "kind": "open-section",
+   "match": "libretexts:math-91461",
+   "title": "1.2: The Logistic Equation",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ncees-pe-architectural",
+   "topic": "Sanitary waste and vent systems (e.g., routing, sizing, slope, invert, equipment)",
+   "kind": "open-section",
+   "match": "libretexts:workforce-2292",
+   "title": "4.3: Drain, Waste, and Vent (DWV)",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "faa-part-107",
+   "topic": "Remote Pilot Certification with an sUAS Rating",
+   "kind": "open-section",
+   "match": "faa:acs",
+   "title": "Remote Pilot - Small Unmanned Aircraft Systems (FAA-S-ACS-10B)",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Oxidation-Reduction (Redox) Reactions",
+   "kind": "open-section",
+   "match": "libretexts:chem-442278",
+   "title": "7.3: Oxidation-Reduction Reactions",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-united-states-history",
+   "topic": "Columbian Exchange, Spanish Exploration, and Conquest",
+   "kind": "open-section",
+   "match": "libretexts:human-72148",
+   "title": "12.23: The Spanish Conquest",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "isaca-cisa",
+   "topic": "Security Awareness Training and Programs",
+   "kind": "open-section",
+   "match": "wikibooks:en:Information Security in Education",
+   "title": "Security Awareness",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "topic": "Implicit Differentiation",
+   "kind": "open-section",
+   "match": "libretexts:math-80870",
+   "title": "2.11: Implicit Differentiation and Related Rates",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "faa-commercial-pilot",
+   "topic": "Confined Area Approach and Landing (ASES, AMES)",
+   "kind": "open-section",
+   "match": "faa:airplane_handbook",
+   "title": "Chapter 9: Approaches and Landings",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-microeconomics",
+   "topic": "Profit-Maximizing Behavior in Perfectly Competitive Factor Markets",
+   "kind": "open-section",
+   "match": "openstax:principles-economics-2e",
+   "title": "8.4 Efficiency in Perfectly Competitive Markets",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-calculus-ab",
+   "topic": "Interpreting the Meaning of the Derivative in Context",
+   "kind": "atom",
+   "match": "derivative",
+   "title": null,
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Intermolecular and Interparticle Forces",
+   "kind": "open-section",
+   "match": "libretexts:chem-221126",
+   "title": "10.1: Intermolecular Forces",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ase-a2",
+   "topic": "Check end play (includes input shaft and output shaft)",
+   "kind": "open-section",
+   "match": "wikibooks:en:F Sharp Programming",
+   "title": "Input and Output",
+   "correct": false,
+   "by": "agent",
+   "reason": "F# I/O chapter for a transmission end play check"
+  },
+  {
+   "cert": "ap-world-history",
+   "topic": "Developments in South and Southeast Asia from c. 1200 to c. 1450",
+   "kind": "open-section",
+   "match": "libretexts:socialsci-153961",
+   "title": "2.1: South Asia - Introducing the Region",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "topic": "The Fundamental Theorem of Calculus and Definite Integrals",
+   "kind": "open-section",
+   "match": "libretexts:math-91460",
+   "title": "0.8: Definite and Indefinite Integrals",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-physics-1",
+   "topic": "Energy of Simple Harmonic Oscillators",
+   "kind": "atom",
+   "match": "shm",
+   "title": null,
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Beer-Lambert Law",
+   "kind": "atom",
+   "match": "beer-lambert-law",
+   "title": null,
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "finra-sie",
+   "topic": "Registration and Continuing Education",
+   "kind": "open-section",
+   "match": "libretexts:socialsci-234438",
+   "title": "4.3: Continuing Education",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-world-history",
+   "topic": "Industrial Revolution Begins",
+   "kind": "open-section",
+   "match": "libretexts:human-236231",
+   "title": "6.4: Capitalism and the First Industrial Revolution",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "topic": "Interpreting the Meaning of the Derivative in Context",
+   "kind": "atom",
+   "match": "derivative",
+   "title": null,
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ncees-pe-architectural",
+   "topic": "Masonry structures (e.g., compression and flexural members, walls)",
+   "kind": "open-section",
+   "match": "libretexts:eng-115021",
+   "title": "3.5.1: Distress in Masonry Walls",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "isaca-cgeit",
+   "topic": "Legal and Regulatory Compliance",
+   "kind": "open-section",
+   "match": "libretexts:biz-157148",
+   "title": "7: IG for Legal and Compliance Functions",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-comparative-government-and-politics",
+   "topic": "Political Culture",
+   "kind": "open-section",
+   "match": "openstax:american-government-3e",
+   "title": "14.2 State Political Culture",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-physics-1",
+   "topic": "Change in Momentum and Impulse",
+   "kind": "open-section",
+   "match": "libretexts:eng-102847",
+   "title": "8.1: Principle of impulse and momentum",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ms-ai-900",
+   "topic": "Identify regression machine learning scenarios",
+   "kind": "open-section",
+   "match": "otl:915",
+   "title": "25 Machine Learning: concepts",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ms-ai-102",
+   "topic": "Create an OCR pipeline to extract text from images and documents",
+   "kind": "open-section",
+   "match": "libretexts:biz-46373",
+   "title": "4.18: Assignment- Create Document with Tables and Images",
+   "correct": false,
+   "by": "agent",
+   "reason": "word-processing assignment for an OCR pipeline topic"
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "topic": "Using the Second Derivative Test to Determine Extrema",
+   "kind": "atom",
+   "match": "derivative",
+   "title": null,
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "isaca-cisa",
+   "topic": "Quality Assurance and Improvement of Audit Process",
+   "kind": "open-section",
+   "match": "otl:2139",
+   "title": "16 Audit Monitoring and Report Assurance",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "isaca-cism",
+   "topic": "Information Security Awareness and Training",
+   "kind": "open-section",
+   "match": "wikibooks:en:Information Security in Education",
+   "title": "Security Awareness",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-united-states-history",
+   "topic": "Military Conflict in the Civil War",
+   "kind": "open-section",
+   "match": "libretexts:human-266230",
+   "title": "Chapter 14: The Civil War",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-calculus-ab",
+   "topic": "Finding Antiderivatives and Indefinite Integrals: Basic Rules and Notation",
+   "kind": "open-section",
+   "match": "libretexts:math-91460",
+   "title": "0.8: Definite and Indefinite Integrals",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-physics-1",
+   "topic": "Reference Frames and Relative Motion",
+   "kind": "open-section",
+   "match": "libretexts:phys-165671",
+   "title": "4.4: Relative Motion",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-calculus-ab",
+   "topic": "Applying Properties of Definite Integrals",
+   "kind": "open-section",
+   "match": "libretexts:math-91460",
+   "title": "0.8: Definite and Indefinite Integrals",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "gcp-cloud-database-engineer",
+   "topic": "Design database backup and recovery solutions",
+   "kind": "open-section",
+   "match": "wikibooks:en:RAC Attack - Oracle Cluster Database at Home",
+   "title": "Database Backups",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ncees-pe-mining",
+   "topic": "Water management and treatment systems (e.g., wastewater, potable, process,",
+   "kind": "open-section",
+   "match": "libretexts:workforce-6949",
+   "title": "1.1: Basic Overview/Introduction To Wastewater Treatment",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-environmental-science",
+   "topic": "Plate Tectonics",
+   "kind": "open-section",
+   "match": "wikibooks:en:High School Earth Science",
+   "title": "Plate Tectonics",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-physics-c-mechanics",
+   "topic": "Defining Simple Harmonic Motion (SHM)",
+   "kind": "open-section",
+   "match": "libretexts:phys-165671",
+   "title": "28.1: Simple Harmonic Motion",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-world-history",
+   "topic": "The Silk Roads",
+   "kind": "open-section",
+   "match": "libretexts:human-72148",
+   "title": "5.6: The Silk Road",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-environmental-science",
+   "topic": "Invasive Species",
+   "kind": "open-section",
+   "match": "libretexts:bio-26689",
+   "title": "7.4: Invasive Species",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "faa-private-pilot",
+   "topic": "Straight-and-Level Flight",
+   "kind": "open-section",
+   "match": "otl:1035",
+   "title": "4. Performance in Straight and Level Flight",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Thermodynamic and Kinetic Control",
+   "kind": "atom",
+   "match": "thermodynamics-vs-kinetics",
+   "title": null,
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "isaca-cgeit",
+   "topic": "Document and communicate the IT strategic planning processes and related outputs.",
+   "kind": "open-section",
+   "match": "otl:1239",
+   "title": "Strategic Planning",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-statistics",
+   "topic": "Graphical Representations for One Categorical Variable",
+   "kind": "open-section",
+   "match": "libretexts:stats-5156",
+   "title": "2.3: Other Graphical Representations of Data",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "gcp-cloud-devops-engineer",
+   "topic": "Designing a CI/CD architecture stack in Google Cloud, hybrid, and multi-cloud",
+   "kind": "open-section",
+   "match": "otl:864",
+   "title": "1.4. Designing a Hybrid-Flexible Course",
+   "correct": false,
+   "by": "agent",
+   "reason": "course design chapter for a CI/CD topic"
+  },
+  {
+   "cert": "ncees-fs",
+   "topic": "Probability and statistics (e.g., mean, median, mode, hypothesis testing, normal",
+   "kind": "open-section",
+   "match": "libretexts:stats-48584",
+   "title": "5.3: The Mean, Median, and Mode in Normal and Skewed Distributions",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ncees-fe-chemical",
+   "topic": "Bernoulli equation (hydrostatic pressure, velocity head)",
+   "kind": "open-section",
+   "match": "openstax:college-physics",
+   "title": "12.2 Bernoulli\u2019s Equation",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-macroeconomics",
+   "topic": "Automatic Stabilizers",
+   "kind": "open-section",
+   "match": "libretexts:biz-157413",
+   "title": "13.6: Automatic Stabilizers",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Introduction to Solubility Equilibria",
+   "kind": "atom",
+   "match": "solubility-product",
+   "title": null,
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "isaca-cisa",
+   "topic": "Mobile, Wireless, and Internet-of-Things Devices",
+   "kind": "open-section",
+   "match": "wikibooks:en:Information Security in Education",
+   "title": "Security Policies for Mobile Devices",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ms-ai-900",
+   "topic": "Describe model management and deployment capabilities in Azure Machine Learning",
+   "kind": "open-section",
+   "match": "otl:915",
+   "title": "25 Machine Learning: concepts",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-microeconomics",
+   "topic": "Comparative Advantage and Trade",
+   "kind": "open-section",
+   "match": "libretexts:biz-65428",
+   "title": "2.3: Video- Comparative Advantage and Trade",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-united-states-history",
+   "topic": "The American Revolution",
+   "kind": "open-section",
+   "match": "libretexts:human-266230",
+   "title": "Chapter 5: The American Revolution",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Introduction to Enthalpy of Reaction",
+   "kind": "open-section",
+   "match": "libretexts:chem-413176",
+   "title": "4.1: Reaction Enthalpies",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "finra-sie",
+   "topic": "The Federal Reserve Board\u2019s Impact on Business Activity and Market Stability",
+   "kind": "open-section",
+   "match": "libretexts:socialsci-3427",
+   "title": "28.3: Impacts of Federal Reserve Policies",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ncees-fe-electrical-and-computer",
+   "topic": "Amplifiers (e.g., single-stage/common emitter, differential, biasing)",
+   "kind": "open-section",
+   "match": "otl:1497",
+   "title": "Amplifier Biasing",
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "topic": "Connecting a Function, Its First Derivative, and Its Second Derivative",
+   "kind": "atom",
+   "match": "derivative",
+   "title": null,
+   "correct": true,
+   "by": "agent",
+   "reason": null
+  },
+  {
+   "cert": "ms-ai-102",
+   "topic": "Evaluate custom vision model metrics",
+   "kind": "open-section",
+   "match": "otl:2103",
+   "title": "Appendix B Common Marketing Metrics",
+   "correct": false,
+   "by": "critic"
+  },
+  {
+   "cert": "lpic-2",
+   "topic": "Ensure that the boot manager can locate the new kernel and associated files.",
+   "kind": "open-section",
+   "match": "wikibooks:en:Sidux",
+   "title": "File managers",
+   "correct": false,
+   "by": "critic"
+  },
+  {
+   "cert": "ncees-fe-chemical",
+   "topic": "Compressible flow and non-Newtonian fluids",
+   "kind": "atom",
+   "match": "fluids-bernoulli",
+   "title": null,
+   "correct": false,
+   "by": "critic"
+  },
+  {
+   "cert": "ncees-fe-other-disciplines",
+   "topic": "Ideal gas law (e.g., mixtures of nonreactive gases)",
+   "kind": "atom",
+   "match": "thermo-temperature",
+   "title": null,
+   "correct": false,
+   "by": "critic"
+  },
+  {
+   "cert": "ncees-pe-architectural",
+   "topic": "Lateral loads (e.g., wind [MWFRS, Components and Cladding], seismic)",
+   "kind": "open-section",
+   "match": "libretexts:eng-123345",
+   "title": null,
+   "correct": false,
+   "by": "critic"
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Thermodynamic and Kinetic Control",
+   "kind": "open-section",
+   "match": "libretexts:chem-31365",
+   "title": "14.3: Kinetic vs. Thermodynamic Control of Reactions",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ncees-fe-electrical-and-computer",
+   "topic": "Analytic geometry",
+   "kind": "open-section",
+   "match": "openstax:college-algebra",
+   "title": "Introduction to Analytic Geometry",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Resonance and Formal Charge",
+   "kind": "open-section",
+   "match": "libretexts:chem-431413",
+   "title": "6.3: Formal Charge and Resonance",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ap-biology",
+   "topic": "Regulation of Gene Expression",
+   "kind": "open-section",
+   "match": "libretexts:bio-96962",
+   "title": "3.6.2: Regulation of Gene Expression",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "faa-cfi",
+   "topic": "Pilot Qualifications",
+   "kind": "open-section",
+   "match": "faa:phak",
+   "title": "Chapter 1: Introduction to Flying",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "lpic-1",
+   "topic": "Use regular expression tools to perform searches through a filesystem or file content.",
+   "kind": "open-section",
+   "match": "otl:315",
+   "title": "3 Files with FileSystem",
+   "correct": false,
+   "by": "agent-round2-seed2027",
+   "reason": "regex search tools mapped to a file system chapter"
+  },
+  {
+   "cert": "ap-physics-2",
+   "topic": "Electric Power",
+   "kind": "open-section",
+   "match": "openstax:physics",
+   "title": "19.4 Electric Power",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "isaca-crisc",
+   "topic": "Operations Management (e.g., change management, assets, DevOps, problems, incidents)",
+   "kind": "open-section",
+   "match": "libretexts:biz-103622",
+   "title": "15.3: Operations Management",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ap-physics-2",
+   "topic": "Electric Potential",
+   "kind": "open-section",
+   "match": "libretexts:phys-165671",
+   "title": "18.S: Electric Potential (Summary)",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "faa-commercial-pilot",
+   "topic": "Emergency Approach and Landing (Simulated) (ASEL, ASES)",
+   "kind": "open-section",
+   "match": "faa:airplane_handbook",
+   "title": "Chapter 9: Approaches and Landings",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ap-physics-2",
+   "topic": "Electric Fields",
+   "kind": "open-section",
+   "match": "libretexts:phys-165671",
+   "title": "16.E: Electric Fields (Problems)",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ap-united-states-history",
+   "topic": "The American Revolution",
+   "kind": "open-section",
+   "match": "libretexts:human-464153",
+   "title": "6: The American Revolution",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ap-united-states-history",
+   "topic": "World War II: Mobilization",
+   "kind": "open-section",
+   "match": "wikibooks:en:European History",
+   "title": "World War I",
+   "correct": false,
+   "by": "agent-round2-seed2027",
+   "reason": "World War II topic mapped to World War I"
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Atomic Structure and Electron Configuration",
+   "kind": "open-section",
+   "match": "libretexts:chem-429424",
+   "title": "1.4: Atomic Structure - Electron Configurations",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "faa-commercial-pilot",
+   "topic": "Short-Field Takeoff and Maximum Performance Climb (ASEL, AMEL)",
+   "kind": "open-section",
+   "match": "faa:airplane_handbook",
+   "title": "Chapter 6: Takeoffs and Departure Climbs",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ase-a6",
+   "topic": "Perform low-voltage battery state-of-charge test",
+   "kind": "open-section",
+   "match": "libretexts:workforce-18012",
+   "title": "2.3: Low-Voltage Thermostats",
+   "correct": false,
+   "by": "agent-round2-seed2027",
+   "reason": "battery test mapped to HVAC thermostats"
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "topic": "Integrating Using Linear Partial Fractions bc only",
+   "kind": "open-section",
+   "match": "libretexts:math-246166",
+   "title": "9.4: Partial Fractions",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ap-statistics",
+   "topic": "Sampling Distributions for the Difference Between Sample Proportions",
+   "kind": "open-section",
+   "match": "libretexts:stats-14448",
+   "title": "7.E: Sampling Distributions (Exercises)",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ap-statistics",
+   "topic": "Sampling Distributions for the Difference Between Sample Proportions",
+   "kind": "open-section",
+   "match": "libretexts:stats-55019",
+   "title": "6.1: Sampling Distributions",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ms-az-305",
+   "topic": "Recommend a high availability solution for semi-structured and unstructured data",
+   "kind": "open-section",
+   "match": "libretexts:eng-27303",
+   "title": "5.8: Unstructured Data",
+   "correct": false,
+   "by": "agent-round2-seed2027",
+   "reason": "high availability mapped to unstructured data"
+  },
+  {
+   "cert": "ncees-fe-other-disciplines",
+   "topic": "Energy, impulse, and momentum equations (e.g., Bernoulli equation)",
+   "kind": "open-section",
+   "match": "libretexts:phys-1419",
+   "title": "12.2: Bernoulli\u2019s Equation",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ap-precalculus",
+   "topic": "Sine and Cosine Function Values",
+   "kind": "open-section",
+   "match": "libretexts:math-1252",
+   "title": "7.0: Introduction to The Unit Circle- Sine and Cosine Functions",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ap-microeconomics",
+   "topic": "Firms\u2019 Short-Run Decisions to Produce and Long-Run Decisions to Enter or Exit a Market",
+   "kind": "open-section",
+   "match": "wikibooks:en:Principles of Microeconomics",
+   "title": "Entry and Exit Decisions in the Long Run",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "faa-commercial-pilot",
+   "topic": "Pilot Qualifications",
+   "kind": "open-section",
+   "match": "faa:phak",
+   "title": "Chapter 1: Introduction to Flying",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "faa-commercial-pilot",
+   "topic": "Pilotage and Dead Reckoning",
+   "kind": "open-section",
+   "match": "faa:phak",
+   "title": "Chapter 16: Navigation",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ap-precalculus",
+   "topic": "Rational Functions and Zeros",
+   "kind": "open-section",
+   "match": "libretexts:math-50158",
+   "title": "5.6: Rational Functions",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "isaca-crisc",
+   "topic": "Vendor/Supply Chain Risk Management",
+   "kind": "open-section",
+   "match": "libretexts:biz-44956",
+   "title": "7.22: Supply Chains",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ncees-fe-chemical",
+   "topic": "Chemical equilibrium",
+   "kind": "open-section",
+   "match": "libretexts:chem-475155",
+   "title": "9.E: Chemical Equilibrium (Exercises)",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "gcp-data-engineer",
+   "topic": "Preparing data for visualization. Considerations include",
+   "kind": "open-section",
+   "match": "otl:2058",
+   "title": "1. Data visualization",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ap-physics-1",
+   "topic": "Forces and Free-Body Diagrams",
+   "kind": "open-section",
+   "match": "libretexts:eng-111282",
+   "title": "1.7: Free Body Diagrams",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ncees-fe-electrical-and-computer",
+   "topic": "Expected value (weighted average)",
+   "kind": "open-section",
+   "match": "libretexts:math-109856",
+   "title": "9.6: Expected Value",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "finra-series-82",
+   "topic": "Informs customers of the types of accounts and provides disclosures regarding various",
+   "kind": "open-section",
+   "match": "libretexts:biz-26147",
+   "title": "2.3: Account Types",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "faa-atp",
+   "topic": "Glassy Water Takeoff and Climb (ASES, AMES)",
+   "kind": "open-section",
+   "match": "faa:airplane_handbook",
+   "title": "Chapter 6: Takeoffs and Departure Climbs",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ap-environmental-science",
+   "topic": "Plate Tectonics",
+   "kind": "open-section",
+   "match": "libretexts:geo-9666",
+   "title": "4.15: Quiz Questions - Chapter 4 - Plate Tectonics",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ap-physics-2",
+   "topic": "Thin-Film Interference",
+   "kind": "open-section",
+   "match": "openstax:college-physics-ap-courses",
+   "title": "27.7 Thin Film Interference",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "topic": "Riemann Sums, Summation Notation, and Definite Integral Notation",
+   "kind": "open-section",
+   "match": "libretexts:math-228480",
+   "title": "2.3.2: Definite Integrals",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "faa-cfi",
+   "topic": "Soft-Field Approach and Landing (ASEL)",
+   "kind": "open-section",
+   "match": "faa:airplane_handbook",
+   "title": "Chapter 9: Approaches and Landings",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ncees-fe-electrical-and-computer",
+   "topic": "Data structures (e.g., lists, trees, vectors, structures, arrays)",
+   "kind": "open-section",
+   "match": "libretexts:eng-8425",
+   "title": "1.7: List of Data Structures",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ap-statistics",
+   "topic": "Carrying Out a Test for the Difference Between Two Population Proportions",
+   "kind": "open-section",
+   "match": "libretexts:stats-689",
+   "title": "8.4: A Population Proportion",
+   "correct": false,
+   "by": "agent-round2-seed2027",
+   "reason": "difference of two proportions mapped to a single proportion section"
+  },
+  {
+   "cert": "ncees-pe-chemical",
+   "topic": "Chemical Equilibria",
+   "kind": "open-section",
+   "match": "libretexts:chem-452678",
+   "title": "13.2: Chemical Equilibria",
+   "correct": true,
+   "by": "agent-round2-seed2027"
+  },
+  {
+   "cert": "ms-pl-300",
+   "topic": "Improve performance by identifying and removing unnecessary rows and columns",
+   "kind": "open-section",
+   "match": "otl:523",
+   "title": "5.3 Combining rows and columns",
+   "correct": false,
+   "by": "critic-round2"
+  },
+  {
+   "cert": "ms-pl-300",
+   "topic": "Improve performance by identifying and removing unnecessary rows and columns",
+   "kind": "open-section",
+   "match": "libretexts:eng-39253",
+   "title": "17.1: Accessing Individual Rows and Columns",
+   "correct": false,
+   "by": "critic-round2"
+  },
+  {
+   "cert": "ms-pl-300",
+   "topic": "Improve performance by identifying and removing unnecessary rows and columns",
+   "kind": "open-section",
+   "match": "otl:523",
+   "title": "5.5 Layouts without rows or columns",
+   "correct": false,
+   "by": "critic-round2"
+  },
+  {
+   "cert": "ms-pl-300",
+   "topic": "Improve performance by identifying and removing unnecessary rows and columns",
+   "kind": "open-section",
+   "match": "libretexts:biz-46373",
+   "title": "6.11: Changing Width of Columns and Rows",
+   "correct": false,
+   "by": "critic-round2"
+  },
+  {
+   "cert": "finra-sie",
+   "topic": "Fingerprint-based Background Checks of Exchange Directors, Officers, Employees and Others",
+   "kind": "open-section",
+   "match": "libretexts:biz-41855",
+   "title": "18.4: Corporate Officer and Directors",
+   "correct": false,
+   "by": "critic-round2"
+  }
+ ],
+ "recall": [
+  {
+   "cert": "faa-private-pilot",
+   "topic": "Steep Turns",
+   "sourcePrefix": "faa:airplane_handbook",
+   "titleContains": [
+    "Chapter 10"
+   ],
+   "by": "critic"
+  },
+  {
+   "cert": "faa-private-pilot",
+   "topic": "Go-Around/Rejected Landing",
+   "sourcePrefix": "faa:airplane_handbook",
+   "titleContains": [
+    "Chapter 9"
+   ],
+   "by": "critic"
+  },
+  {
+   "cert": "faa-private-pilot",
+   "topic": "Weather Information",
+   "sourcePrefix": "faa:phak",
+   "titleContains": [
+    "Chapter 13"
+   ],
+   "by": "critic"
+  },
+  {
+   "cert": "faa-commercial-pilot",
+   "topic": "Engine Failure After Liftoff (Simulated) (AMEL, AMES)",
+   "sourcePrefix": "faa:airplane_handbook",
+   "titleContains": [
+    "Chapter 13",
+    "Chapter 18"
+   ],
+   "by": "critic"
+  },
+  {
+   "cert": "faa-private-pilot",
+   "topic": "Systems and Equipment Malfunctions",
+   "sourcePrefix": "faa:airplane_handbook",
+   "titleContains": [
+    "Chapter 18"
+   ],
+   "by": "critic"
+  },
+  {
+   "cert": "faa-cfi",
+   "topic": "Elevator Trim Stall Demonstration (ASEL, ASES)",
+   "sourcePrefix": "faa:airplane_handbook",
+   "titleContains": [
+    "Chapter 4",
+    "Chapter 5"
+   ],
+   "by": "critic"
+  },
+  {
+   "cert": "ap-calculus-ab",
+   "topic": "The Product Rule",
+   "sourcePrefix": "libretexts:",
+   "titleContains": [
+    "Product Rule"
+   ],
+   "by": "critic"
+  },
+  {
+   "cert": "ap-macroeconomics",
+   "topic": "Unemployment",
+   "sourcePrefix": "",
+   "titleContains": [
+    "Unemployment"
+   ],
+   "by": "critic"
+  },
+  {
+   "cert": "ncees-pe-environmental",
+   "topic": "Aquifers",
+   "sourcePrefix": "",
+   "titleContains": [
+    "Aquifer"
+   ],
+   "by": "critic"
+  },
+  {
+   "cert": "ncees-fe-chemical",
+   "topic": "Pumps, turbines, compressors, and vacuum systems",
+   "sourcePrefix": "",
+   "titleContains": [
+    "Pumps"
+   ],
+   "by": "critic"
+  },
+  {
+   "cert": "ncees-pe-architectural",
+   "topic": "Hydronic distribution",
+   "sourcePrefix": "",
+   "titleContains": [
+    "Hydronic"
+   ],
+   "by": "critic"
+  },
+  {
+   "cert": "ap-computer-science-a",
+   "topic": "Constructors",
+   "sourcePrefix": "",
+   "titleContains": [
+    "Constructor"
+   ],
+   "by": "critic"
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Physical and Chemical Changes",
+   "sourcePrefix": "",
+   "titleContains": [
+    "Physical and Chemical"
+   ],
+   "by": "critic"
+  },
+  {
+   "cert": "ap-statistics",
+   "topic": "Tabular and Graphical Representations for the Distributions of Two Categorical Variables",
+   "kind": "open-section",
+   "match": "libretexts:stats-58224",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-european-history",
+   "topic": "Art of the 16th Century: Mannerism and Baroque Art",
+   "kind": "open-section",
+   "match": "libretexts:human-134954",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-united-states-history",
+   "topic": "Election of 1860 and Secession",
+   "kind": "open-section",
+   "match": "libretexts:human-22721",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-calculus-ab",
+   "topic": "The Fundamental Theorem of Calculus and Definite Integrals",
+   "kind": "open-section",
+   "match": "libretexts:math-91460",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "topic": "Logistic Models with Differential Equations bc only",
+   "kind": "open-section",
+   "match": "libretexts:math-91461",
+   "by": "agent"
+  },
+  {
+   "cert": "ncees-pe-architectural",
+   "topic": "Sanitary waste and vent systems (e.g., routing, sizing, slope, invert, equipment)",
+   "kind": "open-section",
+   "match": "libretexts:workforce-2292",
+   "by": "agent"
+  },
+  {
+   "cert": "faa-part-107",
+   "topic": "Remote Pilot Certification with an sUAS Rating",
+   "kind": "open-section",
+   "match": "faa:acs",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Oxidation-Reduction (Redox) Reactions",
+   "kind": "open-section",
+   "match": "libretexts:chem-442278",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-united-states-history",
+   "topic": "Columbian Exchange, Spanish Exploration, and Conquest",
+   "kind": "open-section",
+   "match": "libretexts:human-72148",
+   "by": "agent"
+  },
+  {
+   "cert": "isaca-cisa",
+   "topic": "Security Awareness Training and Programs",
+   "kind": "open-section",
+   "match": "wikibooks:en:Information Security in Education",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "topic": "Implicit Differentiation",
+   "kind": "open-section",
+   "match": "libretexts:math-80870",
+   "by": "agent"
+  },
+  {
+   "cert": "faa-commercial-pilot",
+   "topic": "Confined Area Approach and Landing (ASES, AMES)",
+   "kind": "open-section",
+   "match": "faa:airplane_handbook",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-microeconomics",
+   "topic": "Profit-Maximizing Behavior in Perfectly Competitive Factor Markets",
+   "kind": "open-section",
+   "match": "openstax:principles-economics-2e",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-calculus-ab",
+   "topic": "Interpreting the Meaning of the Derivative in Context",
+   "kind": "atom",
+   "match": "derivative",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Intermolecular and Interparticle Forces",
+   "kind": "open-section",
+   "match": "libretexts:chem-221126",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-world-history",
+   "topic": "Developments in South and Southeast Asia from c. 1200 to c. 1450",
+   "kind": "open-section",
+   "match": "libretexts:socialsci-153961",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "topic": "The Fundamental Theorem of Calculus and Definite Integrals",
+   "kind": "open-section",
+   "match": "libretexts:math-91460",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-physics-1",
+   "topic": "Energy of Simple Harmonic Oscillators",
+   "kind": "atom",
+   "match": "shm",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Beer-Lambert Law",
+   "kind": "atom",
+   "match": "beer-lambert-law",
+   "by": "agent"
+  },
+  {
+   "cert": "finra-sie",
+   "topic": "Registration and Continuing Education",
+   "kind": "open-section",
+   "match": "libretexts:socialsci-234438",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-world-history",
+   "topic": "Industrial Revolution Begins",
+   "kind": "open-section",
+   "match": "libretexts:human-236231",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "topic": "Interpreting the Meaning of the Derivative in Context",
+   "kind": "atom",
+   "match": "derivative",
+   "by": "agent"
+  },
+  {
+   "cert": "ncees-pe-architectural",
+   "topic": "Masonry structures (e.g., compression and flexural members, walls)",
+   "kind": "open-section",
+   "match": "libretexts:eng-115021",
+   "by": "agent"
+  },
+  {
+   "cert": "isaca-cgeit",
+   "topic": "Legal and Regulatory Compliance",
+   "kind": "open-section",
+   "match": "libretexts:biz-157148",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-comparative-government-and-politics",
+   "topic": "Political Culture",
+   "kind": "open-section",
+   "match": "openstax:american-government-3e",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-physics-1",
+   "topic": "Change in Momentum and Impulse",
+   "kind": "open-section",
+   "match": "libretexts:eng-102847",
+   "by": "agent"
+  },
+  {
+   "cert": "ms-ai-900",
+   "topic": "Identify regression machine learning scenarios",
+   "kind": "open-section",
+   "match": "otl:915",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "topic": "Using the Second Derivative Test to Determine Extrema",
+   "kind": "atom",
+   "match": "derivative",
+   "by": "agent"
+  },
+  {
+   "cert": "isaca-cisa",
+   "topic": "Quality Assurance and Improvement of Audit Process",
+   "kind": "open-section",
+   "match": "otl:2139",
+   "by": "agent"
+  },
+  {
+   "cert": "isaca-cism",
+   "topic": "Information Security Awareness and Training",
+   "kind": "open-section",
+   "match": "wikibooks:en:Information Security in Education",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-united-states-history",
+   "topic": "Military Conflict in the Civil War",
+   "kind": "open-section",
+   "match": "libretexts:human-266230",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-calculus-ab",
+   "topic": "Finding Antiderivatives and Indefinite Integrals: Basic Rules and Notation",
+   "kind": "open-section",
+   "match": "libretexts:math-91460",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-physics-1",
+   "topic": "Reference Frames and Relative Motion",
+   "kind": "open-section",
+   "match": "libretexts:phys-165671",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-calculus-ab",
+   "topic": "Applying Properties of Definite Integrals",
+   "kind": "open-section",
+   "match": "libretexts:math-91460",
+   "by": "agent"
+  },
+  {
+   "cert": "gcp-cloud-database-engineer",
+   "topic": "Design database backup and recovery solutions",
+   "kind": "open-section",
+   "match": "wikibooks:en:RAC Attack - Oracle Cluster Database at Home",
+   "by": "agent"
+  },
+  {
+   "cert": "ncees-pe-mining",
+   "topic": "Water management and treatment systems (e.g., wastewater, potable, process,",
+   "kind": "open-section",
+   "match": "libretexts:workforce-6949",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-environmental-science",
+   "topic": "Plate Tectonics",
+   "kind": "open-section",
+   "match": "wikibooks:en:High School Earth Science",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-physics-c-mechanics",
+   "topic": "Defining Simple Harmonic Motion (SHM)",
+   "kind": "open-section",
+   "match": "libretexts:phys-165671",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-world-history",
+   "topic": "The Silk Roads",
+   "kind": "open-section",
+   "match": "libretexts:human-72148",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-environmental-science",
+   "topic": "Invasive Species",
+   "kind": "open-section",
+   "match": "libretexts:bio-26689",
+   "by": "agent"
+  },
+  {
+   "cert": "faa-private-pilot",
+   "topic": "Straight-and-Level Flight",
+   "kind": "open-section",
+   "match": "otl:1035",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Thermodynamic and Kinetic Control",
+   "kind": "atom",
+   "match": "thermodynamics-vs-kinetics",
+   "by": "agent"
+  },
+  {
+   "cert": "isaca-cgeit",
+   "topic": "Document and communicate the IT strategic planning processes and related outputs.",
+   "kind": "open-section",
+   "match": "otl:1239",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-statistics",
+   "topic": "Graphical Representations for One Categorical Variable",
+   "kind": "open-section",
+   "match": "libretexts:stats-5156",
+   "by": "agent"
+  },
+  {
+   "cert": "ncees-fs",
+   "topic": "Probability and statistics (e.g., mean, median, mode, hypothesis testing, normal",
+   "kind": "open-section",
+   "match": "libretexts:stats-48584",
+   "by": "agent"
+  },
+  {
+   "cert": "ncees-fe-chemical",
+   "topic": "Bernoulli equation (hydrostatic pressure, velocity head)",
+   "kind": "open-section",
+   "match": "openstax:college-physics",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-macroeconomics",
+   "topic": "Automatic Stabilizers",
+   "kind": "open-section",
+   "match": "libretexts:biz-157413",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Introduction to Solubility Equilibria",
+   "kind": "atom",
+   "match": "solubility-product",
+   "by": "agent"
+  },
+  {
+   "cert": "isaca-cisa",
+   "topic": "Mobile, Wireless, and Internet-of-Things Devices",
+   "kind": "open-section",
+   "match": "wikibooks:en:Information Security in Education",
+   "by": "agent"
+  },
+  {
+   "cert": "ms-ai-900",
+   "topic": "Describe model management and deployment capabilities in Azure Machine Learning",
+   "kind": "open-section",
+   "match": "otl:915",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-microeconomics",
+   "topic": "Comparative Advantage and Trade",
+   "kind": "open-section",
+   "match": "libretexts:biz-65428",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-united-states-history",
+   "topic": "The American Revolution",
+   "kind": "open-section",
+   "match": "libretexts:human-266230",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Introduction to Enthalpy of Reaction",
+   "kind": "open-section",
+   "match": "libretexts:chem-413176",
+   "by": "agent"
+  },
+  {
+   "cert": "finra-sie",
+   "topic": "The Federal Reserve Board\u2019s Impact on Business Activity and Market Stability",
+   "kind": "open-section",
+   "match": "libretexts:socialsci-3427",
+   "by": "agent"
+  },
+  {
+   "cert": "ncees-fe-electrical-and-computer",
+   "topic": "Amplifiers (e.g., single-stage/common emitter, differential, biasing)",
+   "kind": "open-section",
+   "match": "otl:1497",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "topic": "Connecting a Function, Its First Derivative, and Its Second Derivative",
+   "kind": "atom",
+   "match": "derivative",
+   "by": "agent"
+  },
+  {
+   "cert": "ap-physics-2",
+   "topic": "Conservation of Electric Energy",
+   "sourcePrefix": "",
+   "titleContains": [
+    "Electric Potential",
+    "Potential Energy",
+    "Conservation of Energy"
+   ],
+   "by": "critic-round2"
+  },
+  {
+   "cert": "ap-biology",
+   "topic": "Cell Compartmentalization",
+   "sourcePrefix": "",
+   "titleContains": [
+    "Compartment",
+    "Organelle",
+    "Endomembrane",
+    "Eukaryotic Cell"
+   ],
+   "by": "critic-round2"
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "topic": "Integrating Using Substitution",
+   "sourcePrefix": "",
+   "titleContains": [
+    "Substitution"
+   ],
+   "by": "critic-round2"
+  }
+ ],
+ "noSection": [
+  "ap-calculus-ab|Volume with Washer Method: Revolving Around the x- or y-Axis",
+  "ap-calculus-ab|Alternating Series Error Bound",
+  "ap-united-states-history|The Compromise of 1850",
+  "ncees-pe-environmental|Time of concentration",
+  "ncees-pe-civil-structural|Impact loads"
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "certId": "faa-part-107",
+ "name": "Remote Pilot Certificate, Part 107",
+ "body": "Federal Aviation Administration",
+ "sourceUrl": "https://www.faa.gov/training_testing/testing/acs/uas_acs.pdf",
+ "fetchedAt": "2026-11-28",
+ "format": "pdf",
+ "domains": [
+  {
+   "name": "Regulations",
+   "topics": [
+    {
+     "name": "General"
+    },
+    {
+     "name": "Operating Rules"
+    },
+    {
+     "name": "Remote Pilot Certification with an sUAS Rating"
+    },
+    {
+     "name": "Waivers"
+    },
+    {
+     "name": "Operations Over People"
+    },
+    {
+     "name": "Remote Identification (RID)"
+    }
+   ],
+   "weightRange": [
+    15.0,
+    25.0
+   ]
+  },
+  {
+   "name": "Airspace Classification and Operating Requirements",
+   "topics": [
+    {
+     "name": "Airspace Classification"
+    },
+    {
+     "name": "Airspace Operational Requirements"
+    }
+   ],
+   "weightRange": [
+    15.0,
+    25.0
+   ]
+  },
+  {
+   "name": "Weather",
+   "topics": [
+    {
+     "name": "Sources of Weather"
+    },
+    {
+     "name": "Effects of Weather on Performance"
+    }
+   ],
+   "weightRange": [
+    11.0,
+    16.0
+   ]
+  },
+  {
+   "name": "Loading and Performance",
+   "topics": [
+    {
+     "name": "Loading and Performance"
+    }
+   ],
+   "weightRange": [
+    7.0,
+    11.0
+   ]
+  },
+  {
+   "name": "Operations",
+   "topics": [
+    {
+     "name": "Radio Communications Procedures"
+    },
+    {
+     "name": "Airport Operations"
+    },
+    {
+     "name": "Emergency Procedures"
+    },
+    {
+     "name": "Aeronautical Decision-Making"
+    },
+    {
+     "name": "Physiology"
+    },
+    {
+     "name": "Maintenance and Inspection Procedures"
+    }
+   ],
+   "weightRange": [
+    35.0,
+    45.0
+   ]
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 15,
+  "linkRatio": 0.0,
+  "names": 22,
+  "badNames": 1,
+  "strong": 26,
+  "badDomains": 0,
+  "badExamples": [
+   "Remote Identification (RID)"
+  ]
+ }
+}

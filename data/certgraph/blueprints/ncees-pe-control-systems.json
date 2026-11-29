@@ -1,0 +1,187 @@
+{
+ "certId": "ncees-pe-control-systems",
+ "name": "PE Control Systems Exam",
+ "body": "NCEES",
+ "sourceUrl": "https://ncees.org/wp-content/uploads/2026/09/PE-Control-Systems-2027-Specs_.pdf",
+ "fetchedAt": "2026-11-27",
+ "format": "pdf",
+ "domains": [
+  {
+   "name": "Measurement",
+   "topics": [
+    {
+     "name": "Sensor technologies applicable to general measurement (e.g., flow, pressure,"
+    },
+    {
+     "name": "Sensor technologies applicable to general analytical instruments and sampling"
+    },
+    {
+     "name": "Sensor technologies applicable to fire and gas detectors (e.g., cameras, IR, UV,"
+    },
+    {
+     "name": "Sensor technologies applicable to machinery monitoring and protection (e.g.,"
+    },
+    {
+     "name": "Sensor characteristics (e.g., rangeability, accuracy and precision, temperature"
+    },
+    {
+     "name": "Sensor selection and material compatibility (e.g., plugging service, process"
+    },
+    {
+     "name": "Sensor installation details and drawings (e.g., process, pneumatic, electrical,"
+    },
+    {
+     "name": "Flow calculations (e.g., element sizing, pressure-temperature compensation,"
+    },
+    {
+     "name": "Level calculations (e.g., pressure and differential pressure, level, density,"
+    },
+    {
+     "name": "Process measurement unit conversion calculations (e.g., standard volumetric flow"
+    },
+    {
+     "name": "Thermowell design parameters and impact (e.g., type, dimensions, velocity,"
+    },
+    {
+     "name": "Sensor testing and commissioning (e.g. loop test, calibration, square root"
+    }
+   ]
+  },
+  {
+   "name": "Control Systems",
+   "topics": [
+    {
+     "name": "Engineering drawings, diagrams, symbology, and terminology (e.g., P&ID,"
+    },
+    {
+     "name": "Control theory including process dynamics and response for analog, discrete, and"
+    },
+    {
+     "name": "Human factors including displays, alarm management, and equipment layout"
+    },
+    {
+     "name": "Logic implementation, configuration/programming, logic exception handling, and"
+    },
+    {
+     "name": "System design (architecture, hardware, interfaces, and security) to meet"
+    },
+    {
+     "name": "System testing, commissioning, and performance monitoring (e.g., factory"
+    },
+    {
+     "name": "Control systems cybersecurity and security practices (e.g., management systems,"
+    }
+   ]
+  },
+  {
+   "name": "Final Control Elements",
+   "topics": [
+    {
+     "name": "Valve type and material selection based on application and process characteristics (e.g.,"
+    },
+    {
+     "name": "Valve trim selection (e.g., seat leakage class, noise reduction, characteristics)"
+    },
+    {
+     "name": "Valve calculations (e.g., sizing, pressure drop, split range)"
+    },
+    {
+     "name": "Valve actuator type application and selection including failure modes"
+    },
+    {
+     "name": "Impacts of fluid dynamics (e.g., cavitation, flashing, choked flow, Joule"
+    },
+    {
+     "name": "Valve accessories (e.g., limit switches, solenoid valves, positioners, transducers,"
+    },
+    {
+     "name": "Valve installation practices (e.g., vertical, horizontal, bypasses, location, flow"
+    },
+    {
+     "name": "Pressure relieving device types, material selection, and installation (e.g.,"
+    },
+    {
+     "name": "Pressure relieving device calculations (e.g., sizing considering inlet pressure drop,"
+    },
+    {
+     "name": "Motor control types and applications (e.g., motor starters, variable/adjustable"
+    },
+    {
+     "name": "Motor control accessories (e.g., encoders, positioners, relays, limit switches)"
+    },
+    {
+     "name": "Solenoid valves as final elements – types, application, and selection"
+    },
+    {
+     "name": "Relay types, application, and selection (e.g., energize and de-energize to trip,"
+    },
+    {
+     "name": "Self-regulating device types, application, and selection (e.g., sizing, pressure,"
+    },
+    {
+     "name": "Final element testing and commissioning (e.g. loop test, calibration, range"
+    }
+   ]
+  },
+  {
+   "name": "Signals, Transmission, and Networking",
+   "topics": [
+    {
+     "name": "Signal types and technologies (e.g., analog, discrete, buses, topologies,"
+    },
+    {
+     "name": "Signal conversion principles (e.g., analog/digital [A/D], digital/analog [D/A],"
+    },
+    {
+     "name": "Hazardous area classifications and installation techniques (e.g., intrinsically safe"
+    },
+    {
+     "name": "Power, grounding, electrical segregation, electromagnetic interference (e.g., UPS,"
+    },
+    {
+     "name": "Signal circuit design and calculations (e.g., two-wire, four-wire, isolated outputs,"
+    },
+    {
+     "name": "Communications systems architecture and protocols (e.g., fiber optics, coaxial"
+    }
+   ]
+  },
+  {
+   "name": "Safety Instrumented Systems",
+   "topics": [
+    {
+     "name": "Functional safety life cycle structure and phases (e.g., deliverables, requirements,"
+    },
+    {
+     "name": "Hazard and risk assessment. Allocation of safety functions to protection layers"
+    },
+    {
+     "name": "Safety requirements specifications (SRS) (e.g., documentation and requirements)"
+    },
+    {
+     "name": "Design and engineering of safety instrumented systems (e.g., device selection,"
+    },
+    {
+     "name": "Installation, commissioning, and validation including procedures and site"
+    },
+    {
+     "name": "Operation and maintenance (e.g., inspection, testing, demands, failures and"
+    },
+    {
+     "name": "Modification and decommissioning/management of change"
+    }
+   ]
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 2,
+  "linkRatio": 0.0,
+  "names": 52,
+  "badNames": 1,
+  "strong": 2,
+  "badDomains": 0,
+  "badExamples": []
+ }
+}

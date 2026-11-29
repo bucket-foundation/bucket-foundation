@@ -1,0 +1,489 @@
+{
+ "date": "2026-11-28",
+ "seed": 4242,
+ "labelledBy": "agent, before round 3 tuning",
+ "note": "40 random matches and 25 random uncovered topics drawn from coverage at 986d9b31a1; labels fixed before any matcher change",
+ "matches": [
+  {
+   "cert": "lpic-2",
+   "topic": "host",
+   "kind": "open-section",
+   "match": "wikibooks:en:RAC Attack - Oracle Cluster Database at Home",
+   "title": "Prepare Host",
+   "correct": false,
+   "reason": "Oracle RAC host preparation for a Linux host topic"
+  },
+  {
+   "cert": "ap-european-history",
+   "topic": "Luther and the Protestant Reformation",
+   "kind": "open-section",
+   "match": "libretexts:human-206416",
+   "title": "1.4: The Protestant Reformation and Metrical Psalms",
+   "correct": false,
+   "reason": "Reformation section about metrical psalms"
+  },
+  {
+   "cert": "ap-calculus-ab",
+   "topic": "Differentiating Inverse Trigonometric Functions",
+   "kind": "open-section",
+   "match": "libretexts:math-1252",
+   "title": "8.3E: Inverse Trigonometric Functions (Exercises)",
+   "correct": true
+  },
+  {
+   "cert": "isaca-cisa",
+   "topic": "Quality Assurance and Improvement of Audit Process",
+   "kind": "open-section",
+   "match": "libretexts:biz-3728",
+   "title": "12.7: Quality Assurance",
+   "correct": true
+  },
+  {
+   "cert": "gcp-cloud-digital-leader",
+   "topic": "Describe the fundamental concepts of modern operations, reliability, and resilience in the",
+   "kind": "open-section",
+   "match": "libretexts:eng-6860",
+   "title": "1.2: Fundamental Concepts",
+   "correct": false,
+   "reason": "generic fundamental concepts section"
+  },
+  {
+   "cert": "faa-cfi",
+   "topic": "Aircraft Flight Controls and Operation of Systems",
+   "kind": "open-section",
+   "match": "faa:phak",
+   "title": "Chapter 6: Flight Controls",
+   "correct": true
+  },
+  {
+   "cert": "ap-united-states-history",
+   "topic": "European Colonization",
+   "kind": "open-section",
+   "match": "libretexts:human-236231",
+   "title": "6.2: European Colonization in the Americas",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-2",
+   "topic": "Magnetic Fields",
+   "kind": "open-section",
+   "match": "libretexts:phys-165671",
+   "title": "22.1: Magnetic Fields",
+   "correct": true
+  },
+  {
+   "cert": "ncees-fs",
+   "topic": "GIS (e.g., feature collection, map projections, coordinate systems, metadata,",
+   "kind": "open-section",
+   "match": "libretexts:eng-19441",
+   "title": "1.3: Coordinate Systems",
+   "correct": true
+  },
+  {
+   "cert": "ncees-fe-other-disciplines",
+   "topic": "Area properties (e.g., centroids, moments of inertia, radius of gyration,",
+   "kind": "open-section",
+   "match": "libretexts:phys-3963",
+   "title": "10.6: Calculating Moments of Inertia",
+   "correct": true
+  },
+  {
+   "cert": "ap-calculus-ab",
+   "topic": "The Quotient Rule",
+   "kind": "open-section",
+   "match": "libretexts:math-88614",
+   "title": "3.10: Homework- Quotient Rule",
+   "correct": true
+  },
+  {
+   "cert": "ncees-fe-electrical-and-computer",
+   "topic": "Analysis (e.g., cost-benefit, trade-off, break-even)",
+   "kind": "open-section",
+   "match": "libretexts:workforce-11357",
+   "title": "Lesson 5.1: Cost-volume Profit (CVP) Analysis and Break-Even Point",
+   "correct": true
+  },
+  {
+   "cert": "ap-microeconomics",
+   "topic": "Perfect Competition",
+   "kind": "open-section",
+   "match": "libretexts:socialsci-3427",
+   "title": "10.1: Perfect Competition",
+   "correct": true
+  },
+  {
+   "cert": "ap-microeconomics",
+   "topic": "Firms\u2019 Short-Run Decisions to Produce and Long-Run Decisions to Enter or Exit a Market",
+   "kind": "open-section",
+   "match": "libretexts:socialsci-181231",
+   "title": "8.3: Entry and Exit Decisions in the Long Run",
+   "correct": true
+  },
+  {
+   "cert": "ncees-fe-electrical-and-computer",
+   "topic": "Data structures (e.g., lists, trees, vectors, structures, arrays)",
+   "kind": "open-section",
+   "match": "libretexts:eng-34631",
+   "title": "C++ Data Structures",
+   "correct": true
+  },
+  {
+   "cert": "ap-computer-science-a",
+   "topic": "Impact of Program Design",
+   "kind": "open-section",
+   "match": "libretexts:eng-10232",
+   "title": "3.1: Program Design",
+   "correct": true
+  },
+  {
+   "cert": "ap-calculus-ab",
+   "topic": "Differentiating Inverse Functions",
+   "kind": "open-section",
+   "match": "libretexts:math-113978",
+   "title": "1.8: Inverse Functions",
+   "correct": false,
+   "reason": "inverse functions section without differentiation"
+  },
+  {
+   "cert": "ap-environmental-science",
+   "topic": "Solid Waste Disposal",
+   "kind": "open-section",
+   "match": "libretexts:bio-33019",
+   "title": "17: Solid Waste",
+   "correct": true
+  },
+  {
+   "cert": "ncees-fe-other-disciplines",
+   "topic": "Energy, impulse, and momentum equations (e.g., Bernoulli equation)",
+   "kind": "open-section",
+   "match": "libretexts:phys-3963",
+   "title": "14.8: Bernoulli\u2019s Equation",
+   "correct": true
+  },
+  {
+   "cert": "ap-macroeconomics",
+   "topic": "Aggregate Demand (AD)",
+   "kind": "open-section",
+   "match": "openstax:principles-economics-2e",
+   "title": "24.4 Shifts in Aggregate Demand",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-2",
+   "topic": "Electric Potential",
+   "kind": "open-section",
+   "match": "libretexts:phys-165671",
+   "title": "18.1: Electric Potential",
+   "correct": true
+  },
+  {
+   "cert": "faa-cfi",
+   "topic": "VMC Demonstration (AMEL, AMES)",
+   "kind": "open-section",
+   "match": "faa:airplane_handbook",
+   "title": "Chapter 13: Transition to Multiengine Airplanes",
+   "correct": true
+  },
+  {
+   "cert": "ap-computer-science-a",
+   "topic": "Searching Algorithms",
+   "kind": "open-section",
+   "match": "libretexts:eng-133125",
+   "title": "8.6: Array Algorithms- Searching",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-1",
+   "topic": "Angular Momentum and Angular Impulse",
+   "kind": "atom",
+   "match": "rotational",
+   "title": null,
+   "correct": true
+  },
+  {
+   "cert": "ap-statistics",
+   "topic": "Introducing Statistics: What Can We Learn from Data?",
+   "kind": "open-section",
+   "match": "libretexts:stats-2074",
+   "title": "1.1: What are Statistics?",
+   "correct": true
+  },
+  {
+   "cert": "ap-precalculus",
+   "topic": "Trigonometry and Polar Coordinates",
+   "kind": "open-section",
+   "match": "libretexts:math-1252",
+   "title": "10.3E: Polar Coordinates (Exercises)",
+   "correct": true
+  },
+  {
+   "cert": "ncees-fe-chemical",
+   "topic": "Measures of central tendencies and dispersions (e.g., mean, mode,",
+   "kind": "open-section",
+   "match": "libretexts:stats-20818",
+   "title": "3.1: Measures of Central Tendency",
+   "correct": true
+  },
+  {
+   "cert": "ap-calculus-bc",
+   "topic": "Riemann Sums, Summation Notation, and Definite Integral Notation",
+   "kind": "open-section",
+   "match": "libretexts:math-187309",
+   "title": "4.1: Riemann Sums",
+   "correct": true
+  },
+  {
+   "cert": "ap-united-states-history",
+   "topic": "Native American Societies Before European Contact",
+   "kind": "open-section",
+   "match": "libretexts:human-350548",
+   "title": "4.7: Native American (1600 \u2013 1800s)",
+   "correct": false,
+   "reason": "section covers after European contact"
+  },
+  {
+   "cert": "faa-cfi",
+   "topic": "Maneuvering with One Engine Inoperative (AMEL, AMES)",
+   "kind": "open-section",
+   "match": "faa:airplane_handbook",
+   "title": "Chapter 13: Transition to Multiengine Airplanes",
+   "correct": true
+  },
+  {
+   "cert": "ap-biology",
+   "topic": "Enzymes",
+   "kind": "open-section",
+   "match": "libretexts:bio-1764",
+   "title": "6.5: Enzymes",
+   "correct": true
+  },
+  {
+   "cert": "faa-atp",
+   "topic": "Powerplant Failure During Takeoff",
+   "kind": "open-section",
+   "match": "faa:airplane_handbook",
+   "title": "Chapter 18: Emergency Procedures",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-1",
+   "topic": "Conservation of Linear Momentum",
+   "kind": "open-section",
+   "match": "libretexts:phys-1990",
+   "title": "7.1: Linear Momentum",
+   "correct": true
+  },
+  {
+   "cert": "ncees-fs",
+   "topic": "Least squares adjustments",
+   "kind": "open-section",
+   "match": "libretexts:math-21797",
+   "title": "4.1: Least Squares",
+   "correct": true
+  },
+  {
+   "cert": "faa-cfi",
+   "topic": "Approach and Landing with an Inoperative Engine (Simulated)(AMEL, AMES)",
+   "kind": "open-section",
+   "match": "faa:airplane_handbook",
+   "title": "Chapter 9: Approaches and Landings",
+   "correct": false,
+   "reason": "multiengine content sits in chapter 13"
+  },
+  {
+   "cert": "faa-part-107",
+   "topic": "Radio Communications Procedures",
+   "kind": "open-section",
+   "match": "faa:phak",
+   "title": "Chapter 14: Airport Operations",
+   "correct": true
+  },
+  {
+   "cert": "isaca-cism",
+   "topic": "Strategic Planning (e.g., budgets, resources, business case)",
+   "kind": "open-section",
+   "match": "libretexts:biz-21288",
+   "title": "1.12: Budget Planning",
+   "correct": false,
+   "reason": "budget planning for security strategic planning"
+  },
+  {
+   "cert": "lpic-1",
+   "topic": "env",
+   "kind": "open-section",
+   "match": "wikibooks:en:Blender 3D: Noob to Pro",
+   "title": "env",
+   "correct": false,
+   "reason": "Blender env node for the Linux env command"
+  },
+  {
+   "cert": "cisco-cyberops-associate",
+   "topic": "2.3.g Encapsulation",
+   "kind": "open-section",
+   "match": "libretexts:eng-10580",
+   "title": "8.2: Encapsulation",
+   "correct": false,
+   "reason": "programming encapsulation for network encapsulation"
+  },
+  {
+   "cert": "ap-physics-1",
+   "topic": "Conservation of Linear Momentum",
+   "kind": "open-section",
+   "match": "libretexts:phys-3963",
+   "title": "9.6: Conservation of Linear Momentum (Part 2)",
+   "correct": true
+  }
+ ],
+ "uncovered": [
+  {
+   "cert": "lpic-2",
+   "topic": "Configure the system to load modules by names other than their file name.",
+   "sectionExists": false,
+   "expected": null
+  },
+  {
+   "cert": "ncees-fs",
+   "topic": "Coordinate geometry",
+   "sectionExists": true,
+   "expected": "analytic geometry sections"
+  },
+  {
+   "cert": "isaca-cism",
+   "topic": "Information Security Strategy Development",
+   "sectionExists": false,
+   "expected": null
+  },
+  {
+   "cert": "ms-dp-900",
+   "topic": "Describe features of common data stores including databases",
+   "sectionExists": true,
+   "expected": "database sections"
+  },
+  {
+   "cert": "ap-united-states-government-and-politics",
+   "topic": "First Amendment: Freedom of the Press",
+   "sectionExists": true,
+   "expected": "First Amendment sections in American Government"
+  },
+  {
+   "cert": "ncees-fe-other-disciplines",
+   "topic": "Data acquisition (e.g., logging, sampling rate, sampling range, filtering,",
+   "sectionExists": false,
+   "expected": null
+  },
+  {
+   "cert": "gcp-data-engineer",
+   "topic": "Sharing data. Considerations include",
+   "sectionExists": false,
+   "expected": null
+  },
+  {
+   "cert": "cisco-ccie-enterprise",
+   "topic": "1.1.e (iii) PortFast, BPDU guard, BPDU filter",
+   "sectionExists": false,
+   "expected": null
+  },
+  {
+   "cert": "cisco-ccie-enterprise",
+   "topic": "1.1.c (v) Normal range and extended range VLANs",
+   "sectionExists": false,
+   "expected": null
+  },
+  {
+   "cert": "juniper-jncia",
+   "topic": "CoS",
+   "sectionExists": false,
+   "expected": null
+  },
+  {
+   "cert": "ncees-fe-other-disciplines",
+   "topic": "Stress transformation and principal stresses, including stress-based",
+   "sectionExists": true,
+   "expected": "mechanics of materials stress transformation"
+  },
+  {
+   "cert": "isaca-crisc",
+   "topic": "Validate that risk responses have been executed according to risk action plans.",
+   "sectionExists": false,
+   "expected": null
+  },
+  {
+   "cert": "ap-united-states-history",
+   "topic": "Causation in Period 4",
+   "sectionExists": false,
+   "expected": null
+  },
+  {
+   "cert": "ase-a1",
+   "topic": "Inspect, flush, and test internal and external engine oil coolers",
+   "sectionExists": false,
+   "expected": null
+  },
+  {
+   "cert": "lpic-2",
+   "topic": "User-Level, Share-Level and AD security",
+   "sectionExists": false,
+   "expected": null
+  },
+  {
+   "cert": "ms-az-900",
+   "topic": "Describe Azure datacenters",
+   "sectionExists": false,
+   "expected": null
+  },
+  {
+   "cert": "ncees-fe-chemical",
+   "topic": "Calculus (e.g., single-variable, integral, differential)",
+   "sectionExists": true,
+   "expected": "calculus texts"
+  },
+  {
+   "cert": "ncees-fe-chemical",
+   "topic": "Codes of ethics (professional and technical societies)",
+   "sectionExists": true,
+   "expected": "engineering ethics codes"
+  },
+  {
+   "cert": "finra-series-7",
+   "topic": "Risk Analysis of Market-maker Accounts",
+   "sectionExists": false,
+   "expected": null
+  },
+  {
+   "cert": "ncees-pe-civil-geotechnical",
+   "topic": "Temporary and permanent soil erosion and scour protection measures",
+   "sectionExists": false,
+   "expected": null
+  },
+  {
+   "cert": "finra-series-6",
+   "topic": "Contacts current and potential customers in person and by telephone, mail and electronic",
+   "sectionExists": false,
+   "expected": null
+  },
+  {
+   "cert": "ase-a2",
+   "topic": "Research applicable vehicle and service information, such as vehicle service history,",
+   "sectionExists": false,
+   "expected": null
+  },
+  {
+   "cert": "ms-pl-300",
+   "topic": "Apply slicing and filtering",
+   "sectionExists": false,
+   "expected": null
+  },
+  {
+   "cert": "ms-az-204",
+   "topic": "Authenticate and authorize users by using the Microsoft Identity platform",
+   "sectionExists": false,
+   "expected": null
+  },
+  {
+   "cert": "ms-az-305",
+   "topic": "Recommend a solution for migrating databases",
+   "sectionExists": false,
+   "expected": null
+  }
+ ]
+}

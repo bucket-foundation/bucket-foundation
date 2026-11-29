@@ -1,0 +1,25 @@
+{
+ "certId": "isc2-ccsp",
+ "name": "CCSP",
+ "body": "ISC2",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [],
+ "sourceUrl": "https://www.isc2.org/certifications/ccsp/ccsp-certification-exam-outline",
+ "provenance": "unverified",
+ "reason": "domain names read as sentences",
+ "evidence": {
+  "markers": 41,
+  "linkRatio": 0.02,
+  "names": 148,
+  "badNames": 3,
+  "strong": 22,
+  "badDomains": 0,
+  "badExamples": [
+   "Data classification policies",
+   "Management plane (e.g., scheduling, orchestration, maintenance)",
+   "Policies (e.g., organizational, functional, cloud computing)"
+  ]
+ },
+ "method": "browser"
+}

@@ -1,0 +1,25 @@
+{
+ "certId": "offsec-oscp",
+ "name": "OffSec Certified Professional",
+ "body": "OffSec",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [],
+ "sourceUrl": "https://www.offsec.com/courses/pen-200/",
+ "provenance": "unverified",
+ "reason": "names read as links, navigation, news or questions: Take and pass a recertification exam within 6 months of the + expiration date; Security Operations Center (SOC) Analyst; Incident Responder",
+ "evidence": {
+  "markers": 4,
+  "linkRatio": 0.09,
+  "names": 40,
+  "badNames": 7,
+  "strong": 4,
+  "badDomains": 0,
+  "badExamples": [
+   "Take and pass a recertification exam within 6 months of the + expiration date",
+   "Security Operations Center (SOC) Analyst",
+   "Incident Responder"
+  ]
+ },
+ "method": "browser"
+}

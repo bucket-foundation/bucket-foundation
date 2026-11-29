@@ -1,0 +1,203 @@
+{
+ "certId": "isaca-cism",
+ "name": "CISM",
+ "body": "ISACA",
+ "sourceUrl": "https://www.isaca.org/credentialing/cism/cism-exam-content-outline#1",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [
+  {
+   "name": "DOMAIN 1 – INFORMATION SECURITY GOVERNANCE",
+   "topics": [
+    {
+     "name": "Organizational Purpose and Culture"
+    },
+    {
+     "name": "Legal, Regulatory, and Contractual Requirements"
+    },
+    {
+     "name": "Organizational Structures, Roles, and Responsibilities"
+    },
+    {
+     "name": "Information Security Strategy Development"
+    },
+    {
+     "name": "Enterprise Architecture"
+    },
+    {
+     "name": "Information Governance Frameworks and Standards"
+    },
+    {
+     "name": "Strategic Planning (e.g., budgets, resources, business case)"
+    }
+   ],
+   "weightPct": 18.0
+  },
+  {
+   "name": "DOMAIN 2 – INFORMATION SECURITY RISK MANAGEMENT",
+   "topics": [
+    {
+     "name": "Emerging Risk and Threat Landscape"
+    },
+    {
+     "name": "Vulnerability and Control Deficiency Analysis"
+    },
+    {
+     "name": "Risk Assessment and Analysis"
+    },
+    {
+     "name": "Risk Treatment/Risk Response Options"
+    },
+    {
+     "name": "Risk and Control Ownership"
+    },
+    {
+     "name": "Risk Monitoring and Reporting"
+    }
+   ],
+   "weightPct": 20.0
+  },
+  {
+   "name": "DOMAIN 3 – INFORMATION SECURITY PROGRAM",
+   "topics": [
+    {
+     "name": "Information Security Architecture"
+    },
+    {
+     "name": "Information Security Program Resources (e.g., people, process, technologies)"
+    },
+    {
+     "name": "Information Security Industry Standards and Frameworks"
+    },
+    {
+     "name": "Information Security Policies, Standards, Procedures, and Guidelines"
+    },
+    {
+     "name": "Information Asset Identification and Classification"
+    },
+    {
+     "name": "Information Security Control Design and Selection"
+    },
+    {
+     "name": "Information Security Program Metrics Development"
+    },
+    {
+     "name": "Information Security Control Implementation and Integrations"
+    },
+    {
+     "name": "Information Security Control Testing and Evaluation"
+    },
+    {
+     "name": "Information Security Awareness and Training"
+    },
+    {
+     "name": "Management of External Services (e.g., suppliers, third parties, nth parties)"
+    },
+    {
+     "name": "Information Security Program Metrics, Communications, and Reporting"
+    }
+   ],
+   "weightPct": 33.0
+  },
+  {
+   "name": "DOMAIN 4 – INCIDENT MANAGEMENT",
+   "topics": [
+    {
+     "name": "Incident Response Plan"
+    },
+    {
+     "name": "Business Impact Analysis (BIA)"
+    },
+    {
+     "name": "Business Continuity Plan (BCP)"
+    },
+    {
+     "name": "Disaster Recovery Plan (DRP)"
+    },
+    {
+     "name": "Incident Classification/Categorization"
+    },
+    {
+     "name": "Incident Management Training, Testing, and Evaluation"
+    },
+    {
+     "name": "Incident Management Tools and Techniques"
+    },
+    {
+     "name": "Incident Investigation and Evaluation"
+    },
+    {
+     "name": "Incident Containment Methods"
+    },
+    {
+     "name": "Incident Response Communications (e.g., reporting, notification, escalation)"
+    },
+    {
+     "name": "Incident Eradication and Recovery"
+    },
+    {
+     "name": "Post-incident Review Practices"
+    },
+    {
+     "name": "Establish and/or maintain an information security governance framework."
+    },
+    {
+     "name": "Integrate information security governance into organizational governance."
+    },
+    {
+     "name": "evelop business cases to support initiatives and investments in information security."
+    },
+    {
+     "name": "Evaluate and report information security metrics."
+    },
+    {
+     "name": "Integrate information security into operational functions of respective business units."
+    },
+    {
+     "name": "Ensure alignment of security architecture to enterprise architecture."
+    },
+    {
+     "name": "Update security architecture in accordance with changes to technology landscape."
+    },
+    {
+     "name": "Establish, promote, and maintain an information security awareness training program."
+    },
+    {
+     "name": "Integrate information security requirements into organizational processes."
+    },
+    {
+     "name": "Monitor technology landscape to identify potential impacts from emerging technologies."
+    },
+    {
+     "name": "Establish and maintain a regulatory landscape (e.g., legal, regulatory, compliance)."
+    },
+    {
+     "name": "Participate in and/or oversee the information security risk management life cycle."
+    },
+    {
+     "name": "Participate in and/or oversee the vulnerability management process."
+    },
+    {
+     "name": "Participate in and/or oversee threat management process (e.g., intelligence and modeling)."
+    },
+    {
+     "name": "Monitor for internal and external factors that may require reassessment of risk."
+    }
+   ],
+   "weightPct": 29.0
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 21,
+  "linkRatio": 0.5,
+  "names": 56,
+  "badNames": 2,
+  "strong": 14,
+  "badDomains": 0,
+  "badExamples": [
+   "Information Security Policies, Standards, Procedures, and Guidelines"
+  ]
+ }
+}

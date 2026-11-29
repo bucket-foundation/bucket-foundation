@@ -1,0 +1,125 @@
+{
+ "certId": "faa-instrument-rating",
+ "name": "Instrument Rating",
+ "body": "Federal Aviation Administration",
+ "sourceUrl": "https://www.faa.gov/training_testing/testing/acs/instrument_rating_airplane_acs_8.pdf",
+ "fetchedAt": "2026-11-27",
+ "format": "pdf",
+ "domains": [
+  {
+   "name": "Preflight Preparation",
+   "topics": [
+    {
+     "name": "Pilot Qualifications"
+    },
+    {
+     "name": "Weather Information"
+    },
+    {
+     "name": "Cross-Country Flight Planning"
+    }
+   ]
+  },
+  {
+   "name": "Preflight Procedures",
+   "topics": [
+    {
+     "name": "Aircraft Systems Related to Instrument Flight Rules (IFR) Operations"
+    },
+    {
+     "name": "Instrument Flight Deck Check"
+    }
+   ]
+  },
+  {
+   "name": "Air Traffic Control (ATC) Clearances and Procedures",
+   "topics": [
+    {
+     "name": "Compliance with Air Traffic Control Clearances"
+    },
+    {
+     "name": "Holding Procedures"
+    }
+   ]
+  },
+  {
+   "name": "Flight by Reference to Instruments",
+   "topics": [
+    {
+     "name": "Instrument Flight"
+    },
+    {
+     "name": "Recovery from Unusual Flight Attitudes"
+    },
+    {
+     "name": "Intercepting and Tracking Navigational Systems and DME Arcs"
+    },
+    {
+     "name": "Departure, En Route, and Arrival Operations"
+    }
+   ]
+  },
+  {
+   "name": "Instrument Approach Procedures",
+   "topics": [
+    {
+     "name": "Non-precision Approach"
+    },
+    {
+     "name": "Precision Approach"
+    },
+    {
+     "name": "Missed Approach"
+    },
+    {
+     "name": "Circling Approach"
+    },
+    {
+     "name": "Landing from an Instrument Approach"
+    }
+   ]
+  },
+  {
+   "name": "Emergency Operations",
+   "topics": [
+    {
+     "name": "Loss of Communications"
+    },
+    {
+     "name": "One Engine Inoperative (Simulated) during Straight-and-Level Flight and Turns (AMEL,"
+    },
+    {
+     "name": "Instrument Approach and Landing with an Inoperative Engine (Simulated) (AMEL, AMES)"
+    },
+    {
+     "name": "Approach with Loss of Primary Flight Instrument Indicators"
+    },
+    {
+     "name": "One Engine Inoperative (Simulated) during Straight-and-Level Flight and Turns (AMEL, AMES)"
+    }
+   ]
+  },
+  {
+   "name": "Postflight Procedures",
+   "topics": [
+    {
+     "name": "Checking Instruments and Equipment"
+    },
+    {
+     "name": "Intercepting and Tracking Navigational Systems and DME Arcs"
+    }
+   ]
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 61,
+  "linkRatio": 0.0,
+  "names": 30,
+  "badNames": 0,
+  "strong": 72,
+  "badDomains": 0,
+  "badExamples": []
+ }
+}

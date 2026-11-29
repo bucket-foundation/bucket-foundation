@@ -1,0 +1,349 @@
+{
+ "certId": "ms-az-104",
+ "name": "Microsoft Certified: Azure Administrator Associate",
+ "body": "Microsoft",
+ "sourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [
+  {
+   "name": "Manage Microsoft Entra users and groups",
+   "topics": [
+    {
+     "name": "Create users and groups"
+    },
+    {
+     "name": "Manage user and group properties"
+    },
+    {
+     "name": "Manage licenses in Microsoft Entra ID"
+    },
+    {
+     "name": "Manage external users"
+    },
+    {
+     "name": "Configure self-service password reset (SSPR)"
+    }
+   ]
+  },
+  {
+   "name": "Manage access to Azure resources",
+   "topics": [
+    {
+     "name": "Manage built-in Azure roles"
+    },
+    {
+     "name": "Assign roles at different scopes"
+    },
+    {
+     "name": "Interpret access assignments"
+    }
+   ]
+  },
+  {
+   "name": "Manage Azure subscriptions and governance",
+   "topics": [
+    {
+     "name": "Implement and manage Azure Policy"
+    },
+    {
+     "name": "Configure resource locks"
+    },
+    {
+     "name": "Apply and manage tags on resources"
+    },
+    {
+     "name": "Manage resource groups"
+    },
+    {
+     "name": "Manage subscriptions"
+    },
+    {
+     "name": "Manage costs by using alerts, budgets, and Azure Advisor recommendations"
+    },
+    {
+     "name": "Configure management groups"
+    }
+   ]
+  },
+  {
+   "name": "Configure access to storage",
+   "topics": [
+    {
+     "name": "Configure Azure Storage firewalls and virtual networks"
+    },
+    {
+     "name": "Create and use shared access signature (SAS) tokens"
+    },
+    {
+     "name": "Configure stored access policies"
+    },
+    {
+     "name": "Manage access keys"
+    },
+    {
+     "name": "Configure identity-based access for Azure Files"
+    }
+   ]
+  },
+  {
+   "name": "Configure and manage storage accounts",
+   "topics": [
+    {
+     "name": "Create and configure storage accounts"
+    },
+    {
+     "name": "Configure Azure Storage redundancy"
+    },
+    {
+     "name": "Configure object replication"
+    },
+    {
+     "name": "Configure storage account encryption"
+    },
+    {
+     "name": "Manage data by using Azure Storage Explorer and AzCopy"
+    }
+   ]
+  },
+  {
+   "name": "Configure Azure Files and Azure Blob Storage",
+   "topics": [
+    {
+     "name": "Create and configure a file share in Azure Files"
+    },
+    {
+     "name": "Create and configure a container in Azure Blob Storage"
+    },
+    {
+     "name": "Configure storage tiers"
+    },
+    {
+     "name": "Configure soft delete for blobs and containers"
+    },
+    {
+     "name": "Configure snapshots and soft delete for Azure Files"
+    },
+    {
+     "name": "Configure blob lifecycle management"
+    },
+    {
+     "name": "Configure blob versioning"
+    }
+   ]
+  },
+  {
+   "name": "Deploy and manage Azure compute resources",
+   "topics": [
+    {
+     "name": "Interpret an Azure Resource Manager template or a Bicep file"
+    },
+    {
+     "name": "Modify an existing Azure Resource Manager template"
+    },
+    {
+     "name": "Modify an existing Bicep file"
+    },
+    {
+     "name": "Deploy resources by using an Azure Resource Manager template or a Bicep file"
+    }
+   ],
+   "weightRange": [
+    20.0,
+    25.0
+   ]
+  },
+  {
+   "name": "Create and configure virtual machines",
+   "topics": [
+    {
+     "name": "Create a virtual machine"
+    },
+    {
+     "name": "Configure encryption at host for Azure virtual machines"
+    },
+    {
+     "name": "Move a virtual machine to another resource group, subscription, or region"
+    },
+    {
+     "name": "Manage virtual machine sizes"
+    },
+    {
+     "name": "Manage virtual machine disks"
+    },
+    {
+     "name": "Deploy virtual machines to availability zones and availability sets"
+    },
+    {
+     "name": "Deploy and configure an Azure Virtual Machine Scale Sets"
+    }
+   ]
+  },
+  {
+   "name": "Provision and manage containers in the Azure portal",
+   "topics": [
+    {
+     "name": "Create and manage an Azure Container Registry"
+    },
+    {
+     "name": "Provision a container by using Azure Container Instances"
+    },
+    {
+     "name": "Provision a container by using Azure Container Apps"
+    }
+   ]
+  },
+  {
+   "name": "Create and configure Azure App Service",
+   "topics": [
+    {
+     "name": "Provision an App Service plan"
+    },
+    {
+     "name": "Configure scaling for an App Service plan"
+    },
+    {
+     "name": "Create an App Service"
+    },
+    {
+     "name": "Configure certificates and Transport Layer Security (TLS) for an App Service"
+    },
+    {
+     "name": "Map an existing custom DNS name to an App Service"
+    },
+    {
+     "name": "Configure backup for an App Service"
+    },
+    {
+     "name": "Configure networking settings for an App Service"
+    },
+    {
+     "name": "Configure deployment slots for an App Service"
+    }
+   ]
+  },
+  {
+   "name": "Configure and manage virtual networks in Azure",
+   "topics": [
+    {
+     "name": "Create and configure virtual networks and subnets"
+    },
+    {
+     "name": "Create and configure virtual network peering"
+    },
+    {
+     "name": "Configure public IP addresses"
+    },
+    {
+     "name": "Configure user-defined routes"
+    },
+    {
+     "name": "Troubleshoot network connectivity"
+    }
+   ]
+  },
+  {
+   "name": "Configure secure access to virtual networks",
+   "topics": [
+    {
+     "name": "Create and configure network security groups (NSGs) and application security groups"
+    },
+    {
+     "name": "Evaluate effective security rules in NSGs"
+    },
+    {
+     "name": "Implement Azure Bastion"
+    },
+    {
+     "name": "Configure service endpoints for Azure platform as a service (PaaS)"
+    },
+    {
+     "name": "Configure private endpoints for Azure PaaS"
+    }
+   ]
+  },
+  {
+   "name": "Configure name resolution and load balancing",
+   "topics": [
+    {
+     "name": "Configure Azure DNS"
+    },
+    {
+     "name": "Configure an internal or public load balancer"
+    },
+    {
+     "name": "Troubleshoot load balancing"
+    }
+   ]
+  },
+  {
+   "name": "Monitor resources in Azure",
+   "topics": [
+    {
+     "name": "Interpret metrics in Azure Monitor"
+    },
+    {
+     "name": "Configure log settings in Azure Monitor"
+    },
+    {
+     "name": "Query and analyze logs in Azure Monitor"
+    },
+    {
+     "name": "Set up alert rules, action groups, and alert processing rules in Azure Monitor"
+    },
+    {
+     "name": "Use Azure Network Watcher and Connection monitor"
+    }
+   ]
+  },
+  {
+   "name": "Implement backup and recovery",
+   "topics": [
+    {
+     "name": "Create a Recovery Services vault"
+    },
+    {
+     "name": "Create an Azure Backup vault"
+    },
+    {
+     "name": "Create and configure a backup policy"
+    },
+    {
+     "name": "Perform backup and restore operations by using Azure Backup"
+    },
+    {
+     "name": "Configure Azure Site Recovery for Azure resources"
+    },
+    {
+     "name": "Perform a failover to a secondary region by using Site Recovery"
+    },
+    {
+     "name": "Configure and interpret reports and alerts for backups"
+    }
+   ]
+  },
+  {
+   "name": "Additional resources",
+   "topics": [
+    {
+     "name": "Last updated on 2026-11-23"
+    }
+   ]
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 10,
+  "linkRatio": 0.1,
+  "names": 96,
+  "badNames": 6,
+  "strong": 13,
+  "badDomains": 0,
+  "badExamples": [
+   "Implement and manage Azure Policy",
+   "Apply and manage tags on resources",
+   "Configure stored access policies"
+  ]
+ }
+}

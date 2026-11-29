@@ -1,0 +1,228 @@
+{
+ "certId": "ms-sc-900",
+ "name": "Microsoft Certified: Security, Compliance, and Identity Fundamentals",
+ "body": "Microsoft",
+ "sourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-900",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [
+  {
+   "name": "Describe security and compliance concepts",
+   "topics": [
+    {
+     "name": "Describe the shared responsibility model"
+    },
+    {
+     "name": "Describe defense-in-depth"
+    },
+    {
+     "name": "Describe the Zero Trust model"
+    },
+    {
+     "name": "Describe encryption and hashing"
+    },
+    {
+     "name": "Describe Governance, Risk, and Compliance (GRC) concepts"
+    }
+   ]
+  },
+  {
+   "name": "Define identity concepts",
+   "topics": [
+    {
+     "name": "Define identity as the primary security perimeter"
+    },
+    {
+     "name": "Define authentication"
+    },
+    {
+     "name": "Define authorization"
+    },
+    {
+     "name": "Describe identity providers"
+    },
+    {
+     "name": "Describe the concept of directory services and Active Directory"
+    },
+    {
+     "name": "Describe the concept of federation"
+    }
+   ]
+  },
+  {
+   "name": "Describe identity protection and governance capabilities of Microsoft Entra",
+   "topics": [
+    {
+     "name": "Describe Microsoft Entra ID Governance"
+    },
+    {
+     "name": "Describe access reviews"
+    },
+    {
+     "name": "Describe the capabilities of Microsoft Entra Privileged Identity Management"
+    },
+    {
+     "name": "Describe Microsoft Entra ID Protection"
+    }
+   ]
+  },
+  {
+   "name": "Describe core infrastructure security services in Azure",
+   "topics": [
+    {
+     "name": "Describe Azure DDoS Protection"
+    },
+    {
+     "name": "Describe Azure Firewall"
+    },
+    {
+     "name": "Describe Azure Web Application Firewall (WAF)"
+    },
+    {
+     "name": "Describe network segmentation with Azure virtual networks"
+    },
+    {
+     "name": "Describe network security groups (NSGs)"
+    },
+    {
+     "name": "Describe Azure Bastion"
+    },
+    {
+     "name": "Describe Azure Key Vault"
+    }
+   ]
+  },
+  {
+   "name": "Describe security management capabilities of Azure",
+   "topics": [
+    {
+     "name": "Describe Microsoft Defender for Cloud"
+    },
+    {
+     "name": "Describe Cloud Security Posture Management (CSPM)"
+    },
+    {
+     "name": "Describe enhanced security features provided by cloud workload protection"
+    }
+   ]
+  },
+  {
+   "name": "Describe capabilities of Microsoft Sentinel",
+   "topics": [
+    {
+     "name": "Describe threat detection and mitigation capabilities in Microsoft Sentinel"
+    }
+   ]
+  },
+  {
+   "name": "Describe threat protection with Microsoft Defender XDR",
+   "topics": [
+    {
+     "name": "Describe Microsoft Defender XDR services"
+    },
+    {
+     "name": "Describe Microsoft Defender for Office 365"
+    },
+    {
+     "name": "Describe Microsoft Defender for Endpoint"
+    },
+    {
+     "name": "Describe Microsoft Defender for Cloud Apps"
+    },
+    {
+     "name": "Describe Microsoft Defender for Identity"
+    },
+    {
+     "name": "Describe Microsoft Defender Vulnerability Management"
+    },
+    {
+     "name": "Describe Microsoft Threat Intelligence"
+    },
+    {
+     "name": "Describe the Microsoft Defender portal"
+    }
+   ]
+  },
+  {
+   "name": "Describe the capabilities of Microsoft compliance solutions",
+   "topics": [
+    {
+     "name": "Describe the Service Trust Portal offerings"
+    }
+   ],
+   "weightRange": [
+    20.0,
+    25.0
+   ]
+  },
+  {
+   "name": "Describe compliance management capabilities of Microsoft Purview",
+   "topics": [
+    {
+     "name": "Describe the Microsoft Purview portal"
+    },
+    {
+     "name": "Describe Compliance Manager"
+    },
+    {
+     "name": "Describe the uses and benefits of compliance score"
+    },
+    {
+     "name": "Describe the data classification capabilities"
+    },
+    {
+     "name": "Describe the benefits of Content explorer and Activity explorer"
+    },
+    {
+     "name": "Describe sensitivity labels and sensitivity label policies"
+    },
+    {
+     "name": "Describe data loss prevention (DLP)"
+    },
+    {
+     "name": "Describe records management"
+    },
+    {
+     "name": "Describe retention policies, retention labels, and retention label policies"
+    }
+   ]
+  },
+  {
+   "name": "Describe insider risk, eDiscovery, and audit capabilities in Microsoft Purview",
+   "topics": [
+    {
+     "name": "Describe insider risk management"
+    },
+    {
+     "name": "Describe eDiscovery solutions in Microsoft Purview"
+    },
+    {
+     "name": "Describe audit solutions in Microsoft Purview"
+    }
+   ]
+  },
+  {
+   "name": "Additional resources",
+   "topics": [
+    {
+     "name": "Last updated on 2026-09-21"
+    }
+   ]
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 8,
+  "linkRatio": 0.11,
+  "names": 59,
+  "badNames": 5,
+  "strong": 11,
+  "badDomains": 0,
+  "badExamples": [
+   "Describe sensitivity labels and sensitivity label policies",
+   "Describe retention policies, retention labels, and retention label policies",
+   "Last updated on 2026-09-21"
+  ]
+ }
+}

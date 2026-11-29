@@ -1,0 +1,25 @@
+{
+ "certId": "isc2-csslp",
+ "name": "CSSLP",
+ "body": "ISC2",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [],
+ "sourceUrl": "https://www.isc2.org/certifications/csslp/csslp-certification-exam-outline",
+ "provenance": "unverified",
+ "reason": "domain names read as sentences",
+ "evidence": {
+  "markers": 45,
+  "linkRatio": 0.01,
+  "names": 165,
+  "badNames": 4,
+  "strong": 25,
+  "badDomains": 0,
+  "badExamples": [
+   "Security management interfaces, out-of-band management, log interfaces",
+   "Security policy implementation",
+   "Audit of security policy compliance (e.g., secure software development practices)"
+  ]
+ },
+ "method": "browser"
+}

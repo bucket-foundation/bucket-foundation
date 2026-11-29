@@ -1,0 +1,25 @@
+{
+ "certId": "abrsm-grades",
+ "name": "ABRSM Music Grades 1 to 8",
+ "body": "ABRSM",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [],
+ "sourceUrl": "https://www.abrsm.org/",
+ "provenance": "unverified",
+ "reason": "names read as links, navigation, news or questions: Article; Publications; Apps",
+ "evidence": {
+  "markers": 19,
+  "linkRatio": 0.21,
+  "names": 45,
+  "badNames": 43,
+  "strong": 16,
+  "badDomains": 0,
+  "badExamples": [
+   "Article",
+   "Publications",
+   "Apps"
+  ]
+ },
+ "method": "browser"
+}

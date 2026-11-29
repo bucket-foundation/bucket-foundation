@@ -1,0 +1,108 @@
+{
+ "certId": "faa-amt",
+ "name": "Aviation Mechanic Certificate, Airframe and Powerplant",
+ "body": "Federal Aviation Administration",
+ "sourceUrl": "https://www.faa.gov/training_testing/testing/acs/Aviation_Mechanic_Certification_Standards.pdf",
+ "fetchedAt": "2026-11-27",
+ "format": "pdf",
+ "domains": [
+  {
+   "name": "General",
+   "topics": [
+    {
+     "name": "Fundamentals of Electricity and Electronics"
+    },
+    {
+     "name": "Aircraft Drawings"
+    },
+    {
+     "name": "Weight and Balance"
+    },
+    {
+     "name": "Fluid Lines and Fittings"
+    },
+    {
+     "name": "Aircraft Materials, Hardware, and Processes"
+    },
+    {
+     "name": "Ground Operations and Servicing"
+    },
+    {
+     "name": "Cleaning and Corrosion Control"
+    },
+    {
+     "name": "Mathematics"
+    }
+   ]
+  },
+  {
+   "name": "Airframe",
+   "topics": [
+    {
+     "name": "Metallic Structures"
+    },
+    {
+     "name": "Non-Metallic Structures"
+    },
+    {
+     "name": "Flight Controls"
+    },
+    {
+     "name": "Airframe Inspection"
+    },
+    {
+     "name": "Landing Gear Systems"
+    },
+    {
+     "name": "Hydraulic and Pneumatic Systems"
+    },
+    {
+     "name": "Environmental Systems"
+    },
+    {
+     "name": "Aircraft Instrument Systems"
+    }
+   ]
+  },
+  {
+   "name": "Powerplant",
+   "topics": [
+    {
+     "name": "Reciprocating Engines"
+    },
+    {
+     "name": "Turbine Engines"
+    },
+    {
+     "name": "Engine Inspection"
+    },
+    {
+     "name": "Engine Instrument Systems"
+    },
+    {
+     "name": "Engine Fire Protection Systems"
+    },
+    {
+     "name": "Engine Electrical Systems"
+    },
+    {
+     "name": "Engine Lubrication Systems"
+    },
+    {
+     "name": "Ignition and Starting Systems"
+    }
+   ]
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 23,
+  "linkRatio": 0.0,
+  "names": 27,
+  "badNames": 0,
+  "strong": 8,
+  "badDomains": 0,
+  "badExamples": []
+ }
+}

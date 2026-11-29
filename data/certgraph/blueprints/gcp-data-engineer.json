@@ -1,0 +1,108 @@
+{
+ "certId": "gcp-data-engineer",
+ "name": "Google Cloud Professional Data Engineer",
+ "body": "Google Cloud",
+ "sourceUrl": "https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf",
+ "fetchedAt": "2026-11-27",
+ "format": "pdf",
+ "domains": [
+  {
+   "name": "Designing data processing systems",
+   "topics": [
+    {
+     "name": "Designing for security and compliance. Considerations include"
+    },
+    {
+     "name": "Designing for reliability and fidelity. Considerations include"
+    },
+    {
+     "name": "Designing for flexibility and portability. Considerations include"
+    },
+    {
+     "name": "Designing data migrations. Considerations include"
+    }
+   ],
+   "weightPct": 22.0
+  },
+  {
+   "name": "Ingesting and processing the data",
+   "topics": [
+    {
+     "name": "Planning the data pipelines. Considerations include"
+    },
+    {
+     "name": "Building the pipelines. Considerations include"
+    },
+    {
+     "name": "Deploying and operationalizing the pipelines. Considerations include"
+    }
+   ],
+   "weightPct": 25.0
+  },
+  {
+   "name": "Storing the data",
+   "topics": [
+    {
+     "name": "Selecting storage systems. Considerations include"
+    },
+    {
+     "name": "Planning for using a data warehouse. Considerations include"
+    },
+    {
+     "name": "Using a data lake. Considerations include"
+    },
+    {
+     "name": "Designing for a data platform. Considerations include"
+    }
+   ],
+   "weightPct": 20.0
+  },
+  {
+   "name": "Preparing and using data for analysis",
+   "topics": [
+    {
+     "name": "Preparing data for visualization. Considerations include"
+    },
+    {
+     "name": "Preparing data for AI and ML. Considerations include"
+    },
+    {
+     "name": "Sharing data. Considerations include"
+    }
+   ],
+   "weightPct": 15.0
+  },
+  {
+   "name": "Maintaining and automating data workloads",
+   "topics": [
+    {
+     "name": "Optimizing resources. Considerations include"
+    },
+    {
+     "name": "Designing automation and repeatability. Considerations include"
+    },
+    {
+     "name": "Organizing workloads based on business requirements. Considerations include"
+    },
+    {
+     "name": "Monitoring and troubleshooting processes. Considerations include"
+    },
+    {
+     "name": "Maintaining awareness of failures and mitigating impact. Considerations include"
+    }
+   ],
+   "weightPct": 18.0
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 5,
+  "linkRatio": 0.0,
+  "names": 24,
+  "badNames": 0,
+  "strong": 6,
+  "badDomains": 0,
+  "badExamples": []
+ }
+}

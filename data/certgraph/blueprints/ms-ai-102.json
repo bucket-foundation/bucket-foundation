@@ -1,0 +1,415 @@
+{
+ "certId": "ms-ai-102",
+ "name": "Microsoft Certified: Azure AI Engineer Associate",
+ "body": "Microsoft",
+ "sourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-102",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [
+  {
+   "name": "Select the appropriate Microsoft Foundry Services",
+   "topics": [
+    {
+     "name": "Select the appropriate service for a generative AI solution"
+    },
+    {
+     "name": "Select the appropriate service for a computer vision solution"
+    },
+    {
+     "name": "Select the appropriate service for a natural language processing solution"
+    },
+    {
+     "name": "Select the appropriate service for a speech solution"
+    },
+    {
+     "name": "Select the appropriate service for an information extraction solution"
+    },
+    {
+     "name": "Select the appropriate service for a knowledge mining solution"
+    }
+   ]
+  },
+  {
+   "name": "Plan, create and deploy a Microsoft Foundry Service",
+   "topics": [
+    {
+     "name": "Plan for a solution that meets Responsible AI principles"
+    },
+    {
+     "name": "Create an Azure AI resource"
+    },
+    {
+     "name": "Choose the appropriate AI models for your solution"
+    },
+    {
+     "name": "Deploy AI models using the appropriate deployment options"
+    },
+    {
+     "name": "Install and utilize the appropriate SDKs and APIs"
+    },
+    {
+     "name": "Determine a default endpoint for a service"
+    },
+    {
+     "name": "Plan and implement a container deployment"
+    }
+   ]
+  },
+  {
+   "name": "Manage, monitor, and secure a Microsoft Foundry Service",
+   "topics": [
+    {
+     "name": "Monitor an Azure AI resource"
+    },
+    {
+     "name": "Manage costs for Microsoft Foundry Services"
+    },
+    {
+     "name": "Manage and protect account keys"
+    },
+    {
+     "name": "Manage authentication for a Microsoft Foundry Service resource"
+    }
+   ]
+  },
+  {
+   "name": "Implement AI solutions responsibly",
+   "topics": [
+    {
+     "name": "Implement content moderation solutions"
+    },
+    {
+     "name": "Configure responsible AI insights, including content safety"
+    },
+    {
+     "name": "Implement responsible AI, including content filters and blocklists"
+    },
+    {
+     "name": "Prevent harmful behavior, including prompt shields and harm detection"
+    },
+    {
+     "name": "Design a responsible AI governance framework"
+    }
+   ]
+  },
+  {
+   "name": "Build generative AI solutions with Microsoft Foundry",
+   "topics": [
+    {
+     "name": "Plan and prepare for a generative AI solution"
+    },
+    {
+     "name": "Deploy a hub, project, and necessary resources with Microsoft Foundry"
+    },
+    {
+     "name": "Deploy the appropriate generative AI model for your use case"
+    },
+    {
+     "name": "Implement a prompt flow solution"
+    },
+    {
+     "name": "Implement a RAG pattern by grounding a model in your data"
+    },
+    {
+     "name": "Evaluate models and flows"
+    },
+    {
+     "name": "Integrate your project into an application with Microsoft Foundry SDK"
+    },
+    {
+     "name": "Utilize prompt templates in your generative AI solution"
+    }
+   ]
+  },
+  {
+   "name": "Use Azure OpenAI in Foundry Models to generate content",
+   "topics": [
+    {
+     "name": "Provision an Azure OpenAI in Foundry Models resource"
+    },
+    {
+     "name": "Select and deploy an Azure OpenAI model"
+    },
+    {
+     "name": "Submit prompts to generate code and natural language responses"
+    },
+    {
+     "name": "Use the DALL-E model to generate images"
+    },
+    {
+     "name": "Integrate Azure OpenAI into your own application"
+    },
+    {
+     "name": "Use large multimodal models in Azure OpenAI"
+    }
+   ]
+  },
+  {
+   "name": "Optimize and operationalize a generative AI solution",
+   "topics": [
+    {
+     "name": "Configure parameters to control generative behavior"
+    },
+    {
+     "name": "Enable tracing and collect feedback"
+    },
+    {
+     "name": "Implement model reflection"
+    },
+    {
+     "name": "Deploy containers for use on local and edge devices"
+    },
+    {
+     "name": "Implement orchestration of multiple generative AI models"
+    },
+    {
+     "name": "Apply prompt engineering techniques to improve responses"
+    },
+    {
+     "name": "Fine-tune a generative model"
+    }
+   ]
+  },
+  {
+   "name": "Create custom agents",
+   "topics": [
+    {
+     "name": "Understand the role and use cases of an agent"
+    },
+    {
+     "name": "Configure the necessary resources to build an agent"
+    },
+    {
+     "name": "Create an agent with the Microsoft Foundry Agent Service"
+    },
+    {
+     "name": "Implement complex agents with Microsoft Agent Framework"
+    },
+    {
+     "name": "Test, optimize and deploy an agent"
+    }
+   ]
+  },
+  {
+   "name": "Analyze images",
+   "topics": [
+    {
+     "name": "Select visual features to meet image processing requirements"
+    },
+    {
+     "name": "Detect objects in images and generate image tags"
+    },
+    {
+     "name": "Include image analysis features in an image processing request"
+    },
+    {
+     "name": "Interpret image processing responses"
+    },
+    {
+     "name": "Extract text from images using Azure Vision in Foundry Tools"
+    },
+    {
+     "name": "Convert handwritten text using Azure Vision in Foundry Tools"
+    }
+   ]
+  },
+  {
+   "name": "Implement custom vision models",
+   "topics": [
+    {
+     "name": "Choose between image classification and object detection models"
+    },
+    {
+     "name": "Label images"
+    },
+    {
+     "name": "Train a custom image model, including image classification and object detection"
+    },
+    {
+     "name": "Evaluate custom vision model metrics"
+    },
+    {
+     "name": "Publish a custom vision model"
+    },
+    {
+     "name": "Consume a custom vision model"
+    },
+    {
+     "name": "Build a custom vision model code first"
+    }
+   ]
+  },
+  {
+   "name": "Analyze videos",
+   "topics": [
+    {
+     "name": "Use Azure AI Video Indexer to extract insights from a video or live stream"
+    }
+   ]
+  },
+  {
+   "name": "Analyze and translate text",
+   "topics": [
+    {
+     "name": "Extract key phrases and entities"
+    },
+    {
+     "name": "Determine sentiment of text"
+    },
+    {
+     "name": "Detect the language used in text"
+    },
+    {
+     "name": "Detect personally identifiable information (PII) in text"
+    },
+    {
+     "name": "Translate text and documents by using the Azure Translator in Foundry Tools service"
+    }
+   ]
+  },
+  {
+   "name": "Process and translate speech",
+   "topics": [
+    {
+     "name": "Integrate generative AI speaking capabilities in an application"
+    },
+    {
+     "name": "Implement text-to-speech and speech-to-text using Azure Speech in Foundry Tools"
+    },
+    {
+     "name": "Improve text-to-speech by using Speech Synthesis Markup Language (SSML)"
+    },
+    {
+     "name": "Implement custom speech solutions with Azure Speech in Foundry Tools"
+    },
+    {
+     "name": "Implement intent and keyword recognition with Azure Speech in Foundry Tools"
+    }
+   ]
+  },
+  {
+   "name": "Implement custom language models",
+   "topics": [
+    {
+     "name": "Create intents, entities, and add utterances"
+    },
+    {
+     "name": "Train, evaluate, deploy, and test a language understanding model"
+    },
+    {
+     "name": "Optimize, backup, and recover language understanding model"
+    },
+    {
+     "name": "Consume a language model from a client application"
+    },
+    {
+     "name": "Create a custom question answering project"
+    },
+    {
+     "name": "Add question-and-answer pairs and import sources for question answering"
+    },
+    {
+     "name": "Train, test, and publish a knowledge base"
+    },
+    {
+     "name": "Create a multi-turn conversation"
+    },
+    {
+     "name": "Add alternate phrasing and chit-chat to a knowledge base"
+    },
+    {
+     "name": "Export a knowledge base"
+    },
+    {
+     "name": "Create a multi-language question answering solution"
+    },
+    {
+     "name": "Implement custom translation, including training, improving, and publishing a custom model"
+    }
+   ]
+  },
+  {
+   "name": "Implement an Azure AI Search solution",
+   "topics": [
+    {
+     "name": "Provision an Azure AI Search resource, create an index, and define a skillset"
+    },
+    {
+     "name": "Create data sources and indexers"
+    },
+    {
+     "name": "Implement custom skills and include them in a skillset"
+    },
+    {
+     "name": "Create and run an indexer"
+    },
+    {
+     "name": "Query an index, including syntax, sorting, filtering, and wildcards"
+    },
+    {
+     "name": "Manage Knowledge Store projections, including file, object, and table projections"
+    },
+    {
+     "name": "Implement semantic and vector store solutions"
+    }
+   ]
+  },
+  {
+   "name": "Implement an Azure Document Intelligence in Foundry Tools solution",
+   "topics": [
+    {
+     "name": "Provision a Document Intelligence resource"
+    },
+    {
+     "name": "Use prebuilt models to extract data from documents"
+    },
+    {
+     "name": "Implement a custom document intelligence model"
+    },
+    {
+     "name": "Train, test, and publish a custom document intelligence model"
+    },
+    {
+     "name": "Create a composed document intelligence model"
+    }
+   ]
+  },
+  {
+   "name": "Extract information with Azure Content Understanding in Foundry Tools",
+   "topics": [
+    {
+     "name": "Create an OCR pipeline to extract text from images and documents"
+    },
+    {
+     "name": "Summarize, classify, and detect attributes of documents"
+    },
+    {
+     "name": "Extract entities, tables, and images from documents"
+    }
+   ]
+  },
+  {
+   "name": "Additional resources",
+   "topics": [
+    {
+     "name": "Last updated on 2025-12-23"
+    }
+   ]
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 12,
+  "linkRatio": 0.07,
+  "names": 118,
+  "badNames": 8,
+  "strong": 15,
+  "badDomains": 0,
+  "badExamples": [
+   "Choose the appropriate AI models for your solution",
+   "Deploy the appropriate generative AI model for your use case",
+   "Implement a RAG pattern by grounding a model in your data"
+  ]
+ }
+}

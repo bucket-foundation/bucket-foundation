@@ -6,6 +6,8 @@ import { deckLabel, loadCorpus, loadDecks, type Deck } from "@/lib/academy/corpu
 import { gripSphere, type GripSphere } from "@/lib/academy/grip-sphere";
 import { exportLocal, webProgressStore } from "@/lib/academy/progress-store";
 import type { EngineState } from "@/lib/academy/engine";
+import GoalPick from "./GoalPick";
+import CertGoalPath from "./CertGoalPath";
 import { BTN_PRIMARY, EmptyState, ErrorState, LoadingState, PageHeader, Panel } from "@/components/ui";
 
 const FOCUS = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--gold-deep)]";
@@ -72,6 +74,9 @@ export default function LearnHome() {
         lede="Every branch of the canon as a foundations-first deck: read an atom, retrieve it, and the scheduler brings it back before you forget."
         actions={next ? <Link href={`/research-os/learn/${next.deck.id}/study`} className={BTN_PRIMARY}>{next.due > 0 ? `review ${deckLabel(next.deck)}` : `continue ${deckLabel(next.deck)}`}</Link> : undefined}
       />
+
+      <GoalPick />
+      <CertGoalPath />
 
       {error ? (
         <ErrorState title="The decks did not load" body="The corpus files are missing from this deployment." />

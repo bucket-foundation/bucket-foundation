@@ -1,0 +1,529 @@
+{
+ "date": "2026-11-28",
+ "seed": 91173,
+ "drawnFrom": "coverage after the bkt-4mi2j licence audit, matcher unchanged, excluding every cert and topic pair in coverage-holdout.json and coverage-gold.json",
+ "floors": {
+  "precision": 0.85,
+  "recall": 0.5,
+  "setBeforeLabelling": true
+ },
+ "labelledBy": "agent, after the floors were committed in 9cb6baf098 and before any matcher change",
+ "matches": [
+  {
+   "cert": "faa-private-pilot",
+   "topic": "Soft-Field Approach and Landing (ASEL)",
+   "kind": "open-section",
+   "match": "faa:airplane_handbook",
+   "title": "Chapter 14: Transition to Tailwheel Airplanes",
+   "heading": "Chapter 14: Transition to Tailwheel Airplanes",
+   "correct": false,
+   "reason": "tailwheel transition chapter for a nosewheel soft-field task"
+  },
+  {
+   "cert": "ap-united-states-history",
+   "topic": "The Articles of Confederation",
+   "kind": "open-section",
+   "match": "libretexts:socialsci-153647",
+   "title": "2.3: The Articles of Confederation",
+   "heading": "2.3: The Articles of Confederation",
+   "correct": true
+  },
+  {
+   "cert": "lpic-1",
+   "topic": "Identify shared libraries.",
+   "kind": "open-section",
+   "match": "libretexts:eng-77114",
+   "title": "9.5: Code Sharing",
+   "heading": "9.5: Code Sharing",
+   "correct": false,
+   "reason": "code sharing in programming for Linux shared libraries"
+  },
+  {
+   "cert": "ap-biology",
+   "topic": "Origins of Life on Earth",
+   "kind": "open-section",
+   "match": "libretexts:bio-149844",
+   "title": "3.1.1: A Brief History of Life on Earth",
+   "heading": "3.1.1: A Brief History of Life on Earth",
+   "correct": true
+  },
+  {
+   "cert": "finra-series-57",
+   "topic": "Market Access",
+   "kind": "open-section",
+   "match": "libretexts:biz-88468",
+   "title": "13.11: Summary- Interest Rates, the Corporation, and Financial Markets",
+   "heading": "13.11: Summary- Interest Rates, the Corporation, and Financial Markets",
+   "correct": false,
+   "reason": "interest rate summary for market access rules"
+  },
+  {
+   "cert": "faa-cfi",
+   "topic": "Airworthiness Requirements",
+   "kind": "open-section",
+   "match": "faa:acs",
+   "title": "Commercial Pilot for Rotorcraft Category Helicopter Rating (FAA-S-ACS-16)",
+   "heading": "Risk",
+   "correct": false,
+   "reason": "rotorcraft ACS risk element for airplane airworthiness"
+  },
+  {
+   "cert": "faa-instrument-rating",
+   "topic": "Landing from an Instrument Approach",
+   "kind": "open-section",
+   "match": "faa:airplane_handbook",
+   "title": "Chapter 11: Night Operations",
+   "heading": "Approaches and Landings",
+   "correct": false,
+   "reason": "night operations chapter for an instrument approach landing"
+  },
+  {
+   "cert": "isaca-cisa",
+   "topic": "Post-implementation Review",
+   "kind": "open-section",
+   "match": "libretexts:biz-157148",
+   "title": "10: IG for Privacy, Security, and Data Protection",
+   "heading": "10: IG for Privacy, Security, and Data Protection",
+   "correct": false,
+   "reason": "privacy governance chapter for post-implementation review"
+  },
+  {
+   "cert": "ap-united-states-history",
+   "topic": "The End of the Cold War",
+   "kind": "open-section",
+   "match": "wikibooks:en:Outline of U.S. History",
+   "title": "The New Conservatism and a New World Order",
+   "heading": "End to the Cold War",
+   "correct": true
+  },
+  {
+   "cert": "ap-computer-science-a",
+   "topic": "Nested if Statements",
+   "kind": "open-section",
+   "match": "libretexts:eng-10232",
+   "title": "13.1: Nested If Then Else",
+   "heading": "13.1: Nested If Then Else",
+   "correct": true
+  },
+  {
+   "cert": "faa-private-pilot",
+   "topic": "Forward Slip to a Landing (ASEL, ASES)",
+   "kind": "open-section",
+   "match": "faa:glider_handbook",
+   "title": "Chapter 03: Aerodynamics of Flight",
+   "heading": "Forward Slip",
+   "correct": false,
+   "reason": "glider handbook for an airplane cert"
+  },
+  {
+   "cert": "faa-commercial-pilot",
+   "topic": "Normal Approach and Landing",
+   "kind": "open-section",
+   "match": "faa:airplane_handbook",
+   "title": "Chapter 9: Approaches and Landings",
+   "heading": "Chapter 9: Approaches and Landings",
+   "correct": true
+  },
+  {
+   "cert": "cisco-cyberops-associate",
+   "topic": "2.4.c Transaction data",
+   "kind": "open-section",
+   "match": "wikibooks:en:Structured Query Language",
+   "title": "Transactions",
+   "heading": "Transactions",
+   "correct": false,
+   "reason": "SQL transactions for security transaction data"
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Weak Acid and Base Equilibria",
+   "kind": "open-section",
+   "match": "libretexts:chem-431413",
+   "title": "10.E: Acid-Base Equilibria - Homework",
+   "heading": "10.E: Acid-Base Equilibria - Homework",
+   "correct": true
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Photoelectron Spectroscopy",
+   "kind": "open-section",
+   "match": "libretexts:chem-550612",
+   "title": "5.2.4: Photoelectron Spectroscopy",
+   "heading": "5.2.4: Photoelectron Spectroscopy",
+   "correct": true
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Elementary Reactions",
+   "kind": "open-section",
+   "match": "libretexts:chem-151654",
+   "title": "5.7: Rate Laws for Elementary Processes",
+   "heading": "5.7: Rate Laws for Elementary Processes",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-c-electricity-and-magnetism",
+   "topic": "Resistance, Resistivity,",
+   "kind": "open-section",
+   "match": "libretexts:phys-1419",
+   "title": "20.3: Resistance and Resistivity",
+   "heading": "20.3: Resistance and Resistivity",
+   "correct": true
+  },
+  {
+   "cert": "ap-european-history",
+   "topic": "Social Reform",
+   "kind": "open-section",
+   "match": "libretexts:human-7862",
+   "title": "13.3: American Antebellum Reform",
+   "heading": "13.3: American Antebellum Reform",
+   "correct": false,
+   "reason": "American antebellum reform for European social reform"
+  },
+  {
+   "cert": "ap-human-geography",
+   "topic": "The Industrial Revolution",
+   "kind": "open-section",
+   "match": "libretexts:human-9329",
+   "title": "8.6: The Rise of Industrial Labor in Antebellum America",
+   "heading": "8.6: The Rise of Industrial Labor in Antebellum America",
+   "correct": false,
+   "reason": "American industrial labor for the industrial revolution in human geography"
+  },
+  {
+   "cert": "ncees-fe-electrical-and-computer",
+   "topic": "Boolean logic",
+   "kind": "open-section",
+   "match": "libretexts:eng-10580",
+   "title": "2.11: Boolean Data Type",
+   "heading": "2.11: Boolean Data Type",
+   "correct": false,
+   "reason": "programming boolean data type for digital boolean logic"
+  },
+  {
+   "cert": "faa-cfi",
+   "topic": "Cross-Controlled Stall Demonstration (ASEL, ASES)",
+   "kind": "open-section",
+   "match": "faa:handbook-pdfs",
+   "title": "Instrument Flying Handbook",
+   "heading": "Instrument Flying Handbook",
+   "correct": false,
+   "reason": "whole Instrument Flying Handbook for a stall demonstration"
+  },
+  {
+   "cert": "faa-atp",
+   "topic": "Rejected Takeoff",
+   "kind": "open-section",
+   "match": "faa:airplane_handbook",
+   "title": "Chapter 6: Takeoffs and Departure Climbs",
+   "heading": "Rejected Takeoff",
+   "correct": true
+  },
+  {
+   "cert": "ncees-fe-electrical-and-computer",
+   "topic": "Waveform analysis (e.g., RMS, average, frequency, phase, wavelength)",
+   "kind": "open-section",
+   "match": "libretexts:workforce-2627",
+   "title": "3.4: AC Waveform Analysis",
+   "heading": "3.4: AC Waveform Analysis",
+   "correct": true
+  },
+  {
+   "cert": "ncees-pe-civil-geotechnical",
+   "topic": "Sampling techniques (e.g., split-barrel sampling, thin-walled tube",
+   "kind": "open-section",
+   "match": "libretexts:eng-123345",
+   "title": "1.4: Boreholes and sampling methods",
+   "heading": "1.4: Boreholes and sampling methods",
+   "correct": true
+  },
+  {
+   "cert": "ap-physics-2",
+   "topic": "Simple Circuits",
+   "kind": "open-section",
+   "match": "openstax:college-physics-ap-courses",
+   "title": "20.2 Ohm’s Law: Resistance and Simple Circuits",
+   "heading": "Resistance and Simple Circuits",
+   "correct": true
+  },
+  {
+   "cert": "ms-az-204",
+   "topic": "Configure access to APIs",
+   "kind": "open-section",
+   "match": "wikibooks:en:XML - Managing Data Exchange",
+   "title": "Parsing XML files",
+   "heading": "Parsing XML files",
+   "correct": false,
+   "reason": "XML parsing for API access configuration"
+  },
+  {
+   "cert": "finra-sie",
+   "topic": "Types of Markets",
+   "kind": "open-section",
+   "match": "libretexts:biz-21328",
+   "title": "2.2: Types of market",
+   "heading": "2.2: Types of market",
+   "correct": true
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "Coupled Reactions",
+   "kind": "open-section",
+   "match": "libretexts:chem-563488",
+   "title": "16.4: Coupled Equilibria",
+   "heading": "16.4: Coupled Equilibria",
+   "correct": true
+  },
+  {
+   "cert": "ap-chemistry",
+   "topic": "pH and Solubility",
+   "kind": "open-section",
+   "match": "openstax:chemistry-atoms-first",
+   "title": "11.3 Solubility",
+   "heading": "11.3 Solubility",
+   "correct": true
+  },
+  {
+   "cert": "ap-environmental-science",
+   "topic": "Wind Energy",
+   "kind": "open-section",
+   "match": "libretexts:geo-31533",
+   "title": "13.8: Wind Stress- A Transfer of Energy",
+   "heading": "13.8: Wind Stress- A Transfer of Energy",
+   "correct": false,
+   "reason": "ocean wind stress for wind energy"
+  },
+  {
+   "cert": "faa-cfi",
+   "topic": "Accelerated Stalls",
+   "kind": "open-section",
+   "match": "faa:airplane_handbook",
+   "title": "Chapter 5: Maintaining Aircraft Control: Upset Prevention and Recovery Training",
+   "heading": "Accelerated Stall",
+   "correct": true
+  },
+  {
+   "cert": "ap-comparative-government-and-politics",
+   "topic": "Country Comparison",
+   "kind": "open-section",
+   "match": "openstax:principles-economics-2e",
+   "title": "21.2 Patterns of Unemployment",
+   "heading": "21.2 Patterns of Unemployment",
+   "correct": false,
+   "reason": "unemployment patterns for country comparison"
+  },
+  {
+   "cert": "faa-private-pilot",
+   "topic": "Emergency Descent",
+   "kind": "open-section",
+   "match": "faa:glider_handbook",
+   "title": "Chapter 08: Abnormal and Emergency Procedures",
+   "heading": "Chapter 08: Abnormal and Emergency Procedures",
+   "correct": false,
+   "reason": "glider emergency chapter for an airplane cert"
+  },
+  {
+   "cert": "faa-atp",
+   "topic": "Departure Procedures",
+   "kind": "open-section",
+   "match": "faa:instrument_procedures_handbook",
+   "title": "Chapter: 7. Helicopter Instrument Procedures",
+   "heading": "Chapter: 7. Helicopter Instrument Procedures",
+   "correct": false,
+   "reason": "helicopter instrument procedures for airplane departures"
+  },
+  {
+   "cert": "ap-world-history",
+   "topic": "Economic Developments and Innovations in the Industrial Age",
+   "kind": "open-section",
+   "match": "libretexts:human-9329",
+   "title": "18.2: Industrial and Technological Innovation",
+   "heading": "18.2: Industrial and Technological Innovation",
+   "correct": true
+  },
+  {
+   "cert": "lpic-2",
+   "topic": "squid.conf",
+   "kind": "open-section",
+   "match": "wikibooks:en:FOSS Network Infrastructure and Security",
+   "title": "Major Networking Functions with FOSS",
+   "heading": "Major Networking Functions with FOSS",
+   "correct": false,
+   "reason": "generic networking functions for squid.conf"
+  },
+  {
+   "cert": "ap-human-geography",
+   "topic": "Theories of Development",
+   "kind": "open-section",
+   "match": "libretexts:socialsci-164413",
+   "title": "5.2: Theories of Self-Development",
+   "heading": "5.2: Theories of Self-Development",
+   "correct": false,
+   "reason": "self-development for theories of economic development"
+  },
+  {
+   "cert": "ap-statistics",
+   "topic": "Sampling Distributions and the Central Limit Theorem",
+   "kind": "open-section",
+   "match": "openstax:introductory-statistics",
+   "title": "7.3 Using the Central Limit Theorem",
+   "heading": "7.3 Using the Central Limit Theorem",
+   "correct": true
+  },
+  {
+   "cert": "ms-dp-700",
+   "topic": "Configure version control",
+   "kind": "open-section",
+   "match": "wikibooks:en:Programming Fundamentals",
+   "title": "Version Control",
+   "heading": "Version Control",
+   "correct": true
+  },
+  {
+   "cert": "lpic-1",
+   "topic": "SSH host keys",
+   "kind": "open-section",
+   "match": "wikibooks:en:OpenSSH",
+   "title": "Host-based Authentication",
+   "heading": "Host-based Authentication",
+   "correct": true
+  }
+ ],
+ "uncovered": [
+  {
+   "cert": "ms-pl-300",
+   "topic": "Identify use cases for calculated columns and calculated tables",
+   "sectionExists": false
+  },
+  {
+   "cert": "ms-pl-300",
+   "topic": "Implement time intelligence measures",
+   "sectionExists": false
+  },
+  {
+   "cert": "cisco-ccie-enterprise",
+   "topic": "1.1.d (i) LACP, static",
+   "sectionExists": false
+  },
+  {
+   "cert": "lpic-1",
+   "topic": "iconv",
+   "sectionExists": false
+  },
+  {
+   "cert": "ncees-fe-other-disciplines",
+   "topic": "Expected value and expected error in decision making",
+   "sectionExists": true,
+   "expected": "statistics expected value sections"
+  },
+  {
+   "cert": "cisco-ccie-enterprise",
+   "topic": "1.2.a Administrative distance",
+   "sectionExists": false
+  },
+  {
+   "cert": "ap-environmental-science",
+   "topic": "Integrated Pest Management",
+   "sectionExists": true,
+   "expected": "ecology or agriculture sections on integrated pest management"
+  },
+  {
+   "cert": "ms-dp-700",
+   "topic": "Process data by using eventstreams",
+   "sectionExists": false
+  },
+  {
+   "cert": "isaca-cisa",
+   "topic": "Types of Controls and Considerations",
+   "sectionExists": false
+  },
+  {
+   "cert": "ms-sc-900",
+   "topic": "Define identity as the primary security perimeter",
+   "sectionExists": false
+  },
+  {
+   "cert": "ase-a9",
+   "topic": "Inspect engine compartment wiring harness, connectors, seals, and locks",
+   "sectionExists": false
+  },
+  {
+   "cert": "ase-a8",
+   "topic": "Positive Crankcase Ventilation (1)",
+   "sectionExists": false
+  },
+  {
+   "cert": "ase-a9",
+   "topic": "Determine the proper select-fit components such as pistons, connecting rod and main",
+   "sectionExists": false
+  },
+  {
+   "cert": "lpic-1",
+   "topic": "Invoke commands inside and outside the defined path.",
+   "sectionExists": false
+  },
+  {
+   "cert": "ap-calculus-ab",
+   "topic": "Removing Discontinuities",
+   "sectionExists": true,
+   "expected": "calculus continuity sections"
+  },
+  {
+   "cert": "ap-statistics",
+   "topic": "Graphical Representations Between Two Quantitative Variables",
+   "sectionExists": true,
+   "expected": "scatterplot and correlation sections"
+  },
+  {
+   "cert": "abih-cih",
+   "topic": "will have access to the online private roster",
+   "sectionExists": false
+  },
+  {
+   "cert": "ap-united-states-history",
+   "topic": "Market Revolution: Industrialization",
+   "sectionExists": true,
+   "expected": "US history market revolution sections"
+  },
+  {
+   "cert": "lpic-2",
+   "topic": "uname",
+   "sectionExists": false
+  },
+  {
+   "cert": "gcp-cloud-digital-leader",
+   "topic": "Describe how Google Cloud helps organizations transition to the cloud. Considerations",
+   "sectionExists": false
+  },
+  {
+   "cert": "lpic-2",
+   "topic": "gzip",
+   "sectionExists": false
+  },
+  {
+   "cert": "isaca-cisa",
+   "topic": "System and Operational Resilience",
+   "sectionExists": false
+  },
+  {
+   "cert": "gcp-cloud-digital-leader",
+   "topic": "Describe the functionality, business use cases, and business value of Google Cloud’s",
+   "sectionExists": false
+  },
+  {
+   "cert": "cisco-ccie-enterprise",
+   "topic": "2.1.f (i) Macro segmentation using virtual networks",
+   "sectionExists": false
+  },
+  {
+   "cert": "gcp-cloud-engineer",
+   "topic": "Planning and implementing networking resources. Considerations include",
+   "sectionExists": false
+  }
+ ],
+ "labelledAt": "2026-11-28",
+ "baseline": {
+  "precision": 0.525,
+  "note": "labels of the unchanged matcher's own output"
+ }
+}

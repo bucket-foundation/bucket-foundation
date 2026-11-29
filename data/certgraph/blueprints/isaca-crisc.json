@@ -1,0 +1,189 @@
+{
+ "certId": "isaca-crisc",
+ "name": "CRISC",
+ "body": "ISACA",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [
+  {
+   "name": "DOMAIN 1 – GOVERNANCE",
+   "topics": [
+    {
+     "name": "Strategy, Goals, and Objectives"
+    },
+    {
+     "name": "Organizational Structure, Roles, and Responsibilities"
+    },
+    {
+     "name": "Organizational Culture and Ethics"
+    },
+    {
+     "name": "Policies and Standards"
+    },
+    {
+     "name": "Business Processes and Resilience (e.g., DRP, BCP)"
+    },
+    {
+     "name": "Organizational Asset Management"
+    },
+    {
+     "name": "Enterprise Risk Management (ERM)"
+    },
+    {
+     "name": "Lines of Defense"
+    },
+    {
+     "name": "Risk Profile"
+    },
+    {
+     "name": "Risk Appetite and Risk Tolerance"
+    },
+    {
+     "name": "Risk Frameworks, Legal, Regulatory, and Contractual Requirements"
+    }
+   ],
+   "weightPct": 26.0
+  },
+  {
+   "name": "DOMAIN 2 – RISK ASSESSMENT",
+   "topics": [
+    {
+     "name": "Risk Events"
+    },
+    {
+     "name": "Threat Modeling and Threat Landscape"
+    },
+    {
+     "name": "Vulnerability Management"
+    },
+    {
+     "name": "Risk Scenario Development and Evaluation"
+    },
+    {
+     "name": "Risk Assessment Concepts and Standards"
+    },
+    {
+     "name": "Business Impact Analysis (BIA)"
+    },
+    {
+     "name": "Risk Analysis Methodologies"
+    },
+    {
+     "name": "Inherent and Residual Risk"
+    }
+   ],
+   "weightPct": 22.0
+  },
+  {
+   "name": "DOMAIN 3 – RISK RESPONSE AND REPORTING",
+   "topics": [
+    {
+     "name": "Risk Response Options"
+    },
+    {
+     "name": "Risk and Control Ownership"
+    },
+    {
+     "name": "Vendor/Supply Chain Risk Management"
+    },
+    {
+     "name": "Issues, Findings, Exceptions and Exemptions Management"
+    },
+    {
+     "name": "Control Frameworks, Types, and Standards"
+    },
+    {
+     "name": "Control Design, Selection, Implementation, and Analysis"
+    },
+    {
+     "name": "Control Testing Methodologies"
+    },
+    {
+     "name": "Risk Action Plans"
+    },
+    {
+     "name": "Data Collection, Aggregation, Analysis, and Validation"
+    },
+    {
+     "name": "Risk and Control Metrics (e.g., KRIs, KCIs, KPIs)"
+    },
+    {
+     "name": "Risk and Control Monitoring Techniques"
+    },
+    {
+     "name": "Risk and Control Reporting Techniques (e.g., heatmap, scorecards, dashboards)"
+    },
+    {
+     "name": "Monitoring and Reporting of Emerging Risks"
+    }
+   ],
+   "weightPct": 32.0
+  },
+  {
+   "name": "DOMAIN 4 – TECHNOLOGY AND SECURITY",
+   "topics": [
+    {
+     "name": "Technology Principles"
+    },
+    {
+     "name": "Technology Roadmaps and Enterprise Architecture (EA)"
+    },
+    {
+     "name": "Operations Management (e.g., change management, assets, DevOps, problems, incidents)"
+    },
+    {
+     "name": "System Development Life Cycle (SDLC)"
+    },
+    {
+     "name": "Data Lifecycle Management"
+    },
+    {
+     "name": "Portfolio and Project Management (e.g. Agile)"
+    },
+    {
+     "name": "Technology Resilience and Disaster Response/Recovery"
+    },
+    {
+     "name": "Emerging Technologies"
+    },
+    {
+     "name": "Security Concepts, Frameworks, and Standards"
+    },
+    {
+     "name": "Security/Risk Awareness and Training"
+    },
+    {
+     "name": "Evaluate threats, vulnerabilities, and risk to create information system risk scenarios."
+    },
+    {
+     "name": "Collaborate with risk owners on the development of risk treatment plans."
+    },
+    {
+     "name": "Validate that risk responses have been executed according to risk action plans."
+    },
+    {
+     "name": "Define, implement, and refine key risk indicators (KRIs)."
+    },
+    {
+     "name": "Conduct aggregation, analysis, and validation of risk and control data."
+    }
+   ],
+   "weightPct": 20.0
+  }
+ ],
+ "sourceUrl": "https://www.isaca.org/credentialing/crisc/crisc-exam-content-outline#1",
+ "evidence": {
+  "markers": 21,
+  "linkRatio": 0.45,
+  "names": 51,
+  "badNames": 1,
+  "strong": 14,
+  "badDomains": 0,
+  "badExamples": [
+   "Policies and Standards"
+  ]
+ },
+ "method": "browser",
+ "provenance": "fetched",
+ "reason": null
+}

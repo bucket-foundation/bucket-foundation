@@ -90,6 +90,26 @@ const nextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noimageindex" }],
       },
       {
+        source: "/academy/certifications/:path*",
+        headers: [{ key: "Cache-Control", value: "public, s-maxage=31536000, stale-while-revalidate=86400" }],
+      },
+      {
+        source: "/academy/certifications",
+        headers: [{ key: "Cache-Control", value: "public, s-maxage=31536000, stale-while-revalidate=86400" }],
+      },
+      {
+        source: "/academy/jobs/:path*",
+        headers: [{ key: "Cache-Control", value: "public, s-maxage=31536000, stale-while-revalidate=86400" }],
+      },
+      {
+        source: "/academy/fields/:path*",
+        headers: [{ key: "Cache-Control", value: "public, s-maxage=31536000, stale-while-revalidate=86400" }],
+      },
+      {
+        source: "/academy/certgraph/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, s-maxage=31536000, immutable" }],
+      },
+      {
         source: "/download",
         headers: [
           { key: "Accept-CH", value: "Sec-CH-UA-Arch" },

@@ -1,0 +1,663 @@
+{
+ "meta": {
+  "builder": "hand-curated",
+  "bead": "bkt-i5xsg.6",
+  "built": "2026-11-26",
+  "title": "Spanish for Construction A2",
+  "note": "Pilot Polingual track in Latin American construction Spanish. The typed answer key is forms.es, as in lang-phrases.json.",
+  "license": "Original curated phrase set. Terms checked against OSHA Spanish training materials listed in README.md.",
+  "languages": [
+   "en",
+   "es"
+  ],
+  "target": "es",
+  "domain": "construction",
+  "level": "A2",
+  "outcomes": [
+   "osha-10-spanish"
+  ],
+  "phraseCount": 42,
+  "categories": [
+   "safety-ppe",
+   "fall-protection",
+   "tools-materials",
+   "measurements",
+   "huddle-schedule",
+   "injuries-emergencies",
+   "directions-site",
+   "pay-hours"
+  ]
+ },
+ "phrases": [
+  {
+   "id": "put-on-hard-hat",
+   "en": "Put on your hard hat.",
+   "category": "safety-ppe",
+   "situation": "The foreman sees you walk onto the site bareheaded.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Put on your hard hat.",
+    "es": "Ponte el casco."
+   }
+  },
+  {
+   "id": "wear-safety-glasses",
+   "en": "Wear your safety glasses.",
+   "category": "safety-ppe",
+   "situation": "A coworker starts cutting concrete next to you.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Wear your safety glasses.",
+    "es": "Usa tus lentes de seguridad."
+   }
+  },
+  {
+   "id": "where-are-the-gloves",
+   "en": "Where are the gloves?",
+   "category": "safety-ppe",
+   "situation": "You need gloves before handling rebar.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Where are the gloves?",
+    "es": "¿Dónde están los guantes?"
+   }
+  },
+  {
+   "id": "need-a-vest",
+   "en": "I need a safety vest.",
+   "category": "safety-ppe",
+   "situation": "Trucks are backing up near your work area.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "I need a safety vest.",
+    "es": "Necesito un chaleco de seguridad."
+   }
+  },
+  {
+   "id": "wear-ear-protection",
+   "en": "Use ear protection here.",
+   "category": "safety-ppe",
+   "situation": "The jackhammer crew is working nearby.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Use ear protection here.",
+    "es": "Usa protección para los oídos aquí."
+   }
+  },
+  {
+   "id": "safety-meeting-now",
+   "en": "The safety meeting starts now.",
+   "category": "safety-ppe",
+   "situation": "The crew gathers at the trailer at 7 a.m.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "The safety meeting starts now.",
+    "es": "La reunión de seguridad empieza ahora."
+   }
+  },
+  {
+   "id": "wear-harness",
+   "en": "Wear the harness.",
+   "category": "fall-protection",
+   "situation": "You are going up to the second-floor deck.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Wear the harness.",
+    "es": "Ponte el arnés."
+   }
+  },
+  {
+   "id": "tie-off",
+   "en": "Hook your lanyard to the anchor.",
+   "category": "fall-protection",
+   "situation": "You step past the guardrail on the roof edge.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Hook your lanyard to the anchor.",
+    "es": "Engancha tu cuerda de seguridad al anclaje."
+   }
+  },
+  {
+   "id": "check-harness",
+   "en": "Check the harness before you use it.",
+   "category": "fall-protection",
+   "situation": "You pick up a harness from the gang box.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Check the harness before you use it.",
+    "es": "Revisa el arnés antes de usarlo."
+   }
+  },
+  {
+   "id": "ladder-three-points",
+   "en": "Keep three points of contact on the ladder.",
+   "category": "fall-protection",
+   "situation": "A worker climbs the ladder carrying a bucket.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Keep three points of contact on the ladder.",
+    "es": "Mantén tres puntos de contacto en la escalera."
+   }
+  },
+  {
+   "id": "cover-the-hole",
+   "en": "Cover the hole in the floor.",
+   "category": "fall-protection",
+   "situation": "You see an open hole in the slab.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Cover the hole in the floor.",
+    "es": "Tapa el hueco en el piso."
+   }
+  },
+  {
+   "id": "guardrail-missing",
+   "en": "The guardrail is missing.",
+   "category": "fall-protection",
+   "situation": "You reach the scaffold and the top rail is gone.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "The guardrail is missing.",
+    "es": "Falta la baranda."
+   }
+  },
+  {
+   "id": "pass-the-hammer",
+   "en": "Pass me the hammer.",
+   "category": "tools-materials",
+   "situation": "You are nailing a form board.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Pass me the hammer.",
+    "es": "Pásame el martillo."
+   }
+  },
+  {
+   "id": "need-more-nails",
+   "en": "We need more nails.",
+   "category": "tools-materials",
+   "situation": "The box of nails is empty.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "We need more nails.",
+    "es": "Necesitamos más clavos."
+   }
+  },
+  {
+   "id": "drill-battery-dead",
+   "en": "The drill battery is dead.",
+   "category": "tools-materials",
+   "situation": "The drill stops halfway through a hole.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "The drill battery is dead.",
+    "es": "La batería del taladro está descargada."
+   }
+  },
+  {
+   "id": "bring-the-wheelbarrow",
+   "en": "Bring the wheelbarrow.",
+   "category": "tools-materials",
+   "situation": "Concrete is ready to move to the footing.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Bring the wheelbarrow.",
+    "es": "Trae la carretilla."
+   }
+  },
+  {
+   "id": "unplug-the-saw",
+   "en": "Unplug the saw.",
+   "category": "tools-materials",
+   "situation": "You need to change the blade.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Unplug the saw.",
+    "es": "Desconecta la sierra."
+   }
+  },
+  {
+   "id": "stack-the-blocks",
+   "en": "Stack the blocks here.",
+   "category": "tools-materials",
+   "situation": "A pallet of blocks arrives on the truck.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Stack the blocks here.",
+    "es": "Pon los bloques aquí."
+   }
+  },
+  {
+   "id": "how-long",
+   "en": "How long is it?",
+   "category": "measurements",
+   "situation": "You are cutting a board to size.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "How long is it?",
+    "es": "¿Cuánto mide de largo?"
+   }
+  },
+  {
+   "id": "ten-feet",
+   "en": "It is ten feet.",
+   "category": "measurements",
+   "situation": "Your partner reads the tape measure.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "It is ten feet.",
+    "es": "Son diez pies."
+   }
+  },
+  {
+   "id": "cut-it-shorter",
+   "en": "Cut it two inches shorter.",
+   "category": "measurements",
+   "situation": "The board does not fit the gap.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Cut it two inches shorter.",
+    "es": "Córtalo dos pulgadas más corto."
+   }
+  },
+  {
+   "id": "is-it-level",
+   "en": "Is it level?",
+   "category": "measurements",
+   "situation": "You set the first block of the wall.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Is it level?",
+    "es": "¿Está a nivel?"
+   }
+  },
+  {
+   "id": "measure-again",
+   "en": "Measure it again.",
+   "category": "measurements",
+   "situation": "The numbers on the plan do not match.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Measure it again.",
+    "es": "Mídelo otra vez."
+   }
+  },
+  {
+   "id": "what-do-we-do-today",
+   "en": "What are we doing today?",
+   "category": "huddle-schedule",
+   "situation": "You arrive for the morning huddle.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "What are we doing today?",
+    "es": "¿Qué vamos a hacer hoy?"
+   }
+  },
+  {
+   "id": "start-at-seven",
+   "en": "We start at seven.",
+   "category": "huddle-schedule",
+   "situation": "The supervisor gives the start time.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "We start at seven.",
+    "es": "Empezamos a las siete."
+   }
+  },
+  {
+   "id": "lunch-at-noon",
+   "en": "Lunch is at noon.",
+   "category": "huddle-schedule",
+   "situation": "A new worker asks about breaks.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Lunch is at noon.",
+    "es": "El almuerzo es a las doce."
+   }
+  },
+  {
+   "id": "finish-the-wall",
+   "en": "Finish the wall before lunch.",
+   "category": "huddle-schedule",
+   "situation": "The foreman assigns the morning task.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Finish the wall before lunch.",
+    "es": "Termina la pared antes del almuerzo."
+   }
+  },
+  {
+   "id": "inspection-tomorrow",
+   "en": "The inspection is tomorrow.",
+   "category": "huddle-schedule",
+   "situation": "The schedule changes at the end of the day.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "The inspection is tomorrow.",
+    "es": "La inspección es mañana."
+   }
+  },
+  {
+   "id": "call-911",
+   "en": "Call 911!",
+   "category": "injuries-emergencies",
+   "situation": "A worker falls and does not get up.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Call 911!",
+    "es": "¡Llama al 911!"
+   }
+  },
+  {
+   "id": "are-you-hurt",
+   "en": "Are you hurt?",
+   "category": "injuries-emergencies",
+   "situation": "A coworker slips on the wet floor.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Are you hurt?",
+    "es": "¿Estás herido?"
+   }
+  },
+  {
+   "id": "first-aid-kit",
+   "en": "Where is the first aid kit?",
+   "category": "injuries-emergencies",
+   "situation": "Someone cuts a hand on sheet metal.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Where is the first aid kit?",
+    "es": "¿Dónde está el botiquín de primeros auxilios?"
+   }
+  },
+  {
+   "id": "do-not-move-him",
+   "en": "Do not move him.",
+   "category": "injuries-emergencies",
+   "situation": "An injured worker lies on the ground.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Do not move him.",
+    "es": "No lo muevas."
+   }
+  },
+  {
+   "id": "get-out-now",
+   "en": "Get out now!",
+   "category": "injuries-emergencies",
+   "situation": "The trench wall starts to crack.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Get out now!",
+    "es": "¡Salgan ahora!"
+   }
+  },
+  {
+   "id": "report-the-injury",
+   "en": "Report the injury to the supervisor.",
+   "category": "injuries-emergencies",
+   "situation": "You hurt your back lifting a load.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Report the injury to the supervisor.",
+    "es": "Reporta la lesión al supervisor."
+   }
+  },
+  {
+   "id": "go-to-the-trailer",
+   "en": "Go to the site office.",
+   "category": "directions-site",
+   "situation": "The supervisor wants to see you.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Go to the site office.",
+    "es": "Ve a la oficina de la obra."
+   }
+  },
+  {
+   "id": "second-floor",
+   "en": "It is on the second floor.",
+   "category": "directions-site",
+   "situation": "A plumber asks where the job is.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "It is on the second floor.",
+    "es": "Está en el segundo piso."
+   }
+  },
+  {
+   "id": "stay-out-of-the-zone",
+   "en": "Stay out of the crane zone.",
+   "category": "directions-site",
+   "situation": "The crane is lifting steel beams.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Stay out of the crane zone.",
+    "es": "No entres en la zona de la grúa."
+   }
+  },
+  {
+   "id": "turn-left-at-the-gate",
+   "en": "Turn left at the gate.",
+   "category": "directions-site",
+   "situation": "A delivery driver asks for directions.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Turn left at the gate.",
+    "es": "Dobla a la izquierda en el portón."
+   }
+  },
+  {
+   "id": "how-many-hours",
+   "en": "How many hours did I work?",
+   "category": "pay-hours",
+   "situation": "You check your pay stub.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "How many hours did I work?",
+    "es": "¿Cuántas horas trabajé?"
+   }
+  },
+  {
+   "id": "overtime",
+   "en": "Do we get paid overtime?",
+   "category": "pay-hours",
+   "situation": "The crew is asked to stay late.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Do we get paid overtime?",
+    "es": "¿Nos pagan horas extra?"
+   }
+  },
+  {
+   "id": "payday-friday",
+   "en": "Payday is Friday.",
+   "category": "pay-hours",
+   "situation": "A new hire asks when checks come.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Payday is Friday.",
+    "es": "El día de pago es el viernes."
+   }
+  },
+  {
+   "id": "sign-timesheet",
+   "en": "Sign your timesheet.",
+   "category": "pay-hours",
+   "situation": "It is the end of the week.",
+   "domain": "construction",
+   "level": "A2",
+   "outcomes": [
+    "osha-10-spanish"
+   ],
+   "forms": {
+    "en": "Sign your timesheet.",
+    "es": "Firma tu hoja de horas."
+   }
+  }
+ ]
+}

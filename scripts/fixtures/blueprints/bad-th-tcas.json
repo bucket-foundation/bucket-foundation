@@ -1,0 +1,134 @@
+{
+ "certId": "th-tcas",
+ "sourceUrl": "https://www.mytcas.com/blueprint/tgat1-91/",
+ "domains": [
+  {
+   "name": "Question-Response",
+   "topics": [
+    {
+     "name": "1.Eight."
+    },
+    {
+     "name": "2.Sometimes."
+    },
+    {
+     "name": "3.Until six o’clock."
+    },
+    {
+     "name": "4.Yes, every day."
+    }
+   ]
+  },
+  {
+   "name": "Short conversation",
+   "topics": [
+    {
+     "name": "1.Do you like Chinese food?"
+    },
+    {
+     "name": "2.What kind of food is available here?"
+    },
+    {
+     "name": "3.What do you usually eat for lunch?"
+    },
+    {
+     "name": "4.Would you rather have seafood or Chinese food?"
+    },
+    {
+     "name": "1.Don’t worry."
+    },
+    {
+     "name": "2.That’s a good idea."
+    },
+    {
+     "name": "3.We won’t get lost."
+    },
+    {
+     "name": "4.Do you have the time?"
+    }
+   ]
+  },
+  {
+   "name": "Text completion",
+   "topics": [
+    {
+     "name": "1.facility"
+    },
+    {
+     "name": "2.resource"
+    },
+    {
+     "name": "3.relationship"
+    },
+    {
+     "name": "4.community"
+    },
+    {
+     "name": "1.feel"
+    },
+    {
+     "name": "2.felt"
+    },
+    {
+     "name": "3.feeling"
+    },
+    {
+     "name": "4.and feel"
+    }
+   ]
+  },
+  {
+   "name": "Reading comprehension",
+   "topics": [
+    {
+     "name": "1.To promote Modern and Contemporary art"
+    },
+    {
+     "name": "2.To persuade tourists to visit a new museum"
+    },
+    {
+     "name": "3.To explain how France celebrated its anniversary"
+    },
+    {
+     "name": "4.To inform readers that a museum will temporarily close"
+    },
+    {
+     "name": "1.The national museum will reopen."
+    },
+    {
+     "name": "2.The national museum will be 50 years old."
+    },
+    {
+     "name": "3.Modern and contemporary art will be displayed in the museum."
+    },
+    {
+     "name": "4.Modern and contemporary art will not be included in the museum."
+    },
+    {
+     "name": "1.Keeping the museum open during maintenance"
+    },
+    {
+     "name": "2.Charging a higher fee for the museum admission"
+    },
+    {
+     "name": "3.Closing the museum completely for maintenance"
+    },
+    {
+     "name": "4.Offering two choices for the government’s decision"
+    }
+   ]
+  }
+ ],
+ "evidence": {
+  "markers": 0,
+  "linkRatio": 0.08,
+  "names": 36,
+  "badNames": 6,
+  "badExamples": [
+   "1.Do you like Chinese food?",
+   "2.What kind of food is available here?",
+   "3.What do you usually eat for lunch?"
+  ],
+  "badDomains": 0
+ }
+}

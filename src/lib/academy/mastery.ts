@@ -92,6 +92,7 @@ export interface CorpusAtom {
   id: string;
   title?: string;
   gloss?: string;
+  outcomes?: string[];
   shell?: "prereq" | "nucleus" | "frontier" | string;
   leverage?: number;
   quiz?: { level?: string }[];

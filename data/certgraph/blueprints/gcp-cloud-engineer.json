@@ -1,0 +1,81 @@
+{
+ "certId": "gcp-cloud-engineer",
+ "name": "Google Cloud Associate Cloud Engineer",
+ "body": "Google Cloud",
+ "sourceUrl": "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+ "fetchedAt": "2026-11-27",
+ "format": "pdf",
+ "domains": [
+  {
+   "name": "Setting up a cloud solution environment",
+   "topics": [
+    {
+     "name": "Setting up cloud projects and accounts. Considerations include"
+    },
+    {
+     "name": "Managing billing configuration. Considerations include"
+    }
+   ],
+   "weightPct": 20.0
+  },
+  {
+   "name": "Planning and implementing a cloud solution",
+   "topics": [
+    {
+     "name": "Planning and implementing compute resources. Considerations include"
+    },
+    {
+     "name": "Planning and implementing storage and data solutions. Considerations include"
+    },
+    {
+     "name": "Planning and implementing networking resources. Considerations include"
+    },
+    {
+     "name": "Planning and implementing resources using tooling. Considerations include"
+    }
+   ],
+   "weightPct": 30.0
+  },
+  {
+   "name": "Ensuring the successful operation of a cloud solution",
+   "topics": [
+    {
+     "name": "Managing compute resources. Considerations include"
+    },
+    {
+     "name": "Managing storage and data solutions. Considerations include"
+    },
+    {
+     "name": "Managing networking resources. Considerations include"
+    },
+    {
+     "name": "Monitoring and logging. Considerations include"
+    }
+   ],
+   "weightPct": 30.0
+  },
+  {
+   "name": "Configuring access and security",
+   "topics": [
+    {
+     "name": "Managing IAM. Considerations include"
+    },
+    {
+     "name": "Managing service accounts. Considerations include"
+    }
+   ],
+   "weightPct": 20.0
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 4,
+  "linkRatio": 0.0,
+  "names": 16,
+  "badNames": 0,
+  "strong": 5,
+  "badDomains": 0,
+  "badExamples": []
+ }
+}

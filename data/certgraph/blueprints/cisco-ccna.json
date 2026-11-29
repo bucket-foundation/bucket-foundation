@@ -1,0 +1,175 @@
+{
+ "certId": "cisco-ccna",
+ "name": "Cisco CCNA",
+ "body": "Cisco",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [
+  {
+   "name": "1.0 Network Infrastructure and Connectivity",
+   "topics": [
+    {
+     "name": "1.2 Describe the role and function of hypervisors, virtual machines, and containers"
+    },
+    {
+     "name": "1.5.a Band and channel selection"
+    },
+    {
+     "name": "1.5.b RF characteristics"
+    },
+    {
+     "name": "1.5.c Security protocols"
+    },
+    {
+     "name": "1.5.d Cause of interference"
+    },
+    {
+     "name": "1.7 Troubleshoot DHCPv4 client, server, and relay on IOS devices"
+    }
+   ],
+   "weightPct": 25.0
+  },
+  {
+   "name": "2.0 Switching and Network Access",
+   "topics": [
+    {
+     "name": "2.1.a Layer 2/Layer 3 physical interfaces"
+    },
+    {
+     "name": "2.1.b Layer 2 802.1Q trunk interfaces"
+    },
+    {
+     "name": "2.1.c Layer 2/Layer 3 LACP port-channel/EtherChannel"
+    },
+    {
+     "name": "2.1.d Switch virtual interface (SVI)"
+    },
+    {
+     "name": "2.2.a Desktop, printer, and IOT appliances"
+    },
+    {
+     "name": "2.2.b Wireless access points (standalone and controller based)"
+    },
+    {
+     "name": "2.2.c Voice over IP phone"
+    },
+    {
+     "name": "2.2.d Virtualized hosts"
+    },
+    {
+     "name": "2.2.e Network appliances"
+    },
+    {
+     "name": "2.3 Validate the accuracy of network documentation using CDP and LLDP"
+    },
+    {
+     "name": "2.5.a Root port, root bridge (primary/secondary), and other port names"
+    },
+    {
+     "name": "2.5.b Port states and roles"
+    },
+    {
+     "name": "2.5.c PortFast"
+    },
+    {
+     "name": "2.5.d Root guard, loop guard, and BPDU guard"
+    }
+   ],
+   "weightPct": 25.0
+  },
+  {
+   "name": "3.0 IP Routing",
+   "topics": [
+    {
+     "name": "3.2.a Default route"
+    },
+    {
+     "name": "3.2.b Network route"
+    },
+    {
+     "name": "3.2.c Host route"
+    },
+    {
+     "name": "3.2.d Floating static"
+    },
+    {
+     "name": "3.3.a Neighbor adjacencies (excluding authentication)"
+    },
+    {
+     "name": "3.3.b Point-to-point"
+    },
+    {
+     "name": "3.3.c Broadcast (DR/BDR selection)"
+    },
+    {
+     "name": "3.3.d Router ID"
+    },
+    {
+     "name": "3.4 Interpret the operational status of First Hop Redundancy Protocols (HSRP and VRRP)"
+    }
+   ],
+   "weightPct": 20.0
+  },
+  {
+   "name": "4.0 Network Services and Security",
+   "topics": [
+    {
+     "name": "4.3 Configure NAT/PAT on IOS XE routers"
+    },
+    {
+     "name": "4.5 Describe IPsec remote access and site-to-site VPNs (protocols and transport modes)"
+    },
+    {
+     "name": "4.6 Configure IPv4 access control lists (standard, extended, numbered, and named ACLs)"
+    },
+    {
+     "name": "4.7.a DHCP snooping"
+    },
+    {
+     "name": "4.7.b Dynamic ARP inspection"
+    },
+    {
+     "name": "4.7.c Storm control"
+    },
+    {
+     "name": "4.7.d RA guard"
+    },
+    {
+     "name": "4.7.e Port security"
+    }
+   ],
+   "weightPct": 20.0
+  },
+  {
+   "name": "5.0 AI, and Network Operations and Management",
+   "topics": [
+    {
+     "name": "5.1 Describe the role of agentic AI in network operations"
+    },
+    {
+     "name": "5.4 Describe the function of SNMP in network operations"
+    },
+    {
+     "name": "5.5 Use configuration management mechanisms such as Ansible to execute commands"
+    },
+    {
+     "name": "5.6 Interpret syslog message content, severity levels, and facilities"
+    }
+   ],
+   "weightPct": 10.0
+  }
+ ],
+ "sourceUrl": "https://learningnetwork.cisco.com/s/ccna-v2-exam-topics",
+ "evidence": {
+  "markers": 7,
+  "linkRatio": 0.08,
+  "names": 46,
+  "badNames": 1,
+  "strong": 7,
+  "badDomains": 0,
+  "badExamples": []
+ },
+ "method": "browser",
+ "provenance": "fetched",
+ "reason": null
+}

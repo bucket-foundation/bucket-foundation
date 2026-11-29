@@ -1,0 +1,199 @@
+{
+ "certId": "ms-sc-200",
+ "name": "Microsoft Certified: Security Operations Analyst Associate",
+ "body": "Microsoft",
+ "sourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [
+  {
+   "name": "Configure automation for Microsoft Defender XDR and Microsoft Sentinel",
+   "topics": [
+    {
+     "name": "Configure Microsoft Defender for Endpoint advanced features"
+    },
+    {
+     "name": "Configure rules settings in Microsoft Defender for Endpoint"
+    },
+    {
+     "name": "Configure custom data collection in Microsoft Defender for Endpoint"
+    },
+    {
+     "name": "Manage automated investigation and response capabilities in Microsoft Defender XDR"
+    },
+    {
+     "name": "Configure automatic attack disruption in Microsoft Defender XDR"
+    },
+    {
+     "name": "Create and configure automation rules in Microsoft Sentinel"
+    },
+    {
+     "name": "Create and configure Microsoft Sentinel playbooks"
+    }
+   ]
+  },
+  {
+   "name": "Configure the Microsoft Sentinel SIEM and platform",
+   "topics": [
+    {
+     "name": "Specify Microsoft Sentinel roles"
+    },
+    {
+     "name": "Create and configure Microsoft Sentinel workbooks"
+    },
+    {
+     "name": "Optimize the Microsoft Sentinel platform, including SOC optimization recommendations"
+    }
+   ]
+  },
+  {
+   "name": "Ingest data into the Microsoft Sentinel SIEM and platform",
+   "topics": [
+    {
+     "name": "Plan and configure Syslog via AMA and Common Event Format (CEF) via AMA connectors"
+    },
+    {
+     "name": "Ingest threat indicators into Microsoft Sentinel"
+    },
+    {
+     "name": "Create custom log tables in the workspace to store ingested data"
+    }
+   ]
+  },
+  {
+   "name": "Configure detections",
+   "topics": [
+    {
+     "name": "Create custom detection rules by using Advanced Hunting in Microsoft Defender XDR"
+    },
+    {
+     "name": "Manage custom detection rules in Microsoft Defender XDR"
+    },
+    {
+     "name": "Analyze attack vector coverage by using the MITRE ATT&CK matrix"
+    },
+    {
+     "name": "Configure anomalies in Microsoft Sentinel"
+    }
+   ]
+  },
+  {
+   "name": "Respond to alerts and incidents in Microsoft Defender XDR",
+   "topics": [
+    {
+     "name": "Investigate and remediate threats or compromised entities identified by Microsoft Purview"
+    },
+    {
+     "name": "Investigate and remediate security risks identified by Microsoft Defender for Cloud Apps"
+    },
+    {
+     "name": "Investigate and remediate compromised identities that are identified by Microsoft Entra ID"
+    },
+    {
+     "name": "Investigate and remediate security alerts from Microsoft Defender for Identity"
+    },
+    {
+     "name": "Investigate and remediate alerts and incidents identified by Microsoft Sentinel"
+    },
+    {
+     "name": "Investigate incidents by using agentic AI, including embedded Microsoft Security Copilot"
+    },
+    {
+     "name": "Investigate complex attacks, such as multi-stage, multi-domain, and lateral movement"
+    },
+    {
+     "name": "Manage security incidents by using case management"
+    }
+   ]
+  },
+  {
+   "name": "Respond to alerts and incidents in Microsoft Defender for Endpoint",
+   "topics": [
+    {
+     "name": "Investigate device timelines"
+    },
+    {
+     "name": "Perform evidence and entity investigation"
+    },
+    {
+     "name": "Investigate and remediate incidents identified by automatic attack disruption"
+    }
+   ]
+  },
+  {
+   "name": "Investigate Microsoft 365 activities to identify threats",
+   "topics": [
+    {
+     "name": "Investigate threats by using Microsoft Purview Audit"
+    },
+    {
+     "name": "Investigate threats by using Content search in Microsoft Purview eDiscovery"
+    },
+    {
+     "name": "Investigate threats by using Microsoft Graph activity logs"
+    }
+   ]
+  },
+  {
+   "name": "Detect threats by using Microsoft Defender XDR",
+   "topics": [
+    {
+     "name": "Identify the appropriate table to use in a KQL query"
+    },
+    {
+     "name": "Identify threats by using Kusto Query Language (KQL)"
+    },
+    {
+     "name": "Create Advanced Hunting queries"
+    },
+    {
+     "name": "Interpret threat analytics in Microsoft Defender XDR"
+    },
+    {
+     "name": "Create hunting graphs, including blast radius"
+    },
+    {
+     "name": "Analyze relationships between entities by using Sentinel Graph"
+    }
+   ]
+  },
+  {
+   "name": "Detect threats by using the Microsoft Sentinel platform",
+   "topics": [
+    {
+     "name": "Create and monitor hunting queries"
+    },
+    {
+     "name": "Create and manage KQL jobs in Data lake"
+    },
+    {
+     "name": "Create and manage Summary rule tables for querying"
+    },
+    {
+     "name": "Hunt for threats by using Notebooks, including connection to the Sentinel MCP Server"
+    }
+   ]
+  },
+  {
+   "name": "Additional resources",
+   "topics": [
+    {
+     "name": "Last updated on 2026-09-21"
+    }
+   ]
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 7,
+  "linkRatio": 0.09,
+  "names": 52,
+  "badNames": 2,
+  "strong": 9,
+  "badDomains": 0,
+  "badExamples": [
+   "Last updated on 2026-09-21"
+  ]
+ }
+}

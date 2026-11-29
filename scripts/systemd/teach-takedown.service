@@ -1,0 +1,8 @@
+[Unit]
+Description=Bucket teach takedown recheck
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/agfarms/bucket-foundation
+ExecStart=/usr/bin/nice -n 10 /usr/bin/python3 scripts/teach-takedown.py --fetch
+MemoryMax=1G

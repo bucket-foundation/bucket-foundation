@@ -1,5 +1,5 @@
 {
-  "$comment": "Bucket Academy branch manifest. Adding a built-in deck = drop a corpus/<file>.json AND add an entry here. app.js loads this at boot (falls back to a built-in copy of this list if the fetch fails). `id` is a stable slug; `file` is relative to corpus/; `pill` is the picker label (the leading 'N · ' part is stripped for headings); `sub` is the picker subtitle. `kind:\"language\"` decks also declare `languages`. User-generated/custom decks are NOT listed here — they live in localStorage + server sync at runtime.",
+  "$comment": "Bucket Academy branch manifest. Adding a built-in deck = drop a corpus/<file>.json AND add an entry here. app.js loads this at boot (falls back to a built-in copy of this list if the fetch fails). `id` is a stable slug; `file` is relative to corpus/; `pill` is the picker label (the leading 'N · ' part is stripped for headings); `sub` is the picker subtitle. `kind:\"language\"` decks also declare `languages`. User-generated/custom decks are NOT listed here — they live in localStorage + server sync at runtime. `tracks` lists domain phrase tracks in the lang-phrases format; duo.js shows each as a path unit when its `target` matches the learner language.",
   "version": "1.0.0",
   "decks": [
     {
@@ -74,6 +74,21 @@
         "ko",
         "pl",
         "zh"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "es-construction-a2",
+      "file": "corpus/tracks/es-construction/es-construction-a2.json",
+      "label": "Construction Spanish A2",
+      "sub": "Site safety, tools and pay in Latin American Spanish",
+      "icon": "🦺",
+      "target": "es",
+      "domain": "construction",
+      "level": "A2",
+      "outcomes": [
+        "osha-10-spanish"
       ]
     }
   ]

@@ -1,0 +1,289 @@
+{
+ "certId": "ms-az-400",
+ "name": "Microsoft Certified: DevOps Engineer Expert",
+ "body": "Microsoft",
+ "sourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-400",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [
+  {
+   "name": "Design and implement traceability and flow of work",
+   "topics": [
+    {
+     "name": "Design and implement a structure for the flow of work, including GitHub Flow"
+    },
+    {
+     "name": "Design and implement source, bug, and quality traceability"
+    }
+   ]
+  },
+  {
+   "name": "Design and implement appropriate metrics and queries for DevOps",
+   "topics": [
+    {
+     "name": "Design and implement appropriate metrics and queries for project planning"
+    },
+    {
+     "name": "Design and implement appropriate metrics and queries for development"
+    },
+    {
+     "name": "Design and implement appropriate metrics and queries for testing"
+    },
+    {
+     "name": "Design and implement appropriate metrics and queries for security"
+    },
+    {
+     "name": "Design and implement appropriate metrics and queries for delivery"
+    },
+    {
+     "name": "Design and implement appropriate metrics and queries for operations"
+    }
+   ]
+  },
+  {
+   "name": "Configure collaboration and communication",
+   "topics": [
+    {
+     "name": "Configure release documentation, including release notes and API documentation"
+    },
+    {
+     "name": "Automate creation of documentation from Git history"
+    },
+    {
+     "name": "Configure integration by using webhooks"
+    },
+    {
+     "name": "Configure integration between Azure Boards and GitHub repositories"
+    },
+    {
+     "name": "Configure integration between GitHub or Azure DevOps and Microsoft Teams"
+    }
+   ]
+  },
+  {
+   "name": "Design and implement branching strategies for the source code",
+   "topics": [
+    {
+     "name": "Design a branch strategy, including trunk-based, feature branch, and release branch"
+    },
+    {
+     "name": "Implement branch merging restrictions by using branch policies and branch protection rules"
+    }
+   ]
+  },
+  {
+   "name": "Configure and manage repositories",
+   "topics": [
+    {
+     "name": "Configure permissions in the source control repository"
+    },
+    {
+     "name": "Configure tags to organize the source control repository"
+    },
+    {
+     "name": "Recover specific data by using Git commands"
+    },
+    {
+     "name": "Remove specific data from source control"
+    }
+   ]
+  },
+  {
+   "name": "Design and implement a package management strategy",
+   "topics": [
+    {
+     "name": "Recommend package management tools including GitHub Packages and Azure Artifacts"
+    },
+    {
+     "name": "Design and implement package feeds and views for local and upstream packages"
+    },
+    {
+     "name": "Design and implement a versioning strategy for pipeline artifacts"
+    }
+   ]
+  },
+  {
+   "name": "Design and implement a testing strategy for pipelines",
+   "topics": [
+    {
+     "name": "Design and implement quality and release gates, including security and governance"
+    },
+    {
+     "name": "Implement code coverage analysis"
+    }
+   ]
+  },
+  {
+   "name": "Design and implement pipelines",
+   "topics": [
+    {
+     "name": "Select a deployment automation solution, including GitHub Actions and Azure Pipelines"
+    },
+    {
+     "name": "Design and implement integration between GitHub repositories and Azure Pipelines"
+    },
+    {
+     "name": "Develop and implement pipeline trigger rules"
+    },
+    {
+     "name": "Develop pipelines by using YAML"
+    },
+    {
+     "name": "Design and implement checks and approvals by using YAML-based environments"
+    }
+   ]
+  },
+  {
+   "name": "Design and implement deployments",
+   "topics": [
+    {
+     "name": "Design a pipeline to ensure that dependency deployments are reliably ordered"
+    },
+    {
+     "name": "Design a hotfix path plan for responding to high-priority code fixes"
+    },
+    {
+     "name": "Design and implement a resiliency strategy for deployment"
+    },
+    {
+     "name": "Implement feature flags by using Azure App Configuration Feature Manager"
+    },
+    {
+     "name": "Implement application deployment by using containers, binaries, and scripts"
+    },
+    {
+     "name": "Implement a deployment that includes database tasks"
+    }
+   ]
+  },
+  {
+   "name": "Design and implement infrastructure as code (IaC)",
+   "topics": [
+    {
+     "name": "Recommend a configuration management technology for application infrastructure"
+    },
+    {
+     "name": "Implement a configuration management strategy for application infrastructure"
+    },
+    {
+     "name": "Define an IaC strategy, including source control and automation of testing and deployment"
+    },
+    {
+     "name": "Design and implement Azure Deployment Environments for on-demand self-deployment"
+    }
+   ]
+  },
+  {
+   "name": "Maintain pipelines",
+   "topics": [
+    {
+     "name": "Monitor pipeline health, including failure rate, duration, and flaky tests"
+    },
+    {
+     "name": "Optimize a pipeline for cost, time, performance, and reliability"
+    },
+    {
+     "name": "Optimize pipeline concurrency for performance and cost"
+    },
+    {
+     "name": "Design and implement a retention strategy for pipeline artifacts and dependencies"
+    },
+    {
+     "name": "Migrate a pipeline from classic to YAML in Azure Pipelines"
+    }
+   ]
+  },
+  {
+   "name": "Design and implement authentication and authorization methods",
+   "topics": [
+    {
+     "name": "Implement and manage Azure DevOps service connections and personal access tokens"
+    },
+    {
+     "name": "Design and implement permissions and roles in GitHub"
+    },
+    {
+     "name": "Design and implement permissions and security groups in Azure DevOps"
+    },
+    {
+     "name": "Configure projects and teams in Azure DevOps"
+    }
+   ]
+  },
+  {
+   "name": "Design and implement a strategy for managing sensitive information in automation",
+   "topics": [
+    {
+     "name": "Implement and manage secrets, keys, and certificates by using Azure Key Vault"
+    },
+    {
+     "name": "Design pipelines to prevent leakage of sensitive information"
+    }
+   ]
+  },
+  {
+   "name": "Automate security and compliance scanning",
+   "topics": [
+    {
+     "name": "Configure Microsoft Defender for Cloud DevOps Security"
+    },
+    {
+     "name": "Integrate GitHub Advanced Security with Microsoft Defender for Cloud"
+    },
+    {
+     "name": "Automate analysis of vulnerabilities of open-source components by using Dependabot alerts"
+    }
+   ]
+  },
+  {
+   "name": "Configure monitoring for a DevOps environment",
+   "topics": [
+    {
+     "name": "Configure Azure Monitor and Azure Monitor Logs to integrate with DevOps tools"
+    },
+    {
+     "name": "Configure alerts for events in GitHub Actions and Azure Pipelines"
+    }
+   ]
+  },
+  {
+   "name": "Analyze metrics from instrumentation",
+   "topics": [
+    {
+     "name": "Inspect infrastructure performance indicators, including CPU, memory, disk, and network"
+    },
+    {
+     "name": "Analyze metrics by using collected telemetry, including usage and application performance"
+    },
+    {
+     "name": "Inspect distributed tracing by using Azure Monitor Application Insights"
+    },
+    {
+     "name": "Interrogate logs using basic Kusto Query Language (KQL) queries"
+    }
+   ]
+  },
+  {
+   "name": "Additional resources",
+   "topics": [
+    {
+     "name": "Last updated on 2026-10-30"
+    }
+   ]
+  }
+ ],
+ "provenance": "fetched",
+ "reason": null,
+ "evidence": {
+  "markers": 10,
+  "linkRatio": 0.06,
+  "names": 77,
+  "badNames": 2,
+  "strong": 13,
+  "badDomains": 0,
+  "badExamples": [
+   "Implement branch merging restrictions by using branch policies and branch protection rules",
+   "Last updated on 2026-10-30"
+  ]
+ }
+}

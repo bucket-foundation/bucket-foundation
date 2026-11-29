@@ -1,0 +1,488 @@
+{
+ "certId": "cisco-ccie-enterprise",
+ "name": "Cisco CCIE Enterprise Infrastructure",
+ "body": "Cisco",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [
+  {
+   "name": "1.0 Network Infrastructure",
+   "topics": [
+    {
+     "name": "1.1.a (i) Managing MAC address table"
+    },
+    {
+     "name": "1.1.a (ii) Errdisable recovery"
+    },
+    {
+     "name": "1.1.a (iii) L2 MTU"
+    },
+    {
+     "name": "1.1.b (i) CDP, LLDP"
+    },
+    {
+     "name": "1.1.b (ii) UDLD"
+    },
+    {
+     "name": "1.1.c (i) Access ports"
+    },
+    {
+     "name": "1.1.c (ii) Trunk ports (802.1Q)"
+    },
+    {
+     "name": "1.1.c (iii) Native VLAN"
+    },
+    {
+     "name": "1.1.c (iv) Manual VLAN pruning"
+    },
+    {
+     "name": "1.1.c (v) Normal range and extended range VLANs"
+    },
+    {
+     "name": "1.1.c (vi) Voice VLAN"
+    },
+    {
+     "name": "1.1.d (i) LACP, static"
+    },
+    {
+     "name": "1.1.d (ii) Layer 2, Layer 3"
+    },
+    {
+     "name": "1.1.d (iii) Load balancing"
+    },
+    {
+     "name": "1.1.d (iv) EtherChannel misconfiguration guard"
+    },
+    {
+     "name": "1.1.d (v) Identify multichassis EtherChannel use cases"
+    },
+    {
+     "name": "1.1.e (i) PVST+, Rapid PVST+, MST"
+    },
+    {
+     "name": "1.1.e (ii) Switch priority, port priority, tuning port/path cost, STP timers"
+    },
+    {
+     "name": "1.1.e (iii) PortFast, BPDU guard, BPDU filter"
+    },
+    {
+     "name": "1.1.e (iv) Loop guard, root guard"
+    },
+    {
+     "name": "1.2.a Administrative distance"
+    },
+    {
+     "name": "1.2.b Static routing (unicast, multicast)"
+    },
+    {
+     "name": "1.2.c Policy-based routing"
+    },
+    {
+     "name": "1.2.d VRF-Lite"
+    },
+    {
+     "name": "1.2.e VRF-aware routing with BGP, EIGRP, OSPF, and static"
+    },
+    {
+     "name": "1.2.f Route leaking between VRFs using route maps and VASI"
+    },
+    {
+     "name": "1.2.g Route filtering with BGP, EIGRP, OSPF, and static"
+    },
+    {
+     "name": "1.2.h Redistribution between BGP, EIGRP, OSPF, and static"
+    },
+    {
+     "name": "1.2.i Routing protocol authentication"
+    },
+    {
+     "name": "1.2.j Bidirectional Forwarding Detection"
+    },
+    {
+     "name": "1.2.k L3 MTU"
+    },
+    {
+     "name": "1.3.a Adjacencies"
+    },
+    {
+     "name": "1.3.b (ii) Classic metrics and wide metrics"
+    },
+    {
+     "name": "1.3.c (i) General operations"
+    },
+    {
+     "name": "1.3.c (ii) Topology table"
+    },
+    {
+     "name": "1.3.c (iii) Packet types"
+    },
+    {
+     "name": "1.3.c (iv) Stuck-in-active"
+    },
+    {
+     "name": "1.3.c (v) Graceful shutdown"
+    },
+    {
+     "name": "1.3.d EIGRP named mode"
+    },
+    {
+     "name": "1.3.e (i) Query propagation boundaries"
+    }
+   ],
+   "weightPct": 30.0
+  },
+  {
+   "name": "2.0 Software Defined Infrastructure",
+   "topics": [
+    {
+     "name": "2.1.a (i) Manual"
+    },
+    {
+     "name": "2.1.a (ii) LAN automation / PnP"
+    },
+    {
+     "name": "2.1.a (iii) Device discovery and device management"
+    },
+    {
+     "name": "2.1.a (iv) Extended nodes / policy extended nodes"
+    },
+    {
+     "name": "2.1.b (i) LISP, BGP control planes"
+    },
+    {
+     "name": "2.1.b (ii) VXLAN data plane"
+    },
+    {
+     "name": "2.1.b (iii) Cisco TrustSec policy plane"
+    },
+    {
+     "name": "2.1.b (iv) L2 flooding"
+    },
+    {
+     "name": "2.1.b (v) Native multicast"
+    },
+    {
+     "name": "2.1.c (i) Single-site campus"
+    },
+    {
+     "name": "2.1.c (ii) Multisite"
+    },
+    {
+     "name": "2.1.c (iii) Fabric in a box"
+    },
+    {
+     "name": "2.1.d (i) Host onboarding"
+    },
+    {
+     "name": "2.1.d (ii) Authentication templates"
+    },
+    {
+     "name": "2.1.d (iii) Port configuration"
+    },
+    {
+     "name": "2.1.d (iv) Multisite remote border"
+    },
+    {
+     "name": "2.1.d (v) Border priority"
+    },
+    {
+     "name": "2.1.d (vi) Adding devices to fabric"
+    },
+    {
+     "name": "2.1.e (i) SDA, SDWAN, IP transits"
+    },
+    {
+     "name": "2.1.e (ii) Peer device (Fusion router)"
+    },
+    {
+     "name": "2.1.e (iii) Layer 2 border handoff"
+    },
+    {
+     "name": "2.1.f (i) Macro segmentation using virtual networks"
+    },
+    {
+     "name": "2.1.f (ii) Micro-level segmentation using SGTs and SGACLs"
+    },
+    {
+     "name": "2.2.a (i) Management plane (vManage)"
+    },
+    {
+     "name": "2.2.a (ii) Orchestration plane (vBond)"
+    },
+    {
+     "name": "2.2.a (iii) Control plane (vSmart)"
+    },
+    {
+     "name": "2.2.b (i) WAN Cloud Edge deployment (AWS, Azure, Google Cloud)"
+    },
+    {
+     "name": "2.2.b (ii) WAN Edge deployment (hardware)"
+    },
+    {
+     "name": "2.2.b (iii) Greenfield, brownfield, and hybrid deployments"
+    },
+    {
+     "name": "2.2.b (iv) System configuration (system IP, site ID, org name, vBond address)"
+    },
+    {
+     "name": "2.2.c (i) OMP attributes"
+    },
+    {
+     "name": "2.2.c (ii) IPsec key management"
+    },
+    {
+     "name": "2.2.c (iii) Route aggregation"
+    },
+    {
+     "name": "2.2.c (iv) Redistribution"
+    },
+    {
+     "name": "2.2.c (v) Additional features (BGP AS path propagation, SDA integration)"
+    },
+    {
+     "name": "2.2.d (i) CLI templates"
+    },
+    {
+     "name": "2.2.d (ii) Feature templates"
+    },
+    {
+     "name": "2.2.d (iii) Device templates"
+    },
+    {
+     "name": "2.2.e (i) Data policies"
+    },
+    {
+     "name": "2.2.e (ii) Application-aware routing policies"
+    }
+   ],
+   "weightPct": 25.0
+  },
+  {
+   "name": "3.0 Transport Technologies and Solutions",
+   "topics": [
+    {
+     "name": "3.1 Static point-to-point GRE tunnels"
+    },
+    {
+     "name": "3.2.a (i) Label stack, LSR, LSP"
+    },
+    {
+     "name": "3.2.a (ii) LDP"
+    },
+    {
+     "name": "3.2.a (iii) MPLS ping, MPLS traceroute"
+    },
+    {
+     "name": "3.2.b (i) PE-CE routing using BGP"
+    },
+    {
+     "name": "3.2.b (ii) Basic MP-BGP VPNv4/VPNv6"
+    },
+    {
+     "name": "3.3.a (i) NHRP"
+    },
+    {
+     "name": "3.3.a (ii) IPsec/IKEv2 using preshared key"
+    }
+   ],
+   "weightPct": 15.0
+  },
+  {
+   "name": "4.0 Infrastructure Security and Services",
+   "topics": [
+    {
+     "name": "4.1.a Control plane policing and protection"
+    },
+    {
+     "name": "4.1.b AAA"
+    },
+    {
+     "name": "4.2.a (i) VACL, PACL"
+    },
+    {
+     "name": "4.2.a (ii) Storm control"
+    },
+    {
+     "name": "4.2.a (iii) DHCP snooping, DHCP option 82"
+    },
+    {
+     "name": "4.2.a (iv) IP Source Guard"
+    },
+    {
+     "name": "4.2.a (v) Dynamic ARP Inspection"
+    },
+    {
+     "name": "4.2.a (vi) Port security"
+    },
+    {
+     "name": "4.2.b (i) IPv6 traffic filters"
+    },
+    {
+     "name": "4.2.b (ii) IPv4 access control lists"
+    },
+    {
+     "name": "4.2.b (iii) Unicast Reverse Path Forwarding"
+    },
+    {
+     "name": "4.2.c (i) RA Guard"
+    },
+    {
+     "name": "4.2.c (ii) DHCP Guard"
+    },
+    {
+     "name": "4.2.c (iii) Binding table"
+    },
+    {
+     "name": "4.2.c (iv) Device tracking"
+    },
+    {
+     "name": "4.2.c (v) ND Inspection/Snooping"
+    },
+    {
+     "name": "4.2.c (vi) Source Guard"
+    },
+    {
+     "name": "4.3.a (i) Console and VTY"
+    },
+    {
+     "name": "4.3.a (ii) SSH, SCP"
+    },
+    {
+     "name": "4.3.a (iii) RESTCONF, NETCONF"
+    },
+    {
+     "name": "4.3.b SNMP (v2c, v3)"
+    },
+    {
+     "name": "4.3.c (i) Local logging, syslog, debugs, conditional debugs"
+    },
+    {
+     "name": "4.3.c (ii) Configuration change notification and logging"
+    },
+    {
+     "name": "4.3.c (iii) Timestamps"
+    },
+    {
+     "name": "4.4.a Differentiated Services architecture"
+    },
+    {
+     "name": "4.4.b Classification, trust boundary"
+    },
+    {
+     "name": "4.4.c Network Based Application Recognition (NBAR)"
+    },
+    {
+     "name": "4.4.d Marking DSCP values in IPv4 and IPv6 headers"
+    },
+    {
+     "name": "4.4.e Policing, shaping"
+    },
+    {
+     "name": "4.4.f Congestion management and avoidance"
+    },
+    {
+     "name": "4.4.g HQoS"
+    },
+    {
+     "name": "4.4.h End-to-end Layer 3 QoS using MQC"
+    },
+    {
+     "name": "4.5.a (i) HSRP, VRRP"
+    },
+    {
+     "name": "4.5.a (ii) Redundancy using IPv6 RS/RA"
+    },
+    {
+     "name": "4.5.b (i) NTP as a client"
+    },
+    {
+     "name": "4.5.b (ii) PTP design considerations"
+    },
+    {
+     "name": "4.5.c (i) Client, server, relay"
+    },
+    {
+     "name": "4.5.c (ii) Options"
+    },
+    {
+     "name": "4.5.c (iii) SLAAC/DHCPv6 integration"
+    },
+    {
+     "name": "4.5.c (iv) Stateful, stateless DHCPv6"
+    }
+   ],
+   "weightPct": 15.0
+  },
+  {
+   "name": "5.0 Infrastructure Automation and Programmability",
+   "topics": [
+    {
+     "name": "5.1.a JSON"
+    },
+    {
+     "name": "5.1.b XML"
+    },
+    {
+     "name": "5.1.c YAML"
+    },
+    {
+     "name": "5.1.d Jinja"
+    },
+    {
+     "name": "5.2.a EEM applets"
+    },
+    {
+     "name": "5.2.b (i) Linux environment"
+    },
+    {
+     "name": "5.2.b (ii) CLI Python module"
+    },
+    {
+     "name": "5.2.b (iii) EEM Python module"
+    },
+    {
+     "name": "5.3.a (i) Python requests library and Postman"
+    },
+    {
+     "name": "5.3.a (ii) Monitoring endpoints"
+    },
+    {
+     "name": "5.3.a (iii) Configuration endpoints"
+    },
+    {
+     "name": "5.3.c (i) Configure on-change subscription using gRPC"
+    },
+    {
+     "name": "Virtual Events"
+    },
+    {
+     "name": "Blogs"
+    },
+    {
+     "name": "Discussions"
+    },
+    {
+     "name": "checkbox label label"
+    }
+   ],
+   "weightPct": 15.0
+  }
+ ],
+ "sourceUrl": "https://learningnetwork.cisco.com/s/ccie-enterpr-infrastructure-exam-topics",
+ "evidence": {
+  "markers": 5,
+  "linkRatio": 0.05,
+  "names": 149,
+  "badNames": 8,
+  "strong": 8,
+  "badDomains": 0,
+  "badExamples": [
+   "1.2.c Policy-based routing",
+   "2.1.a (iv) Extended nodes / policy extended nodes",
+   "2.1.b (iii) Cisco TrustSec policy plane"
+  ]
+ },
+ "method": "browser",
+ "provenance": "fetched",
+ "reason": null
+}

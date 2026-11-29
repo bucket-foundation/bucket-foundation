@@ -1,6 +1,7 @@
 import { cpSync, rmSync, mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = join(root, "learning", "app");
@@ -27,6 +28,14 @@ cpSync(src, dest, {
   filter: (s) => !EXCLUDE.has(s.split("/").pop()),
 });
 console.log("[sync-academy] copied learning/app → public/academy-app");
+const packPath = join(dest, "corpus", "teach-pack.json");
+const packRun = spawnSync("python3", [join(root, "scripts", "teach-build-pack.py"), "--out", packPath], { encoding: "utf8" });
+if (packRun.status !== 0) {
+  writeFileSync(packPath, JSON.stringify({ items: [], skipped: [], error: "teach pack build failed" }));
+  console.error("[sync-academy] teach pack build failed; shipped an empty pack", packRun.stderr);
+} else {
+  console.log(`[sync-academy] teach pack ${packRun.stdout.trim()}`);
+}
 
 function readEnvFiles() {
   const out = {};

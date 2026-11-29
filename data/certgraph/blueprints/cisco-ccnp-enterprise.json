@@ -1,0 +1,174 @@
+{
+ "certId": "cisco-ccnp-enterprise",
+ "name": "Cisco CCNP Enterprise",
+ "body": "Cisco",
+ "fetchedAt": "2026-11-27",
+ "format": "html",
+ "domains": [
+  {
+   "name": "1.0 Architecture",
+   "topics": [
+    {
+     "name": "1.1.a High-level enterprise network design such as 2-tier, 3-tier, fabric, and cloud"
+    },
+    {
+     "name": "1.1.b High availability techniques such as redundancy, FHRP, and SSO"
+    },
+    {
+     "name": "1.2.a SD-WAN control and data planes elements"
+    },
+    {
+     "name": "1.2.b Benefits and limitations of Catalyst SD-WAN solution"
+    },
+    {
+     "name": "1.3.a SD-Access control and data planes elements"
+    },
+    {
+     "name": "1.3.b Traditional campus interoperating with SD-Access"
+    },
+    {
+     "name": "1.4 Interpret QoS configurations"
+    }
+   ],
+   "weightPct": 15.0
+  },
+  {
+   "name": "2.0 Virtualization",
+   "topics": [
+    {
+     "name": "2.1.a Hypervisor type 1 and 2"
+    },
+    {
+     "name": "2.1.b Virtual machine"
+    },
+    {
+     "name": "2.1.c Virtual switching"
+    },
+    {
+     "name": "2.2.a VRF"
+    },
+    {
+     "name": "2.2.b GRE and IPsec tunneling"
+    },
+    {
+     "name": "2.3.a LISP"
+    },
+    {
+     "name": "2.3.b VXLAN"
+    }
+   ],
+   "weightPct": 10.0
+  },
+  {
+   "name": "3.0 Infrastructure",
+   "topics": [
+    {
+     "name": "3.1.a Troubleshoot static and dynamic 802.1q trunking protocols"
+    },
+    {
+     "name": "3.1.b Troubleshoot static and dynamic EtherChannels"
+    },
+    {
+     "name": "3.2.d Describe policy-based routing"
+    },
+    {
+     "name": "3.3.a Interpret network time protocol configurations such as NTP and PTP"
+    },
+    {
+     "name": "3.3.b Configure NAT/PAT"
+    },
+    {
+     "name": "3.3.c Configure first hop redundancy protocols, such as HSRP, VRRP"
+    }
+   ],
+   "weightPct": 30.0
+  },
+  {
+   "name": "4.0 Network Assurance",
+   "topics": [
+    {
+     "name": "4.2 Configure and verify Flexible NetFlow"
+    },
+    {
+     "name": "4.3 Configure SPAN/RSPAN/ERSPAN"
+    },
+    {
+     "name": "4.4 Configure and verify IPSLA"
+    },
+    {
+     "name": "4.6 Configure and verify NETCONF and RESTCONF"
+    }
+   ],
+   "weightPct": 10.0
+  },
+  {
+   "name": "5.0 Security",
+   "topics": [
+    {
+     "name": "5.1.a Lines and local user authentication"
+    },
+    {
+     "name": "5.1.b Authentication and authorization using AAA"
+    },
+    {
+     "name": "5.2.a ACLs"
+    },
+    {
+     "name": "5.2.b CoPP"
+    },
+    {
+     "name": "5.3 Describe REST API security"
+    },
+    {
+     "name": "5.4.a Threat defense"
+    },
+    {
+     "name": "5.4.b Endpoint security"
+    },
+    {
+     "name": "5.4.c Next-generation firewall"
+    },
+    {
+     "name": "5.4.d TrustSec and MACsec"
+    }
+   ],
+   "weightPct": 20.0
+  },
+  {
+   "name": "6.0 Automation and Artificial Intelligence",
+   "topics": [
+    {
+     "name": "6.1 Interpret basic Python components and scripts"
+    },
+    {
+     "name": "6.2 Construct valid JSON-encoded files"
+    },
+    {
+     "name": "6.4 Describe APIs for Cisco Catalyst Center and SD-WAN Manager"
+    },
+    {
+     "name": "6.6 Construct an EEM applet to automate configuration, troubleshooting, or data collection"
+    },
+    {
+     "name": "6.7 Compare agent vs. agentless orchestration tools"
+    }
+   ],
+   "weightPct": 15.0
+  }
+ ],
+ "sourceUrl": "https://learningnetwork.cisco.com/s/encor-exam-topics",
+ "evidence": {
+  "markers": 7,
+  "linkRatio": 0.08,
+  "names": 44,
+  "badNames": 1,
+  "strong": 10,
+  "badDomains": 0,
+  "badExamples": [
+   "3.2.d Describe policy-based routing"
+  ]
+ },
+ "method": "browser",
+ "provenance": "fetched",
+ "reason": null
+}

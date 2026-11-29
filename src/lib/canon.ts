@@ -24,7 +24,7 @@ export type Branch = {
   figures: FigureSummary[];
 };
 
-const DIR_TO_SLUG: Record<string, string> = {
+export const DIR_TO_SLUG: Record<string, string> = {
   "01-mathematics": "mathematics",
   "02-physics":     "physics",
   "03-chemistry":   "chemistry",
