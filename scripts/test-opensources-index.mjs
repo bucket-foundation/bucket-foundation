@@ -31,7 +31,9 @@ for (const r of rows) {
   if (!Array.isArray(r.subjects) || typeof r.language !== "string" || !r.language) bad("subjects or language", r);
   const s = ids.get(r.sourceId);
   if (!s) bad("row without source", r);
-  else if (!r.licenceCheckedOnPage && (s.licence !== r.licence || s.usable !== r.usable)) bad("row disagrees with source", r);
+  else if (r.sourceId.startsWith("libretexts:") && !r.licenceCheckedOnPage) {
+    if (r.usable) bad("LibreTexts row usable without a page licence check", r);
+  } else if (!r.licenceCheckedOnPage && (s.licence !== r.licence || s.usable !== r.usable)) bad("row disagrees with source", r);
   if (r.licenceCheckedOnPage && !/^\d{4}-\d{2}-\d{2}$/.test(r.licenceCheckedOnPage)) bad("page licence check date", r);
   if (r.licencePage && (r.licence !== r.licencePage || r.usable !== usableLicences.has(r.licencePage))) bad("row disagrees with its page licence", r);
 }
