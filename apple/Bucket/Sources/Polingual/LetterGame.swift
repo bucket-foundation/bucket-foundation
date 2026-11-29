@@ -392,13 +392,13 @@ struct LetterQuiz: View {
                 Button { openExample(o) } label: {
                     Text(LetterSounds.lookup(ex.lang, o).map(Self.example) ?? " ")
                         .font(PL.small.font()).foregroundStyle(state == .other ? PL.inkDim : PL.paper.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.6)
-                        .frame(maxWidth: .infinity, minHeight: 28)
-                        .contentShape(Rectangle())
+                        .frame(maxWidth: .infinity)
+                        .contentShape(Rectangle().inset(by: -14))
                 }
                 .buttonStyle(.plain)
                 .allowsHitTesting(picked != nil && hosted && exampleWord(o) != nil)
                 .opacity(picked == nil ? 0 : 1)
-                .accessibilityHidden(picked == nil)
+                .accessibilityHidden(picked == nil || exampleWord(o) == nil)
                 .accessibilityHint(picked != nil && hosted ? String(localized: "Full detail") : "")
                 .accessibilityIdentifier("tile-example-\(o)")
             }
@@ -416,6 +416,11 @@ struct LetterQuiz: View {
         .opacity(picked != nil && state == .other ? 0.55 : 1)
         .environment(\.layoutDirection, Lang.isRTL(ex.lang) ? .rightToLeft : .leftToRight)
         .accessibilityLabel(o)
+        .accessibilityActions {
+            if picked != nil && hosted && exampleWord(o) != nil {
+                Button(String(localized: "Full detail")) { openExample(o) }
+            }
+        }
     }
 }
 
