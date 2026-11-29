@@ -215,6 +215,7 @@ public struct LangItem: Sendable, Identifiable {
     public var conj: [String: [String]]
     public var conjPast: [String: [String]]
     public var falseFriends: [String: FalseFriend]
+    public var accept: [String: [String]] = [:]
 
     public func form(_ l: String) -> String? {
         guard let f = forms[l], !f.isEmpty else { return nil }
@@ -346,7 +347,7 @@ func strings(_ v: JSValue?) -> [String: String] {
     return out
 }
 
-public func buildLangCorpus(core: JSValue?, cognates: JSValue?, phrases: JSValue?, layers: JSValue?) -> LangCorpus {
+public func buildLangCorpus(core: JSValue?, cognates: JSValue?, phrases: JSValue?, layers: JSValue?, accept: JSValue? = nil) -> LangCorpus {
     let concepts = cognates?["concepts"]?.object ?? JSObject()
     let fix = layers?["forms"]?.object ?? JSObject()
     let ffs = (layers?["falseFriends"]?.array ?? []).compactMap(FalseFriend.init(js:))
@@ -421,6 +422,13 @@ public func buildLangCorpus(core: JSValue?, cognates: JSValue?, phrases: JSValue
             id: id, kind: .phrase, baseId: id, tier: tier, unit: unitFor(cat ?? "", .phrase, tier), category: cat ?? "phrase",
             gloss: p["en"]?.string ?? p["forms"]?["en"]?.string ?? pid, forms: strings(p["forms"]), readings: readings,
             root: nil, cognateLangs: [], note: nil, example: [:], sentences: [:], gender: OrderedMap(), conj: [:], conjPast: [:], falseFriends: [:]))
+    }
+    let alternates = accept?["items"]?.object ?? JSObject()
+    for i in items.indices {
+        for (l, v) in alternates[items[i].id]?.object?.entries ?? [] {
+            let forms = (v.stringArray ?? []).filter { !$0.isEmpty }
+            if !forms.isEmpty { items[i].accept[l] = forms }
+        }
     }
     let kindOrder: [ItemKind: Int] = [.word: 0, .phrase: 1, .gender: 2, .conj: 2]
     items = items.stableSorted { x, y in
@@ -635,11 +643,11 @@ func stripEndPunct(_ s: String) -> String {
 }
 
 public func judgeTyped(_ given: String, _ expected: [String], _ lang: String = "") -> Verdict {
-    let raw = stripEndPunct(jsTrim(given).lowercased())
+    let raw = jsTrim(stripEndPunct(jsTrim(given).lowercased()))
     if raw.isEmpty { return .wrong }
     var best = Verdict.wrong
     for exp in expected {
-        let e0 = stripEndPunct(jsTrim(exp).lowercased())
+        let e0 = jsTrim(stripEndPunct(jsTrim(exp).lowercased()))
         if raw == e0 { return .exact }
         if lang == "ar" && mapScalars(raw, { isArabicVowel($0) ? nil : $0 }) == mapScalars(e0, { isArabicVowel($0) ? nil : $0 }) { return .exact }
         let g = normalizeAnswer(given, lang)
@@ -997,7 +1005,11 @@ public func exerciseFor(_ corpus: LangCorpus, _ system: LangSystem, _ item: Lang
         return ex
     }
     if speech && mix.sound && roll < 0.7 { return toTarget(.speak) }
-    if roll < 0.85 || !mix.sound { return toTarget(.translate) }
+    if roll < 0.85 || !mix.sound {
+        var ex = toTarget(.translate)
+        if let more = item.accept[lang] { ex.accept = unique([target] + more) }
+        return ex
+    }
     var ex = make(.typeHeard, target, lang, target, lang)
     ex.answerReading = tr
     ex.meaning = rootWord.isEmpty ? nil : rootWord
