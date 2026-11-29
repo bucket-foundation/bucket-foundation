@@ -5,6 +5,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import ancient_corpus_counts as acc  # noqa: E402
 import frequency_ranks as fr
 
 
@@ -90,6 +91,47 @@ class Determinism(unittest.TestCase):
             h2 = fr.write_table(p, dict(reversed(list(t.items()))))
             b2 = open(p, "rb").read()
         self.assertEqual((h1, b1), (h2, b2))
+
+
+class AncientCorpora(unittest.TestCase):
+    def test_corpus_counts_rank_and_carry_licence(self):
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, "la.tsv"), "w", encoding="utf-8").write("et\t50\nest\t20\nbad\tx\n")
+            open(os.path.join(d, "la.json"), "w", encoding="utf-8").write('{"name": "Perseus", "url": "u", "licence": "CC-BY-SA 4.0"}')
+            src = fr.corpus_source("la", d)
+            self.assertEqual(src["licence"], "CC-BY-SA 4.0")
+            self.assertEqual(fr.ranks_from_counts(src["pairs"]), {"et": 1, "est": 2})
+            self.assertIsNone(fr.corpus_source("grc", d))
+            self.assertIsNone(fr.corpus_source("la", None))
+
+    def test_greek_grave_folds_to_acute_and_latin_drops_macrons(self):
+        self.assertEqual(acc.norm("καὶ", "grc"), acc.norm("καί", "grc"))
+        self.assertEqual(acc.norm("Rōma", "la"), "roma")
+
+    def test_tei_reads_body_and_skips_notes(self):
+        xml = "<TEI><teiHeader>Header</teiHeader><text><p>Arma virumque<note>editor</note> cano</p></text></TEI>"
+        self.assertEqual(list(acc.tei_tokens(xml)), ["Arma", "virumque", "cano"])
+
+    def test_coptic_documents_filter_by_licence(self):
+        self.assertTrue(acc.open_licence("<a href='https://creativecommons.org/licenses/by/4.0/'>CC-BY 4.0</a>"))
+        self.assertTrue(acc.open_licence("CC BY-SA 3.0 Unported https://creativecommons.org/licenses/by-sa/3.0/"))
+        self.assertTrue(acc.open_licence("Coptic text is in public domain. Annotations CC-BY 4.0"))
+        self.assertFalse(acc.open_licence("<a href='https://creativecommons.org/licenses/by-nc-sa/4.0/'>CC BY-NC-SA 4.0</a>"))
+        self.assertFalse(acc.open_licence("Coptic text (c)2000-2006 by J Warren Wells, for academic use only"))
+        self.assertFalse(acc.open_licence(None))
+        with tempfile.TemporaryDirectory() as d:
+            for name, lic in (("a", "https://creativecommons.org/licenses/by/4.0/"), ("b", "https://creativecommons.org/licenses/by-nc-sa/4.0/")):
+                os.makedirs(os.path.join(d, f"{name}_CONLLU"))
+                os.makedirs(os.path.join(d, f"{name}_TT"))
+                open(os.path.join(d, f"{name}_CONLLU", "doc.conllu"), "w").write("1\tx\t_\n")
+                open(os.path.join(d, f"{name}_TT", "doc.tt"), "w").write(f'<meta license="{lic}">')
+            skipped = acc.Counter()
+            got = [os.path.basename(os.path.dirname(p)) for p in acc.conllu_files(d, skipped)]
+            self.assertEqual(got, ["a_CONLLU"])
+            self.assertEqual(sum(skipped.values()), 1)
+
+    def test_conllu_reads_forms(self):
+        self.assertEqual(list(acc.conllu_tokens("# id\n1\tⲁⲩⲱ\t_\n1-2\tx\t_\n2\tϯ\tⲡⲓ\n")), ["ⲁⲩⲱ", "ⲡⲓ"])
 
 
 if __name__ == "__main__":
