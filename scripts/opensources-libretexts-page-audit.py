@@ -117,11 +117,19 @@ def write_index(rows, state):
         s = state.get(r.get("url"))
         if s and s.get("licence"):
             apply_page_licence(r, s["licence"], s.get("version"), s["date"])
+    exclude_unverified(rows)
     tmp = INDEX.with_suffix(".tmp")
     with open(tmp, "wb") as f:
         with gzip.GzipFile(fileobj=f, mode="wb", mtime=0, filename="") as g:
             g.write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows).encode())
     tmp.replace(INDEX)
+
+
+def exclude_unverified(rows):
+    for row in rows:
+        if not row.get("licenceCheckedOnPage"):
+            row["usable"] = False
+    return rows
 
 
 def summary(rows):
