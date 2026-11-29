@@ -23,6 +23,9 @@ WORKS_PATHS = (
 )
 CACHE_REL = "_intake/learning-abstracts"
 OPENALEX_SELECT = "id,doi,title,publication_year,abstract_inverted_index,primary_location,best_oa_location,locations"
+UNCONFIRMED = "unconfirmed"
+COVERED_VERSIONS = frozenset({"vor", "unspecified"})
+OPEN_LICENCES = frozenset({"cc-by", "cc-by-sa", "cc0", "public-domain"})
 MIN_INTERVAL_S = 1.0
 TITLE_MATCH = 0.9
 MAILTO = os.environ.get("BUCKET_POLITE_MAILTO", "").strip()
@@ -128,19 +131,36 @@ def openalex_licence(rec: dict) -> tuple[str | None, str | None]:
     return None, None
 
 
-def crossref_licence(msg: dict) -> str | None:
+def licence_started(lic: dict, today: str) -> bool:
+    start = (lic.get("start") or {}).get("date-time") or ""
+    return not start or start[:10] <= today
+
+
+def crossref_licences(msg: dict, today: str | None = None, corroborated: str | None = None) -> list[str]:
+    today = today or time.strftime("%Y-%m-%d", time.gmtime())
+    found = []
     for lic in msg.get("license") or []:
         url = lic.get("URL") or ""
-        if "creativecommons.org" in url:
-            m = re.search(r"/(licenses|publicdomain)/([a-z0-9-]+)", url)
-            if m:
-                return "public-domain" if m.group(1) == "publicdomain" else f"cc-{m.group(2)}"
-            return "cc"
-    return None
+        if "creativecommons.org" not in url:
+            continue
+        version = lic.get("content-version") or "unspecified"
+        if version not in COVERED_VERSIONS or not licence_started(lic, today):
+            continue
+        m = re.search(r"/(licenses|publicdomain)/([a-z0-9-]+)", url)
+        label = ("public-domain" if m.group(1) == "publicdomain" else f"cc-{m.group(2)}") if m else "cc"
+        if version == "unspecified" and label != corroborated:
+            continue
+        found.append(label)
+    return found
 
 
-def redistributable(licence: str | None) -> bool:
-    return bool(licence) and (licence.startswith("cc") or licence in {"public-domain", "pd"})
+def crossref_licence(msg: dict) -> str | None:
+    found = crossref_licences(msg)
+    return found[0] if found else None
+
+
+def redistributable(licence: str | None, confirmed: bool = False) -> bool:
+    return confirmed and licence in OPEN_LICENCES
 
 
 def openalex_by_doi(cache: Path, doi: str) -> dict | None:
@@ -187,22 +207,25 @@ def resolve(cache: Path, work: dict) -> dict | None:
     if rec is None and not doi and work.get("title") and len(norm_title(work["title"])) >= 20:
         rec = openalex_by_title(cache, work["title"], work.get("year"))
     licence, landing = openalex_licence(rec) if rec else (None, None)
+    openalex_label = licence
     text = rebuild_inverted(rec.get("abstract_inverted_index")) if rec else None
     source = rec.get("id") if rec and text else None
     doi = doi or ((rec or {}).get("doi") or "").replace("https://doi.org/", "") or None
     if not doi and not text and work.get("title") and len(norm_title(work["title"])) >= 20:
         hit = crossref_by_title(cache, work["title"], work.get("year"))
         doi = (hit or {}).get("DOI")
-    if doi and (not text or not licence):
+    confirmed = False
+    if doi:
         msg = crossref_by_doi(cache, doi)
         if msg:
             licence = licence or crossref_licence(msg)
+            confirmed = licence in crossref_licences(msg, None, openalex_label)
             if not text:
                 text = strip_jats(msg.get("abstract"))
                 source = f"https://api.crossref.org/works/{doi}" if text else None
     if not text or len(text) < 80:
         return None
-    return {"text": text, "source": source, "licence": licence, "landing": landing}
+    return {"text": text, "source": source, "licence": licence, "landing": landing, "confirmed": confirmed}
 
 
 def apply(work: dict, got: dict, cache: Path) -> dict:
@@ -210,14 +233,17 @@ def apply(work: dict, got: dict, cache: Path) -> dict:
     text_dir = cache / "text"
     text_dir.mkdir(parents=True, exist_ok=True)
     (text_dir / f"{sha}.txt").write_text(got["text"], encoding="utf-8")
-    open_text = redistributable(got["licence"])
+    open_text = redistributable(got["licence"], got.get("confirmed", False))
+    unconfirmed = got["licence"] in OPEN_LICENCES and not open_text
     fields = {
         "abstract": got["text"] if open_text else None,
         "abstract_sha256": sha,
         "abstract_source": got["source"],
-        "abstract_licence": got["licence"],
+        "abstract_licence": UNCONFIRMED if unconfirmed else got["licence"],
         "abstract_redistributable": open_text,
     }
+    if unconfirmed:
+        fields["abstract_licence_recorded"] = got["licence"]
     out: dict = {}
     for k, v in work.items():
         if k in fields:
