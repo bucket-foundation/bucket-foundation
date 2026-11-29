@@ -59,7 +59,7 @@ test("only answered reviews count as completion", () => {
 });
 
 test("a language missing a form is shown with what is missing", () => {
-  const ids = ["ph-menu-please", "ph-i-would-like", "ph-water-please", "ph-the-check-please"];
+  const ids = ["ph-menu-please", "ph-i-am-hungry", "ph-water-please", "ph-the-check-please"];
   const gap = ["la", "grc", "sa", "ang"].find((l) => ids.some((id) => !corpus.byId.get(id)!.forms[l]));
   assert.ok(gap, "the corpus has a language without restaurant phrases");
   const sys = createSystem("en", ["es", gap!], [], 0);

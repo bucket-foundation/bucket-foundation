@@ -2,7 +2,7 @@
  "es,fr|2026-11-12": {
   "daily": "es:snow:plata/tierra/cielo/nieve;fr:fire:glace/feu/terre/plage;es:cow:pájaro/caballo/vaca/ratón;fr:hot:rapide/plein/chaud/court;es:money:bolsa/llave/silla/dinero;fr:bad:nouveau/chaud/plein/mauvais",
   "mini": "es 1a@0,1:CINCO;2d@0,4:CUATRO;3a@2,1:MITAD;4d@3,0:UNO;5a@4,0:NÚMERO keys=ACDEHILMNORSTUVZÚ",
-  "groups": "fr/number=seven,three,nine,number;es/number=thousand,one,nine,zero;fr/family=friend,woman,brother,baby;es/family=daughter,man,mother,father tiles=number,mother,friend,daughter,nine,baby,three,nine,seven,man,father,one,brother,zero,thousand,woman",
+  "groups": "fr/family=friend,woman,brother,baby;fr/number=seven,three,nine,number;es/number=thousand,one,nine,zero;es/color=green,brown,blue,black tiles=number,green,zero,brown,seven,friend,nine,brother,one,woman,three,blue,thousand,baby,nine,black",
   "speedDeck": "es:earth,fr:word,es:rain,fr:silver,es:snake,fr:mouse,es:long,fr:stone,es:nose,fr:nine,es:egg,fr:star,es:man,fr:arm,es:sun,fr:ball,es:boat,fr:five,es:potato,fr:knee,es:shirt,fr:light,es:cow,fr:sugar",
   "speedSteps": [
    "es:rain,fr:word,es:earth,es:snake,fr:silver/es:snake,fr:silver,fr:word,es:earth,es:rain",
@@ -18,7 +18,7 @@
  "es,fr|2026-11-13": {
   "daily": "es:bear:pollo/gato/oso/ojo;fr:poor:heureux/mauvais/propre/pauvre;es:short:lleno/malo/corto/vacío;fr:eat:ouvrir/mourir/venir/manger;es:tomorrow:marido/mes/semana/mañana;fr:wet:froid/triste/grand/mouillé",
   "mini": "es 1d@0,0:NUEVE;2d@0,5:CINCO;3a@1,0:UNO;4d@1,2:OCHO;5a@2,2:CIEN keys=ACDEHILMNORSTUVZÚ",
-  "groups": "fr/number=four,number,eight,zero;fr/family=mother,name,father,people;es/family=child,father,daughter,baby;es/number=seven,nine,eight,number tiles=eight,number,eight,name,number,baby,nine,daughter,child,father,father,zero,mother,seven,people,four",
+  "groups": "fr/family=mother,name,father,people;es/color=green,brown,blue,orange;es/family=child,father,daughter,baby;fr/number=four,number,eight,zero tiles=daughter,people,father,orange,baby,brown,green,name,mother,father,number,four,child,eight,blue,zero",
   "speedDeck": "es:year,fr:word,es:nine,fr:star,es:high,fr:morning,es:old,fr:wine,es:honey,fr:color,es:five,fr:green,es:short,fr:good,es:easy,fr:clock,es:money,fr:music,es:bed,fr:hat,es:day,fr:rice,es:full,fr:bag",
   "speedSteps": [
    "es:nine,fr:word,es:year,fr:star,es:high/fr:word,es:year,es:nine,fr:star,es:high",
@@ -34,7 +34,7 @@
  "es,fr|2027-1-5": {
   "daily": "es:hard:alto/duro/feliz/lleno;fr:star:étoile/soleil/feuille/arbre;es:soup:arroz/té/miel/sopa;fr:mouth:cerveau/visage/bouche/genou;es:nose:boca/nariz/mano/oreja;fr:big:propre/sale/léger/grand",
   "mini": "fr 1d@0,3:CENT;2a@1,2:SEPT;3d@2,1:HUIT;4a@3,0:QUATRE;5a@5,1:TROIS keys=ABCDEHILMNOPQRSTUX",
-  "groups": "es/number=four,hundred,five,six;fr/number=number,seven,one,five;fr/family=wife,man,daughter,son;es/family=friend,child,father,person tiles=wife,number,seven,son,man,father,friend,person,six,five,hundred,daughter,four,five,one,child",
+  "groups": "es/color=blue,black,brown,green;es/family=friend,child,father,person;fr/family=wife,man,daughter,son;es/number=four,hundred,five,six tiles=friend,green,daughter,black,brown,child,five,father,man,person,six,wife,hundred,four,blue,son",
   "speedDeck": "es:car,fr:house,es:sister,fr:easy,es:sky,fr:half,es:shoe,fr:buy,es:ball,fr:water,es:snake,fr:good,es:table,fr:finger,es:poor,fr:salt,es:wind,fr:three,es:empty,fr:neck,es:small,fr:brown,es:dirty,fr:wet",
   "speedSteps": [
    "es:sky,fr:house,es:car,fr:easy,es:sister/es:sister,es:car,es:sky,fr:easy,fr:house",
@@ -50,7 +50,7 @@
  "de,it,pt|2026-11-12": {
   "daily": "de:five:fünf/drei/zehn/eins;it:sheep:maiale/ragno/pecora/ape;pt:window:camisa/escola/janela/ponte;de:young:hart/jung/gut/neu;it:bone:sangue/dente/osso/gamba;pt:table:bola/cama/igreja/mesa",
   "mini": "de 1a@0,0:SECHS;1d@0,0:SIEBEN;2d@0,3:HÄLFTE;3d@2,5:NEUN;4a@5,2:ZEHN keys=ABCEFHILNRSTUVZÄÜ",
-  "groups": "it/family=woman,friend,people,mother;pt/family=sister,child,people,son;pt/number=thousand,four,five,hundred;de/family=mother,people,woman,father tiles=hundred,four,woman,mother,father,child,people,thousand,son,people,woman,five,mother,friend,people,sister",
+  "groups": "pt/family=sister,child,people,son;it/family=woman,friend,people,mother;de/number=hundred,nine,three,one;it/number=ten,two,half,four tiles=three,sister,hundred,nine,one,child,friend,half,ten,son,people,two,people,woman,mother,four",
   "speedDeck": "de:snake,it:half,pt:boat,de:grass,it:daughter,pt:ear,de:forest,it:heart,pt:high,de:week,it:key,pt:neck,de:short,it:meat,pt:pink,de:heavy,it:two,pt:eye,de:knee,it:new,pt:nine,de:empty,it:sheep,pt:paper,de:yesterday,it:tree,pt:warm,de:clothes,it:good,pt:son,de:bear,it:today,pt:grass,de:car,it:poor,pt:mountain",
   "speedSteps": [
    "pt:boat,it:half,de:snake,it:daughter,de:grass/it:daughter,de:grass,it:half,de:snake,pt:boat",
@@ -66,7 +66,7 @@
  "de,it,pt|2026-11-13": {
   "daily": "de:know:singen/kommen/wissen/rennen;it:night:ora/borsa/notte/mese;pt:live:achar/viver/dizer/tomar;de:eye:Auge/Ohr/Bein/Herz;it:knife:coltello/musica/carta/strada;pt:cry:achar/ouvir/chorar/ajudar",
   "mini": "pt 1d@0,2:CINCO;2a@1,0:SEIS;2d@1,0:SETE;3a@3,2:CEM;4d@3,4:MIL keys=ACDEILMNOQRSTUVZÚ",
-  "groups": "de/family=man,daughter,people,woman;it/family=man,brother,daughter,child;pt/family=husband,mother,people,son;it/number=hundred,four,one,number tiles=four,mother,hundred,people,brother,man,people,daughter,son,man,daughter,child,woman,number,one,husband",
+  "groups": "it/number=hundred,four,one,number;pt/family=husband,mother,people,son;pt/number=hundred,half,six,ten;de/number=zero,three,nine,four tiles=people,mother,three,half,nine,hundred,four,zero,ten,six,one,hundred,four,number,son,husband",
   "speedDeck": "de:daughter,it:heart,pt:low,de:school,it:evening,pt:daughter,de:eye,it:pink,pt:slow,de:knee,it:table,pt:cat,de:bad,it:light,pt:church,de:cat,it:bridge,pt:month,de:nine,it:father,pt:bird,de:morning,it:happy,pt:full,de:heavy,it:beer,pt:father,de:sad,it:weak,pt:baby,de:snow,it:bad,pt:long,de:two,it:slow,pt:mountain",
   "speedSteps": [
    "pt:low,it:heart,de:daughter,de:school,it:evening/it:heart,de:daughter,pt:low,de:school,it:evening",
@@ -82,7 +82,7 @@
  "de,it,pt|2027-1-5": {
   "daily": "de:grass:Gras/Wolke/Blume/Feuer;it:bag:sedia/ponte/soldi/borsa;pt:pig:porco/vaca/urso/rato;de:bird:Huhn/Hund/Vogel/Maus;it:egg:topo/pesce/uovo/vacca;pt:tree:pedra/árvore/folha/fogo",
   "mini": "de 1a@0,0:SECHS;1d@0,0:SIEBEN;2d@0,3:HÄLFTE;3d@2,5:NEUN;4a@5,2:ZEHN keys=ABCEFHILNRSTUVZÄÜ",
-  "groups": "pt/family=child,wife,woman,friend;it/number=one,six,number,thousand;pt/number=ten,two,five,thousand;de/number=zero,nine,hundred,seven tiles=friend,thousand,two,seven,one,ten,nine,hundred,woman,six,number,thousand,zero,wife,five,child",
+  "groups": "pt/color=brown,blue,color,black;it/number=one,six,number,thousand;de/family=child,sister,people,name;de/number=zero,nine,hundred,seven tiles=number,name,nine,blue,hundred,thousand,black,child,color,one,brown,zero,six,sister,people,seven",
   "speedDeck": "de:egg,it:year,pt:leg,de:weak,it:minute,pt:husband,de:island,it:warm,pt:hour,de:snow,it:sun,pt:poor,de:month,it:six,pt:tomorrow,de:paper,it:finger,pt:butter,de:beautiful,it:red,pt:fish,de:week,it:bear,pt:night,de:rain,it:daughter,pt:house,de:child,it:moon,pt:light,de:leaf,it:arm,pt:stone,de:coffee,it:easy,pt:tree",
   "speedSteps": [
    "it:minute,it:year,de:egg,de:weak,pt:leg/pt:leg,de:egg,it:minute,de:weak,it:year",
@@ -98,7 +98,7 @@
  "ru,ja,es|2026-11-12": {
   "daily": "es:road:camino/libro/pelota/barco;ja:red:赤い/悪い/白い/浜辺;ru:cloud:облако/ветер/дерево/звезда;es:bone:pierna/hueso/lengua/mano;ja:heavy:重い/古い/高い/軽い;ru:hour:ночь/сегодня/час/чай",
   "mini": "ru 1d@0,3:ПЯТЬ;2a@1,0:ДЕВЯТЬ;3a@3,0:СЕМЬ;3d@3,0:СТО;4a@5,0:ОДИН keys=АВДЕИЛМНОПРСТЧШЫЬЯ",
-  "groups": "ru/family=child,baby,mother,name;ja/family=child,son,daughter,friend;ja/number=half,six,eight,two;es/family=friend,daughter,baby,husband tiles=baby,child,daughter,eight,son,child,baby,six,two,friend,half,friend,mother,husband,name,daughter",
+  "groups": "ja/color=black,blue,color,brown;ru/family=child,baby,mother,name;ru/number=two,ten,thousand,hundred;ja/family=child,son,daughter,friend tiles=mother,friend,son,ten,name,two,brown,hundred,daughter,color,black,thousand,baby,blue,child,child",
   "speedDeck": "ru:warm,ja:dog,es:black,ru:lake,ja:stone,es:bed,ru:brother,ja:snake,es:bird,ru:mountain,ja:clean,es:pink,ru:back,ja:honey,es:time,ru:small,ja:green,es:arm,ru:snake,ja:tomorrow,es:new,ru:ball,ja:door,es:friend,ru:pink,ja:meat,es:money,ru:beach,ja:wine,es:earth,ru:milk,ja:dry,es:wood,ru:key,ja:bridge,es:nine",
   "speedSteps": [
    "es:black,ja:dog,ru:warm,ja:stone,ru:lake/ja:stone,ru:lake,ja:dog,ru:warm,es:black",
@@ -114,7 +114,7 @@
  "ru,ja,es|2026-11-13": {
   "daily": "es:apple:leche/café/manzana/arroz;ja:clothes:衣服/教会/ボール/言葉;ru:car:машина/школа/музыка/деньги;es:stand:comer/comprar/estar de pie/morir;ja:door:ボール/袋/学校/ドア;ru:sit:играть/ходить/сидеть/плакать",
   "mini": "ru 1d@0,3:ПЯТЬ;2a@1,0:ТЫСЯЧА;3a@3,0:СЕМЬ;3d@3,0:СТО;4a@5,0:ОДИН keys=АВДЕИЛМНОПРСТЧШЫЬЯ",
-  "groups": "ru/number=seven,ten,two,one;ja/family=wife,father,brother,baby;es/number=eight,nine,three,number;ja/number=seven,number,hundred,nine tiles=wife,number,nine,nine,baby,one,brother,number,ten,three,two,eight,father,seven,seven,hundred",
+  "groups": "es/number=eight,nine,three,number;ru/number=seven,ten,two,one;ja/family=wife,father,brother,baby;es/family=father,daughter,mother,baby tiles=number,baby,brother,mother,baby,seven,three,nine,father,one,ten,eight,daughter,wife,two,father",
   "speedDeck": "ru:sun,ja:music,es:pig,ru:back,ja:black,es:bag,ru:bag,ja:fruit,es:sky,ru:new,ja:iron,es:foot,ru:strong,ja:shirt,es:book,ru:time,ja:shoe,es:sun,ru:week,ja:nose,es:big,ru:boat,ja:pink,es:shoe,ru:stone,ja:mouse,es:honey,ru:friend,ja:blue,es:ball,ru:letter,ja:city,es:good,ru:key,ja:white,es:number",
   "speedSteps": [
    "es:pig,ja:music,ru:sun,ru:back,ja:black/ja:music,ru:sun,es:pig,ru:back,ja:black",
@@ -130,7 +130,7 @@
  "ru,ja,es|2027-1-5": {
   "daily": "es:fire:nieve/cielo/árbol/fuego;ja:laugh:読む/笑う/飛ぶ/聞く;ru:dog:пчела/волк/птица/собака;es:house:bolsa/silla/casa/papel;ja:six:九/四/腕/六;ru:full:хороший/полный/большой/низкий",
   "mini": "ru 1d@0,5:ДЕВЯТЬ;2a@1,0:ЧЕТЫРЕ;2d@1,0:ЧИСЛО;3a@3,0:СЕМЬ;4a@5,0:ОДИН keys=АВДЕИЛМНОПРСТЧШЫЬЯ",
-  "groups": "es/number=four,six,zero,nine;ja/number=zero,five,seven,number;ru/number=four,eight,seven,six;es/family=daughter,child,people,person tiles=four,zero,nine,four,six,seven,seven,five,person,number,zero,daughter,child,six,eight,people",
+  "groups": "ja/number=zero,five,seven,number;es/family=daughter,child,people,person;ru/number=four,eight,seven,six;es/color=blue,green,black,brown tiles=six,black,zero,four,blue,daughter,eight,people,number,green,seven,person,seven,five,child,brown",
   "speedDeck": "ru:time,ja:friend,es:tree,ru:slow,ja:long,es:bed,ru:potato,ja:green,es:wood,ru:car,ja:brain,es:person,ru:pig,ja:mouse,es:clock,ru:nose,ja:white,es:star,ru:blue,ja:school,es:hundred,ru:thousand,ja:meat,es:pink,ru:egg,ja:weak,es:brain,ru:rice,ja:ball,es:sky,ru:moon,ja:key,es:orange,ru:music,ja:hand,es:butter",
   "speedSteps": [
    "ja:long,ja:friend,ru:time,ru:slow,es:tree/es:tree,ru:time,ja:long,ru:slow,ja:friend",

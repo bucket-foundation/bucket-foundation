@@ -37,11 +37,11 @@ const SPEC = [
   ["how-are-you", "how are you?", "intro"],
   ["i-am-fine", "I'm fine", "intro"],
   ["and-you", "and you?", "intro"],
-  ["my-name-is", "my name is...", "intro", ["my name is tom", "my name is jack", "my name is mary"]],
+  ["my-name-is", "my name is...", "intro"],
   ["nice-to-meet-you", "nice to meet you", "intro"],
   ["what-is-your-name", "what is your name?", "intro"],
   ["where-are-you-from", "where are you from?", "intro"],
-  ["i-am-from", "I'm from...", "intro", ["i'm from boston", "i'm from japan", "i am from japan", "i'm from australia"]],
+  ["i-am-from", "I'm from...", "intro"],
   ["how-old-are-you", "how old are you?", "smalltalk"],
   ["nice-day", "have a nice day", "smalltalk"],
   ["take-care", "take care", "smalltalk"],
@@ -51,22 +51,22 @@ const SPEC = [
   ["can-you-help-me", "can you help me?", "survival"],
   ["can-you-repeat", "can you repeat that?", "survival"],
   ["speak-slowly", "please speak slowly", "survival"],
-  ["where-is", "where is...?", "survival", ["where is it", "where is"]],
+  ["where-is", "where is...?", "survival", ["where is it"]],
   ["where-is-the-bathroom", "where is the bathroom?", "survival"],
   ["i-want", "I want...", "survival"],
-  ["i-need", "I need...", "survival", ["i need it", "i need help"]],
+  ["i-need", "I need...", "survival"],
   ["help", "help!", "survival"],
   ["i-am-lost", "I am lost", "survival"],
   ["call-the-police", "call the police", "survival"],
   ["i-am-sick", "I am sick", "survival"],
   ["the-check-please", "the check, please", "dining"],
   ["water-please", "water, please", "dining"],
-  ["menu-please", "the menu, please", "dining"],
+  ["menu-please", "the menu, please", "dining", ["menu, please", "may i have the menu, please", "can i see the menu, please", "may i see the menu, please", "could i see the menu, please", "could i have the menu, please"]],
   ["i-am-hungry", "I am hungry", "dining"],
   ["i-am-thirsty", "I am thirsty", "dining"],
   ["cheers", "cheers!", "dining"],
   ["delicious", "delicious", "dining"],
-  ["i-would-like", "I would like...", "dining", ["i'd like that", "i would like that"]],
+  ["i-would-like", "I would like...", "dining"],
   ["how-much", "how much?", "shopping"],
   ["too-expensive", "too expensive", "shopping"],
   ["i-am-just-looking", "I'm just looking", "shopping"],
@@ -79,7 +79,7 @@ const SPEC = [
   ["stop-here", "stop here, please", "direction", ["stop here", "please stop here"]],
   ["what-time-is-it", "what time is it?", "time"],
   ["today", "today", "time", ["today", "what day is today"]],
-  ["tomorrow", "tomorrow", "time", ["see you tomorrow"]],
+  ["tomorrow", "tomorrow", "time"],
   ["yesterday", "yesterday", "time"],
   ["now", "now", "time"],
   ["good", "good", "basics"],
@@ -118,6 +118,12 @@ export function clean(lang, text) {
   return lang === "el" ? text.replace(/[áéíóú]/g, (c) => GREEK_HOMOGLYPHS[c]) : text;
 }
 
+export function display(lang, text) {
+  let t = clean(lang, text).trim().replace(/^[¿¡]+/, "").replace(/[\s.!?。！？।]+$/u, "").replace(/[؟]$/u, "");
+  if (!/^I\b/.test(t) && !/^\p{Lu}{2}/u.test(t)) t = t.charAt(0).toLocaleLowerCase(lang) + t.slice(1);
+  return t;
+}
+
 export function pick(cands) {
   const count = new Map();
   for (const c of cands) count.set(c.text, (count.get(c.text) ?? 0) + 1);
@@ -148,10 +154,13 @@ async function main() {
     for (const [pid, list] of cands) forms.get(pid)[lang] = list;
   }
   const phrases = [];
-  for (const [id, , category] of SPEC) {
+  for (const [id, spec, category] of SPEC) {
     const f = forms.get(id);
     const langs = Object.keys(f);
-    if (!langs.length) continue;
+    if (!langs.length) {
+      phrases.push({ id, en: spec, category, forms: {}, tatoeba: {} });
+      continue;
+    }
     const src = pick(langs.flatMap((l) => [...new Set(f[l].map((c) => c.eng))]).map((e) => ({ ...e, text: String(e.id) })));
     src.text = eng.get(src.id).text;
     const chosen = Object.fromEntries(langs.map((l) => {
@@ -163,8 +172,8 @@ async function main() {
       id,
       en: src.text,
       category,
-      forms: Object.fromEntries(Object.entries(all).map(([l, s]) => [l, clean(l, s.text)])),
-      tatoeba: Object.fromEntries(Object.entries(all).map(([l, s]) => [l, { id: s.id, by: s.user }])),
+      forms: Object.fromEntries(Object.entries(all).map(([l, s]) => [l, display(l, s.text)])),
+      tatoeba: Object.fromEntries(Object.entries(all).map(([l, s]) => [l, { id: s.id, by: s.user, text: s.text }])),
     });
   }
   const langs = [...new Set(phrases.flatMap((p) => Object.keys(p.forms)))].sort();
@@ -175,21 +184,21 @@ async function main() {
       bead: "bkt-h9zu9",
       built: new Date().toISOString().slice(0, 10),
       title: "Polyglot Phrases: beginner phrases from Tatoeba",
-      note: "Every form is a human-written Tatoeba sentence linked to the English sentence by Tatoeba contributors. A language is absent on a phrase when Tatoeba has no linked translation.",
+      note: "Every form is a human-written Tatoeba sentence linked to the English sentence by Tatoeba contributors. Forms drop sentence-final punctuation and start lowercase; phrases[].tatoeba keeps the sentence as written. A language is absent on a phrase when Tatoeba has no linked translation of the same meaning.",
       license: "Sentences from Tatoeba (tatoeba.org), CC BY 2.0 FR. Each form credits its Tatoeba sentence id and contributor under phrases[].tatoeba.",
       attribution: "Phrases from Tatoeba (tatoeba.org) contributors, CC BY 2.0 FR.",
       languages: langs,
-      phraseCount: phrases.length,
+      phraseCount: phrases.filter((p) => Object.keys(p.forms).length).length,
       coverage,
       categories: [...new Set(phrases.map((p) => p.category))],
-      dropped: SPEC.filter(([id]) => !phrases.some((p) => p.id === id)).map(([id]) => id),
+      missing: phrases.filter((p) => !Object.keys(p.forms).length).map((p) => p.id),
     },
     phrases,
   };
   for (const o of OUTS) fs.writeFileSync(o, JSON.stringify(out) + "\n");
-  console.log(`lang-phrases.json: ${phrases.length}/${SPEC.length} phrases across ${langs.length} languages`);
+  console.log(`lang-phrases.json: ${out.meta.phraseCount}/${SPEC.length} phrases across ${langs.length} languages`);
   console.log("  coverage:", langs.map((l) => `${l}:${coverage[l]}`).join(" "));
-  console.log("  dropped:", out.meta.dropped.join(" "));
+  console.log("  missing:", out.meta.missing.join(" "));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) await main();

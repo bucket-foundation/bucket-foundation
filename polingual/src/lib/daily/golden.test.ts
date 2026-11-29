@@ -37,10 +37,10 @@ const MINI: Record<string, string> = {
 };
 
 const GROUPS: Record<string, string> = {
-  "es,fr|2026-11-12": "fr/number=seven,three,nine,number;es/number=thousand,one,nine,zero;fr/family=friend,woman,brother,baby;es/family=daughter,man,mother,father tiles=number,mother,friend,daughter,nine,baby,three,nine,seven,man,father,one,brother,zero,thousand,woman",
-  "es,fr|2026-11-13": "fr/number=four,number,eight,zero;fr/family=mother,name,father,people;es/family=child,father,daughter,baby;es/number=seven,nine,eight,number tiles=eight,number,eight,name,number,baby,nine,daughter,child,father,father,zero,mother,seven,people,four",
-  "de,it,pt|2026-11-12": "it/family=woman,friend,people,mother;pt/family=sister,child,people,son;pt/number=thousand,four,five,hundred;de/family=mother,people,woman,father tiles=hundred,four,woman,mother,father,child,people,thousand,son,people,woman,five,mother,friend,people,sister",
-  "de,it,pt|2026-11-13": "de/family=man,daughter,people,woman;it/family=man,brother,daughter,child;pt/family=husband,mother,people,son;it/number=hundred,four,one,number tiles=four,mother,hundred,people,brother,man,people,daughter,son,man,daughter,child,woman,number,one,husband",
+  "es,fr|2026-11-12": "fr/family=friend,woman,brother,baby;fr/number=seven,three,nine,number;es/number=thousand,one,nine,zero;es/color=green,brown,blue,black tiles=number,green,zero,brown,seven,friend,nine,brother,one,woman,three,blue,thousand,baby,nine,black",
+  "es,fr|2026-11-13": "fr/family=mother,name,father,people;es/color=green,brown,blue,orange;es/family=child,father,daughter,baby;fr/number=four,number,eight,zero tiles=daughter,people,father,orange,baby,brown,green,name,mother,father,number,four,child,eight,blue,zero",
+  "de,it,pt|2026-11-12": "pt/family=sister,child,people,son;it/family=woman,friend,people,mother;de/number=hundred,nine,three,one;it/number=ten,two,half,four tiles=three,sister,hundred,nine,one,child,friend,half,ten,son,people,two,people,woman,mother,four",
+  "de,it,pt|2026-11-13": "it/number=hundred,four,one,number;pt/family=husband,mother,people,son;pt/number=hundred,half,six,ten;de/number=zero,three,nine,four tiles=people,mother,three,half,nine,hundred,four,zero,ten,six,one,hundred,four,number,son,husband",
 };
 
 for (const targets of [["es", "fr"], ["de", "it", "pt"]]) {

@@ -7,7 +7,7 @@ struct CefrCorpusTests {
 
     func json(_ name: String) throws -> JSValue { try JSON.parse(Data(contentsOf: Self.shared.appending(path: name))) }
 
-    @Test(arguments: [("es", 122), ("fr", 130), ("de", 148)])
+    @Test(arguments: [("es", 118), ("fr", 122), ("de", 142)])
     func aB2PassOnTheFullCorpusPlacesTheWebsCount(_ lang: String, _ expected: Int) throws {
         let corpus = buildLangCorpus(core: try json("lang-core.json"), cognates: try json("lang-cognates.json"), phrases: try json("lang-phrases.json"), layers: try json("lang-layers.json"))
         let top = try JSONDecoder().decode([TopWord].self, from: Data(contentsOf: Self.shared.appending(path: "top1000/\(lang).json")))
