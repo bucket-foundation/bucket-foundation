@@ -258,6 +258,13 @@ struct StudyView: View {
         makeExercise()
     }
 
+    func sessionProgress(_ queue: [QueueEntry]) -> some View {
+        HStack(spacing: 10) {
+            ProgressView(value: Double(i), total: Double(queue.count)).tint(PL.malachite)
+            Text("\(i + 1)/\(queue.count)").font(PL.text(12, .semibold)).foregroundStyle(PL.inkDim).monospacedDigit()
+        }
+    }
+
     @ViewBuilder
     func content(_ system: LangSystem, _ corpus: LangCorpus, _ queue: [QueueEntry]) -> some View {
         let state = store.state(systemId)
@@ -281,19 +288,25 @@ struct StudyView: View {
             }
             .padding(PL.Space.s5)
         } else if let input, i < queue.count, let choice = input.due(answered: i) {
-            GeometryReader { outer in
-                ScrollView {
-                    InputStageView(choice: choice, lang: input.lang, viewport: outer.size, gloss: { input.itemId($0).flatMap { corpus.byId[$0]?.gloss } }) { rows, seconds in
-                        store.log(input.finish(rows, seconds: seconds))
-                        inputTick += 1
+            VStack(spacing: 0) {
+                sessionProgress(queue)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 4)
+                    .accessibilityIdentifier("input-session-progress")
+                GeometryReader { outer in
+                    ScrollView {
+                        InputStageView(choice: choice, lang: input.lang, viewport: outer.size, gloss: { input.itemId($0).flatMap { corpus.byId[$0]?.gloss } }) { rows, seconds in
+                            store.log(input.finish(rows, seconds: seconds))
+                            inputTick += 1
+                        }
+                        .id("input-\(i)-\(inputTick)")
+                        .padding(PL.Space.s4)
+                        .frame(maxWidth: 640)
+                        .frame(maxWidth: .infinity)
                     }
-                    .id("input-\(i)-\(inputTick)")
-                    .padding(PL.Space.s4)
-                    .frame(maxWidth: 640)
-                    .frame(maxWidth: .infinity)
                 }
+                .coordinateSpace(name: InputStageView.space)
             }
-            .coordinateSpace(name: InputStageView.space)
         } else if i >= queue.count || current == nil {
             FitPage(center: true) {
                 let gap = vertical == .compact ? 10.0 : 16.0
@@ -367,10 +380,7 @@ struct StudyView: View {
         } else if let ex = current {
             let maps = readingMaps(ex, corpus)
             let page = VStack(alignment: .leading, spacing: 12) {
-                HStack(spacing: 10) {
-                    ProgressView(value: Double(i), total: Double(queue.count)).tint(PL.malachite)
-                    Text("\(i + 1)/\(queue.count)").font(PL.text(12, .semibold)).foregroundStyle(PL.inkDim).monospacedDigit()
-                }
+                sessionProgress(queue)
                 ExerciseView(ex: ex, readings: readings, reading: { form, lang in maps[lang]?[form] }, onDone: done,
                              flagNamed: { store.showsFlagName(systemId, lang: $0) },
                              onSlip: { store.recordFlagMiss(systemId, lang: $0) },

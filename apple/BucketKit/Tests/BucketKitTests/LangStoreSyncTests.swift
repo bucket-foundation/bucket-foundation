@@ -268,6 +268,124 @@ final class LangServer: @unchecked Sendable {
         #expect(server.posts.value.filter { $0 == Self.branch }.count == 1)
     }
 
+    @Test(.timeLimit(.minutes(1))) func slowPullShowsLocalProgressThenMergesTheServer() async {
+        let server = seeded()
+        let disk = MemoryLangDisk()
+        let signedIn = LockedBox(true)
+        await store(server, disk, signedIn: signedIn).load()
+        var elsewhere = EngineState(js: server.branches.value[Self.branch]!)
+        elsewhere = gradeCard(elsewhere, "es", "gracias", 3, now: 1_500, tz: "UTC")
+        server.branches.mutate { $0[Self.branch] = elsewhere.js }
+        let gate = LockedBox(false)
+        let s = store(server, disk, signedIn: signedIn, api: BucketAPI(transport: ProgressGate(inner: server.api, gate: gate)))
+        s.pullWait = .milliseconds(20)
+        await s.load()
+        #expect(s.status != .loading)
+        #expect(s.systems.map(\.id) == [Self.system.id])
+        #expect(s.state(Self.system.id).cards.count == 1)
+        #expect(!s.pulled)
+        gate.mutate { $0 = true }
+        for _ in 0..<200 where !s.pulled { try? await Task.sleep(for: .milliseconds(10)) }
+        #expect(s.pulled)
+        #expect(s.state(Self.system.id).cards.count == 2)
+    }
+
+    func lateStore(_ server: LangServer, gate: LockedBox<Bool>) async -> LangStore {
+        let disk = MemoryLangDisk()
+        let signedIn = LockedBox(true)
+        await store(server, disk, signedIn: signedIn).load()
+        var elsewhere = EngineState(js: server.branches.value[Self.branch]!)
+        elsewhere = gradeCard(elsewhere, "es", "gracias", 3, now: 1_500, tz: "UTC")
+        server.branches.mutate { $0[Self.branch] = elsewhere.js }
+        server.posts.mutate { $0 = [] }
+        let s = store(server, disk, signedIn: signedIn, api: BucketAPI(transport: ProgressGate(inner: server.api, gate: gate)))
+        s.pullWait = .milliseconds(20)
+        await s.load()
+        return s
+    }
+
+    @Test(.timeLimit(.minutes(1))) func gradeBeforeTheLateMergeReachesTheServer() async {
+        let server = seeded()
+        let gate = LockedBox(false)
+        let s = await lateStore(server, gate: gate)
+        s.grade(Self.system.id, lang: "es", itemId: "adios", rating: 3)
+        gate.mutate { $0 = true }
+        for _ in 0..<300 where !s.pulled || s.hasUnsyncedWork { try? await Task.sleep(for: .milliseconds(10)) }
+        await s.flush()
+        #expect(s.state(Self.system.id).cards.count == 3)
+        #expect(EngineState(js: server.branches.value[Self.branch]!).cards.count == 3)
+        #expect(!s.hasUnsyncedWork)
+        #expect(server.posts.value.filter { $0 == Self.branch }.count <= 2)
+    }
+
+    @Test(.timeLimit(.minutes(1))) func resyncDuringTheLateMergeKeepsBothSides() async {
+        let server = seeded()
+        let gate = LockedBox(false)
+        let s = await lateStore(server, gate: gate)
+        s.grade(Self.system.id, lang: "es", itemId: "adios", rating: 3)
+        gate.mutate { $0 = true }
+        await s.resync()
+        for _ in 0..<300 where !s.pulled { try? await Task.sleep(for: .milliseconds(10)) }
+        await s.flush()
+        #expect(s.state(Self.system.id).cards.count == 3)
+        #expect(EngineState(js: server.branches.value[Self.branch]!).cards.count == 3)
+        #expect(!s.hasUnsyncedWork)
+    }
+
+    @Test(.timeLimit(.minutes(1))) func lateEmptyReplyLeavesLocalProgress() async {
+        let server = seeded()
+        let gate = LockedBox(false)
+        let s = await lateStore(server, gate: gate)
+        server.online.mutate { $0 = false }
+        gate.mutate { $0 = true }
+        try? await Task.sleep(for: .milliseconds(100))
+        #expect(!s.pulled)
+        #expect(s.state(Self.system.id).cards.count == 1)
+    }
+
+    @Test(.timeLimit(.minutes(1))) func slowPullOnAFreshDeviceWaitsForTheServer() async {
+        let server = seeded()
+        let gate = LockedBox(false)
+        let s = store(server, MemoryLangDisk(), signedIn: LockedBox(true), api: BucketAPI(transport: ProgressGate(inner: server.api, gate: gate)))
+        s.pullWait = .milliseconds(10)
+        let loading = Task { await s.load() }
+        try? await Task.sleep(for: .milliseconds(100))
+        #expect(s.status == .loading)
+        gate.mutate { $0 = true }
+        await loading.value
+        #expect(s.state(Self.system.id).cards.count == 1)
+        #expect(s.pulled)
+    }
+
+    @Test(.timeLimit(.minutes(1))) func lateServerReplyAfterSignOutIsDropped() async {
+        let server = seeded()
+        let disk = MemoryLangDisk()
+        let signedIn = LockedBox(true)
+        await store(server, disk, signedIn: signedIn).load()
+        let gate = LockedBox(false)
+        let s = store(server, disk, signedIn: signedIn, api: BucketAPI(transport: ProgressGate(inner: server.api, gate: gate)))
+        s.pullWait = .milliseconds(10)
+        await s.load()
+        s.clearLocal()
+        server.posts.mutate { $0 = [] }
+        gate.mutate { $0 = true }
+        try? await Task.sleep(for: .milliseconds(200))
+        #expect(s.systems.isEmpty)
+        #expect(!s.hasLocalSystems)
+        #expect(server.posts.value.isEmpty)
+    }
+
+    @Test(.timeLimit(.minutes(1))) func storedClipIndexDoesNotWaitForTheNetwork() async {
+        let server = seeded()
+        let cache = MemoryLangDisk()
+        cache.write("clip-index.json", Data(#"{"es":["k"]}"#.utf8))
+        let gate = LockedBox(false)
+        let s = LangStore(api: BucketAPI(transport: ProgressGate(inner: server.api, gate: gate, suffix: "index.json")), disk: MemoryLangDisk(), cache: cache, seed: { _ in nil }, token: { "t" }, now: { 2_000 })
+        await s.load()
+        #expect(s.clips["es"] == ["k"])
+        gate.mutate { $0 = true }
+    }
+
     @Test func signOutDuringLoadKeepsPreviousAccountOffDisk() async {
         let server = seeded()
         let gate = LockedBox(false)
@@ -497,6 +615,16 @@ final class PostGate: Transport, @unchecked Sendable {
             waiting.mutate { $0 = true }
             while !open.value { try await Task.sleep(for: .milliseconds(5)) }
         }
+        return try await inner.transport.send(request)
+    }
+}
+
+struct ProgressGate: Transport {
+    let inner: BucketAPI
+    let gate: LockedBox<Bool>
+    var suffix = "api/academy/progress"
+    func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+        if request.httpMethod != "POST", request.url?.path.hasSuffix(suffix) == true { while !gate.value { try await Task.sleep(for: .milliseconds(10)) } }
         return try await inner.transport.send(request)
     }
 }

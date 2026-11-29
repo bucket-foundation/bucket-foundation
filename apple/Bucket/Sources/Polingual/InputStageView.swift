@@ -3,7 +3,7 @@ import SwiftUI
 import WebKit
 
 enum InputStageCopy {
-    static let title = "Before you start"
+    static let title = "Reading break"
     static let start = "Start"
     static let done = "Done"
     static let skip = "Skip"
