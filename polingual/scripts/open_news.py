@@ -22,7 +22,7 @@ CACHE = ROOT / "_intake/open-news"
 MANIFEST = ROOT / "polingual/public/input/news/manifest.json"
 BUNDLES = Path(os.environ.get("POLINGUAL_NEWS_DIR", Path.home() / ".cache/polingual-open-news"))
 PREFIX = "news/"
-UA = "polingual-open-news/1 (+https://polingual.com)"
+UA = "open-content-audit/1"
 GV_HOSTS = {"ar": "ar", "cs": "cs", "de": "de", "el": "el", "es": "es", "fa": "fa", "fr": "fr", "he": "he", "hi": "hi",
             "id": "id", "it": "it", "ja": "jp", "ko": "ko", "nl": "nl", "pa": "pa", "pl": "pl", "pt": "pt", "ru": "ru",
             "sv": "sv", "tr": "tr", "zh": "zhs"}
@@ -194,7 +194,10 @@ def gv_list(f, lang, host):
 
 
 def gv_parse(path):
-    h = path.read_text(encoding="utf-8", errors="replace")
+    h = st.mojibake.decode(path.read_bytes())
+    if h is None:
+        EXCLUDED["source bytes are not UTF-8"] += 1
+        h = ""
     flat = h.replace("\n", " ")
     lic = GV_LICENCE.search(flat)
     title = re.search(r"<h1[^>]*class=['\"][^'\"]*entry-title[^'\"]*['\"][^>]*>(.*?)</h1>", flat) or re.search(r"<title>(.*?)</title>", flat)
@@ -233,7 +236,11 @@ def voa_urls(f, lang, host):
 
 
 def voa_parse(path):
-    h = path.read_text(encoding="utf-8", errors="replace").replace("\n", " ")
+    h = st.mojibake.decode(path.read_bytes())
+    if h is None:
+        EXCLUDED["source bytes are not UTF-8"] += 1
+        return None
+    h = h.replace("\n", " ")
     title = re.search(r"<title>\s*(.*?)\s*</title>", h)
     m = re.search(r'<div[^>]*class="wsw"[^>]*>(.*)', h)
     if not m:
@@ -415,7 +422,10 @@ def strip_boilerplate(arts):
 def build(a):
     global ROBOTS
     ROBOTS = fetcher().robots
-    arts = voa_articles(a) + gv_articles(a)
+    arts = [b for b in voa_articles(a) + gv_articles(a) if st.clean(b)]
+    for b in arts:
+        if b.get("english") and not st.clean(b["english"]):
+            del b["english"]
     st.flag_review(arts)
     by_lang = defaultdict(list)
     for b in arts:
