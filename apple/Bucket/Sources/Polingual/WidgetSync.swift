@@ -19,7 +19,7 @@ enum WidgetPlan {
         let tomorrow = calendar.date(byAdding: .day, value: 1, to: today) ?? now.addingTimeInterval(86_400)
         let horizon = ms + 2 * DAY_MS
         let dueAt = dueLater.filter { $0 > ms && $0 <= horizon }.sorted().prefix(300).map { Date(timeIntervalSince1970: $0 / 1000) }
-        let streak = states.map { liveStreak($0, now: ms, tz: calendar.timeZone) }.max() ?? 0
+        let streak = combinedStreak(states, now: ms, tz: calendar.timeZone).days
         let studiedToday = states.contains { $0.lastStudyDay == dayKey(ms, tz: calendar.timeZone) }
         let until: Date? = streak > 0 ? (studiedToday ? calendar.date(byAdding: .day, value: 1, to: tomorrow) : tomorrow) : nil
         return (StreakGoal(streak: streak).day, dueNow, newToday, newTomorrow, Array(dueAt), tomorrow, until)

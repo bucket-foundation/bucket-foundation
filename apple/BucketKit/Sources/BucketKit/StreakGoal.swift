@@ -28,12 +28,10 @@ public struct LiveStreak: Equatable, Sendable {
     public let freezes: Int?
 
     public init(_ states: [EngineState], now: Double, tz: TimeZone = .current) {
-        let today = dayKey(now, tz: tz)
-        let live = states.map { (days: liveStreak($0, now: now, tz: tz), today: $0.lastStudyDay == today, frozen: liveFrozen($0, now: now, tz: tz)) }
-        let best = live.map(\.days).max() ?? 0
-        days = best
-        countsToday = live.contains { $0.today && $0.days == best }
-        freezes = best > 0 ? live.filter { $0.days == best }.compactMap { $0.frozen?.freezes }.max() : nil
+        let combined = combinedStreak(states, now: now, tz: tz)
+        days = combined.days
+        countsToday = combined.studiedToday
+        freezes = combined.freezes
     }
 
     public var pending: Bool { days > 0 && !countsToday }

@@ -82,7 +82,7 @@ public enum ReminderPlan {
     }
 
     public static func streak(_ states: [EngineState], at date: Date, tz: TimeZone = .current) -> Int {
-        StreakGoal(streak: states.map { liveStreak($0, now: date.timeIntervalSince1970 * 1000, tz: tz) }.max() ?? 0).day
+        StreakGoal(streak: combinedStreak(states, now: date.timeIntervalSince1970 * 1000, tz: tz).days).day
     }
 
     public static func median(_ minutes: [Int], fallback: Int) -> Int {

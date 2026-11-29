@@ -256,10 +256,12 @@ import Testing
     st.lastStudyDay = dayKey(monday, tz: utc)
     let tuesday = Date(timeIntervalSince1970: (monday + 86_400_000 + 18 * 3_600_000) / 1000)
     let thursday = Date(timeIntervalSince1970: (monday + 3 * 86_400_000) / 1000)
+    let friday = Date(timeIntervalSince1970: (monday + 4 * 86_400_000) / 1000)
     #expect(ReminderPlan.streak([st, EngineState()], at: tuesday, tz: utc) == 8)
-    #expect(ReminderPlan.streak([st], at: thursday, tz: utc) == 0)
+    #expect(ReminderPlan.streak([st], at: thursday, tz: utc) == 8)
+    #expect(ReminderPlan.streak([st], at: friday, tz: utc) == 0)
     let due = [(due: monday, label: Optional("nuit"))]
-    #expect(ReminderPlan.forecast(due: due, at: thursday, streak: ReminderPlan.streak([st], at: thursday, tz: utc)).streak == 0)
+    #expect(ReminderPlan.forecast(due: due, at: friday, streak: ReminderPlan.streak([st], at: friday, tz: utc)).streak == 0)
     #expect(ReminderPlan.forecast(due: due, at: tuesday, streak: ReminderPlan.streak([st], at: tuesday, tz: utc)).streak == 8)
 }
 
@@ -285,7 +287,7 @@ import Testing
     var st = EngineState()
     st.streak = .nan
     st.lastStudyDay = dayKey(1_761_566_400_000, tz: TimeZone(identifier: "UTC")!)
-    #expect(ReminderPlan.streak([st], at: Date(timeIntervalSince1970: 1_761_566_400), tz: TimeZone(identifier: "UTC")!) == 0)
+    #expect(ReminderPlan.streak([st], at: Date(timeIntervalSince1970: 1_761_566_400), tz: TimeZone(identifier: "UTC")!) == 1)
 }
 
 @Test func a311CardPlacementPileSpreadsOnceAtMost25ADay() {

@@ -39,14 +39,35 @@ import Testing
         #expect(after.days == 28 && after.countsToday && !after.pending)
     }
 
-    @Test func theLongestLiveStreakDecidesWhetherTodayCounts() {
+    @Test func anyLanguageStudiedTodayExtendsTheStreak() {
         let mixed = LiveStreak([state(27, last: now - day), state(3, last: now)], now: now, tz: utc)
-        #expect(mixed.days == 27 && mixed.pending)
-        let tied = LiveStreak([state(28, last: now), state(28, last: now - day)], now: now, tz: utc)
-        #expect(tied.days == 28 && !tied.pending)
-        let broken = LiveStreak([state(40, last: now - 3 * day)], now: now, tz: utc)
+        #expect(mixed.days == 28 && !mixed.pending)
+        let staggered = LiveStreak([state(28, last: now), state(28, last: now - day)], now: now, tz: utc)
+        #expect(staggered.days == 29 && !staggered.pending)
+        let held = LiveStreak([state(40, last: now - 3 * day)], now: now, tz: utc)
+        #expect(held.days == 40 && held.freezes == 0 && held.pending)
+        let broken = LiveStreak([state(40, last: now - 4 * day)], now: now, tz: utc)
         #expect(broken.days == 0 && !broken.pending)
         #expect(!LiveStreak([], now: now, tz: utc).pending)
+    }
+
+    @Test func languagesStudiedOnDifferentDaysShareOneStreak() {
+        var langs = (0..<6).map { _ in EngineState() }
+        for o in 0..<39 {
+            let key = dayKey(now - Double(o) * day, tz: utc)
+            langs[o % 6].history[key] = DayStats(new: 1, reviews: 0)
+            langs[o % 6].lastStudyDay = langs[o % 6].lastStudyDay ?? key
+        }
+        #expect(langs.map { liveStreak($0, now: now, tz: utc) }.max() == 1)
+        let all = LiveStreak(langs, now: now, tz: utc)
+        #expect(all.days == 39 && all.countsToday)
+        #expect(ReminderPlan.streak(langs, at: Date(timeIntervalSince1970: now / 1000), tz: utc) == 39)
+    }
+
+    @Test func aStoredCounterCoversDaysMissingFromHistory() {
+        var s = state(39, last: now)
+        for o in 0..<4 { s.history[dayKey(now - Double(o) * day, tz: utc)] = DayStats(new: 1, reviews: 0) }
+        #expect(LiveStreak([s], now: now, tz: utc).days == 39)
     }
 
     func studied(_ offsets: [Double]) -> EngineState {
@@ -65,6 +86,6 @@ import Testing
         #expect(mixed.days == 4 && mixed.freezes == 1 && mixed.countsToday)
         let gone = LiveStreak([studied([4, 5])], now: now, tz: utc)
         #expect(gone.days == 0 && gone.freezes == nil)
-        #expect(LiveStreak([state(27, last: now - day)], now: now, tz: utc).freezes == nil)
+        #expect(LiveStreak([state(27, last: now - day)], now: now, tz: utc).freezes == 2)
     }
 }
