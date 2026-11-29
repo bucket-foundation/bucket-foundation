@@ -5,7 +5,7 @@ final class InputExploreWalkUITests: XCTestCase {
     private var app: XCUIApplication!
     private var step = 0
 
-    override func setUp() {
+    override func setUp() async throws {
         continueAfterFailure = false
         app = XCUIApplication()
         XCTAssertTrue(app.launchArguments.isEmpty)
@@ -120,7 +120,9 @@ final class InputExploreWalkUITests: XCTestCase {
             let beta = row.label.contains("Beta")
             tap(row, "levels-\(code)")
             waitForLoad()
-            XCTAssertTrue(app.staticTexts["input-measured"].waitForExistence(timeout: 20))
+            let coverage = app.staticTexts["input-starter-coverage"]
+            XCTAssertTrue(coverage.waitForExistence(timeout: 20))
+            XCTAssertNotNil(coverage.label.range(of: "^Starter coverage [0-9]{1,3}%$", options: .regularExpression))
             XCTAssertEqual(app.staticTexts["input-beta"].exists, beta)
             readSet(app.buttons["input-level-starter"], "starter-\(code)", beta: beta)
             let band = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "input-level-band-")).firstMatch
@@ -164,11 +166,18 @@ final class InputExploreWalkUITests: XCTestCase {
         XCTAssertEqual(app.staticTexts["input-beta"].exists, beta)
         noFailure()
         readMeaning(name)
-        reveal(app.staticTexts["input-no-audio"], "no audio label")
+        let source = app.buttons["input-source"]
+        reveal(source, "source row")
+        XCTAssertTrue(source.label.contains("Source: ") && source.label.contains("Licence: "))
+        tap(source, "source-\(name)")
         reveal(app.staticTexts["input-credit-source"].firstMatch, "source")
         reveal(app.descendants(matching: .any).matching(identifier: "input-credit-license").firstMatch, "licence")
         XCTAssertFalse(app.staticTexts["input-credit-unknown"].exists)
         shot("credits-\(name)")
+        let close = app.buttons["input-source-close"]
+        reveal(close, "close credits")
+        tap(close, "closed-credits-\(name)")
+        XCTAssertTrue(close.waitForNonExistence(timeout: 5))
         back(to: app.buttons["input-level-starter"])
     }
 
@@ -185,8 +194,8 @@ final class InputExploreWalkUITests: XCTestCase {
             let meaning = app.staticTexts["input-meaning"]
             let found = meaning.exists
             if found {
-                XCTAssertTrue(meaning.label.contains { $0.isLetter })
-                XCTAssertTrue(app.staticTexts["Sentence meaning in English"].exists)
+                XCTAssertEqual(meaning.label, "Sentence meaning in English")
+                XCTAssertTrue((meaning.value as? String ?? "").contains { $0.isLetter })
                 shot("meaning-\(name)")
             } else {
                 XCTAssertTrue(app.staticTexts["input-no-meaning"].exists)

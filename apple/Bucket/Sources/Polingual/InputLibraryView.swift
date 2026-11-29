@@ -5,13 +5,20 @@ struct InputReading: Hashable {
     let lang: String
     let level: InputLevel
     let unit: String
-    let coverage: Double
     let beta: Bool
     let wordCredits: [String]
     let items: [InputReadingItem]
 }
 
 struct InputReadingItem: Hashable, Identifiable {
+    init(_ item: InputItem, in unit: InputUnitRef) {
+        id = item.id
+        text = item.text
+        meaning = InputStage.meaning(item)
+        credit = InputStage.credit(item, in: unit)
+        words = item.tokens.map { InputReadingWord(surface: $0.surface, lemma: $0.lemma) }
+    }
+
     let id: String
     let text: String
     let meaning: InputMeaning?
@@ -28,8 +35,8 @@ struct InputWord: Identifiable {
     let id = UUID()
     let surface: String
     let lemma: String
-    let sentence: String
-    let meaning: InputMeaning?
+    let item: InputReadingItem
+    var wordCredits: [String]?
 }
 
 func inputLevelName(_ level: InputLevel) -> String {
@@ -50,12 +57,10 @@ struct InputEntrySection: View {
     let open: () -> Void
 
     var body: some View {
-        let detail = InputCopy.entryDetail.text()
         Section {
-            LearnTile(title: String(localized: "Read with help"), detail: String(detail.characters), face: PL.malachite, lip: PL.malachiteDeep, open: open) {
+            LearnTile(title: String(localized: "Read with help"), detail: "", face: PL.malachite, lip: PL.malachiteDeep, open: open) {
                 LearnSymbol(name: "text.magnifyingglass")
             }
-            .accessibilityLabel(Text(AttributedString(String(localized: "Read with help") + ", ") + detail))
             .accessibilityIdentifier("input-entry")
             .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
             .listRowSeparator(.hidden)
@@ -76,14 +81,7 @@ struct InputInfoRows: View {
     var body: some View {
         if info.beta { InputBeta() }
         if let percent = info.percent {
-            InputLabel(.measured, percent).accessibilityIdentifier("input-measured")
-        } else {
-            InputLabel(.unmeasured).accessibilityIdentifier("input-measured")
-        }
-        switch info.gap {
-        case .noBands: InputLabel(.noBands).accessibilityIdentifier("input-no-bands")
-        case .someBands: InputLabel(.someBands).accessibilityIdentifier("input-some-bands")
-        case nil: EmptyView()
+            InputLabel(.coverage, percent).accessibilityIdentifier("input-starter-coverage")
         }
     }
 }
@@ -192,9 +190,11 @@ struct InputLevels: View {
             switch state {
             case nil: InputLoading()
             case .ready(let list):
-                Section { InputInfoRows(info: list.info) }
-                    .foregroundStyle(PL.ink)
-                    .listRowBackground(PL.card)
+                if list.info.beta || list.info.percent != nil {
+                    Section { InputInfoRows(info: list.info) }
+                        .foregroundStyle(PL.ink)
+                        .listRowBackground(PL.card)
+                }
                 Section {
                     ForEach(list.levels, id: \.self) { level in
                         Button { open(level) } label: {
@@ -205,10 +205,6 @@ struct InputLevels: View {
                         .buttonStyle(.plain)
                         .accessibilityIdentifier(inputLevelID(level))
                     }
-                } header: {
-                    Text("Choose a level")
-                } footer: {
-                    Text("Levels use the most common words. They are not CEFR levels.")
                 }
                 .listRowBackground(PL.card)
             case .some(let other): InputNotice(state: other) { tries += 1 }
@@ -244,8 +240,6 @@ struct InputSets: View {
                     InputLabel(.part, pager.part + 1, pager.parts).accessibilityIdentifier("input-part")
                     Button { pager.next() } label: { InputLabel(.next) }.disabled(!pager.canNext).accessibilityIdentifier("input-next")
                     Button { pager.previous() } label: { InputLabel(.previous) }.disabled(!pager.canPrevious).accessibilityIdentifier("input-previous")
-                } footer: {
-                    InputLabel(.partDownload)
                 }
                 .foregroundStyle(PL.ink)
                 .listRowBackground(PL.card)
@@ -259,7 +253,6 @@ struct InputSets: View {
                             VStack(alignment: .leading, spacing: PL.Space.s1) {
                                 Text("Sentence set").font(PL.text(13, .semibold)).foregroundStyle(PL.inkDim)
                                 Text(reading.items[0].text).foregroundStyle(PL.ink).lineLimit(2)
-                                InputCoverage(value: reading.coverage)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .contentShape(Rectangle())
@@ -267,8 +260,6 @@ struct InputSets: View {
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("input-set")
                     }
-                } footer: {
-                    InputLabel(.setNote)
                 }
                 .listRowBackground(PL.card)
             case .some(let other): InputNotice(state: other) { pager.retry() }
@@ -304,21 +295,9 @@ struct InputSets: View {
             let learner = InputStage.learner(state, lang: lang, resolve: resolve, now: Date().timeIntervalSince1970 * 1000, tier: tier, due: [], freq: freq)
             let map = bundle.byId
             return .ready(InputStage.bestFirst(bundle, learner: learner).map { row in
-                InputReading(lang: lang, level: level, unit: row.unit.id, coverage: row.coverage, beta: page.info?.beta == true, wordCredits: bundle.attribution.filter { $0.hasPrefix("Lemmas from ") }, items: row.unit.itemIds.compactMap { map[$0] }.map { item in
-                    InputReadingItem(id: item.id, text: item.text, meaning: InputStage.meaning(item), credit: InputStage.credit(item, in: row.unit), words: item.tokens.map { InputReadingWord(surface: $0.surface, lemma: $0.lemma) })
-                })
+                InputReading(lang: lang, level: level, unit: row.unit.id, beta: page.info?.beta == true, wordCredits: bundle.attribution.filter { $0.hasPrefix("Lemmas from ") }, items: row.unit.itemIds.compactMap { map[$0] }.map { InputReadingItem($0, in: row.unit) })
             })
         }
-    }
-}
-
-struct InputCoverage: View {
-    let value: Double
-
-    var body: some View {
-        Text("You may know about \(Int((value * 100).rounded(.down)))% of the words")
-            .font(PL.text(13)).foregroundStyle(PL.inkDim)
-            .accessibilityIdentifier("input-coverage")
     }
 }
 
@@ -332,12 +311,10 @@ struct InputReader: View {
                 VStack(alignment: .leading, spacing: PL.Space.s4) {
                     Text("Sentence set").font(PL.text(13, .semibold)).foregroundStyle(PL.inkDim)
                     if reading.beta { InputBeta() }
-                    InputCoverage(value: reading.coverage)
-                    InputLabel(.tapHint).foregroundStyle(PL.inkDim)
                     ForEach(reading.items) { item in
                         FlowLayout(spacing: 2) {
                             ForEach(Array(item.words.enumerated()), id: \.offset) { _, w in
-                                Button { word = InputWord(surface: w.surface, lemma: w.lemma, sentence: item.text, meaning: item.meaning) } label: {
+                                Button { word = InputWord(surface: w.surface, lemma: w.lemma, item: item, wordCredits: reading.wordCredits) } label: {
                                     Text(w.surface).font(PL.text(20)).foregroundStyle(PL.ink)
                                         .padding(.horizontal, 3).frame(minHeight: 44)
                                 }
@@ -347,8 +324,7 @@ struct InputReader: View {
                         }
                         .environment(\.layoutDirection, Lang.isRTL(reading.lang) ? .rightToLeft : .leftToRight)
                     }
-                    Text("No audio").font(PL.text(13)).foregroundStyle(PL.inkDim).accessibilityIdentifier("input-no-audio")
-                    InputCredits(reading: reading)
+                    InputSourceRow(items: reading.items, wordCredits: reading.wordCredits)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -361,25 +337,69 @@ struct InputReader: View {
     }
 }
 
-struct InputOriginNote: View {
+struct InputMeaningText: View {
+    let meaning: InputMeaning
+
+    var spoken: AttributedString {
+        var out = AttributedString(meaning.text)
+        out.languageIdentifier = "en"
+        return out
+    }
+
     var body: some View {
-        InputLabel(.originUnknown).font(PL.text(13)).foregroundStyle(PL.inkDim).accessibilityIdentifier("input-origin-unknown")
+        Text(spoken)
+            .accessibilityLabel(Text("Sentence meaning in English"))
+            .accessibilityValue(Text(spoken))
+            .accessibilityIdentifier("input-meaning")
+    }
+}
+
+struct InputSourceRow: View {
+    let items: [InputReadingItem]
+    var wordCredits: [String]?
+    @State private var shown = false
+
+    var body: some View {
+        Button { shown = true } label: {
+            HStack {
+                InputLabel(InputCopy.joined(InputCopy.sourceParts(items))).multilineTextAlignment(.leading)
+                Spacer()
+                Image(systemName: "chevron.right").accessibilityHidden(true)
+            }
+            .font(PL.text(12))
+            .foregroundStyle(PL.inkDim)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("input-source")
+        .sheet(isPresented: $shown) { InputCredits(items: items, wordCredits: wordCredits) }
     }
 }
 
 struct InputCredits: View {
-    let reading: InputReading
+    @Environment(\.dismiss) private var dismiss
+    let items: [InputReadingItem]
+    let wordCredits: [String]?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: PL.Space.s2) {
-            ForEach(reading.items) { InputItemCredit(item: $0) }
-            if reading.wordCredits.isEmpty {
-                InputLabel(.wordSourceUnknown).accessibilityIdentifier("input-credit-words")
+        ScrollView {
+            VStack(alignment: .leading, spacing: PL.Space.s3) {
+                ForEach(items) { InputItemCredit(item: $0) }
+                if let wordCredits {
+                    if wordCredits.isEmpty {
+                        InputLabel(.wordSourceUnknown).accessibilityIdentifier("input-credit-words")
+                    }
+                    ForEach(wordCredits, id: \.self) { InputLabel(InputCopy.english($0)).accessibilityIdentifier("input-credit-words") }
+                }
+                Button("Close") { dismiss() }.buttonStyle(PLButtonStyle()).accessibilityIdentifier("input-source-close")
             }
-            ForEach(reading.wordCredits, id: \.self) { InputLabel(InputCopy.english($0)).accessibilityIdentifier("input-credit-words") }
+            .font(PL.text(13))
+            .foregroundStyle(PL.inkDim)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(PL.Space.s5)
         }
-        .font(PL.text(12))
-        .foregroundStyle(PL.inkDim)
+        .background(PL.card)
     }
 }
 
@@ -405,6 +425,9 @@ private struct InputItemCredit: View {
                 InputLabel(.licenseUnknown).accessibilityIdentifier("input-credit-unknown")
             }
             ForEach(item.credit.sentences, id: \.self) { InputSentenceLine(credit: $0) }
+            if item.meaning?.origin == .unknown {
+                InputLabel(.originUnknown).accessibilityIdentifier("input-origin-unknown")
+            }
         }
     }
 }
@@ -437,15 +460,14 @@ struct InputMeaningSheet: View {
                 if word.lemma != word.surface {
                     Text("Dictionary form: \(word.lemma)").foregroundStyle(PL.inkDim)
                 }
-                Text(word.sentence).font(PL.text(18)).foregroundStyle(PL.ink)
+                Text(word.item.text).font(PL.text(18)).foregroundStyle(PL.ink)
                     .environment(\.layoutDirection, Lang.isRTL(lang) ? .rightToLeft : .leftToRight)
-                if let meaning = word.meaning {
-                    Text("Sentence meaning in English").font(PL.text(13, .semibold)).foregroundStyle(PL.inkDim)
-                    Text(verbatim: meaning.text).font(PL.text(18)).foregroundStyle(PL.ink).accessibilityIdentifier("input-meaning")
-                    if meaning.origin == .unknown { InputOriginNote() }
+                if let meaning = word.item.meaning {
+                    InputMeaningText(meaning: meaning).font(PL.text(18)).foregroundStyle(PL.ink)
                 } else {
                     Text("No meaning available").foregroundStyle(PL.inkDim).accessibilityIdentifier("input-no-meaning")
                 }
+                InputSourceRow(items: [word.item], wordCredits: word.wordCredits)
                 Button("Close") { dismiss() }.buttonStyle(PLButtonStyle()).accessibilityIdentifier("input-close")
             }
             .frame(maxWidth: .infinity, alignment: .leading)

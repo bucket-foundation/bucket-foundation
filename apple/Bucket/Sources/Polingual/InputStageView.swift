@@ -159,7 +159,7 @@ private struct PlayCard: View {
                 if choice.fallback { Text("Read with help").font(PL.text(15, .semibold)).foregroundStyle(PL.inkDim) }
                 if let m = choice.items.first?.media { video(m) }
                 ForEach(choice.items, id: \.id) { item in
-                    SentenceRow(item: item, lang: lang, view: $view)
+                    SentenceRow(item: InputReadingItem(item, in: choice.unit), lang: lang, view: $view)
                         .background(GeometryReader { g in Color.clear.preference(key: RowVisibility.self, value: [item.id: g.frame(in: .named(InputStageView.space))]) })
                 }
                 Text(InputStageCopy.tapHint).foregroundStyle(PL.inkDim)
@@ -211,7 +211,7 @@ private struct PlayCard: View {
 }
 
 private struct SentenceRow: View {
-    let item: InputItem
+    let item: InputReadingItem
     let lang: String
     @Binding var view: Viewing
     @State private var meaning: InputWord?
@@ -219,11 +219,11 @@ private struct SentenceRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: PL.Space.s2) {
             FlowLayout(spacing: 2) {
-                ForEach(Array(item.tokens.enumerated()), id: \.offset) { _, t in
+                ForEach(Array(item.words.enumerated()), id: \.offset) { _, t in
                     let on = view.taps[item.id]?.contains(t.lemma) == true
                     Button {
                         view = InputStage.toggleTap(view, item: item.id, lemma: t.lemma)
-                        meaning = InputWord(surface: t.surface, lemma: t.lemma, sentence: item.text, meaning: InputStage.meaning(item))
+                        meaning = InputWord(surface: t.surface, lemma: t.lemma, item: item)
                     } label: {
                         Text(t.surface)
                             .font(PL.text(20))
@@ -239,10 +239,10 @@ private struct SentenceRow: View {
                 }
             }
             .environment(\.layoutDirection, Lang.isRTL(lang) ? .rightToLeft : .leftToRight)
-            if let tr = InputStage.meaning(item) {
+            if let tr = item.meaning {
                 if view.revealed.contains(item.id) {
-                    Text(verbatim: tr.text).font(PL.text(14)).foregroundStyle(PL.inkDim)
-                    if tr.origin == .unknown { InputOriginNote() }
+                    InputMeaningText(meaning: tr).font(PL.text(14)).foregroundStyle(PL.inkDim)
+                    InputSourceRow(items: [item])
                 } else {
                     Button(InputStageCopy.showMeaning) { view = InputStage.reveal(view, item: item.id) }
                         .font(PL.text(13)).foregroundStyle(PL.lapis).buttonStyle(.plain)

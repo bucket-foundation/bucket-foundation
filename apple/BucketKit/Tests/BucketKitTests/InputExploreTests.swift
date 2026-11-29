@@ -131,12 +131,14 @@ private func label<T>(_ l: InputLoad<T>) -> String {
     #expect(found["sa"]?.percent == 33)
     #expect(found["fr"]?.percent == 99)
     #expect(found["la"]?.percent == nil)
-    #expect(found["sa"]?.gap == .noBands && found["ta"]?.gap == .noBands)
-    #expect(found["la"]?.gap == .someBands)
-    #expect(found["fr"]?.gap == nil)
+    #expect(found["sa"]?.bands == [] && found["ta"]?.bands == [])
+    #expect(found["la"]?.bands == [500, 1000, 2000, 8000])
+    #expect(found["fr"]?.bands == InputStage.bandRanks)
     let changed = repo(temp(), ["manifest.json": .data(manifest(sa: "stable"))])
     guard case .ready(let list) = await changed.levels("sa") else { Issue.record("no levels"); return }
     #expect(!list.info.beta && list.levels == [.starter])
+    guard case .ready(let latin) = await changed.levels("la") else { Issue.record("no levels"); return }
+    #expect(latin.levels == [.starter, .band(500), .band(1000), .band(2000), .band(8000)])
     #expect(label(await repo(temp(), ["manifest.json": .offline]).catalog(codes)) == "offline")
 }
 

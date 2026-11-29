@@ -241,20 +241,11 @@ public enum InputLevel: Hashable, Sendable {
 }
 
 public struct InputInfo: Hashable, Sendable {
-    public enum Gap: Hashable, Sendable {
-        case noBands, someBands
-    }
-
     public var beta: Bool
     public var share: Double?
     public var bands: [Int]
 
     public var percent: Int? { share.map { Int(($0 * 10_000).rounded(.down) / 100) } }
-
-    public var gap: Gap? {
-        if bands.isEmpty { return .noBands }
-        return bands.count < InputStage.bandRanks.count ? .someBands : nil
-    }
 }
 
 public struct InputLevelList: Hashable, Sendable {

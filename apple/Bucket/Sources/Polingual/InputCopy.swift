@@ -3,18 +3,11 @@ import SwiftUI
 
 enum InputCopy: String, CaseIterable {
     case beta = "Beta"
-    case measured = "Our word list covers %lld%% of the words in the Starter sets. Other levels were not measured here."
-    case unmeasured = "Word list coverage is unknown."
-    case noBands = "This language has no word levels yet. Only Starter sets are available."
-    case someBands = "Some word levels are not available yet."
+    case coverage = "Starter coverage %lld%%"
     case noSentences = "No sentences yet"
     case part = "Part %lld of %lld"
     case next = "Next part"
     case previous = "Previous part"
-    case partDownload = "Each part downloads when you open it."
-    case setNote = "Each set holds separate sentences."
-    case entryDetail = "Sentences by language and level. Tap a word to see the sentence meaning."
-    case tapHint = "Tap a word to see the sentence meaning."
     case originUnknown = "Translation origin unknown"
     case wordSourceUnknown = "Word forms: source and licence unknown"
     case source = "Source: %@"
@@ -50,6 +43,25 @@ enum InputCopy: String, CaseIterable {
         let missing = "\u{1}missing"
         let found = InterfaceLanguage.bundle.localizedString(forKey: key, value: missing, table: nil)
         return found == missing ? nil : found
+    }
+
+    static func sourceParts(_ items: [InputReadingItem]) -> [(InputCopy, [CVarArg])] {
+        func unique(_ values: [String?]) -> [String] { Set(values.compactMap { $0 }).sorted() }
+        let sources = items.map(\.credit.source)
+        let licenses = items.map(\.credit.license)
+        var out: [(InputCopy, [CVarArg])] = []
+        if !unique(sources).isEmpty { out.append((.source, [unique(sources).joined(separator: ", ")])) }
+        if sources.contains(nil) { out.append((.sourceUnknown, [])) }
+        if !unique(licenses).isEmpty { out.append((.license, [unique(licenses).joined(separator: ", ")])) }
+        if licenses.contains(nil) { out.append((.licenseUnknown, [])) }
+        if items.contains(where: { $0.meaning?.origin == .unknown }) { out.append((.originUnknown, [])) }
+        return out
+    }
+
+    static func joined(_ parts: [(InputCopy, [CVarArg])], in localization: String = InputCopy.localization, lookup: (String) -> String? = InputCopy.lookup) -> AttributedString {
+        let translated = !isEnglish(localization) && parts.allSatisfy { lookup($0.0.rawValue) != nil }
+        let shown = parts.map { String($0.0.text($0.1, in: translated ? localization : "en", lookup: lookup).characters) }.joined(separator: " · ")
+        return translated ? AttributedString(shown) : english(shown, in: localization)
     }
 
     func text(_ args: [CVarArg] = [], in localization: String = InputCopy.localization, lookup: (String) -> String? = InputCopy.lookup) -> AttributedString {
