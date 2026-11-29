@@ -6,9 +6,6 @@ import json
 import os
 import re
 import sys
-import urllib.error
-import urllib.request
-import urllib.robotparser
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -22,7 +19,6 @@ CACHE = ROOT / "_intake/open-news"
 MANIFEST = ROOT / "polingual/public/input/news/manifest.json"
 BUNDLES = Path(os.environ.get("POLINGUAL_NEWS_DIR", Path.home() / ".cache/polingual-open-news"))
 PREFIX = "news/"
-UA = "open-content-audit/1"
 GV_HOSTS = {"ar": "ar", "cs": "cs", "de": "de", "el": "el", "es": "es", "fa": "fa", "fr": "fr", "he": "he", "hi": "hi",
             "id": "id", "it": "it", "ja": "jp", "ko": "ko", "nl": "nl", "pa": "pa", "pl": "pl", "pt": "pt", "ru": "ru",
             "sv": "sv", "tr": "tr", "zh": "zhs"}
@@ -33,7 +29,7 @@ VOA_HOSTS = {"en": "learningenglish.voanews.com", "es": "www.vozdeamerica.com", 
 GV_PER_LANG = 50
 VOA_PER_LANG = 40
 LE_ARTICLES = 200
-THREADS = 8
+THREADS = 4
 GV_LICENCE = re.compile(r"<a rel='license' href='https://creativecommons\.org/licenses/by/(\d\.\d)/[^']*'")
 AGENCY = re.compile(r"(?<![A-Za-z])(Associated Press|AP|Reuters|AFP|Agence France-Presse|France-Presse|France Presse|Getty|EFE|Europa Press|ANSA|dpa|Xinhua|Anadolu|Antara|Kyodo|Yonhap|Bloomberg|TASS|Lusa)(?![A-Za-z])"
                     r"|(?<![А-Яа-яЁё])(АП|ТАСС|Луза)(?![А-Яа-яЁё])"
@@ -60,13 +56,6 @@ def log(*a):
     print(*a, file=sys.stderr, flush=True)
 
 
-def fetcher():
-    st.UA = UA
-    f = st.Fetcher()
-    f.robots = Robots(f)
-    return f
-
-
 def text_of(fragment):
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", fragment)).split())
 
@@ -75,67 +64,10 @@ def slug_key(url):
     return re.sub(r"[^A-Za-z0-9]+", "_", url.split("//", 1)[-1])[:180]
 
 
-class Robots:
-    def __init__(self, f):
-        self.f = f
-        self.parsers = {}
-
-    def parser(self, url):
-        host = url.split("/")[2]
-        if host not in self.parsers:
-            self.parsers[host] = robots_from_text(robots_text(host, fetch_robots))
-        return self.parsers[host]
-
-    def allowed(self, url):
-        rp = self.parser(url)
-        delay = rp.crawl_delay(UA) or rp.crawl_delay("*")
-        if delay:
-            self.f.delay = max(self.f.delay, float(delay))
-        return rp.can_fetch(UA, url)
-
-
-DISALLOW_ALL = "User-agent: *\nDisallow: /\n"
-
-
-def fetch_robots(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return r.status, r.read().decode("utf-8", "replace")
-    except urllib.error.HTTPError as e:
-        return e.code, ""
-    except (urllib.error.URLError, TimeoutError) as e:
-        log("robots.txt unreachable", url, e)
-        return None, ""
-
-
-def robots_text(host, fetch):
-    path = CACHE / "robots" / f"{host}.txt"
-    if path.exists():
-        return path.read_text(errors="replace")
-    status, text = fetch(f"https://{host}/robots.txt")
-    if status is not None and 400 <= status < 500:
-        text = ""
-    elif status != 200:
-        return DISALLOW_ALL
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text)
-    return text
-
-
-def robots_from_text(text):
-    rp = urllib.robotparser.RobotFileParser()
-    rp.parse(text.splitlines())
-    return rp
-
-
 def get(f, url, sub):
     dest = CACHE / sub / (slug_key(url) + ".html")
     if dest.exists():
         return dest
-    if not f.robots.allowed(url):
-        EXCLUDED["robots.txt disallow"] += 1
-        return None
     try:
         return f.get(url, dest)
     except RuntimeError as e:
@@ -144,22 +76,10 @@ def get(f, url, sub):
         return None
 
 
-ROBOTS = None
-
-
-def robots_ok(url):
-    if ROBOTS is None or ROBOTS.allowed(url):
-        return True
-    EXCLUDED["robots.txt disallow"] += 1
-    return False
-
-
 MISSING = set()
 
 
 def cached(path, url):
-    if not robots_ok(url):
-        return False
     if path.exists():
         return True
     if url not in MISSING:
@@ -186,9 +106,6 @@ def keep_para(p):
 def gv_list(f, lang, host):
     url = f"https://{host}.globalvoices.org/wp-json/wp/v2/posts?per_page={GV_PER_LANG}&_fields=id,link,date"
     dest = CACHE / "gv" / "list" / f"{host}.json"
-    if not dest.exists() and not f.robots.allowed(url):
-        EXCLUDED["robots.txt disallow"] += 1
-        return []
     p = f.get(url, dest)
     return [r["link"] for r in json.loads(p.read_text())]
 
@@ -222,9 +139,6 @@ def gv_parse(path):
 
 
 def voa_urls(f, lang, host):
-    if not f.robots.allowed(f"https://{host}/sitemap.xml"):
-        EXCLUDED["robots.txt disallow"] += 1
-        return []
     p = f.get(f"https://{host}/sitemap.xml", CACHE / "voa" / "sitemaps" / f"{host}.xml")
     first = re.search(r"<loc>(https://[^<]*sitemap_\d+_1\.xml\.gz)</loc>", p.read_text())
     if not first:
@@ -275,7 +189,7 @@ def screen_voa(paras, title=""):
 
 
 def fetch_gv(lang, host):
-    f = fetcher()
+    f = st.Fetcher()
     origs = []
     for url in gv_list(f, lang, host):
         page = get(f, url, "gv/posts")
@@ -287,7 +201,7 @@ def fetch_gv(lang, host):
 
 
 def fetch_voa(lang, host):
-    f = fetcher()
+    f = st.Fetcher()
     for url in voa_urls(f, lang, host):
         get(f, url, "voa/articles")
     log("voa", lang, "done")
@@ -301,7 +215,7 @@ def fetch(a):
     with ThreadPoolExecutor(THREADS) as ex:
         for r in ex.map(lambda j: j[0](j[1], j[2]), jobs):
             origs += r
-    f = fetcher()
+    f = st.Fetcher()
     for url in dict.fromkeys(origs):
         get(f, url, "gv/en")
     log("gv en done", len(origs))
@@ -420,8 +334,6 @@ def strip_boilerplate(arts):
 
 
 def build(a):
-    global ROBOTS
-    ROBOTS = fetcher().robots
     arts = [b for b in voa_articles(a) + gv_articles(a) if st.clean(b)]
     for b in arts:
         if b.get("english") and not st.clean(b["english"]):

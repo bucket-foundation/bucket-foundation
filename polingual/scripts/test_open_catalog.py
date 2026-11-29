@@ -1,9 +1,7 @@
-import io
 import json
 import sys
 import tempfile
 import unittest
-import urllib.error
 from pathlib import Path
 from unittest import mock
 
@@ -13,7 +11,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import mojibake
 import open_catalog as oc
-import open_catalog_fetch as of
 import open_stories as st
 
 MD = """# Ein Mann
@@ -341,35 +338,6 @@ class Media(unittest.TestCase):
         alone = {**en, "id": "gsb-fr-0001", "lang": "fr"}
         oc.add_english([alone])
         self.assertNotIn("translations", alone["pages"][0])
-
-
-class Fetch(unittest.TestCase):
-    def test_retries_are_bounded_and_host_stops_after_failures(self):
-        calls = []
-
-        def opener(req, timeout):
-            calls.append(req.full_url)
-            raise urllib.error.URLError("down")
-
-        host = of.Host(delay=0, opener=opener, sleep=lambda s: None)
-        with tempfile.TemporaryDirectory() as d:
-            for n in range(of.STOP_AFTER + 3):
-                self.assertIsNone(host.get(f"https://x/{n}", Path(d) / str(n)))
-        self.assertEqual(len(calls), of.STOP_AFTER * of.TRIES)
-
-    def test_refusal_is_not_retried_and_cache_is_reused(self):
-        calls = []
-
-        def opener(req, timeout):
-            calls.append(req.full_url)
-            raise urllib.error.HTTPError(req.full_url, 403, "no", {}, io.BytesIO())
-
-        host = of.Host(delay=0, opener=opener, sleep=lambda s: None)
-        with tempfile.TemporaryDirectory() as d:
-            self.assertIsNone(host.get("https://x/a", Path(d) / "a"))
-            (Path(d) / "b").write_text("x")
-            self.assertTrue(host.get("https://x/b", Path(d) / "b"))
-        self.assertEqual(len(calls), 1)
 
 
 if __name__ == "__main__":

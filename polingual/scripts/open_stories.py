@@ -6,7 +6,6 @@ import os
 import re
 import sys
 import tarfile
-import time
 import unicodedata
 import urllib.parse
 import urllib.error
@@ -17,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import input_bundle as ib
 import mojibake
+import polite_fetch
 
 ROOT = ib.ROOT
 CACHE = ROOT / "_intake/open-stories"
@@ -35,8 +35,6 @@ PAIR_RATIO = (0.25, 4.0)
 PAIR_SHARE = 0.8
 EXCLUDED = Counter()
 BETA_SHARE = 0.9
-UA = "open-content-audit/1"
-DELAY = 1.0
 REPOS = {"asp-source": "gsb", "global-asp": "gsb", "pb-source": "sw", "global-pb": "sw"}
 ASB = "https://www.africanstorybook.org"
 ASB_LANGS = {"English": "en", "French": "fr", "Portuguese": "pt", "Spanish": "es", "Arabic": "ar", "German": "de"}
@@ -56,34 +54,12 @@ def log(*a):
     print(*a, file=sys.stderr, flush=True)
 
 
-class Fetcher:
-    def __init__(self, delay=DELAY):
-        self.delay = delay
-        self.last = 0.0
-
+class Fetcher(polite_fetch.Fetcher):
     def get(self, url, dest):
-        if dest.exists() and dest.stat().st_size > 0:
-            return dest
-        wait = self.last + self.delay - time.monotonic()
-        if wait > 0:
-            time.sleep(wait)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
-        for attempt in range(4):
-            try:
-                with urllib.request.urlopen(req, timeout=60) as r:
-                    body = r.read()
-                break
-            except Exception as e:
-                log("retry", url, e)
-                time.sleep(5 * (attempt + 1))
-        else:
-            raise RuntimeError(f"fetch failed {url}")
-        self.last = time.monotonic()
-        tmp = dest.with_suffix(dest.suffix + ".part")
-        tmp.write_bytes(body)
-        tmp.replace(dest)
-        return dest
+        path = super().get(url, dest)
+        if path is None:
+            raise RuntimeError(f"not found {url}")
+        return path
 
 
 def read_source(path):
