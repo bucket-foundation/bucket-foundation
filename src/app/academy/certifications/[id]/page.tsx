@@ -12,7 +12,7 @@ import TopicList from "../TopicList";
 import { jsonLdHtml } from "@/lib/seo/jsonld";
 import lc from "@/components/academy/light.module.css";
 
-export const dynamicParams = true;
+export const dynamicParams = false;
 
 const STUDY_CAP = 25;
 const TOPIC_CAP = 8;
