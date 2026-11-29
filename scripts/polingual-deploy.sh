@@ -27,6 +27,7 @@ APP="$CHECKOUT/polingual"
 STAMP_DIR="${POLINGUAL_DEPLOY_STATE:-$HOME/.cache/polingual-deploy}"
 STAMP="$STAMP_DIR/last"
 FAILED="$STAMP_DIR/failed-attempt"
+RELEASE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/polingual_release.py"
 SITE="${POLINGUAL_DEPLOY_SITE:-https://www.polingual.com}"
 PROJECT="polingual"
 
@@ -46,6 +47,7 @@ if [ -f "$FAILED" ]; then
     cat "$FAILED" >&2
     fail "an earlier attempt did not finish; inspect it, then pass --ack-failed ${failed_id:-ID}"
   fi
+  echo "polingual-deploy: this retry spends another production deploy. Check that Vercel usage is under 70% first." >&2
 elif [ -n "$ACK" ]; then
   fail "there is no failed attempt to acknowledge"
 fi
@@ -81,44 +83,6 @@ if grep -q "research-os" .vercel/output/config.json; then fail "build output hol
 
 python3 -B "$CHECK" --static .vercel/output/static --tree .vercel/output --manifest "$MANIFEST" || fail "build output failed the input check"
 
-mkdir -p "$STAMP_DIR"
-attempt="$(date +%s)-$$"
 commit="$(git -C "$CHECKOUT" rev-parse HEAD 2>/dev/null || echo unknown)"
-record() {
-  printf 'id=%s\ncommit=%s\nurl=%s\nreason=%s\n' "$attempt" "$commit" "$1" "$2" > "$FAILED.tmp"
-  mv "$FAILED.tmp" "$FAILED"
-}
-stop() {
-  record "$url" "$1"
-  fail "$1. Nothing was rolled back. Deployment: ${url:-unknown}. Never restore an earlier deployment; inspect this one, then pass --ack-failed $attempt"
-}
-
-url=""
-record "" "upload started and did not finish"
-out="$(vercel deploy --prebuilt --prod --archive=tgz 2>&1)" || { echo "$out" >&2; stop "vercel deploy failed and may have uploaded"; }
-url="$(printf '%s\n' "$out" | grep -o "https://$PROJECT-[a-z0-9]*-[a-z0-9-]*\.vercel\.app" | head -1 || true)"
-[ -n "$url" ] || stop "deploy printed no URL"
-record "$url" "uploaded, not yet verified"
-
-info="$(vercel inspect "$url" 2>&1)" || stop "vercel inspect failed"
-if ! printf '%s\n' "$info" | grep -qF "${SITE#https://}"; then
-  vercel promote "$url" --yes >/dev/null || stop "promoting the new deployment failed"
-fi
-
-page="$(curl -fsS --max-time 20 "$SITE/play")" || stop "$SITE/play did not load"
-title="$(printf '%s\n' "$page" | grep -o '<title>[^<]*' | head -1 || true)"
-case "$title" in
-  *Polingual*) ;;
-  *) stop "$SITE/play serves '${title#<title>}'" ;;
-esac
-
-want="$(sha256sum < "$MANIFEST" | cut -d' ' -f1)"
-for target in "$SITE/input/manifest.json" "$SITE/input/manifest.json?deploy=$attempt"; do
-  live="$(curl -fsS --max-time 20 "$target" | sha256sum | cut -d' ' -f1)" || stop "$target did not load"
-  [ "$live" = "$want" ] || stop "$target does not match the deployed manifest"
-done
-
-date +%s > "$STAMP.tmp"
-mv "$STAMP.tmp" "$STAMP"
-rm -f "$FAILED"
-echo "polingual-deploy: live at $url, title and input manifest match"
+python3 -B "$RELEASE" --input "$APP/public/input" --state "$STAMP_DIR" --site "$SITE" --commit "$commit" \
+  --tries "${POLINGUAL_DEPLOY_TRIES:-12}" --wait "${POLINGUAL_DEPLOY_WAIT:-10}"
