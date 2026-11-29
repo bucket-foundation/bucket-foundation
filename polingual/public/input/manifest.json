@@ -245,11 +245,6 @@
    "tur_sentences_detailed": "e83d7985f360b55b86fda055fb29167fa7ccb88c7b0a05665322db13eb90aeed",
    "vie-eng_links": "58639f3c5e2837b4c18dc1ea1d3e1421fcb6bd60326a50b1d64fa34cfb1d4717",
    "vie_sentences_detailed": "ad0ecd6e505a4a9a5399208f30025b39e3126c3492827326e6bb5afa04d87de2"
-  },
-  "videos": {
-   "-TcPOLkccaI.json": "192dad4b788ece428f9804fdcd5b74db38fb11e7317e4b8eab3f5b9c20b175f9",
-   "D1kHs14kcw4.json": "528c4d504debd61e050396ef96776f3597f9dc15c037e898417e21b8f529641e",
-   "GVwdwoC5Lvk.json": "15b05943f7f30efbdb11be0090df8a0b5499b4936686526dd34b5d648b2e1836"
   }
  },
  "langTags": "BCP-47",
@@ -455,14 +450,14 @@
     "held-out lemma error 95% upper bound 0.186 above 0.1"
    ],
    "coverage": {
-    "tokenShare": 0.9794,
-    "tokens": 18240,
-    "tokensMapped": 17865,
-    "typeShare": 0.9308,
-    "types": 3078,
-    "typesMapped": 2865
+    "tokenShare": 0.9857,
+    "tokens": 2592,
+    "tokensMapped": 2555,
+    "typeShare": 0.9606,
+    "types": 913,
+    "typesMapped": 877
    },
-   "file": "de.e629bd0b92cd.json",
+   "file": "de.295a43e51bcf.json",
    "graded": {
     "bands": {
      "1000": {
@@ -591,7 +586,7 @@
     },
     "tatoebaSentencesUsable": 664424
    },
-   "items": 447,
+   "items": 342,
    "lemmaError": {
     "golden": {
      "ci95": [
@@ -618,7 +613,7 @@
    "tag": "de",
    "tatoebaIdsMatched": 4008,
    "tatoebaItems": 4008,
-   "units": 84
+   "units": 61
   },
   "el": {
    "betaReasons": [
@@ -722,14 +717,14 @@
     "added language, beta until its lemmas are reviewed"
    ],
    "coverage": {
-    "tokenShare": 0.9961,
-    "tokens": 42824,
-    "tokensMapped": 42656,
-    "typeShare": 0.9859,
-    "types": 3912,
-    "typesMapped": 3857
+    "tokenShare": 0.9966,
+    "tokens": 11518,
+    "tokensMapped": 11479,
+    "typeShare": 0.9911,
+    "types": 2029,
+    "typesMapped": 2011
    },
-   "file": "en.7c1b1e9995cf.json",
+   "file": "en.a525f4aa31fb.json",
    "graded": {
     "bands": {
      "1000": {
@@ -864,27 +859,27 @@
     },
     "tatoebaSentencesUsable": 1900768
    },
-   "items": 1470,
+   "items": 1365,
    "pack": "en",
    "status": "beta",
    "tag": "en",
    "tatoebaIdsMatched": 0,
    "tatoebaItems": 8695,
-   "units": 286
+   "units": 263
   },
   "es": {
    "betaReasons": [
     "held-out lemma error 95% upper bound 0.137 above 0.1"
    ],
    "coverage": {
-    "tokenShare": 0.975,
-    "tokens": 14260,
-    "tokensMapped": 13904,
-    "typeShare": 0.9672,
-    "types": 2804,
-    "typesMapped": 2712
+    "tokenShare": 0.9676,
+    "tokens": 2006,
+    "tokensMapped": 1941,
+    "typeShare": 0.9774,
+    "types": 709,
+    "typesMapped": 693
    },
-   "file": "es.32b6f1d49094.json",
+   "file": "es.8481c16d56bd.json",
    "graded": {
     "bands": {
      "1000": {
@@ -989,7 +984,7 @@
     },
     "tatoebaSentencesUsable": 396067
    },
-   "items": 359,
+   "items": 254,
    "lemmaError": {
     "golden": {
      "ci95": [
@@ -1016,7 +1011,7 @@
    "tag": "es",
    "tatoebaIdsMatched": 3287,
    "tatoebaItems": 3287,
-   "units": 70
+   "units": 47
   },
   "fa": {
    "betaReasons": [
@@ -1210,14 +1205,14 @@
   },
   "fr": {
    "coverage": {
-    "tokenShare": 0.9811,
-    "tokens": 18482,
-    "tokensMapped": 18132,
-    "typeShare": 0.9703,
-    "types": 2824,
-    "typesMapped": 2740
+    "tokenShare": 0.9882,
+    "tokens": 3741,
+    "tokensMapped": 3697,
+    "typeShare": 0.978,
+    "types": 998,
+    "typesMapped": 976
    },
-   "file": "fr.87921aeb706c.json",
+   "file": "fr.8eef16590328.json",
    "graded": {
     "bands": {
      "1000": {
@@ -1346,7 +1341,7 @@
     },
     "tatoebaSentencesUsable": 669476
    },
-   "items": 577,
+   "items": 472,
    "lemmaError": {
     "golden": {
      "ci95": [
@@ -1373,7 +1368,7 @@
    "tag": "fr",
    "tatoebaIdsMatched": 3756,
    "tatoebaItems": 3759,
-   "units": 113
+   "units": 88
   },
   "grc": {
    "betaReasons": [
@@ -1707,14 +1702,14 @@
     "held-out lemma error 95% upper bound 0.162 above 0.1"
    ],
    "coverage": {
-    "tokenShare": 0.9537,
-    "tokens": 19713,
-    "tokensMapped": 18801,
-    "typeShare": 0.9511,
-    "types": 3269,
-    "typesMapped": 3109
+    "tokenShare": 0.9433,
+    "tokens": 2115,
+    "tokensMapped": 1995,
+    "typeShare": 0.9498,
+    "types": 777,
+    "typesMapped": 738
    },
-   "file": "it.eef23380c0ae.json",
+   "file": "it.93a0045bb0fc.json",
    "graded": {
     "bands": {
      "1000": {
@@ -1819,7 +1814,7 @@
     },
     "tatoebaSentencesUsable": 864786
    },
-   "items": 384,
+   "items": 279,
    "lemmaError": {
     "golden": {
      "ci95": [
@@ -1846,7 +1841,7 @@
    "tag": "it",
    "tatoebaIdsMatched": 4756,
    "tatoebaItems": 4757,
-   "units": 73
+   "units": 50
   },
   "ja": {
    "betaReasons": [
@@ -1854,14 +1849,14 @@
     "added language, beta until its lemmas are reviewed"
    ],
    "coverage": {
-    "tokenShare": 0.9547,
-    "tokens": 18400,
-    "tokensMapped": 17567,
-    "typeShare": 0.8966,
-    "types": 3461,
-    "typesMapped": 3103
+    "tokenShare": 0.9647,
+    "tokens": 7004,
+    "tokensMapped": 6757,
+    "typeShare": 0.9161,
+    "types": 1657,
+    "typesMapped": 1518
    },
-   "file": "ja.85391d7a3d4b.json",
+   "file": "ja.4ddee41b12e8.json",
    "graded": {
     "bands": {
      "1000": {
@@ -1990,7 +1985,7 @@
     },
     "tatoebaSentencesUsable": 170955
    },
-   "items": 923,
+   "items": 818,
    "lemmaError": {
     "golden": {
      "ci95": [
@@ -2017,7 +2012,7 @@
    "tag": "ja",
    "tatoebaIdsMatched": 3084,
    "tatoebaItems": 3084,
-   "units": 182
+   "units": 159
   },
   "ko": {
    "betaReasons": [
@@ -2437,14 +2432,14 @@
   },
   "pt": {
    "coverage": {
-    "tokenShare": 0.9921,
-    "tokens": 14701,
-    "tokensMapped": 14585,
-    "typeShare": 0.9731,
-    "types": 2643,
-    "typesMapped": 2572
+    "tokenShare": 0.9875,
+    "tokens": 1753,
+    "tokensMapped": 1731,
+    "typeShare": 0.9808,
+    "types": 676,
+    "typesMapped": 663
    },
-   "file": "pt.94af632f546f.json",
+   "file": "pt.b0e7ed7423df.json",
    "graded": {
     "bands": {
      "1000": {
@@ -2549,7 +2544,7 @@
     },
     "tatoebaSentencesUsable": 401863
    },
-   "items": 328,
+   "items": 223,
    "lemmaError": {
     "golden": {
      "ci95": [
@@ -2576,7 +2571,7 @@
    "tag": "pt",
    "tatoebaIdsMatched": 3345,
    "tatoebaItems": 3346,
-   "units": 62
+   "units": 41
   },
   "ru": {
    "betaReasons": [

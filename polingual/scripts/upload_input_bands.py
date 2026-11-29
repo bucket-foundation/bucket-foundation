@@ -8,6 +8,10 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import input_provenance as prov
+
 MANIFEST = HERE.parent / "public/input/manifest.json"
 BUCKET = "polingual-input"
 CACHE_CONTROL = "public, max-age=31536000, immutable"
@@ -28,6 +32,12 @@ def ensure_bucket(api, key):
     code, out = request("POST", f"{api}/storage/v1/bucket", key, body, {"Content-Type": "application/json"})
     if code not in (200, 201) and b"already exists" not in out.lower() and b"duplicate" not in out.lower():
         sys.exit(f"upload_input_bands: bucket create failed {code} {out[:200]!r}")
+
+
+def gated_body(name, body):
+    if not name.startswith("cognates."):
+        prov.check(json.loads(body))
+    return body
 
 
 def band_files(manifest):
@@ -61,7 +71,7 @@ def main(argv=None):
         if exists(api, key, name):
             skipped += 1
             continue
-        body = (Path(a.bands if kind == "bands" else a.bundles) / name).read_bytes()
+        body = gated_body(name, (Path(a.bands if kind == "bands" else a.bundles) / name).read_bytes())
         code, out = request("POST", f"{api}/storage/v1/object/{BUCKET}/{name}", key, body,
                             {"Content-Type": "application/json", "cache-control": CACHE_CONTROL, "x-upsert": "true"})
         if code not in (200, 201):

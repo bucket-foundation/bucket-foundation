@@ -612,7 +612,7 @@ def build(a):
                   ],
                   "coverage": ib.coverage(items), "tatoebaItems": 0, "tatoebaIdsMatched": 0,
                   "books": books, "items": items, "units": units}
-        name = ib.write_bundle(bundle, BUNDLES)
+        name = ib.write_bundle(bundle, BUNDLES, sources=ib.prov.OPEN)
         paired_units = sum(u["paired"] for u in units)
         stats = {"file": name, "books": len(books), "units": len(units), "items": len(items),
                  "tokens": bundle["coverage"]["tokens"], "tokenShare": bundle["coverage"]["tokenShare"],

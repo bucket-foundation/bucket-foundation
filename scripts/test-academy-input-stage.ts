@@ -46,7 +46,7 @@ const allKnownBut = (unknown: Set<string>) => {
   return { state, resolve };
 };
 
-test("the stage picks a sentence set or an episode from the selector", () => {
+test("the stage picks a sentence set from the selector", () => {
   const { state, resolve } = allKnownBut(new Set(["mi", "casa"]));
   const choice = chooseUnit(bundle, learnerFromState(state, "es", resolve, T0, 0, dueLemmas(bundle, state, "es", resolve, T0)));
   assert.ok(choice);
@@ -153,7 +153,7 @@ test("completing the stage writes one exposure row per item into the log and the
 });
 
 test("on mode: a learner who knows the words gets eligible units, a non-zero share and a stage choice", () => {
-  const { state, resolve } = allKnownBut(new Set(["mi", "casa"]));
+  const { state, resolve } = allKnownBut(new Set(["casa", "más"]));
   const learner = learnerFromState(state, "es", resolve, T0, 0, new Set());
   const eligible = eligibleUnitSeconds(bundle, learner, "on");
   assert.ok(eligible.length > 0, "at least one unit passes the band and the gloss budget");

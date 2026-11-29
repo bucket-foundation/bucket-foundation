@@ -211,14 +211,6 @@ class CyclicForms(unittest.TestCase):
 
 
 class Units(unittest.TestCase):
-    def test_episode_units_reach_min_tokens(self):
-        units = ib.episode_units({"id": "v", "source_url": "u"}, [item(i, ["a"], 9) for i in range(13)])
-        self.assertTrue(units and all(u["tokenCount"] >= ib.MIN_TOKENS for u in units))
-        self.assertEqual(sum(len(u["itemIds"]) for u in units), 13)
-
-    def test_short_episode_dropped(self):
-        self.assertEqual(ib.episode_units({"id": "v", "source_url": "u"}, [item(0, ["a"], 10)]), [])
-
     def test_sentence_sets_share_target_and_size(self):
         filler = [item(100 + i, [f"f{i}"], 5) for i in range(200)]
         its = [item(i, ["gato", f"x{i}"], 9) for i in range(8)] + filler
@@ -255,12 +247,6 @@ class EndToEnd(unittest.TestCase):
                      for i in range(6)}
             layers = {"sentences": {"pool": {en: {"t": {"en": e, "es": s}, "lv": {"es": 1}} for en, (s, e) in sents.items()}}}
             (d / "layers.json").write_text(json.dumps(layers))
-            vids = d / "videos"
-            vids.mkdir()
-            cues = [{"start": i, "end": i + 1, "text": {"es": "El gato come pescado en la casa grande.", "en": "x"}} for i in range(12)]
-            (vids / "abc.json").write_text(json.dumps({"id": "abc", "title": "T", "channel": "C", "license": "CC BY",
-                                                        "source_url": "https://youtu.be/abc", "cues": cues}))
-            (vids / "index.json").write_text("[]")
             tat = d / "tatoeba"
             tat.mkdir()
             write_bz2(tat / "eng_sentences_detailed.tsv.bz2", [[en, "eng", e, "anna", "\\N", "\\N"] for en, (_, e) in sents.items()])
@@ -286,7 +272,7 @@ class EndToEnd(unittest.TestCase):
             subprocess.run(["zstd", "-qf", str(d / "pack.sqlite"), "-o", str(packs / "polingual-es.sqlite.zst")], check=True)
             out = d / "out"
             args = ["--langs", "es", "--packs", str(d / "packs"), "--index", str(idx), "--tatoeba", str(tat),
-                    "--scratch", str(d / "scratch"), "--layers", str(d / "layers.json"), "--videos", str(vids), "--out", str(out)]
+                    "--scratch", str(d / "scratch"), "--layers", str(d / "layers.json"), "--out", str(out)]
             (d / "golden.json").write_text("{}")
             no_golden = mock.patch.object(ib, "GOLDEN", d / "golden.json")
             no_golden.start()
@@ -304,11 +290,11 @@ class EndToEnd(unittest.TestCase):
                 ib.main(args)
             manifest = json.loads((out / "manifest.json").read_text())
             self.assertFalse(any("needs 20 units" in r for r in manifest["langs"]["es"]["betaReasons"]))
-            self.assertEqual(set(manifest["inputs"]), {"layers", "videos", "index", "tatoeba", "packs"})
+            self.assertEqual(set(manifest["inputs"]), {"layers", "index", "tatoeba", "packs"})
             bundle = json.loads((out / manifest["langs"]["es"]["file"]).read_text())
             jsonschema.validate(bundle, SCHEMA)
             kinds = Counter(u["kind"] for u in bundle["units"])
-            self.assertEqual(kinds["episode"], 2)
+            self.assertNotIn("episode", kinds)
             self.assertEqual(kinds["sentence_set"], 1)
             tat_item = next(i for i in bundle["items"] if i["source"]["name"] == "tatoeba")
             self.assertEqual(tat_item["source"]["authors"], {"en": "anna", "es": "luis"})

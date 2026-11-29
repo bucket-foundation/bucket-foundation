@@ -6,9 +6,13 @@ import { mockApi, seeded, signIn } from "./mock";
 const SHOTS = process.env.PL_SHOTS_DIR;
 
 test.skip(process.env.NEXT_PUBLIC_POLINGUAL_INPUT_STAGE !== "demo", "needs the dev server started with NEXT_PUBLIC_POLINGUAL_INPUT_STAGE=demo, since a seeded beginner passes the gloss budget nowhere");
-const RAW = JSON.parse(readFileSync(join(__dirname, "../../scripts/fixtures/polingual-input/es.json"), "utf8")) as { items: { translationSource?: string }[] };
-RAW.items.forEach((i) => {
+const RAW = JSON.parse(readFileSync(join(__dirname, "../../scripts/fixtures/polingual-input/es.json"), "utf8")) as { items: { translationSource?: string; media?: { videoId: string; start: number; end: number } }[]; units: { kind: string }[] };
+RAW.items.forEach((i, n) => {
   i.translationSource = "machine";
+  i.media = { videoId: "synthetic01", start: n, end: n + 1 };
+});
+RAW.units.forEach((u) => {
+  u.kind = "episode";
 });
 const FIXTURE = JSON.stringify(RAW);
 
