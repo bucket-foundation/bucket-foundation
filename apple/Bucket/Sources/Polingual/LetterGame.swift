@@ -292,7 +292,7 @@ struct LetterQuiz: View {
                         SoundWord(sound: sound, letter: ex.answer, lang: ex.lang, shown: picked != nil, tint: picked == nil ? PL.vermilion : PL.malachite, size: sideways ? 36 : 40)
                     }
                     .buttonStyle(.plain)
-                    .disabled(picked == nil || !hosted)
+                    .allowsHitTesting(picked != nil && hosted)
                     .accessibilityHint(picked != nil && hosted ? String(localized: "Full detail") : "")
                 }
                 ZStack {

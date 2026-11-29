@@ -24,6 +24,16 @@ struct PhraseBankTests {
         #expect(ex.prompt == "one moment, please")
     }
 
+    @Test func aWordBankKeepsEveryAcceptedAnswer() throws {
+        let corpus = try Self.corpus()
+        let item = try #require(corpus.items.first { $0.form("fr") != nil })
+        var rng = Rng(seed: 3)
+        var ex = Self.typeIt("un instant, s'il vous plaît")
+        ex.accept = ["un instant, s'il vous plaît", "un moment, s'il vous plaît"]
+        let bank = phraseBank(corpus, item, ex, "en", &rng)
+        #expect(bank.accept == ["un instant, s'il vous plaît", "un moment, s'il vous plaît"])
+    }
+
     @Test func shortAnswersAndOtherKindsStayAsTheyAre() throws {
         let corpus = try Self.corpus()
         let item = try #require(corpus.items.first { $0.form("fr") != nil })

@@ -1012,7 +1012,7 @@ public func phraseBank(_ corpus: LangCorpus, _ item: LangItem, _ ex: Exercise, _
     var bank = ex
     bank.kind = .wordbank
     bank.tokens = shuffle(toks + extra, &rng)
-    bank.accept = [joinTokens(toks, ex.answerLang)]
+    bank.accept = unique([joinTokens(toks, ex.answerLang)] + (ex.accept ?? []))
     return bank
 }
 
