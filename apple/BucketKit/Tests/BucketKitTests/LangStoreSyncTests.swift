@@ -304,7 +304,7 @@ final class LangServer: @unchecked Sendable {
         return s
     }
 
-    @Test(.timeLimit(.minutes(1))) func gradeBeforeTheLateMergeReachesTheServerOnce() async {
+    @Test(.timeLimit(.minutes(1))) func gradeBeforeTheLateMergeReachesTheServer() async {
         let server = seeded()
         let gate = LockedBox(false)
         let s = await lateStore(server, gate: gate)
