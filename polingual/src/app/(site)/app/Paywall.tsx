@@ -1,9 +1,10 @@
 "use client";
 
-import { APP_STORE_URL, PLANS, WINBACK, type Access } from "@/lib/app/plans";
+import { APP_STORE_URL, CANCEL_OFFER, PLANS, WINBACK, type Access } from "@/lib/app/plans";
 import {
   billingMessage,
   fetchTrial,
+  NO_TRIAL,
   type TrialState,
   isAppleDevice,
   startCheckout,
@@ -14,6 +15,7 @@ import { track } from "@/lib/funnel";
 import { DEFAULT_PLAN, perWeek, TRIAL_DAYS, trialDays, trialTimeline } from "@/lib/app/trial";
 import styles from "./app.module.css";
 import { Button, ButtonLink, Stage } from "@/ui";
+import OfferCard from "./OfferCard";
 
 const WEB_PLANS: readonly string[] = ["monthly", "yearly", "lifetime"];
 
@@ -68,19 +70,6 @@ function PlanList({
 }
 
 
-function WinBack({ busy, buy }: { busy: WebPlan | null; buy: (plan: WebPlan) => Promise<void> }) {
-  return (
-    <div className={styles.plan} data-testid="winback">
-      <span className={styles.planName}>{WINBACK.name}</span>
-      <span className={styles.planPrice}>{WINBACK.price}</span>
-      <span className={styles.small}>{WINBACK.cadence}. {WINBACK.note}.</span>
-      <Button size="sm" disabled={busy !== null} onClick={() => void buy("winback")} data-testid="checkout-winback">
-        {busy === "winback" ? "Opening checkout" : "Continue"}
-      </Button>
-    </div>
-  );
-}
-
 function Actions({ apple, retry }: { apple: boolean; retry: () => void }) {
   return (
     <div className={styles.row}>
@@ -101,7 +90,7 @@ function usePaywall() {
   const [apple, setApple] = useState(false);
   const [busy, setBusy] = useState<WebPlan | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [trial, setTrial] = useState<TrialState>({ used: false, reminderEmail: false });
+  const [trial, setTrial] = useState<TrialState>(NO_TRIAL);
   useEffect(() => void fetchTrial().then(setTrial), []);
   useEffect(() => setApple(isAppleDevice(navigator.userAgent, navigator.maxTouchPoints)), []);
 
@@ -159,7 +148,7 @@ export default function Paywall({
     <Stage ground="lattice">
       <section className={styles.stack} data-testid="paywall">
         <TrialIntro trial={trial} />
-        {trial.used ? <WinBack busy={busy} buy={buy} /> : null}
+        {trial.offer === "cancel50" ? <OfferCard offer={CANCEL_OFFER} busy={busy} buy={buy} /> : trial.used ? <OfferCard offer={WINBACK} busy={busy} buy={buy} /> : null}
         <PlanList busy={busy} buy={buy} all={all} trialOk={!trial.used} />
         {all ? null : (
           <Button variant="quiet" size="sm" onDark onClick={() => setAll(true)} data-testid="see-all-plans">

@@ -3,7 +3,7 @@ import { verifyRequestUser } from "@/lib/auth/verify";
 import { jsonResponse, readJson } from "@/lib/academy/device-server";
 import { checkoutConfig, handleCheckout } from "@/lib/billing/polingual-checkout";
 import { attachOffer, entitlementStoreConfigured, offerUsed, releaseOffer, reserveOffer, readEntitlementState, readStripeCustomer } from "@/lib/billing/entitlement-store";
-import { trialSources } from "@/lib/billing/trial-sources";
+import { polingualOfferGranted, trialSources } from "@/lib/billing/trial-sources";
 import { trialUsed } from "@/lib/billing/trial-used";
 
 export const runtime = "nodejs";
@@ -29,6 +29,7 @@ export async function POST(req: NextRequest): Promise<Response> {
           return row?.status === "trialing" ? row.stripe_subscription : null;
         },
         offerUsed,
+        offerGranted: polingualOfferGranted,
         reserveOffer,
         attachOffer,
         releaseOffer,

@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { markTrialUsed, readEntitlementState } from "./entitlement-store";
+import { grantOffer, markTrialUsed, readEntitlementState } from "./entitlement-store";
 import type { PlayDeps, PlayEntitlement, PlayGoogle, PlayRow, PlayStore } from "./play";
 import { claimPaidOnce, sendBillingFunnel } from "./funnel-send";
 import { googlePlayClient, serviceAccount } from "./play-google";
@@ -55,6 +55,7 @@ export function playDeps(): PlayDeps {
     markTrial: (uid) => markTrialUsed(uid, "play"),
     funnel: sendBillingFunnel,
     claimPaid: claimPaidOnce,
+    trialCanceled: (uid) => grantOffer(uid, "cancel50"),
     now: Date.now,
   };
 }

@@ -129,7 +129,7 @@ fun ComboBadge(combo: Int) {
     )
 }
 
-fun syncedStreak(study: StudyState?, day: String = today()): Int = Streak.count(study?.days.orEmpty(), day)
+fun syncedStreak(study: StudyState?, day: String = today()): Int = Streak.withFreezes(study?.days.orEmpty(), day).streak
 
 @Composable
 fun rememberSyncedStreak(graph: Graph): Int {

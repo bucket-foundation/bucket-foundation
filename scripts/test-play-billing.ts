@@ -137,9 +137,12 @@ test("rtdn cancel inside day zero emits trial_cancel_d0 once and keeps access to
   await handleVerify(w.deps, "u1", body());
   w.google.tok1 = sub({ subscriptionState: "SUBSCRIPTION_STATE_CANCELED", canceledStateContext: { userInitiatedCancellation: { cancelTime: iso(NOW - 60_000) } } });
   const n = rtdn({ subscriptionNotification: { notificationType: 3, purchaseToken: "tok1", subscriptionId: YEARLY } });
-  await handleRtdn(w.deps, true, n);
-  await handleRtdn(w.deps, true, n);
+  const granted: string[] = [];
+  const deps: PlayDeps = { ...w.deps, trialCanceled: async (u) => void granted.push(u) };
+  await handleRtdn(deps, true, n);
+  await handleRtdn(deps, true, n);
   assert.deepEqual(w.events, ["trial_start:u1", "trial_cancel_d0:u1"]);
+  assert.deepEqual(granted, ["u1"]);
   assert.equal(w.ents.get("u1")?.status, "trialing");
 });
 

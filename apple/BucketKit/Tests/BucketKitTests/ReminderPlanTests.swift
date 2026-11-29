@@ -39,25 +39,39 @@ import Testing
         #expect(d.first == at(21, 19))
     }
 
-    @Test func riskFiresThisEveningWhenNothingIsDone() {
-        let a = ReminderPlan.riskAlerts(now: at(21, 9), dailyMinute: 9 * 60, streak: 5, studiedToday: false, calendar: cal)
-        #expect(a == [RiskAlert(date: at(21, 20), streak: 5)])
+    @Test func saverFiresAtTenThisEveningWhenNothingIsDone() {
+        let a = ReminderPlan.riskAlerts(now: at(21, 9), streak: 5, studiedToday: false, calendar: cal)
+        #expect(a == [RiskAlert(date: at(21, 22), streak: 5)])
     }
 
-    @Test func riskMovesToTomorrowOnceTodayIsDone() {
-        let a = ReminderPlan.riskAlerts(now: at(21, 9), dailyMinute: 9 * 60, streak: 5, studiedToday: true, calendar: cal)
-        #expect(a == [RiskAlert(date: at(22, 20), streak: 5)])
+    @Test func saverMovesToTomorrowOnceTodayIsDone() {
+        let a = ReminderPlan.riskAlerts(now: at(21, 9), streak: 5, studiedToday: true, calendar: cal)
+        #expect(a == [RiskAlert(date: at(22, 22), streak: 5)])
     }
 
-    @Test func riskStaysSilentWithNoStreakOrAfterTheHour() {
-        #expect(ReminderPlan.riskAlerts(now: at(21, 9), dailyMinute: 9 * 60, streak: 0, studiedToday: false, calendar: cal).isEmpty)
-        #expect(ReminderPlan.riskAlerts(now: at(21, 20, 30), dailyMinute: 9 * 60, streak: 5, studiedToday: false, calendar: cal).isEmpty)
+    @Test func saverStaysSilentWithNoStreakOrAfterTen() {
+        #expect(ReminderPlan.riskAlerts(now: at(21, 9), streak: 0, studiedToday: false, calendar: cal).isEmpty)
+        #expect(ReminderPlan.riskAlerts(now: at(21, 22, 30), streak: 5, studiedToday: false, calendar: cal).isEmpty)
     }
 
-    @Test func riskFollowsALateDailyReminder() {
-        #expect(ReminderPlan.riskTime(dailyMinute: 9 * 60) == 20 * 60)
-        #expect(ReminderPlan.riskTime(dailyMinute: 19 * 60 + 30) == 20 * 60 + 30)
-        #expect(ReminderPlan.riskTime(dailyMinute: 23 * 60) == 22 * 60)
+    @Test func returnFiresTwentyThreeAndAHalfHoursAfterTheLastSession() {
+        let a = ReminderPlan.returnAlert(now: at(21, 11), lastStudy: at(21, 10), streak: 4, calendar: cal)
+        #expect(a == RiskAlert(date: at(22, 9, 30), streak: 4))
+        #expect(ReminderPlan.returnAlert(now: at(21, 9), lastStudy: at(21, 8), streak: 4, calendar: cal) == RiskAlert(date: at(22, 8), streak: 4))
+        #expect(ReminderPlan.returnAlert(now: at(21, 23), lastStudy: at(21, 22), streak: 4, calendar: cal) == RiskAlert(date: at(23, 8), streak: 4))
+        #expect(ReminderPlan.returnAlert(now: at(23, 9), lastStudy: at(21, 8), streak: 4) == nil)
+        #expect(ReminderPlan.returnAlert(now: at(21, 9), lastStudy: at(21, 8), streak: 0) == nil)
+        #expect(ReminderPlan.returnAlert(now: at(21, 9), lastStudy: nil, streak: 4) == nil)
+    }
+
+    @Test func freezesCoverMissedDaysFromTheStreakStart() {
+        #expect(freezeStreak(days: ["2026-11-8", "2026-11-10", "2026-11-12"], today: "2026-11-12") == FrozenStreak(streak: 3, studiedToday: true, freezes: 0))
+        #expect(freezeStreak(days: ["2026-11-9"], today: "2026-11-12") == FrozenStreak(streak: 1, studiedToday: false, freezes: 0))
+        #expect(freezeStreak(days: ["2026-11-8"], today: "2026-11-12") == FrozenStreak(streak: 0, studiedToday: false, freezes: 2))
+        #expect(freezeStreak(days: ["2026-11-1", "2026-11-5", "2026-11-6"], today: "2026-11-6") == FrozenStreak(streak: 2, studiedToday: true, freezes: 2))
+        let week = ["2026-11-1", "2026-11-3", "2026-11-5", "2026-11-6", "2026-11-7", "2026-11-8", "2026-11-9"]
+        #expect(freezeStreak(days: week, today: "2026-11-9") == FrozenStreak(streak: 7, studiedToday: true, freezes: 2))
+        #expect(freezeStreak(days: Array(week.prefix(6)), today: "2026-11-8") == FrozenStreak(streak: 6, studiedToday: true, freezes: 0))
     }
 
     @Test func studiedReadsTheLastStudyDayOfAnyState() {

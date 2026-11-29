@@ -27,6 +27,36 @@ object Streak {
         while (d.toString() in set) { n += 1; d = d.minusDays(1) }
         return n
     }
+
+    const val FREE_FREEZES = 2
+    const val FREEZE_MILESTONE = 7
+
+    data class Frozen(val streak: Int, val studiedToday: Boolean, val freezes: Int)
+
+    fun withFreezes(days: List<String>, today: String): Frozen {
+        val t = java.time.LocalDate.parse(today).toEpochDay()
+        val sorted = days.mapNotNull { runCatching { java.time.LocalDate.parse(it).toEpochDay() }.getOrNull() }.filter { it <= t }.distinct().sorted()
+        var streak = 0
+        var freezes = FREE_FREEZES
+        var prev = 0L
+        for (d in sorted) {
+            val missed = (d - prev - 1).toInt()
+            if (streak > 0 && missed <= freezes) {
+                freezes -= missed
+                streak += 1
+                if (streak % FREEZE_MILESTONE == 0) freezes = FREE_FREEZES
+            } else {
+                streak = 1
+                freezes = FREE_FREEZES
+            }
+            prev = d
+        }
+        if (streak == 0) return Frozen(0, false, FREE_FREEZES)
+        val studiedToday = prev == t
+        val missedNow = if (studiedToday) 0 else (t - prev - 1).toInt()
+        if (missedNow > freezes) return Frozen(0, false, FREE_FREEZES)
+        return Frozen(streak, studiedToday, freezes - missedNow)
+    }
 }
 
 enum class ExerciseKind(val needsSound: Boolean) { Recognize(false), Produce(false), Listen(true), TypeHeard(true), SpellHeard(true) }
