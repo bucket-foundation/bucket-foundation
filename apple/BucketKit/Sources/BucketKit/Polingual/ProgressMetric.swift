@@ -40,11 +40,11 @@ public enum ProgressMetric {
     public static let streakInputSeconds = 300.0
 
     public static func countsAsInput(_ r: MetricRow, lang: String) -> Bool {
-        r.kind == "exposure" && r.lang == lang && (r.seconds ?? 0) > 0 && (r.coveragePred ?? -1) >= inputCoverage
+        r.kind == "exposure" && r.lang == lang && (r.seconds ?? 0) > 0 && (r.coveragePred ?? -1) >= inputCoverage && (r.rawCoverage ?? 1) >= inputCoverage
     }
 
     public static func inputSeconds(_ rows: [MetricRow], lang: String) -> Double {
-        rows.filter { countsAsInput($0, lang: lang) && ($0.rawCoverage ?? 1) >= inputCoverage }.reduce(0) { $0 + ($1.seconds ?? 0) }
+        rows.filter { countsAsInput($0, lang: lang) }.reduce(0) { $0 + ($1.seconds ?? 0) }
     }
 
     public static func dayKey(_ at: Double, tz: String?) -> String {

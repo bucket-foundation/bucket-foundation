@@ -505,6 +505,18 @@ public final class LangStore {
     public func log(_ rows: [LogRow]) {
         reviewLog.append(contentsOf: rows)
         study.add(rows)
+        for case .session(let s) in rows { keepReadingDay(s) }
+    }
+
+    private func keepReadingDay(_ s: LogRow.Session) {
+        guard let system = system(s.meta.systemId) else { return }
+        let key = dayKey(s.ended, tzName: s.meta.tz)
+        guard ProgressMetric.inputDays(ProgressMetric.rows(reviewLog), lang: s.lang).contains(key) else { return }
+        let prior = state(system.id)
+        let current = prior.lastStudyDay.map { dayTime(key) >= dayTime($0) } ?? true
+        var next = current ? markStudyDay(prior, now: s.ended, tz: s.meta.tz) : prior
+        if !next.history.has(key) { next.history[key] = DayStats(new: 0, reviews: 0) }
+        if next != prior { commit(system, next) }
     }
 
     public func flushStudy() async -> StudyFlush { await study.flush() }
