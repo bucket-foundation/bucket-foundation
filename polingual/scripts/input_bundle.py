@@ -150,6 +150,13 @@ CONTEXT_LEMMAS = {
 }
 
 
+COLOR_PARTICLES = frozenset("an aus ab ein machen streichen färben".split())
+
+
+def participle_like(w):
+    return w in COLOR_PARTICLES or (w.startswith("ge") and w.endswith(("t", "en")))
+
+
 def context_rule_applies(rule, toks, i):
     surface = toks[i]["surface"]
     if surface.lower() not in rule["surfaces"] or toks[i]["lemma"].lower() == rule["lemma"]:
@@ -168,7 +175,8 @@ def context_rule_applies(rule, toks, i):
         return low[0] not in rule["leaders"]
     if low[i - 1] in rule["subjects"] or nxt in rule["subjects"]:
         return True
-    if nxt is not None and toks[i - 1]["surface"][:1].isupper() and nxt not in rule["copulas"] and nxt not in rule["leaders"]:
+    if nxt is not None and toks[i - 1]["surface"][:1].isupper() and nxt not in rule["copulas"] and nxt not in rule["leaders"] \
+            and not participle_like(nxt):
         return True
     return nxt is None and any(w in rule["subordinators"] for w in low[:i])
 

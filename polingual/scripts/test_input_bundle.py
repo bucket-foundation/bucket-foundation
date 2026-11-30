@@ -222,6 +222,8 @@ class ContextLemma(unittest.TestCase):
         self.assertEqual(self.lemmas("Schwarz und weiß"), ["schwarz", "und", "weiß"])
         self.assertEqual(self.lemmas("Sie malte die Wand weiß")[-1], "weiß")
         self.assertEqual(self.lemmas("Ich mache es weiß")[-1], "weiß")
+        self.assertEqual(self.lemmas("Ich habe das Haus weiß gestrichen")[4], "weiß")
+        self.assertEqual(self.lemmas("Sie malte die Wand weiß an")[4], "weiß")
         self.assertEqual(self.lemmas("ihre Haare weiß")[-1], "weiß")
 
     def test_other_languages_are_untouched(self):

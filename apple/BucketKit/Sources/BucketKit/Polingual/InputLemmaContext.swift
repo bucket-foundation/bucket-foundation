@@ -9,6 +9,12 @@ public struct ContextLemmaRule: Sendable {
     public var leaders: Set<String>
     public var subordinators: Set<String>
 
+    static let particles: Set<String> = ["an", "aus", "ab", "ein", "machen", "streichen", "färben"]
+
+    func participleLike(_ w: String) -> Bool {
+        Self.particles.contains(w) || (w.hasPrefix("ge") && (w.hasSuffix("t") || w.hasSuffix("en")))
+    }
+
     func applies(_ tokens: [InputToken], at i: Int) -> Bool {
         let surface = tokens[i].surface
         guard surfaces.contains(surface.lowercased()), InputStage.lemmaKey(tokens[i].lemma) != lemma else { return false }
@@ -24,7 +30,7 @@ public struct ContextLemmaRule: Sendable {
         if i == 1 { return !leaders.contains(low[0]) }
         if subjects.contains(low[i - 1]) { return true }
         if let next, subjects.contains(next) { return true }
-        if let next, tokens[i - 1].surface.first?.isUppercase == true, !copulas.contains(next), !leaders.contains(next) { return true }
+        if let next, tokens[i - 1].surface.first?.isUppercase == true, !copulas.contains(next), !leaders.contains(next), !participleLike(next) { return true }
         return next == nil && low[..<i].contains(where: subordinators.contains)
     }
 }
