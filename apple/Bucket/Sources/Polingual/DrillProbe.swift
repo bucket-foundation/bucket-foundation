@@ -1,4 +1,5 @@
 #if DEBUG
+import BucketKit
 import SwiftUI
 
 @MainActor
@@ -29,7 +30,7 @@ struct DrillProbeLine: View {
     var body: some View {
         if DrillProbe.script != nil {
             Text(DrillProbe.shared.events.joined(separator: "|"))
-                .font(.system(size: 4)).lineLimit(1).allowsHitTesting(false)
+                .font(PL.text(4)).lineLimit(1).allowsHitTesting(false)
                 .accessibilityIdentifier("drillProbe")
         }
     }
