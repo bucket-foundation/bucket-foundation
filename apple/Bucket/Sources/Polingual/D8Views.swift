@@ -212,30 +212,46 @@ struct AnswerRow: View {
         .accessibilityLabel("\(word), \(langName(lang))\(state == .right ? ", right answer" : state == .wrong ? ", your pick, wrong" : "")")
     }
 
+    var wordSize: CGFloat { state == .right ? 19 : 17 }
+
+    func needed(_ canSay: Bool) -> CGFloat {
+        let wordWidth = WordWidth.longest(word, font: PL.heading.postScriptName, size: wordSize * typeScale) + (canSay ? FitScale.naturalTarget + 6 : 0)
+        let name = langName(lang).uppercased()
+        let nameWidth = WordWidth.longest(name, font: PL.label.postScriptName, size: PL.label.size * typeScale, tracking: PL.label.size * 0.12)
+        let meaningWidth = WordWidth.longest(meaning ?? "", font: "Nunito-Medium", size: 13 * typeScale)
+        return max(wordWidth, nameWidth, meaningWidth)
+    }
+
     func row(_ canSay: Bool, _ spoken: String) -> some View {
-        HStack(spacing: 10) {
-            if flag { FlagTile(lang: lang, size: state == .right ? 30 : 26) }
-            VStack(alignment: .leading, spacing: 1) {
-                Text(langName(lang)).plType(PL.label).foregroundStyle(PL.inkDim)
-                HStack(spacing: 6) {
-                    Text(tapText(word, lang, phrase: WordTaps.phrase(word, lang: lang, root: phraseRoot))).font(PL.heading.font(scale: D8Fit.wordFont(word, size: state == .right ? 19 : 17, floor: 11, width: 150, typeScale: typeScale) / PL.heading.size))
-                        .strikethrough(state == .wrong, color: PL.vermilion).fixedSize(horizontal: false, vertical: true).layoutPriority(1)
-                    if canSay {
-                        Button { LangVoice.shared.speak(spoken, lang) } label: {
-                            PLGlyphView(.speaker, size: 15).foregroundStyle(PL.inkDim).frame(minWidth: FitScale.naturalTarget, minHeight: FitScale.naturalTarget).contentShape(.rect).padding(.vertical, -9)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityHint("Plays the word")
+        let needed = needed(canSay)
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 10) {
+                if flag { FlagTile(lang: lang, size: state == .right ? 30 : 26) }
+                VStack(alignment: .leading, spacing: 1) {
+                    name
+                    HStack(spacing: 6) {
+                        wordText(wordSize)
+                        if canSay { speaker(spoken) }
                     }
+                    .environment(\.layoutDirection, Lang.isRTL(lang) ? .rightToLeft : .leftToRight)
+                    details(13)
                 }
-                .environment(\.layoutDirection, Lang.isRTL(lang) ? .rightToLeft : .leftToRight)
-                if state == .right, let r = readingText(reading) { Text(r).font(PL.text(12)).foregroundStyle(PL.inkDim) }
-                if let meaning, !meaning.isEmpty { Text(tapText(meaning, meaningLang, color: PL.inkDim)).font(PL.text(13)).fixedSize(horizontal: false, vertical: true) }
+                .frame(minWidth: needed, idealWidth: needed, alignment: .leading)
+                Spacer(minLength: 0)
+                mark
             }
-            Spacer(minLength: 0)
-            if state != .other {
-                PLGlyphView(state == .right ? .check : .close, size: 12).foregroundStyle(PL.paper)
-                    .frame(width: 22, height: 22).background(state == .right ? PL.malachite : PL.vermilion, in: .circle)
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 10) {
+                    if flag { FlagTile(lang: lang, size: state == .right ? 30 : 26) }
+                    if canSay { speaker(spoken) }
+                    Spacer(minLength: 0)
+                    mark
+                }
+                name.lineLimit(1).minimumScaleFactor(0.5)
+                wordText(D8Fit.wordFont(word, size: wordSize, floor: 11, width: 265, typeScale: typeScale))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .environment(\.layoutDirection, Lang.isRTL(lang) ? .rightToLeft : .leftToRight)
+                details(D8Fit.wordFont(meaning ?? "", size: 13, floor: 11, width: 265, typeScale: typeScale))
             }
         }
         .padding(.horizontal, 12)
@@ -248,6 +264,32 @@ struct AnswerRow: View {
         .opacity(state != .other ? 1 : foreign || meaning != nil ? 0.75 : 0.38)
     }
 
+    var name: some View { Text(langName(lang)).plType(PL.label).foregroundStyle(PL.inkDim) }
+
+    func wordText(_ size: CGFloat) -> some View {
+        Text(tapText(word, lang, phrase: WordTaps.phrase(word, lang: lang, root: phraseRoot))).font(PL.heading.font(scale: size / PL.heading.size))
+            .strikethrough(state == .wrong, color: PL.vermilion).fixedSize(horizontal: false, vertical: true).layoutPriority(1)
+    }
+
+    func speaker(_ spoken: String) -> some View {
+        Button { LangVoice.shared.speak(spoken, lang) } label: {
+            PLGlyphView(.speaker, size: 15).foregroundStyle(PL.inkDim).frame(minWidth: FitScale.naturalTarget, minHeight: FitScale.naturalTarget).contentShape(.rect).padding(.vertical, -9)
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Plays the word")
+    }
+
+    @ViewBuilder func details(_ meaningSize: CGFloat) -> some View {
+        if state == .right, let r = readingText(reading) { Text(r).font(PL.text(12)).foregroundStyle(PL.inkDim) }
+        if let meaning, !meaning.isEmpty { Text(tapText(meaning, meaningLang, color: PL.inkDim)).font(PL.text(meaningSize)).fixedSize(horizontal: false, vertical: true) }
+    }
+
+    @ViewBuilder var mark: some View {
+        if state != .other {
+            PLGlyphView(state == .right ? .check : .close, size: 12).foregroundStyle(PL.paper)
+                .frame(width: 22, height: 22).background(state == .right ? PL.malachite : PL.vermilion, in: .circle)
+        }
+    }
 }
 
 struct MiniTile: View {

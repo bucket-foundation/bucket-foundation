@@ -48,6 +48,7 @@ extension ReportSubject {
 struct WrongTranslationLink: View {
     let subject: ReportSubject?
     var visible = true
+    var wraps = false
     @State private var open = false
     @ScaledMetric(relativeTo: .caption2) private var hitSlop: CGFloat = 13
 
@@ -67,8 +68,8 @@ struct WrongTranslationLink: View {
             .contentShape(Rectangle().inset(by: -hitSlop))
         }
         .buttonStyle(.plain)
-        .lineLimit(1)
-        .fixedSize()
+        .lineLimit(wraps ? nil : 1)
+        .fixedSize(horizontal: !wraps, vertical: true)
         .opacity(live ? 1 : 0)
         .allowsHitTesting(live)
         .accessibilityHidden(!live)

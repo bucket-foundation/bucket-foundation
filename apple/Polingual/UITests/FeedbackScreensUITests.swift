@@ -73,36 +73,88 @@ final class FeedbackScreensUITests: XCTestCase {
         app.staticTexts["drillProbe"].label.split(separator: "|").map(String.init)
     }
 
-    private func grade(_ kind: String, _ set: String, _ letter: String, end: Int, answer: ([String]) -> String, says: String? = nil) {
+    private func source(_ name: String) throws -> [String] {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../BucketKit/Sources/BucketKit/Polingual").standardized
+        return try String(contentsOf: root.appendingPathComponent(name), encoding: .utf8).components(separatedBy: "\n").map { $0.trimmingCharacters(in: .whitespaces) }
+    }
+
+    private func pairWords(_ letter: String) throws -> [(key: String, say: String)] {
+        for line in try source("SoundContrasts.swift") where line.contains("=") {
+            let words = (line.components(separatedBy: "|").last ?? "").components(separatedBy: ";").map { $0.components(separatedBy: "=") }
+            if words.allSatisfy({ $0.count == 3 }), words.map({ $0[0] }).joined(separator: "/") == letter { return words.map { ($0[0], $0[1]) } }
+        }
+        return try XCTUnwrap(nil, "No pair \(letter) in the data")
+    }
+
+    private func exampleWord(_ lang: String, _ letter: String) throws -> String {
+        var inside = false
+        for line in try source("LetterSoundsLatin.swift") {
+            if line.hasSuffix("\"\"\"") && line.contains(":") { inside = line.hasPrefix("\"\(lang)\"") }
+            let fields = line.components(separatedBy: "|")
+            if inside, fields.first == letter, fields.count == 5 { return fields[3] }
+        }
+        return try XCTUnwrap(nil, "No \(lang) \(letter) in the data")
+    }
+
+    private func sounds(_ app: XCUIApplication) -> [String] {
+        events(app).filter { $0.hasPrefix("tap") || $0.hasPrefix("auto") }
+    }
+
+    private func grade(_ kind: String, _ set: String, _ letter: String, end: Int, right: Bool) throws {
+        let pair = kind == "minimal-pair"
         let app = launch(set, kind, ["-forceLetter", letter, "-drillClock", "0,6,13,16,\(end + 10)"])
         let check = app.buttons["Check"]
         XCTAssertTrue(check.waitForExistence(timeout: 60))
-        let right = answer(kind == "minimal-pair" ? events(app) : [])
+        sleep(2)
+        let opening = sounds(app)
+        let words = pair ? try pairWords(letter) : []
+        let answer = pair ? try XCTUnwrap(words.first { opening.contains("auto:\($0.say)") }).key : letter
         let options = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'drill-option-'"))
-        let wrong = options.matching(NSPredicate(format: "identifier != %@", "drill-option-\(right)")).firstMatch
-        wrong.tap()
-        app.buttons["drill-option-\(right)"].tap()
-        XCTAssertFalse(events(app).contains { $0.hasPrefix("tap:") })
+        let wrong = options.matching(NSPredicate(format: "identifier != %@", "drill-option-\(answer)")).firstMatch.identifier
+        let picks = right ? [wrong, "drill-option-\(answer)"] : ["drill-option-\(answer)", wrong]
+        for pick in picks {
+            app.buttons[pick].tap()
+            sleep(1)
+            XCTAssertEqual(sounds(app), opening, "A pick asked for a sound")
+        }
+        XCTAssertFalse(events(app).contains { $0.hasPrefix("announce:") })
         check.tap()
         XCTAssertTrue(app.buttons["Continue"].waitForExistence(timeout: 5))
-        XCTAssertEqual(events(app).filter { $0.hasPrefix("tap:") }, ["tap:\(says ?? events(app).first?.dropFirst(5).description ?? "")"])
+        sleep(1)
+        let expected: [String]
+        if pair {
+            let target = try XCTUnwrap(words.first { $0.key == answer }).say
+            let other = try XCTUnwrap(words.first { "drill-option-\($0.key)" == wrong }).say
+            expected = right ? ["tap:\(target)"] : ["tap-together:\(other)+\(target)", "tap:\(other)"]
+        } else {
+            expected = ["tap:\(try exampleWord("fr", letter))"]
+        }
+        XCTAssertEqual(Array(sounds(app).dropFirst(opening.count)), expected)
+        let announced = events(app).filter { $0.hasPrefix("announce:") }
+        XCTAssertEqual(announced.count, 1)
+        XCTAssertEqual(announced.first == "announce:Right", right)
         app.buttons["Continue"].tap()
-        let rated = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS %@", "rated:\(end > 15 ? 2 : 3)"), object: app.staticTexts["drillProbe"])
-        XCTAssertEqual(XCTWaiter().wait(for: [rated], timeout: 5), .completed, events(app).joined(separator: "|"))
-        XCTAssertEqual(events(app).filter { $0.hasPrefix("rated:") }.count, 1)
+        let rating = right ? (end > 15 ? 2 : 3) : 1
+        let rated = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS %@", "rated:"), object: app.staticTexts["drillProbe"])
+        XCTAssertEqual(XCTWaiter().wait(for: [rated], timeout: 5), .completed)
+        XCTAssertEqual(events(app).filter { $0.hasPrefix("rated:") }, ["rated:\(rating)"])
         app.terminate()
     }
 
-    func testPairDrillSoundAndRating() {
-        for end in [14, 16] {
-            grade("minimal-pair", "en:zh", "má/mǎ", end: end, answer: { $0.contains("auto:麻") ? "má" : "mǎ" })
-        }
+    func testPairDrillSoundAndRating() throws {
+        for end in [14, 16] { try grade("minimal-pair", "en:zh", "má/mǎ", end: end, right: true) }
     }
 
-    func testLetterSoundDrillSoundAndRating() {
-        for end in [14, 16] {
-            grade("letter-sound", "en:fr", "gn", end: end, answer: { _ in "gn" }, says: "montagne")
-        }
+    func testLetterSoundDrillSoundAndRating() throws {
+        for end in [14, 16] { try grade("letter-sound", "en:fr", "gn", end: end, right: true) }
+    }
+
+    func testPairDrillWrongPickSoundAndRating() throws {
+        try grade("minimal-pair", "en:zh", "má/mǎ", end: 14, right: false)
+    }
+
+    func testLetterSoundDrillWrongPickSoundAndRating() throws {
+        try grade("letter-sound", "en:fr", "gn", end: 14, right: false)
     }
 
     func testAlphabetStudyCardKeepsItsFlow() {
@@ -217,11 +269,18 @@ final class FeedbackScreensUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["phraseText"].exists)
     }
 
-    private func reachContinue(_ set: String, _ name: String) {
+    private func reachContinue(_ set: String, _ name: String, _ flagName: String) {
         let app = launch(set, "choose", ["-forceItem", "ph-one-moment", "-pickWrong", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         let next = app.buttons["Continue"]
         XCTAssertTrue(next.waitForExistence(timeout: 60))
         XCTAssertFalse(next.isHittable)
+        let report = app.buttons["wrong-translation"]
+        let flag = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND identifier == ''", flagName)).firstMatch
+        XCTAssertTrue(report.exists && flag.exists)
+        XCTAssertFalse(report.frame.intersects(flag.frame), "\(report.frame) covers \(flag.frame)")
+        let root = app.staticTexts.matching(NSPredicate(format: "label ==[c] 'English'")).firstMatch
+        XCTAssertTrue(root.exists)
+        XCTAssertLessThan(root.frame.height, 70, "The root label wraps: \(root.frame)")
         shoot(app, "\(name)-top")
         for _ in 0..<12 where !next.isHittable { app.swipeUp(velocity: .slow) }
         XCTAssertTrue(next.isHittable)
@@ -229,10 +288,10 @@ final class FeedbackScreensUITests: XCTestCase {
     }
 
     func testTallPhraseCardScrollsToContinue() {
-        reachContinue("en:fr,es,nl,it", "phrase-largest")
+        reachContinue("en:it", "phrase-largest", "Italian")
     }
 
     func testTallRightToLeftCardScrollsToContinue() {
-        reachContinue("en:ar", "phrase-rtl-largest")
+        reachContinue("en:ar", "phrase-rtl-largest", "Arabic")
     }
 }

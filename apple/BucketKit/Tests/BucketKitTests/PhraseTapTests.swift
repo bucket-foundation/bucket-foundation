@@ -13,6 +13,7 @@ struct PhraseTapTests {
         var ex = card(.choose, "wait a moment", "en", "aspetta un momento", "it")
         ex.options = ["aspetta un momento", "espere un momento", "buona notte"]
         ex.optionLangs = ["aspetta un momento": "it", "espere un momento": "es", "buona notte": "it"]
+        ex.optionMeanings = ["espere un momento": "wait a moment"]
         return ex
     }
 
@@ -89,10 +90,44 @@ struct PhraseTapTests {
         #expect(PhraseMeaning.text(ex.prompt, lang: "ar", in: ex, revealed: true) == "wait a moment")
     }
 
-    @Test func anotherLanguageFormOfTheItemUsesThePrompt() {
-        let ex = Self.choose()
+    @Test func anotherLanguageOptionUsesOnlyItsOwnMeaning() {
+        var ex = Self.choose()
         #expect(PhraseMeaning.text("espere un momento", lang: "es", in: ex, revealed: true) == "wait a moment")
         #expect(PhraseMeaning.text("espere un momento", lang: "it", in: ex, revealed: true) == nil)
+        ex.optionMeanings = nil
+        #expect(PhraseMeaning.text("espere un momento", lang: "es", in: ex, revealed: true) == nil)
+    }
+
+    @Test func generatedOptionsTakeMeaningsFromTheirOwnItem() throws {
+        let corpus = try PhraseBankTests.corpus()
+        var foreign = 0
+        var fillers = 0
+        for (root, targets) in [("en", ["es", "fr"]), ("es", ["it", "fr"])] {
+            let system = try createSystem(root, targets, [], now: 0)
+            for item in corpus.items.filter({ i in ([root] + targets).allSatisfy { i.form($0) != nil } }).prefix(40) {
+                let answer = try #require(item.form(targets[0]))
+                let meaning = try #require(item.form(root))
+                var ex = Self.card(.choose, meaning, root, answer, targets[0], lang: targets[0], root: root)
+                ex.options = [answer, "zz uno", "zz due", "zz tre"]
+                var rng = Rng(seed: 7)
+                let out = crossLanguageOptions(ex, item, system, &rng)
+                guard let langs = out.optionLangs else { continue }
+                for option in out.options ?? [] where option != answer {
+                    let lang = try #require(langs[option])
+                    let shown = PhraseMeaning.text(option, lang: lang, in: out, revealed: true)
+                    if lang == targets[0] {
+                        fillers += 1
+                        #expect(out.optionMeanings?[option] == nil)
+                        #expect(shown == nil)
+                    } else {
+                        foreign += 1
+                        #expect(option == item.form(lang))
+                        #expect(shown == meaning)
+                    }
+                }
+            }
+        }
+        #expect(foreign > 0 && fillers > 0)
     }
 
     @Test func aWrongOptionNeverBorrowsAMeaning() {
@@ -114,12 +149,5 @@ struct PhraseTapTests {
         #expect(D8Fit.promptFont("one moment, please", full: 46) < 46)
         #expect(D8Fit.promptFont("Geschwindigkeitsbegrenzung", full: 46) < D8Fit.promptFont("one moment, please", full: 46))
         #expect(D8Fit.promptFont(String(repeating: "a", count: 200), full: 46) >= 18)
-    }
-
-    @Test func largeTextKeepsEachWordOnOneLine() {
-        let scale: CGFloat = 3.1
-        #expect(D8Fit.promptFont("wait a moment", full: 46, typeScale: scale) * scale * 0.62 * 6 <= 251)
-        #expect(D8Fit.wordFont("espere un momento", size: 19, floor: 11, width: 150, typeScale: scale) * scale * 0.62 * 7 <= 151)
-        #expect(D8Fit.wordFont("espere un momento", size: 19, floor: 11, width: 150, typeScale: 1) == 19)
     }
 }

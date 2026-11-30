@@ -19,7 +19,6 @@ public enum PhraseMeaning {
 
     static func option(_ phrase: String, _ lang: String, _ ex: Exercise) -> String? {
         guard ex.options?.contains(phrase) == true, lang == ex.optionLangs?[phrase] ?? ex.answerLang else { return nil }
-        if let meaning = ex.optionMeanings?[phrase] { return meaning }
-        return ex.kind == .choose && lang != ex.answerLang && ex.promptLang == ex.root ? ex.prompt : nil
+        return ex.optionMeanings?[phrase]
     }
 }

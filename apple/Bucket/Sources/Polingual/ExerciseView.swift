@@ -62,6 +62,7 @@ struct OptionButton: View {
 struct ExerciseView: View {
     @Environment(LangStore.self) private var langs
     @Environment(\.phraseSheets) private var phraseSheets
+    @Environment(\.dynamicTypeSize) private var type
     let ex: Exercise
     let readings: Bool
     let reading: (String, String) -> Reading?
@@ -125,6 +126,10 @@ struct ExerciseView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: sideways ? 8 : 16) {
+            if type.isAccessibilitySize {
+                WrongTranslationLink(subject: ReportSubject(ex, surface: "card"), visible: reportable, wraps: true)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+            }
             if !compactTyping { CardHeader(lang: ex.kind == .match ? nil : ex.lang, text: headerText, flagSize: sideways ? 34 : 64) }
             if completed, !RootGloss.letterKinds.contains(ex.kind), let gloss = RootGloss.text(ex, langs.corpus) {
                 RootGlossLine(lang: ex.root, text: gloss)
@@ -143,7 +148,11 @@ struct ExerciseView: View {
             }
         }
         .exerciseCard(tight: sideways)
-        .wrongTranslation(ReportSubject(ex, surface: "card"), visible: reportable)
+        .overlay(alignment: .topTrailing) {
+            if !type.isAccessibilitySize {
+                WrongTranslationLink(subject: ReportSubject(ex, surface: "card"), visible: reportable).padding(8)
+            }
+        }
         .wordTaps(reveal: answered, card: phraseSheets ? ex : nil)
         .onAppear {
             #if DEBUG
@@ -336,7 +345,7 @@ struct ExerciseView: View {
                             AnswerRow(word: o, lang: optionLang(o), state: accepted.contains(o) ? .right : o == picked ? .wrong : .other,
                                       flag: ex.optionLangs != nil || accepted.contains(o), reading: sameLangReadings ? r(o, optionLang(o)) : nil,
                                       say: ex.kind == .gender ? Self.spokenArticle(o, ex) : nil,
-                                      foreign: optionLang(o) != ex.answerLang, meaning: ex.optionMeanings?[o], meaningLang: ex.root)
+                                      foreign: optionLang(o) != ex.answerLang, meaning: ex.optionLangs == nil ? ex.optionMeanings?[o] : nil, meaningLang: ex.root)
                         }
                     }
                     Notes(ex: ex, showNote: !accepted.contains(picked) || ex.kind == .conjugate || ex.kind == .gender, readings: readings)
@@ -744,11 +753,18 @@ struct OptionKey: ViewModifier {
 struct RootGlossLine: View {
     let lang: String
     let text: String
+    @Environment(\.dynamicTypeSize) private var type
+    @ScaledMetric(relativeTo: .body) private var typeScale: CGFloat = 1
 
     var body: some View {
-        HStack(spacing: PL.Space.s2) {
+        let large = type.isAccessibilitySize
+        let size = PL.heading.size * 0.75
+        let fit = large ? D8Fit.wordFont(text, size: size, floor: 11, width: 240, typeScale: typeScale) : size
+        (large ? AnyLayout(VStackLayout(alignment: .leading, spacing: PL.Space.s1)) : AnyLayout(HStackLayout(spacing: PL.Space.s2))) {
             Text(Lang.name(lang)).plType(PL.label).foregroundStyle(PL.inkDim)
-            Text(text).font(PL.heading.font(scale: 0.75)).foregroundStyle(PL.ink).lineLimit(2).minimumScaleFactor(0.7)
+                .lineLimit(large ? 1 : nil).minimumScaleFactor(large ? 0.5 : 1)
+            Text(text).font(PL.heading.font(scale: fit / PL.heading.size)).foregroundStyle(PL.ink)
+                .lineLimit(large ? nil : 2).minimumScaleFactor(large ? 1 : 0.7)
         }
         .padding(.horizontal, PL.Space.s3)
         .padding(.vertical, PL.Space.s2)

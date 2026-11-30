@@ -99,6 +99,11 @@ struct DrillCheck: View {
                 if selection.finish() { onDone(right, selection.excluded) }
             } else if selection.check(at: now()) {
                 haptic(right)
+                let result = right ? String(localized: "Right") : wrongText
+                #if DEBUG
+                DrillProbe.shared.record("announce:\(result)")
+                #endif
+                AccessibilityNotification.Announcement(result).post()
                 onCheck()
             }
         }
@@ -174,11 +179,7 @@ struct PairDrill: View {
     }
 
     func choose(_ o: SpokenOption) {
-        if selection.pick(o.key, at: now()) {
-            tap()
-        } else {
-            LangVoice.shared.speak(o.say, ex.lang)
-        }
+        if !selection.pick(o.key, at: now()) { LangVoice.shared.speak(o.say, ex.lang) }
     }
 
     func playResult() {
@@ -241,11 +242,7 @@ struct LetterSoundDrill: View {
     }
 
     func choose(_ o: SpokenOption) {
-        if selection.pick(o.key, at: now()) {
-            tap()
-        } else {
-            LangVoice.shared.speak(o.say, ex.lang)
-        }
+        if !selection.pick(o.key, at: now()) { LangVoice.shared.speak(o.say, ex.lang) }
     }
 
     #if DEBUG
