@@ -140,16 +140,17 @@ final class FeedbackScreensUITests: XCTestCase {
         app.launchArguments = ["-polingual.onboarded", "YES", "-polingualOpen", "-polingualOrientation", "portrait", "-startTab", "learn", "-openLang", "en:es,fr,de:none", "-polingualDemo", "40", "-openGame", "letters", "-polingual.saveProgress", "NO", "-polingual.knownAskedOwners", "guest", "-reviewAskOff", "-reduceMotion", "-AppleLanguages", "(en)"]
         app.launch()
         XCTAssertTrue(app.staticTexts["playTitle"].waitForExistence(timeout: 60))
-        let tile = app.buttons.matching(NSPredicate(format: "label MATCHES %@", "^\\p{L}{1,4}$")).firstMatch
+        let tile = app.buttons.matching(NSPredicate(format: "label MATCHES %@", "^\\p{L}{1,3}$")).firstMatch
         XCTAssertTrue(tile.waitForExistence(timeout: 20))
         XCTAssertFalse(app.buttons["Check"].exists)
+        shoot(app, "sprint-start")
         XCTAssertFalse(app.buttons["Continue"].exists)
         tile.tap()
         XCTAssertTrue(app.buttons["Continue"].waitForExistence(timeout: 3))
         shoot(app, "sprint")
     }
 
-    func testLetterQuizExampleOpensItsWordAfterCheck() {
+    func testLetterQuizExampleOpensItsWordAfterCheck() throws {
         let app = launch("en:fr", "letter", ["-forceLetter", "gn"])
         let check = app.buttons["Check"]
         XCTAssertTrue(check.waitForExistence(timeout: 60))
@@ -158,7 +159,7 @@ final class FeedbackScreensUITests: XCTestCase {
         check.tap()
         let example = app.buttons["tile-example-gn"]
         XCTAssertTrue(example.waitForExistence(timeout: 5))
-        example.tap()
+        try XCTUnwrap(app.buttons.matching(identifier: "tile-example-gn").allElementsBoundByIndex.first { $0.isHittable }).tap()
         XCTAssertTrue(app.buttons["Full detail"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.staticTexts["phraseText"].exists)
         shoot(app, "letter-word")
@@ -177,16 +178,17 @@ final class FeedbackScreensUITests: XCTestCase {
 
     func testPhraseWordHasNoMeaningBeforeTheAnswer() throws {
         let app = launch("en:it", "reverse", ["-forceItem", "ph-one-moment"])
-        try tapWord("momento", in: app)
+        try tapWord("aspetta", in: app)
         XCTAssertTrue(app.staticTexts["phraseText"].waitForExistence(timeout: 10))
         XCTAssertEqual(app.staticTexts["phraseText"].label, "aspetta un momento")
         XCTAssertFalse(app.staticTexts["phraseMeaning"].exists)
         XCTAssertFalse(app.buttons["Full detail"].exists)
+        shoot(app, "phrase-sheet-before-answer")
     }
 
     func testPhraseWordShowsThePhraseMeaningAfterTheAnswer() throws {
         let app = launch("en:it", "reverse", ["-forceItem", "ph-one-moment", "-pickWrong"])
-        try tapWord("momento", in: app)
+        try tapWord("aspetta", in: app)
         XCTAssertTrue(app.staticTexts["phraseMeaning"].waitForExistence(timeout: 10))
         XCTAssertEqual(app.staticTexts["phraseMeaning"].label, "wait a moment")
         XCTAssertFalse(app.buttons["Full detail"].exists)
@@ -206,7 +208,7 @@ final class FeedbackScreensUITests: XCTestCase {
 
     func testRootPromptWordKeepsItsWordSheet() throws {
         let app = launch("en:it", "choose", ["-forceItem", "ph-one-moment", "-pickWrong"])
-        try tapWord("moment", in: app)
+        try tapWord("wait", in: app)
         XCTAssertTrue(app.buttons["Full detail"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.staticTexts["phraseText"].exists)
     }

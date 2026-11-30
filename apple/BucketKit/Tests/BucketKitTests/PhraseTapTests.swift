@@ -115,4 +115,11 @@ struct PhraseTapTests {
         #expect(D8Fit.promptFont("Geschwindigkeitsbegrenzung", full: 46) < D8Fit.promptFont("one moment, please", full: 46))
         #expect(D8Fit.promptFont(String(repeating: "a", count: 200), full: 46) >= 18)
     }
+
+    @Test func largeTextKeepsEachWordOnOneLine() {
+        let scale: CGFloat = 3.1
+        #expect(D8Fit.promptFont("wait a moment", full: 46, typeScale: scale) * scale * 0.62 * 6 <= 251)
+        #expect(D8Fit.wordFont("espere un momento", size: 19, floor: 11, width: 150, typeScale: scale) * scale * 0.62 * 7 <= 151)
+        #expect(D8Fit.wordFont("espere un momento", size: 19, floor: 11, width: 150, typeScale: 1) == 19)
+    }
 }

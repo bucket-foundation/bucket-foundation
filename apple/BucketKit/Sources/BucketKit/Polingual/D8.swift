@@ -126,11 +126,15 @@ public enum D8Fit {
         return font
     }
 
-    public static func promptFont(_ text: String, full: CGFloat, width: CGFloat = 250) -> CGFloat {
+    public static func promptFont(_ text: String, full: CGFloat, width: CGFloat = 250, typeScale: CGFloat = 1) -> CGFloat {
         let step: CGFloat = text.count <= 12 ? 1 : text.count <= 28 ? 0.74 : 0.57
+        return wordFont(text, size: full * step, floor: full * 0.4, width: width, typeScale: typeScale)
+    }
+
+    public static func wordFont(_ text: String, size: CGFloat, floor: CGFloat, width: CGFloat, typeScale: CGFloat) -> CGFloat {
         let longest = WordTaps.words(text).map { $0.word.reduce(0.0) { $0 + ($1.unicodeScalars.contains(where: isFullWidth) ? 1 : 0.62) } }.max() ?? 0
-        let fit = longest > 0 ? width / CGFloat(longest) : full
-        return max(full * 0.4, min(full * step, fit))
+        guard longest > 0, typeScale > 0 else { return size }
+        return min(size, max(floor, width / CGFloat(longest)) / typeScale)
     }
 
     static func isFullWidth(_ s: Unicode.Scalar) -> Bool {

@@ -602,12 +602,13 @@ struct AskWord: View {
     let word: String
     let lang: String
     let sub: LocalizedStringKey?
+    @ScaledMetric(relativeTo: .body) private var typeScale: CGFloat = 1
     @Environment(\.phraseRoot) private var phraseRoot
 
     var body: some View {
         VStack(spacing: 4) {
             Text(tapText(word, lang, phrase: WordTaps.phrase(word, lang: lang, root: phraseRoot)))
-                .font(PL.script(D8Fit.promptFont(word, full: 46), .bold)).multilineTextAlignment(.center)
+                .font(PL.script(D8Fit.promptFont(word, full: 46, typeScale: typeScale), .bold)).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             if let sub { Text(sub).font(PL.script(20, .semibold)).foregroundStyle(PL.inkDim).multilineTextAlignment(.center) }
         }
@@ -618,6 +619,7 @@ struct AskWord: View {
 
 struct TypingPrompt: View {
     let ex: Exercise
+    @ScaledMetric(relativeTo: .body) private var typeScale: CGFloat = 1
     @Environment(\.phraseRoot) private var phraseRoot
 
     var body: some View {
@@ -636,7 +638,7 @@ struct TypingPrompt: View {
     func line(_ word: String, _ lang: String, _ sub: String) -> some View {
         VStack(spacing: 2) {
             Text(tapText(word, lang, phrase: WordTaps.phrase(word, lang: lang, root: phraseRoot)))
-                .font(PL.script(max(15, D8Fit.promptFont(word, full: 22, width: 220)), .bold)).multilineTextAlignment(.center)
+                .font(PL.script(D8Fit.promptFont(word, full: 22, width: 220, typeScale: typeScale), .bold)).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             Text(sub).font(PL.text(15)).foregroundStyle(PL.inkDim).lineLimit(1).minimumScaleFactor(0.7)
         }

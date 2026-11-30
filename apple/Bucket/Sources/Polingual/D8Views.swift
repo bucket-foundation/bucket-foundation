@@ -201,6 +201,7 @@ struct AnswerRow: View {
     var foreign = false
     var meaning: String?
     var meaningLang = "en"
+    @ScaledMetric(relativeTo: .body) private var typeScale: CGFloat = 1
     @Environment(\.phraseRoot) private var phraseRoot
 
     var body: some View {
@@ -217,7 +218,7 @@ struct AnswerRow: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(langName(lang)).plType(PL.label).foregroundStyle(PL.inkDim)
                 HStack(spacing: 6) {
-                    Text(tapText(word, lang, phrase: WordTaps.phrase(word, lang: lang, root: phraseRoot))).font(PL.heading.font(scale: (state == .right ? 19 : 17) / PL.heading.size))
+                    Text(tapText(word, lang, phrase: WordTaps.phrase(word, lang: lang, root: phraseRoot))).font(PL.heading.font(scale: D8Fit.wordFont(word, size: state == .right ? 19 : 17, floor: 11, width: 150, typeScale: typeScale) / PL.heading.size))
                         .strikethrough(state == .wrong, color: PL.vermilion).fixedSize(horizontal: false, vertical: true).layoutPriority(1)
                     if canSay {
                         Button { LangVoice.shared.speak(spoken, lang) } label: {
