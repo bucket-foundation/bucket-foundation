@@ -208,7 +208,11 @@ final class FeedbackScreensUITests: XCTestCase {
 
     func testRootPromptWordKeepsItsWordSheet() throws {
         let app = launch("en:it", "choose", ["-forceItem", "ph-one-moment", "-pickWrong"])
-        try tapWord("wait", in: app)
+        XCTAssertTrue(app.links["bucket-speak://en?w=wait"].waitForExistence(timeout: 60))
+        XCTAssertTrue(app.links.matching(NSPredicate(format: "identifier BEGINSWITH 'bucket-speak://en?p='")).allElementsBoundByIndex.isEmpty)
+        XCTAssertFalse(app.links.matching(NSPredicate(format: "identifier BEGINSWITH 'bucket-speak://it?p='")).allElementsBoundByIndex.isEmpty)
+        let prompt = app.staticTexts.matching(NSPredicate(format: "label == 'wait a moment'")).allElementsBoundByIndex.max { $0.frame.height < $1.frame.height }
+        try XCTUnwrap(prompt).coordinate(withNormalizedOffset: CGVector(dx: 0.12, dy: 0.5)).tap()
         XCTAssertTrue(app.buttons["Full detail"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.staticTexts["phraseText"].exists)
     }
