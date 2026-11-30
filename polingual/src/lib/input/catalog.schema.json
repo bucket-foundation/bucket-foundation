@@ -1,0 +1,964 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Polingual content catalog v1",
+ "type": "object",
+ "required": [
+  "format",
+  "version",
+  "revision",
+  "withdrawn",
+  "languages",
+  "items"
+ ],
+ "properties": {
+  "format": {
+   "const": "polingual-catalog"
+  },
+  "version": {
+   "const": 1
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/entry"
+   }
+  },
+  "revision": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "withdrawn": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "uniqueItems": true
+  },
+  "languages": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/language"
+   }
+  }
+ },
+ "$defs": {
+  "names": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "lang": {
+   "type": "string",
+   "pattern": "^(?!pa$|zh$)[a-z]{2,3}(-[A-Z][a-z]{3})?$"
+  },
+  "sha": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "credits": {
+   "type": "object",
+   "required": [
+    "line",
+    "url",
+    "authors",
+    "translators",
+    "illustrators",
+    "narrators",
+    "speakers",
+    "captioners"
+   ],
+   "properties": {
+    "line": {
+     "type": "string",
+     "minLength": 1
+    },
+    "url": {
+     "type": "string",
+     "pattern": "^https://"
+    },
+    "original": {
+     "type": "string",
+     "pattern": "^https://"
+    },
+    "authors": {
+     "$ref": "#/$defs/names"
+    },
+    "translators": {
+     "$ref": "#/$defs/names"
+    },
+    "illustrators": {
+     "$ref": "#/$defs/names"
+    },
+    "narrators": {
+     "$ref": "#/$defs/names"
+    },
+    "speakers": {
+     "$ref": "#/$defs/names"
+    },
+    "captioners": {
+     "$ref": "#/$defs/names"
+    }
+   }
+  },
+  "evidence": {
+   "type": "object",
+   "required": [
+    "statement",
+    "url",
+    "kind"
+   ],
+   "properties": {
+    "statement": {
+     "type": "string",
+     "minLength": 1
+    },
+    "url": {
+     "type": "string",
+     "pattern": "^https://"
+    },
+    "date": {
+     "type": "string",
+     "minLength": 1
+    },
+    "kind": {
+     "enum": [
+      "dated-text",
+      "dated-statement",
+      "statement"
+     ]
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "enum": [
+         "dated-text",
+         "dated-statement"
+        ]
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "date"
+      ]
+     }
+    }
+   ]
+  },
+  "right": {
+   "type": "object",
+   "required": [
+    "license",
+    "licenseUrl",
+    "sourceUrl",
+    "people",
+    "licenseChecks",
+    "humanStatus",
+    "humanEvidence"
+   ],
+   "properties": {
+    "license": {
+     "$ref": "#/$defs/license"
+    },
+    "licenseUrl": {
+     "type": "string",
+     "pattern": "^https://"
+    },
+    "sourceUrl": {
+     "type": "string",
+     "pattern": "^https://"
+    },
+    "people": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "minItems": 1
+    },
+    "licenseChecks": {
+     "type": "object",
+     "minProperties": 1,
+     "additionalProperties": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "humanStatus": {
+     "$ref": "#/$defs/humanStatus"
+    },
+    "humanEvidence": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/evidence"
+     },
+     "minItems": 1
+    },
+    "reviewer": {
+     "type": "string",
+     "minLength": 1
+    },
+    "changes": {
+     "type": "string"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "humanStatus": {
+        "const": "reviewed"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "reviewer"
+      ]
+     }
+    }
+   ]
+  },
+  "rights": {
+   "type": "object",
+   "required": [],
+   "properties": {
+    "text": {
+     "$ref": "#/$defs/right"
+    },
+    "image": {
+     "$ref": "#/$defs/right"
+    },
+    "audio": {
+     "$ref": "#/$defs/right"
+    },
+    "video": {
+     "$ref": "#/$defs/right"
+    },
+    "translations": {
+     "type": "object",
+     "propertyNames": {
+      "$ref": "#/$defs/lang"
+     },
+     "additionalProperties": {
+      "$ref": "#/$defs/right"
+     }
+    },
+    "captions": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/right"
+     }
+    }
+   }
+  },
+  "tokens": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "start",
+     "end",
+     "lemma"
+    ],
+    "properties": {
+     "start": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "end": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "lemma": {
+      "type": "string"
+     },
+     "unmapped": {
+      "const": true
+     }
+    },
+    "description": "start and end are UTF-16 offsets into text; text outside them is rendered as is"
+   }
+  },
+  "translated": {
+   "type": "object",
+   "propertyNames": {
+    "$ref": "#/$defs/lang"
+   },
+   "additionalProperties": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "image": {
+   "type": "object",
+   "required": [
+    "file",
+    "sha256",
+    "bytes",
+    "type",
+    "sourceUrl",
+    "block",
+    "match"
+   ],
+   "properties": {
+    "file": {
+     "type": "string",
+     "pattern": "^media/[0-9a-f]{64}\\.jpg$"
+    },
+    "sha256": {
+     "$ref": "#/$defs/sha"
+    },
+    "bytes": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 500000
+    },
+    "type": {
+     "type": "string",
+     "pattern": "^image/"
+    },
+    "sourceUrl": {
+     "type": "string",
+     "pattern": "^https://"
+    },
+    "block": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "source block number for this page; block 1 is the title in Global Storybooks"
+    },
+    "match": {
+     "type": "object",
+     "required": [
+      "status",
+      "checkedBy",
+      "method"
+     ],
+     "properties": {
+      "status": {
+       "const": "verified"
+      },
+      "checkedBy": {
+       "type": "string",
+       "minLength": 1
+      },
+      "method": {
+       "const": "viewed"
+      }
+     },
+     "description": "a person compared this file with this page; file counts and file names alone do not verify a match"
+    }
+   }
+  },
+  "audio": {
+   "type": "object",
+   "required": [
+    "file",
+    "sha256",
+    "bytes",
+    "type",
+    "sourceUrl",
+    "block",
+    "match",
+    "durationMs"
+   ],
+   "properties": {
+    "file": {
+     "type": "string",
+     "pattern": "^media/[0-9a-f]{64}\\.mp3$"
+    },
+    "sha256": {
+     "$ref": "#/$defs/sha"
+    },
+    "bytes": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 2000000
+    },
+    "type": {
+     "type": "string",
+     "pattern": "^audio/"
+    },
+    "sourceUrl": {
+     "type": "string",
+     "pattern": "^https://"
+    },
+    "block": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "source block number for this page; block 1 is the title in Global Storybooks"
+    },
+    "match": {
+     "type": "object",
+     "required": [
+      "status",
+      "checkedBy",
+      "method"
+     ],
+     "properties": {
+      "status": {
+       "const": "verified"
+      },
+      "checkedBy": {
+       "type": "string",
+       "minLength": 1
+      },
+      "method": {
+       "const": "listened"
+      }
+     },
+     "description": "a person compared this file with this page; file counts and file names alone do not verify a match"
+    },
+    "durationMs": {
+     "type": "integer",
+     "minimum": 1
+    }
+   }
+  },
+  "page": {
+   "type": "object",
+   "required": [
+    "n",
+    "text",
+    "tokens"
+   ],
+   "properties": {
+    "n": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1
+    },
+    "tokens": {
+     "$ref": "#/$defs/tokens"
+    },
+    "translations": {
+     "$ref": "#/$defs/translated"
+    },
+    "image": {
+     "$ref": "#/$defs/image"
+    },
+    "audio": {
+     "$ref": "#/$defs/audio"
+    }
+   },
+   "description": "audio covers the whole page; there is no word timing"
+  },
+  "video": {
+   "type": "object",
+   "required": [
+    "file",
+    "sha256",
+    "bytes",
+    "type",
+    "sourceUrl",
+    "durationMs"
+   ],
+   "properties": {
+    "file": {
+     "type": "string",
+     "pattern": "^media/[0-9a-f]{64}\\.mp4$"
+    },
+    "sha256": {
+     "$ref": "#/$defs/sha"
+    },
+    "bytes": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 50000000
+    },
+    "type": {
+     "type": "string",
+     "pattern": "^video/"
+    },
+    "sourceUrl": {
+     "type": "string",
+     "pattern": "^https://"
+    },
+    "durationMs": {
+     "type": "integer",
+     "minimum": 1
+    }
+   }
+  },
+  "captionTrack": {
+   "type": "object",
+   "required": [
+    "id",
+    "lang",
+    "role",
+    "cues"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9-]+$"
+    },
+    "lang": {
+     "$ref": "#/$defs/lang"
+    },
+    "role": {
+     "enum": [
+      "spoken",
+      "translation"
+     ]
+    },
+    "cues": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "startMs",
+       "endMs",
+       "text",
+       "tokens"
+      ],
+      "properties": {
+       "startMs": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "endMs": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1
+       },
+       "tokens": {
+        "$ref": "#/$defs/tokens"
+       }
+      }
+     }
+    }
+   }
+  },
+  "level": {
+   "enum": [
+    "A1",
+    "A2",
+    "B1",
+    "B2"
+   ]
+  },
+  "entry": {
+   "type": "object",
+   "required": [
+    "id",
+    "lang",
+    "title",
+    "source",
+    "sourceBeta",
+    "kind",
+    "connected",
+    "modes",
+    "level",
+    "levelBasis",
+    "humanStatus",
+    "license",
+    "credits",
+    "captionLanguages",
+    "pages",
+    "file",
+    "bytes",
+    "sha256",
+    "pageStats"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "lang": {
+     "$ref": "#/$defs/lang"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1
+    },
+    "source": {
+     "$ref": "#/$defs/source"
+    },
+    "kind": {
+     "enum": [
+      "story",
+      "article",
+      "video"
+     ]
+    },
+    "level": {
+     "$ref": "#/$defs/level"
+    },
+    "levelBasis": {
+     "type": "string",
+     "minLength": 1
+    },
+    "credits": {
+     "$ref": "#/$defs/credits"
+    },
+    "spokenLanguage": {
+     "$ref": "#/$defs/lang"
+    },
+    "captionLanguages": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/lang"
+     },
+     "uniqueItems": true
+    },
+    "sourceBeta": {
+     "const": true
+    },
+    "connected": {
+     "const": true
+    },
+    "modes": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "read",
+       "listen",
+       "watch"
+      ]
+     },
+     "minItems": 1,
+     "uniqueItems": true
+    },
+    "humanStatus": {
+     "$ref": "#/$defs/humanStatus"
+    },
+    "license": {
+     "$ref": "#/$defs/license"
+    },
+    "pages": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "file": {
+     "type": "string",
+     "pattern": "^items/[A-Za-z-]+/[A-Za-z0-9-]+\\.[0-9a-f]{12}\\.json$"
+    },
+    "bytes": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 4000000
+    },
+    "sha256": {
+     "$ref": "#/$defs/sha"
+    },
+    "pageStats": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/pageStats"
+     }
+    },
+    "requires": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "video"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "spokenLanguage"
+      ],
+      "properties": {
+       "modes": {
+        "const": [
+         "watch"
+        ]
+       }
+      }
+     },
+     "else": {
+      "properties": {
+       "pages": {
+        "minimum": 1
+       },
+       "modes": {
+        "enum": [
+         [
+          "read"
+         ],
+         [
+          "read",
+          "listen"
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "item": {
+   "type": "object",
+   "required": [
+    "format",
+    "version",
+    "id",
+    "lang",
+    "title",
+    "source",
+    "kind",
+    "level",
+    "levelBasis",
+    "credits",
+    "rights",
+    "captionLanguages",
+    "pages"
+   ],
+   "properties": {
+    "format": {
+     "const": "polingual-catalog-item"
+    },
+    "version": {
+     "const": 1
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "lang": {
+     "$ref": "#/$defs/lang"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1
+    },
+    "source": {
+     "$ref": "#/$defs/source"
+    },
+    "kind": {
+     "enum": [
+      "story",
+      "article",
+      "video"
+     ]
+    },
+    "level": {
+     "$ref": "#/$defs/level"
+    },
+    "levelBasis": {
+     "type": "string",
+     "minLength": 1
+    },
+    "credits": {
+     "$ref": "#/$defs/credits"
+    },
+    "spokenLanguage": {
+     "$ref": "#/$defs/lang"
+    },
+    "captionLanguages": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/lang"
+     },
+     "uniqueItems": true
+    },
+    "rights": {
+     "$ref": "#/$defs/rights"
+    },
+    "sourceLevel": {
+     "type": "object",
+     "required": [
+      "scale",
+      "value"
+     ],
+     "properties": {
+      "scale": {
+       "type": "string",
+       "minLength": 1
+      },
+      "value": {
+       "type": "integer"
+      }
+     }
+    },
+    "pages": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/page"
+     }
+    },
+    "titleImage": {
+     "$ref": "#/$defs/image"
+    },
+    "titleAudio": {
+     "$ref": "#/$defs/audio"
+    },
+    "video": {
+     "$ref": "#/$defs/video"
+    },
+    "captions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/captionTrack"
+     }
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "video"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "video",
+       "captions",
+       "spokenLanguage"
+      ],
+      "properties": {
+       "rights": {
+        "required": [
+         "video",
+         "captions"
+        ]
+       }
+      }
+     },
+     "else": {
+      "properties": {
+       "pages": {
+        "minItems": 1
+       },
+       "rights": {
+        "required": [
+         "text"
+        ]
+       }
+      },
+      "not": {
+       "required": [
+        "video"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "language": {
+   "type": "object",
+   "required": [
+    "lang",
+    "counts",
+    "beta"
+   ],
+   "properties": {
+    "lang": {
+     "$ref": "#/$defs/lang"
+    },
+    "counts": {
+     "type": "object",
+     "required": [
+      "read",
+      "listen",
+      "watch"
+     ],
+     "properties": {
+      "read": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "listen": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "watch": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "beta": {
+     "type": "object",
+     "required": [
+      "read",
+      "listen",
+      "watch"
+     ],
+     "properties": {
+      "read": {
+       "type": "boolean"
+      },
+      "listen": {
+       "type": "boolean"
+      },
+      "watch": {
+       "type": "boolean"
+      }
+     },
+     "description": "true when the mode has fewer than 20 cleared items"
+    }
+   }
+  },
+  "humanStatus": {
+   "enum": [
+    "attested",
+    "reviewed"
+   ]
+  },
+  "pageStats": {
+   "type": "object",
+   "required": [
+    "tokens",
+    "unmapped",
+    "lemmas"
+   ],
+   "properties": {
+    "tokens": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "unmapped": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "lemmas": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 1
+     }
+    }
+   },
+   "description": "tokens equals unmapped plus the sum of lemmas"
+  },
+  "license": {
+   "enum": [
+    "CC BY 3.0",
+    "CC BY 4.0"
+   ]
+  },
+  "source": {
+   "enum": [
+    "global-storybooks"
+   ]
+  }
+ },
+ "description": "Readers ignore unknown fields. They reject an unknown version or a lower revision. They skip an entry that fails #/$defs/entry, is withdrawn or repeated, or requires an unknown feature. A source or licence outside the lists fails. Before opening an item, readers check its size and sha256, then #/$defs/item, then that it matches its entry. catalog-vectors.json holds the shared cases. Publishers refuse unknown fields."
+}
