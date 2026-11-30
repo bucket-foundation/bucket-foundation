@@ -143,9 +143,9 @@ final class FeedbackScreensUITests: XCTestCase {
         let tile = app.buttons.matching(NSPredicate(format: "label MATCHES %@", "^\\p{L}{1,4}$")).firstMatch
         XCTAssertTrue(tile.waitForExistence(timeout: 20))
         XCTAssertFalse(app.buttons["Check"].exists)
-        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-example-'")).firstMatch.exists)
+        XCTAssertFalse(app.buttons["Continue"].exists)
         tile.tap()
-        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-example-'")).firstMatch.waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["Continue"].waitForExistence(timeout: 3))
         shoot(app, "sprint")
     }
 
@@ -154,7 +154,7 @@ final class FeedbackScreensUITests: XCTestCase {
         let check = app.buttons["Check"]
         XCTAssertTrue(check.waitForExistence(timeout: 60))
         app.buttons["gn"].firstMatch.tap()
-        XCTAssertFalse(app.buttons["tile-example-gn"].exists)
+        XCTAssertFalse(app.buttons["Continue"].exists)
         check.tap()
         let example = app.buttons["tile-example-gn"]
         XCTAssertTrue(example.waitForExistence(timeout: 5))
@@ -167,7 +167,7 @@ final class FeedbackScreensUITests: XCTestCase {
     private func tapWord(_ word: String, in app: XCUIApplication) throws {
         XCTAssertTrue(app.links.firstMatch.waitForExistence(timeout: 60))
         let link = app.links.allElementsBoundByIndex.first { $0.isHittable && linkWord($0.label) == word }
-        try XCTUnwrap(link, "No link for \(word)").tap()
+        try XCTUnwrap(link, "No link for \(word) in \(app.links.allElementsBoundByIndex.map { "\($0.label) \($0.frame) \($0.isHittable)" })").tap()
     }
 
     private func linkWord(_ label: String) -> String {
