@@ -69,6 +69,86 @@ final class FeedbackScreensUITests: XCTestCase {
         runDrill(launch("en:fr", "letter-sound", ["-forceLetter", "gn"]), glossHidden: true)
     }
 
+    private func events(_ app: XCUIApplication) -> [String] {
+        app.staticTexts["drillProbe"].label.split(separator: "|").map(String.init)
+    }
+
+    private func grade(_ kind: String, _ set: String, _ letter: String, end: Int, answer: ([String]) -> String, says: String? = nil) {
+        let app = launch(set, kind, ["-forceLetter", letter, "-drillClock", "0,6,13,16,\(end + 10)"])
+        let check = app.buttons["Check"]
+        XCTAssertTrue(check.waitForExistence(timeout: 60))
+        let right = answer(kind == "minimal-pair" ? events(app) : [])
+        let options = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'drill-option-'"))
+        let wrong = options.matching(NSPredicate(format: "identifier != %@", "drill-option-\(right)")).firstMatch
+        wrong.tap()
+        app.buttons["drill-option-\(right)"].tap()
+        XCTAssertFalse(events(app).contains { $0.hasPrefix("tap:") })
+        check.tap()
+        XCTAssertTrue(app.buttons["Continue"].waitForExistence(timeout: 5))
+        XCTAssertEqual(events(app).filter { $0.hasPrefix("tap:") }, ["tap:\(says ?? events(app).first?.dropFirst(5).description ?? "")"])
+        app.buttons["Continue"].tap()
+        let rated = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS %@", "rated:\(end > 15 ? 2 : 3)"), object: app.staticTexts["drillProbe"])
+        XCTAssertEqual(XCTWaiter().wait(for: [rated], timeout: 5), .completed, events(app).joined(separator: "|"))
+        XCTAssertEqual(events(app).filter { $0.hasPrefix("rated:") }.count, 1)
+        app.terminate()
+    }
+
+    func testPairDrillSoundAndRating() {
+        for end in [14, 16] {
+            grade("minimal-pair", "en:zh", "má/mǎ", end: end, answer: { $0.contains("auto:麻") ? "má" : "mǎ" })
+        }
+    }
+
+    func testLetterSoundDrillSoundAndRating() {
+        for end in [14, 16] {
+            grade("letter-sound", "en:fr", "gn", end: end, answer: { _ in "gn" }, says: "montagne")
+        }
+    }
+
+    func testAlphabetStudyCardKeepsItsFlow() {
+        let app = launch("en:el", "choose", ["-forceItem", "water"])
+        XCTAssertTrue(app.buttons["Session options"].waitForExistence(timeout: 60))
+        app.buttons["Session options"].tap()
+        let alphabet = app.buttons["Greek alphabet"]
+        XCTAssertTrue(alphabet.waitForExistence(timeout: 5))
+        alphabet.tap()
+        let got = app.buttons["Got it"]
+        let check = app.buttons["Check"]
+        let deadline = Date().addingTimeInterval(20)
+        while !got.isHittable, !check.isHittable, Date() < deadline { usleep(300_000) }
+        XCTAssertTrue(got.isHittable || check.isHittable)
+        shoot(app, "alphabet")
+    }
+
+    func testPlacementCardKeepsItsFlow() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-polingual.onboarded", "YES", "-polingualOpen", "-polingualOrientation", "portrait", "-startTab", "learn", "-openLang", "en:it:place", "-polingual.saveProgress", "NO", "-polingual.knownAskedOwners", "guest", "-AppleLanguages", "(en)"]
+        app.launch()
+        let skip = app.buttons["I do not know"]
+        let italian = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Italian'")).firstMatch
+        XCTAssertTrue(app.buttons["Start from the first words"].waitForExistence(timeout: 60))
+        italian.tap()
+        app.buttons["Test my level"].tap()
+        XCTAssertTrue(skip.waitForExistence(timeout: 20))
+        shoot(app, "placement")
+        skip.tap()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Question 2'")).firstMatch.waitForExistence(timeout: 10))
+    }
+
+    func testLetterSprintKeepsOneTap() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-polingual.onboarded", "YES", "-polingualOpen", "-polingualOrientation", "portrait", "-startTab", "learn", "-openLang", "en:es,fr,de:none", "-polingualDemo", "40", "-openGame", "letters", "-polingual.saveProgress", "NO", "-polingual.knownAskedOwners", "guest", "-reviewAskOff", "-reduceMotion", "-AppleLanguages", "(en)"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["playTitle"].waitForExistence(timeout: 60))
+        let tile = app.buttons.matching(NSPredicate(format: "label MATCHES %@", "^\\p{L}{1,4}$")).firstMatch
+        XCTAssertTrue(tile.waitForExistence(timeout: 20))
+        XCTAssertFalse(app.buttons["Check"].exists)
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-example-'")).firstMatch.exists)
+        tile.tap()
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-example-'")).firstMatch.waitForExistence(timeout: 3))
+        shoot(app, "sprint")
+    }
+
     func testLetterQuizExampleOpensItsWordAfterCheck() {
         let app = launch("en:fr", "letter", ["-forceLetter", "gn"])
         let check = app.buttons["Check"]

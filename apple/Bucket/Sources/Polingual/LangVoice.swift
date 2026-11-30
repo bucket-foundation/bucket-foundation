@@ -88,6 +88,9 @@ final class LangVoice: NSObject, AVSpeechSynthesizerDelegate {
 
     @discardableResult
     func speak(_ text: String, _ lang: String, kind: SoundKind = .tap) -> Bool {
+        #if DEBUG
+        DrillProbe.shared.record("\(kind == .tap ? "tap" : "auto"):\(text)")
+        #endif
         guard !text.isEmpty, allows(kind) else { return false }
         activate(kind)
         guard let v = voice(lang) else {
