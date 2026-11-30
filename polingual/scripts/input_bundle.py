@@ -138,12 +138,15 @@ def is_tag_only(sense, vocab=FORM_WORDS):
     words = sense.lower().replace(",", " ").replace("/", " ").rstrip(":. ").split()
     return bool(words) and set(words) <= vocab
 
-GERMAN_SUBJECTS = frozenset("ich du er sie es man wer jemand niemand keiner jeder das dies".split())
+GERMAN_SUBJECTS = frozenset("ich du er wir ihr man wer jemand niemand keiner jeder".split())
+GERMAN_OBJECTS = frozenset("es sie das dies".split())
 GERMAN_COPULAS = frozenset("ist sind war waren bin bist seid wird werden wurde wurden wirst bleibt bleiben blieb blieben sein".split())
-GERMAN_MODIFIERS = frozenset("ganz sehr so zu nicht und oder schwarz rein fast noch wie".split())
+GERMAN_LEADERS = frozenset("ganz sehr so zu fast rein schwarz und oder nicht".split())
+GERMAN_SUBORDINATORS = frozenset("dass daß ob wenn weil was wie wo obwohl warum".split())
 CONTEXT_LEMMAS = {
     "de": [{"surfaces": frozenset({"weiß", "weiss"}), "lemma": "wissen", "subjects": GERMAN_SUBJECTS,
-            "copulas": GERMAN_COPULAS, "modifiers": GERMAN_MODIFIERS}],
+            "objects": GERMAN_OBJECTS, "copulas": GERMAN_COPULAS, "leaders": GERMAN_LEADERS,
+            "subordinators": GERMAN_SUBORDINATORS}],
 }
 
 
@@ -153,15 +156,17 @@ def context_rule_applies(rule, toks, i):
         return False
     if i > 0 and surface[:1].isupper():
         return False
-    if i > 0 and toks[0]["surface"].lower() in rule["copulas"]:
+    low = [t["surface"].lower() for t in toks]
+    if any(w in rule["copulas"] for w in low[max(0, i - 2):i]):
         return False
-    if i > 0:
-        prev = toks[i - 1]["surface"]
-        if prev.lower() in rule["copulas"] or prev.lower() in rule["modifiers"]:
-            return False
-        if prev.lower() in rule["subjects"] or (surface[:1].islower() and prev[:1].isupper()):
-            return True
-    return i + 1 < len(toks) and toks[i + 1]["surface"].lower() in rule["subjects"]
+    nxt = low[i + 1] if i + 1 < len(low) else None
+    if i == 0:
+        return nxt is not None and (nxt in rule["subjects"] or nxt in rule["objects"])
+    if i == 1:
+        return low[0] not in rule["leaders"]
+    if low[i - 1] in rule["subjects"] or nxt in rule["subjects"]:
+        return True
+    return nxt is None and any(w in rule["subordinators"] for w in low[:i])
 
 
 def context_lemmas(toks, rules):

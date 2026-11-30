@@ -209,12 +209,17 @@ class ContextLemma(unittest.TestCase):
         self.assertEqual(self.lemmas("Tom weiß alles"), ["tom", "wissen", "alles"])
         self.assertEqual(self.lemmas("Weiß er das"), ["wissen", "er", "das"])
         self.assertEqual(self.lemmas("Und ich weiß es"), ["und", "ich", "wissen", "es"])
+        self.assertEqual(self.lemmas("Wie weiß er das"), ["wie", "wissen", "er", "das"])
+        self.assertEqual(self.lemmas("Ist es wahr dass Tom es weiß")[-1], "wissen")
 
     def test_weiss_as_a_color_keeps_its_lemma(self):
         self.assertEqual(self.lemmas("Die Katze ist weiß sie schläft"), ["die", "katze", "ist", "weiß", "sie", "schläft"])
         self.assertEqual(self.lemmas("Ist es weiß"), ["ist", "es", "weiß"])
         self.assertEqual(self.lemmas("Das Weiß des Schnees"), ["das", "weiß", "des", "schnees"])
         self.assertEqual(self.lemmas("Schwarz und weiß"), ["schwarz", "und", "weiß"])
+        self.assertEqual(self.lemmas("Sie malte die Wand weiß")[-1], "weiß")
+        self.assertEqual(self.lemmas("Ich mache es weiß")[-1], "weiß")
+        self.assertEqual(self.lemmas("ihre Haare weiß")[-1], "weiß")
 
     def test_other_languages_are_untouched(self):
         self.assertEqual(self.lemmas("Ich weiß nicht", lang="nl"), ["ich", "weiß", "nicht"])

@@ -17,6 +17,9 @@ private func lemmas(_ words: String, lang: String = "de") -> [String] {
     #expect(lemmas("Weiß er das") == ["wissen", "er", "das"])
     #expect(lemmas("Dann weiss man es") == ["dann", "wissen", "man", "es"])
     #expect(lemmas("Und ich weiß es") == ["und", "ich", "wissen", "es"])
+    #expect(lemmas("Wie weiß er das") == ["wie", "wissen", "er", "das"])
+    #expect(lemmas("Ist es wahr dass Tom es weiß").last == "wissen")
+    #expect(lemmas("Wir weiß nichts davon").dropFirst().first == "wissen")
 }
 
 @Test func weissAsColorKeepsItsLemma() {
@@ -27,6 +30,10 @@ private func lemmas(_ words: String, lang: String = "de") -> [String] {
     #expect(lemmas("Ist es weiß") == ["ist", "es", "weiß"])
     #expect(lemmas("Das Weiß des Schnees") == ["das", "weiß", "des", "schnees"])
     #expect(lemmas("Weiß ist schön") == ["weiß", "ist", "schön"])
+    #expect(lemmas("Sie malte die Wand weiß").last == "weiß")
+    #expect(lemmas("Ich mache es weiß").last == "weiß")
+    #expect(lemmas("ihre Haare weiß").last == "weiß")
+    #expect(lemmas("Ich weiß dass die Wand weiß ist") == ["ich", "wissen", "dass", "die", "wand", "weiß", "ist"])
 }
 
 @Test func otherLanguagesAreUntouched() {

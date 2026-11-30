@@ -4,34 +4,37 @@ public struct ContextLemmaRule: Sendable {
     public var surfaces: Set<String>
     public var lemma: String
     public var subjects: Set<String>
+    public var objects: Set<String>
     public var copulas: Set<String>
-    public var modifiers: Set<String>
+    public var leaders: Set<String>
+    public var subordinators: Set<String>
 
     func applies(_ tokens: [InputToken], at i: Int) -> Bool {
         let surface = tokens[i].surface
         guard surfaces.contains(surface.lowercased()), InputStage.lemmaKey(tokens[i].lemma) != lemma else { return false }
         if i > 0, surface.first?.isUppercase == true { return false }
-        let prev = i > 0 ? tokens[i - 1].surface : nil
-        let next = i + 1 < tokens.count ? tokens[i + 1].surface.lowercased() : nil
-        if let first = tokens.first?.surface.lowercased(), copulas.contains(first), i > 0 { return false }
-        if let prev {
-            if copulas.contains(prev.lowercased()) || modifiers.contains(prev.lowercased()) { return false }
-            if subjects.contains(prev.lowercased()) { return true }
-            if surface.first?.isLowercase == true, prev.first?.isUppercase == true { return true }
-        }
+        let low = tokens.map { $0.surface.lowercased() }
+        if low[max(0, i - 2)..<i].contains(where: copulas.contains) { return false }
+        let next = i + 1 < low.count ? low[i + 1] : nil
+        if i == 0 { return next.map { subjects.contains($0) || objects.contains($0) } ?? false }
+        if i == 1 { return !leaders.contains(low[0]) }
+        if subjects.contains(low[i - 1]) { return true }
         if let next, subjects.contains(next) { return true }
-        return false
+        return next == nil && low[..<i].contains(where: subordinators.contains)
     }
 }
 
 public enum InputLemmaContext {
-    static let germanSubjects: Set<String> = ["ich", "du", "er", "sie", "es", "man", "wer", "jemand", "niemand", "keiner", "jeder", "das", "dies"]
+    static let germanSubjects: Set<String> = ["ich", "du", "er", "wir", "ihr", "man", "wer", "jemand", "niemand", "keiner", "jeder"]
+    static let germanObjects: Set<String> = ["es", "sie", "das", "dies"]
     static let germanCopulas: Set<String> = ["ist", "sind", "war", "waren", "bin", "bist", "seid", "wird", "werden", "wurde", "wurden", "wirst",
                                              "bleibt", "bleiben", "blieb", "blieben", "sein"]
-    static let germanModifiers: Set<String> = ["ganz", "sehr", "so", "zu", "nicht", "und", "oder", "schwarz", "rein", "fast", "noch", "wie"]
+    static let germanLeaders: Set<String> = ["ganz", "sehr", "so", "zu", "fast", "rein", "schwarz", "und", "oder", "nicht"]
+    static let germanSubordinators: Set<String> = ["dass", "daß", "ob", "wenn", "weil", "was", "wie", "wo", "obwohl", "warum"]
 
     public static let rules: [String: [ContextLemmaRule]] = [
-        "de": [ContextLemmaRule(surfaces: ["weiß", "weiss"], lemma: "wissen", subjects: germanSubjects, copulas: germanCopulas, modifiers: germanModifiers)],
+        "de": [ContextLemmaRule(surfaces: ["weiß", "weiss"], lemma: "wissen", subjects: germanSubjects, objects: germanObjects,
+                               copulas: germanCopulas, leaders: germanLeaders, subordinators: germanSubordinators)],
     ]
 
     public static func fix(_ tokens: [InputToken], lang: String) -> [InputToken] {
