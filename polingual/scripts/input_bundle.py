@@ -138,6 +138,41 @@ def is_tag_only(sense, vocab=FORM_WORDS):
     words = sense.lower().replace(",", " ").replace("/", " ").rstrip(":. ").split()
     return bool(words) and set(words) <= vocab
 
+GERMAN_SUBJECTS = frozenset("ich du er sie es man wer jemand niemand keiner jeder das dies".split())
+GERMAN_COPULAS = frozenset("ist sind war waren bin bist seid wird werden wurde wurden wirst bleibt bleiben blieb blieben sein".split())
+GERMAN_MODIFIERS = frozenset("ganz sehr so zu nicht und oder schwarz rein fast noch wie".split())
+CONTEXT_LEMMAS = {
+    "de": [{"surfaces": frozenset({"weiß", "weiss"}), "lemma": "wissen", "subjects": GERMAN_SUBJECTS,
+            "copulas": GERMAN_COPULAS, "modifiers": GERMAN_MODIFIERS}],
+}
+
+
+def context_rule_applies(rule, toks, i):
+    surface = toks[i]["surface"]
+    if surface.lower() not in rule["surfaces"] or toks[i]["lemma"].lower() == rule["lemma"]:
+        return False
+    if i > 0 and surface[:1].isupper():
+        return False
+    if i > 0 and toks[0]["surface"].lower() in rule["copulas"]:
+        return False
+    if i > 0:
+        prev = toks[i - 1]["surface"]
+        if prev.lower() in rule["copulas"] or prev.lower() in rule["modifiers"]:
+            return False
+        if prev.lower() in rule["subjects"] or (surface[:1].islower() and prev[:1].isupper()):
+            return True
+    return i + 1 < len(toks) and toks[i + 1]["surface"].lower() in rule["subjects"]
+
+
+def context_lemmas(toks, rules):
+    out = [dict(t) for t in toks]
+    for i in range(len(toks)):
+        rule = next((r for r in rules or () if context_rule_applies(r, toks, i)), None)
+        if rule:
+            out[i]["lemma"] = rule["lemma"]
+            out[i].pop("unmapped", None)
+    return out
+
 
 def lemma_of_meaning(sense, vocab=FORM_WORDS):
     head, sep, rest = sense.strip().partition(" of ")
@@ -154,8 +189,9 @@ def lemma_of_meaning(sense, vocab=FORM_WORDS):
 
 class Lexicon:
     def __init__(self, lookup, noun_caps=False, closed=None, key=None, variants=None, wide=False, analyze=None,
-                 fallback=None, fixed=None):
+                 fallback=None, fixed=None, context=None):
         self.lookup = lookup
+        self.context = context
         self.fixed = fixed or {}
         self.key = key or (lambda s: s)
         self.variants = variants
@@ -323,7 +359,7 @@ def tokens_for(text, lex):
     for s, initial, hints in (lex.analyze or analyze_default)(text, lex):
         lemma, mapped = lex.lemma(s, initial, hints)
         toks.append({"surface": s, "lemma": lemma, **({} if mapped else {"unmapped": True})})
-    return toks
+    return context_lemmas(toks, lex.context)
 
 
 def make_item(id_, lang, kind, text, lex, source, license_, translation=None, media=None):
@@ -518,7 +554,7 @@ def open_lexicon(lang, packs, scratch, index_db):
         subprocess.run(["zstd", "-dqf", str(zst), "-o", str(db)], check=True)
     if lang in LANGS:
         return Lexicon(sqlite_lookup(index_db, db, lang), noun_caps=lang == "de", closed=CLOSED_CLASS.get(lang),
-                       fixed=FIXED.get(lang))
+                       fixed=FIXED.get(lang), context=CONTEXT_LEMMAS.get(lang))
     return Lexicon(sqlite_lookup(index_db, db, lang), closed=CLOSED_CLASS.get(lang), key=lookup_key(lang),
                    variants=VARIANTS.get(lang), wide=True, analyze=analyzer(lang), fallback=lemmatizer(lang))
 

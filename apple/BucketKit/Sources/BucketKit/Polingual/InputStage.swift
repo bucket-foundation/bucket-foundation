@@ -148,7 +148,16 @@ public enum InputStage {
             guard let id = u["id"] as? String, let kind = u["kind"] as? String, let ids = u["itemIds"] as? [String] else { return nil }
             return InputUnitRef(id: id, kind: kind, itemIds: ids, targetLemmas: u["targetLemmas"] as? [String] ?? [], credits: sentenceCredits(u), creditLine: InputSource.text(u["credit"]))
         }
-        return InputBundle(lang: lang, items: items, units: units, attribution: attribution(o))
+        return contextLemmas(InputBundle(lang: lang, items: items, units: units, attribution: attribution(o)))
+    }
+
+    static func contextLemmas(_ b: InputBundle) -> InputBundle {
+        guard InputLemmaContext.rules[b.lang] != nil else { return b }
+        var out = b
+        out.items = b.items.map { InputLemmaContext.fix($0, lang: b.lang) }
+        let map = out.byId
+        out.units = b.units.map { InputLemmaContext.fixTargets($0, items: map) }
+        return out
     }
 
     static func attribution(_ o: [String: Any]) -> [String] { (o["attribution"] as? [Any] ?? []).compactMap { InputSource.text($0) } }
@@ -242,6 +251,7 @@ public enum InputStage {
     public static func mergeBands(_ b: InputBundle, bands: [Data?]) -> InputBundle {
         var items = b.items
         var have = Set(items.map(\.id))
+        var byId = b.byId
         var unitIds = Set(b.units.map(\.id))
         var units = b.units
         var notes = b.attribution
@@ -252,17 +262,19 @@ public enum InputStage {
             var fresh: [String: InputItem] = [:]
             for i in rawItems {
                 if let id = i["id"] as? String, have.contains(id) { continue }
-                if let x = expandBandItem(i) { fresh[x.id] = x }
+                if let x = expandBandItem(i) { fresh[x.id] = InputLemmaContext.fix(x, lang: b.lang) }
             }
             for u in rawUnits {
                 guard let id = u["id"] as? String, let kind = u["kind"] as? String, let ids = u["itemIds"] as? [String],
                       !unitIds.contains(id), ids.allSatisfy({ have.contains($0) || fresh[$0] != nil }) else { continue }
                 for i in ids where !have.contains(i) {
                     items.append(fresh[i]!)
+                    byId[i] = fresh[i]!
                     have.insert(i)
                 }
                 unitIds.insert(id)
-                units.append(InputUnitRef(id: id, kind: kind, itemIds: ids, targetLemmas: u["targetLemmas"] as? [String] ?? [], credits: sentenceCredits(u), creditLine: InputSource.text(u["credit"])))
+                let unit = InputUnitRef(id: id, kind: kind, itemIds: ids, targetLemmas: u["targetLemmas"] as? [String] ?? [], credits: sentenceCredits(u), creditLine: InputSource.text(u["credit"]))
+                units.append(InputLemmaContext.fixTargets(unit, items: byId))
             }
         }
         return InputBundle(lang: b.lang, items: items, units: units, attribution: notes)
