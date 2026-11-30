@@ -161,10 +161,14 @@ def context_rule_applies(rule, toks, i):
         return False
     nxt = low[i + 1] if i + 1 < len(low) else None
     if i == 0:
-        return nxt is not None and (nxt in rule["subjects"] or nxt in rule["objects"])
+        if nxt is None:
+            return False
+        return nxt in rule["subjects"] or nxt in rule["objects"] or (toks[1]["surface"][:1].isupper() and nxt != "gott")
     if i == 1:
         return low[0] not in rule["leaders"]
     if low[i - 1] in rule["subjects"] or nxt in rule["subjects"]:
+        return True
+    if nxt is not None and toks[i - 1]["surface"][:1].isupper() and nxt not in rule["copulas"] and nxt not in rule["leaders"]:
         return True
     return nxt is None and any(w in rule["subordinators"] for w in low[:i])
 

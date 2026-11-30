@@ -210,6 +210,9 @@ class ContextLemma(unittest.TestCase):
         self.assertEqual(self.lemmas("Weiß er das"), ["wissen", "er", "das"])
         self.assertEqual(self.lemmas("Und ich weiß es"), ["und", "ich", "wissen", "es"])
         self.assertEqual(self.lemmas("Wie weiß er das"), ["wie", "wissen", "er", "das"])
+        self.assertEqual(self.lemmas("Mein Vater weiß es")[2], "wissen")
+        self.assertEqual(self.lemmas("Der Lehrer weiß alles")[2], "wissen")
+        self.assertEqual(self.lemmas("Weiß Tom das")[0], "wissen")
         self.assertEqual(self.lemmas("Ist es wahr dass Tom es weiß")[-1], "wissen")
 
     def test_weiss_as_a_color_keeps_its_lemma(self):

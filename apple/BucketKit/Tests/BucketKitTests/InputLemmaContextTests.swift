@@ -18,6 +18,10 @@ private func lemmas(_ words: String, lang: String = "de") -> [String] {
     #expect(lemmas("Dann weiss man es") == ["dann", "wissen", "man", "es"])
     #expect(lemmas("Und ich weiß es") == ["und", "ich", "wissen", "es"])
     #expect(lemmas("Wie weiß er das") == ["wie", "wissen", "er", "das"])
+    #expect(lemmas("Mein Vater weiß es") == ["mein", "vater", "wissen", "es"])
+    #expect(lemmas("Der Lehrer weiß alles") == ["der", "lehrer", "wissen", "alles"])
+    #expect(lemmas("Meine Mutter weiß das") == ["meine", "mutter", "wissen", "das"])
+    #expect(lemmas("Weiß Tom das") == ["wissen", "tom", "das"])
     #expect(lemmas("Ist es wahr dass Tom es weiß").last == "wissen")
     #expect(lemmas("Wir weiß nichts davon").dropFirst().first == "wissen")
 }
@@ -33,6 +37,7 @@ private func lemmas(_ words: String, lang: String = "de") -> [String] {
     #expect(lemmas("Sie malte die Wand weiß").last == "weiß")
     #expect(lemmas("Ich mache es weiß").last == "weiß")
     #expect(lemmas("ihre Haare weiß").last == "weiß")
+    #expect(lemmas("Die Wand weiß und blau").dropFirst(2).first == "weiß")
     #expect(lemmas("Ich weiß dass die Wand weiß ist") == ["ich", "wissen", "dass", "die", "wand", "weiß", "ist"])
 }
 

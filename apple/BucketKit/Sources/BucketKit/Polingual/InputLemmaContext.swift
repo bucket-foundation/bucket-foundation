@@ -16,10 +16,15 @@ public struct ContextLemmaRule: Sendable {
         let low = tokens.map { $0.surface.lowercased() }
         if low[max(0, i - 2)..<i].contains(where: copulas.contains) { return false }
         let next = i + 1 < low.count ? low[i + 1] : nil
-        if i == 0 { return next.map { subjects.contains($0) || objects.contains($0) } ?? false }
+        if i == 0 {
+            guard i + 1 < tokens.count else { return false }
+            let after = tokens[i + 1].surface
+            return subjects.contains(next!) || objects.contains(next!) || (after.first?.isUppercase == true && next != "gott")
+        }
         if i == 1 { return !leaders.contains(low[0]) }
         if subjects.contains(low[i - 1]) { return true }
         if let next, subjects.contains(next) { return true }
+        if let next, tokens[i - 1].surface.first?.isUppercase == true, !copulas.contains(next), !leaders.contains(next) { return true }
         return next == nil && low[..<i].contains(where: subordinators.contains)
     }
 }
