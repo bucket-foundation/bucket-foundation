@@ -159,7 +159,7 @@ final class FeedbackScreensUITests: XCTestCase {
         check.tap()
         let example = app.buttons["tile-example-gn"]
         XCTAssertTrue(example.waitForExistence(timeout: 5))
-        try XCTUnwrap(app.buttons.matching(identifier: "tile-example-gn").allElementsBoundByIndex.first { $0.isHittable }).tap()
+        try XCTUnwrap(app.buttons.matching(identifier: "tile-example-gn").allElementsBoundByIndex.first { $0.label == "montagne" }).tap()
         XCTAssertTrue(app.buttons["Full detail"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.staticTexts["phraseText"].exists)
         shoot(app, "letter-word")
