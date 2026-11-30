@@ -390,6 +390,7 @@ struct StudyView: View {
                                  done(rated.compactMap { r in r.rating.map { ExerciseResult(lang: r.lang, rating: $0) } })
                              },
                              chorus: chorus)
+                    .environment(\.phraseSheets, true)
                     .id(currentKey)
             }
             .padding(.horizontal, 16)

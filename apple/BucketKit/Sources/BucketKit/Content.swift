@@ -214,20 +214,20 @@ public enum WordTaps {
         return out
     }
 
-    public static func link(lang: String, word: String) -> URL? {
+    public static func link(lang: String, word: String, phrase: String? = nil) -> URL? {
         var c = URLComponents()
         c.scheme = "bucket-speak"
         c.host = lang
-        c.queryItems = [URLQueryItem(name: "w", value: word)]
+        c.queryItems = (phrase.map { [URLQueryItem(name: "p", value: $0)] } ?? []) + [URLQueryItem(name: "w", value: word)]
         return c.url
     }
 
-    public static func attributed(_ text: String, lang: String) -> AttributedString {
+    public static func attributed(_ text: String, lang: String, phrase: String? = nil) -> AttributedString {
         var out = AttributedString(text)
         for (word, range) in words(text) {
             guard let lower = AttributedString.Index(range.lowerBound, within: out),
                   let upper = AttributedString.Index(range.upperBound, within: out),
-                  let url = link(lang: lang, word: word) else { continue }
+                  let url = link(lang: lang, word: word, phrase: phrase) else { continue }
             out[lower..<upper].link = url
         }
         return out
@@ -243,5 +243,21 @@ public enum WordTaps {
         guard url.scheme == "bucket-speak", let lang = url.host(), let c = URLComponents(url: url, resolvingAgainstBaseURL: false),
               let w = c.queryItems?.first(where: { $0.name == "w" })?.value, !w.isEmpty else { return nil }
         return (lang, w)
+    }
+
+    public static func phrase(in url: URL) -> String? {
+        guard parse(url) != nil, let c = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              let p = c.queryItems?.first(where: { $0.name == "p" })?.value, !p.isEmpty else { return nil }
+        return p
+    }
+
+    public static func phrase(_ text: String, lang: String, root: String?) -> String? {
+        guard let root, lang != root, words(text).count > 1 else { return nil }
+        return text
+    }
+
+    public static func gapPhrase(before: String, answer: String, after: String, revealed: Bool, lang: String, root: String?) -> String? {
+        guard phrase(before + answer + after, lang: lang, root: root) != nil else { return nil }
+        return before + (revealed ? answer : "______") + after
     }
 }

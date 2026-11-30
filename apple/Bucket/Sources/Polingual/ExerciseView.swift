@@ -61,6 +61,7 @@ struct OptionButton: View {
 
 struct ExerciseView: View {
     @Environment(LangStore.self) private var langs
+    @Environment(\.phraseSheets) private var phraseSheets
     let ex: Exercise
     let readings: Bool
     let reading: (String, String) -> Reading?
@@ -69,6 +70,7 @@ struct ExerciseView: View {
     var onSlip: (String) -> Void = { _ in }
     var onMatch: (([String: String]) -> Void)?
     var chorus: [VoiceLine] = []
+    var now: () -> Date = { Date() }
 
     @State private var selected: String?
     @State private var picked: String?
@@ -90,7 +92,7 @@ struct ExerciseView: View {
 
     var accepted: [String] { ex.accept ?? [ex.answer] }
     var answered: Bool { ex.kind == .intro || picked != nil || verdict != nil || matchDone || drillAnswered }
-    var slow: Bool { Date().timeIntervalSince(started) > 15 }
+    var slow: Bool { DrillSelection.slow(started: started, now: now()) }
     var reportable: Bool { answered || [.letter, .letterSound, .minimalPair, .blend].contains(ex.kind) }
     var targetName: String { langName(ex.lang) }
 
@@ -131,8 +133,8 @@ struct ExerciseView: View {
             case .intro where ex.spoken != nil: PairMeet(ex: ex) { onDone([]) }
             case .intro: intro
             case .letter where letterSound != nil: LetterQuiz(ex: ex, sound: letterSound!, say: letterSay!, onDone: drillDone, onReveal: { drillAnswered = true }, asks: false)
-            case .letterSound where letterSound != nil: LetterSoundDrill(ex: ex, sound: letterSound!, say: letterSay!, onDone: drillDone)
-            case .minimalPair: PairDrill(ex: ex, onDone: drillDone)
+            case .letterSound where letterSound != nil: LetterSoundDrill(ex: ex, sound: letterSound!, say: letterSay!, now: now, onDone: checkedDrillDone)
+            case .minimalPair: PairDrill(ex: ex, now: now, onDone: checkedDrillDone)
             case .blend: BlendDrill(ex: ex, onDone: drillDone)
             case .match: match
             case .wordbank: wordbank
@@ -142,7 +144,7 @@ struct ExerciseView: View {
         }
         .exerciseCard(tight: sideways)
         .wrongTranslation(ReportSubject(ex, surface: "card"), visible: reportable)
-        .wordTaps(reveal: answered)
+        .wordTaps(reveal: answered, card: phraseSheets ? ex : nil)
         .onAppear {
             #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("-pickWrong") {
@@ -155,14 +157,19 @@ struct ExerciseView: View {
                 }
             }
             #endif
-            started = Date()
+            started = now()
             if ex.kind == .listen || ex.kind == .typeHeard || ex.kind == .spellHeard { LangVoice.shared.speak(ex.prompt, ex.promptLang, kind: .auto) }
             if let say = letterSay, ex.kind != .letterSound { LangVoice.shared.speak(say, ex.lang, kind: .auto) } else if ex.kind == .intro { LangVoice.shared.speakTogether(chorus, kind: .auto, intro: true) }
         }
     }
 
     func drillDone(_ right: Bool, _ helped: Bool) {
-        onDone([ExerciseResult(lang: ex.lang, rating: right ? (helped || slow ? 2 : 3) : 1)])
+        onDone([ExerciseResult(lang: ex.lang, rating: DrillSelection.rating(right: right, helped: helped, slow: slow))])
+    }
+
+    func checkedDrillDone(_ right: Bool, _ excluded: TimeInterval) {
+        let slow = DrillSelection.slow(started: started, now: now(), excluded: excluded)
+        onDone([ExerciseResult(lang: ex.lang, rating: DrillSelection.rating(right: right, helped: false, slow: slow))])
     }
 
     var letterSound: LetterSound? { ex.itemId == LangScript.letterItemId(ex.answer) ? LetterSounds.lookup(ex.lang, ex.answer) : nil }
@@ -584,9 +591,10 @@ func shownAnswer(_ ex: Exercise) -> String {
 struct SentencePrompt: View {
     let text: String
     let lang: String
+    @Environment(\.phraseRoot) private var phraseRoot
 
     var body: some View {
-        Text(tapText(text, lang)).font(PL.script(22, .semibold)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
+        Text(tapText(text, lang, phrase: WordTaps.phrase(text, lang: lang, root: phraseRoot))).font(PL.script(22, .semibold)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
     }
 }
 
@@ -594,10 +602,13 @@ struct AskWord: View {
     let word: String
     let lang: String
     let sub: LocalizedStringKey?
+    @Environment(\.phraseRoot) private var phraseRoot
 
     var body: some View {
         VStack(spacing: 4) {
-            Text(tapText(word, lang)).font(PL.script(46, .bold)).lineLimit(2).minimumScaleFactor(0.5).multilineTextAlignment(.center)
+            Text(tapText(word, lang, phrase: WordTaps.phrase(word, lang: lang, root: phraseRoot)))
+                .font(PL.script(D8Fit.promptFont(word, full: 46), .bold)).multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             if let sub { Text(sub).font(PL.script(20, .semibold)).foregroundStyle(PL.inkDim).multilineTextAlignment(.center) }
         }
         .frame(maxWidth: .infinity)
@@ -607,6 +618,7 @@ struct AskWord: View {
 
 struct TypingPrompt: View {
     let ex: Exercise
+    @Environment(\.phraseRoot) private var phraseRoot
 
     var body: some View {
         switch ex.kind {
@@ -623,7 +635,9 @@ struct TypingPrompt: View {
 
     func line(_ word: String, _ lang: String, _ sub: String) -> some View {
         VStack(spacing: 2) {
-            Text(tapText(word, lang)).font(PL.script(22, .bold)).lineLimit(2).minimumScaleFactor(0.5).multilineTextAlignment(.center)
+            Text(tapText(word, lang, phrase: WordTaps.phrase(word, lang: lang, root: phraseRoot)))
+                .font(PL.script(max(15, D8Fit.promptFont(word, full: 22, width: 220)), .bold)).multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             Text(sub).font(PL.text(15)).foregroundStyle(PL.inkDim).lineLimit(1).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity)
@@ -632,6 +646,7 @@ struct TypingPrompt: View {
 
 struct Prompt: View {
     @Environment(\.verticalSizeClass) private var vertical
+    @Environment(\.phraseRoot) private var phraseRoot
     let ex: Exercise
     let readings: Bool
     let cousins: (String) -> Reading?
@@ -643,7 +658,8 @@ struct Prompt: View {
         case .cloze:
             VStack(spacing: 6) {
                 if let c = ex.cloze {
-                    (Text(tapText(c.before, ex.lang)) + Text("______").foregroundStyle(PL.inkDim) + Text(tapText(c.after, ex.lang)))
+                    let phrase = WordTaps.gapPhrase(before: c.before, answer: ex.answer, after: c.after, revealed: answered, lang: ex.lang, root: phraseRoot)
+                    (Text(tapText(c.before, ex.lang, phrase: phrase)) + Text("______").foregroundStyle(PL.inkDim) + Text(tapText(c.after, ex.lang, phrase: phrase)))
                         .font(PL.script(22, .semibold)).multilineTextAlignment(.center)
                 }
                 Text(tapText(ex.prompt, ex.promptLang, color: PL.inkDim)).font(PL.text(15))
@@ -665,7 +681,7 @@ struct Prompt: View {
             }
         case .gender:
             VStack(spacing: 4) {
-                (Text("______ ").foregroundStyle(PL.inkDim) + Text(tapText(ex.prompt, ex.lang))).font(PL.script(28, .semibold))
+                (Text("______ ").foregroundStyle(PL.inkDim) + Text(tapText(ex.prompt, ex.lang, phrase: WordTaps.phrase(ex.prompt, lang: ex.lang, root: phraseRoot)))).font(PL.script(28, .semibold))
                 if let g = ex.promptReading?.roman { Text(g).font(PL.text(15)).foregroundStyle(PL.inkDim) }
             }
             .frame(maxWidth: .infinity)

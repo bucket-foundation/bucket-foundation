@@ -201,6 +201,7 @@ struct AnswerRow: View {
     var foreign = false
     var meaning: String?
     var meaningLang = "en"
+    @Environment(\.phraseRoot) private var phraseRoot
 
     var body: some View {
         let spoken = say ?? word
@@ -216,8 +217,8 @@ struct AnswerRow: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(langName(lang)).plType(PL.label).foregroundStyle(PL.inkDim)
                 HStack(spacing: 6) {
-                    Text(tapText(word, lang)).font(PL.heading.font(scale: (state == .right ? 19 : 17) / PL.heading.size))
-                        .strikethrough(state == .wrong, color: PL.vermilion).lineLimit(2).layoutPriority(1)
+                    Text(tapText(word, lang, phrase: WordTaps.phrase(word, lang: lang, root: phraseRoot))).font(PL.heading.font(scale: (state == .right ? 19 : 17) / PL.heading.size))
+                        .strikethrough(state == .wrong, color: PL.vermilion).fixedSize(horizontal: false, vertical: true).layoutPriority(1)
                     if canSay {
                         Button { LangVoice.shared.speak(spoken, lang) } label: {
                             PLGlyphView(.speaker, size: 15).foregroundStyle(PL.inkDim).frame(minWidth: FitScale.naturalTarget, minHeight: FitScale.naturalTarget).contentShape(.rect).padding(.vertical, -9)
@@ -228,7 +229,7 @@ struct AnswerRow: View {
                 }
                 .environment(\.layoutDirection, Lang.isRTL(lang) ? .rightToLeft : .leftToRight)
                 if state == .right, let r = readingText(reading) { Text(r).font(PL.text(12)).foregroundStyle(PL.inkDim) }
-                if let meaning, !meaning.isEmpty { Text(tapText(meaning, meaningLang, color: PL.inkDim)).font(PL.text(13)).lineLimit(2) }
+                if let meaning, !meaning.isEmpty { Text(tapText(meaning, meaningLang, color: PL.inkDim)).font(PL.text(13)).fixedSize(horizontal: false, vertical: true) }
             }
             Spacer(minLength: 0)
             if state != .other {
