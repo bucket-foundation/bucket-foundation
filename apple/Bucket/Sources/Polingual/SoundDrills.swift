@@ -4,6 +4,7 @@ import SwiftUI
 struct SpokenTile: View {
     let text: String
     var detail: String?
+    var detailShown = true
     let lang: String
     let state: RowState
     var symbol: String?
@@ -18,6 +19,7 @@ struct SpokenTile: View {
                 Text(text).font(PL.script(vertical == .compact ? 20 : 24, .heavy)).lineLimit(1).minimumScaleFactor(0.5)
                 if let detail {
                     Text(detail).font(PL.small.font()).foregroundStyle(state == .other ? PL.inkDim : PL.paper.opacity(0.85)).lineLimit(2).minimumScaleFactor(0.7).multilineTextAlignment(.center)
+                        .opacity(detailShown ? 1 : 0)
                 }
             }
             .padding(.horizontal, 6).padding(.vertical, 6)
@@ -26,7 +28,7 @@ struct SpokenTile: View {
         .buttonStyle(GameAnswerStyle(state: state))
         .overlay { if selected { RoundedRectangle(cornerRadius: PL.Radius.lg).strokeBorder(PL.lapis, lineWidth: 3).padding(.bottom, PL.Lip.md) } }
         .accessibilityAddTraits(selected ? .isSelected : [])
-        .accessibilityLabel(detail.map { "\(text), \($0)" } ?? text)
+        .accessibilityLabel(detail.flatMap { detailShown ? "\(text), \($0)" : nil } ?? text)
     }
 }
 
@@ -82,6 +84,34 @@ func hearAll(_ words: [SpokenOption], _ lang: String) {
     LangVoice.shared.speakTogether(words.map { VoiceLine(lang: lang, text: $0.say) })
 }
 
+struct DrillCheck: View {
+    @Binding var selection: DrillSelection
+    let right: Bool
+    let wrongText: String
+    let now: () -> Date
+    let onCheck: () -> Void
+    let onDone: (_ right: Bool, _ excluded: TimeInterval) -> Void
+
+    var body: some View {
+        DrillLine(shown: selection.checked && !right, text: wrongText)
+        Button(selection.checked ? String(localized: "Continue") : String(localized: "Check")) {
+            if selection.checked {
+                if selection.finish() { onDone(right, selection.excluded) }
+            } else if selection.check(at: now()) {
+                haptic(right)
+                let result = right ? String(localized: "Right") : wrongText
+                #if DEBUG
+                DrillProbe.shared.record("announce:\(result)")
+                #endif
+                AccessibilityNotification.Announcement(result).post()
+                onCheck()
+            }
+        }
+        .buttonStyle(D8Primary()).keyboardShortcut(.defaultAction)
+        .disabled(selection.selected == nil || selection.finished)
+    }
+}
+
 struct PairMeet: View {
     let ex: Exercise
     let onDone: () -> Void
@@ -106,12 +136,15 @@ struct PairMeet: View {
 
 struct PairDrill: View {
     let ex: Exercise
-    let onDone: (_ right: Bool, _ helped: Bool) -> Void
+    let now: () -> Date
+    let onDone: (_ right: Bool, _ excluded: TimeInterval) -> Void
     @State private var plays = 0
-    @State private var picked: String?
+    @State private var selection = DrillSelection()
 
     var words: [SpokenOption] { ex.spoken ?? [] }
     var target: SpokenOption? { words.first { $0.key == ex.answer } }
+    var picked: String? { selection.selected }
+    var checked: Bool { selection.checked }
     var right: Bool { picked == ex.answer }
 
     var body: some View {
@@ -120,52 +153,63 @@ struct PairDrill: View {
             SoundButtons(text: ex.prompt, lang: ex.lang, size: 64, plays: $plays)
             TileGrid {
                 ForEach(words, id: \.key) { w in
-                    let state: RowState = picked == nil ? .other : w.key == ex.answer ? .right : w.key == picked ? .wrong : .other
-                    SpokenTile(text: w.text, detail: w.gloss, lang: ex.lang, state: state) { choose(w) }
+                    let state: RowState = !checked ? .other : w.key == ex.answer ? .right : w.key == picked ? .wrong : .other
+                    SpokenTile(text: w.text, detail: w.gloss, lang: ex.lang, state: state, selected: !checked && w.key == picked) { choose(w) }
+                        .accessibilityIdentifier("drill-option-\(w.key)")
                 }
             }
             Group {
                 if let hint = ex.hint { Text(hint).font(PL.text(15, .medium)).foregroundStyle(PL.ink).frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true) }
-                Button { hearAll(words, ex.lang) } label: { Label("Hear them again", systemImage: "speaker.wave.2.fill") }.buttonStyle(PLOption(align: .center, compact: true)).disabled(picked == nil)
+                Button { hearAll(words, ex.lang) } label: { Label("Hear them again", systemImage: "speaker.wave.2.fill") }.buttonStyle(PLOption(align: .center, compact: true)).disabled(!checked)
                 if ex.nativeVoice { NativeVoiceNote() }
             }
-            .opacity(picked == nil ? 0 : 1)
-            .accessibilityHidden(picked == nil)
-            DrillResult(shown: picked != nil, right: right, wrongText: String(localized: "That was “\(target?.text ?? picked ?? "")”.")) { onDone(right, false) }
+            .opacity(checked ? 1 : 0)
+            .accessibilityHidden(!checked)
+            DrillCheck(selection: $selection, right: right, wrongText: String(localized: "That was “\(target?.text ?? picked ?? "")”."), now: now, onCheck: playResult, onDone: onDone)
         }
-        .animation(.easeOut(duration: 0.18), value: picked)
+        .animation(.easeOut(duration: 0.18), value: checked)
         .onAppear {
             LangVoice.shared.speak(ex.prompt, ex.lang, kind: .auto)
             #if DEBUG
             let args = ProcessInfo.processInfo.arguments
-            if args.contains("-pickWrong") { picked = words.first { $0.key != ex.answer }?.key }
-            if args.contains("-pickRight") { picked = ex.answer }
+            if args.contains("-pickWrong") { reveal(words.first { $0.key != ex.answer }?.key) }
+            if args.contains("-pickRight") { reveal(ex.answer) }
             #endif
         }
     }
 
-    func choose(_ w: SpokenOption) {
-        guard picked == nil else {
-            LangVoice.shared.speak(w.say, ex.lang)
-            return
-        }
-        picked = w.key
-        haptic(w.key == ex.answer)
-        if w.key == ex.answer {
-            LangVoice.shared.speak(w.say, ex.lang)
+    func choose(_ o: SpokenOption) {
+        if !selection.pick(o.key, at: now()) { LangVoice.shared.speak(o.say, ex.lang) }
+    }
+
+    func playResult() {
+        guard let mine = words.first(where: { $0.key == picked }) else { return }
+        if right {
+            LangVoice.shared.speak(mine.say, ex.lang)
         } else {
-            hearAll([w] + words.filter { $0.key == ex.answer }, ex.lang)
+            hearAll([mine] + words.filter { $0.key == ex.answer }, ex.lang)
         }
     }
+
+    #if DEBUG
+    func reveal(_ key: String?) {
+        guard let key else { return }
+        selection.pick(key, at: now())
+        selection.check(at: now())
+    }
+    #endif
 }
 
 struct LetterSoundDrill: View {
     let ex: Exercise
     let sound: LetterSound
     let say: String
-    let onDone: (_ right: Bool, _ helped: Bool) -> Void
-    @State private var picked: String?
+    let now: () -> Date
+    let onDone: (_ right: Bool, _ excluded: TimeInterval) -> Void
+    @State private var selection = DrillSelection()
 
+    var picked: String? { selection.selected }
+    var checked: Bool { selection.checked }
     var right: Bool { picked == ex.answer }
     var character: Bool { ScriptCourse.isCharacter(ex.lang, ex.answer) }
 
@@ -179,36 +223,35 @@ struct LetterSoundDrill: View {
                 .environment(\.layoutDirection, Lang.isRTL(ex.lang) ? .rightToLeft : .leftToRight)
             TileGrid {
                 ForEach(ex.spoken ?? [], id: \.key) { o in
-                    let state: RowState = picked == nil ? .other : o.key == ex.answer ? .right : o.key == picked ? .wrong : .other
-                    SpokenTile(text: o.text, detail: picked == nil ? nil : o.gloss, lang: ex.lang, state: state) { choose(o) }
+                    let state: RowState = !checked ? .other : o.key == ex.answer ? .right : o.key == picked ? .wrong : .other
+                    SpokenTile(text: o.text, detail: o.gloss, detailShown: checked, lang: ex.lang, state: state, selected: !checked && o.key == picked) { choose(o) }
+                        .accessibilityIdentifier("drill-option-\(o.key)")
                 }
             }
-            SoundHint(sound: sound).opacity(picked == nil ? 0 : 1).accessibilityHidden(picked == nil)
-            DrillResult(shown: picked != nil, right: right, wrongText: String(localized: "It's “\(ex.spoken?.first { $0.key == ex.answer }?.text ?? ex.answer)”, as in \(sound.example).")) { onDone(right, false) }
+            SoundHint(sound: sound).opacity(checked ? 1 : 0).accessibilityHidden(!checked)
+            DrillCheck(selection: $selection, right: right, wrongText: String(localized: "It's “\(ex.spoken?.first { $0.key == ex.answer }?.text ?? ex.answer)”, as in \(sound.example)."), now: now, onCheck: { LangVoice.shared.speak(say, ex.lang) }, onDone: onDone)
         }
-        .animation(.easeOut(duration: 0.18), value: picked)
+        .animation(.easeOut(duration: 0.18), value: checked)
         .onAppear {
             #if DEBUG
             let args = ProcessInfo.processInfo.arguments
-            if args.contains("-pickWrong") { picked = ex.spoken?.first { $0.key != ex.answer }?.key }
-            if args.contains("-pickRight") { picked = ex.answer }
+            if args.contains("-pickWrong") { reveal(ex.spoken?.first { $0.key != ex.answer }?.key) }
+            if args.contains("-pickRight") { reveal(ex.answer) }
             #endif
         }
     }
 
     func choose(_ o: SpokenOption) {
-        guard picked == nil else {
-            LangVoice.shared.speak(o.say, ex.lang)
-            return
-        }
-        picked = o.key
-        haptic(o.key == ex.answer)
-        if o.key == ex.answer {
-            LangVoice.shared.speak(say, ex.lang)
-        } else {
-            LangVoice.shared.speak(say, ex.lang)
-        }
+        if !selection.pick(o.key, at: now()) { LangVoice.shared.speak(o.say, ex.lang) }
     }
+
+    #if DEBUG
+    func reveal(_ key: String?) {
+        guard let key else { return }
+        selection.pick(key, at: now())
+        selection.check(at: now())
+    }
+    #endif
 }
 
 struct BlendDrill: View {

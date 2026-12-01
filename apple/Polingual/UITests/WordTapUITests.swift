@@ -25,7 +25,7 @@ final class WordTapUITests: XCTestCase {
         let app = launch(["-pickWrong"])
         let word = app.links.firstMatch
         XCTAssertTrue(word.waitForExistence(timeout: 60))
-        let words = app.links.allElementsBoundByIndex.filter { $0.isHittable }
+        let words = app.links.allElementsBoundByIndex.filter { $0.isHittable && !$0.identifier.contains("?p=") }
         try XCTUnwrap(words.max { $0.frame.width < $1.frame.width }, "No word on screen").tap()
         let full = app.buttons["Full detail"]
         XCTAssertTrue(full.waitForExistence(timeout: 10))

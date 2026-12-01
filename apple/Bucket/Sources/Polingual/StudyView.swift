@@ -222,7 +222,18 @@ struct StudyView: View {
         cardStart = .now
     }
 
+    static func clock() -> Date {
+        #if DEBUG
+        DrillProbe.shared.time()
+        #else
+        Date()
+        #endif
+    }
+
     func done(_ results: [ExerciseResult]) {
+        #if DEBUG
+        for r in results { DrillProbe.shared.record("rated:\(r.rating)") }
+        #endif
         guard let q = queue, i < q.count else { return }
         LangVoice.shared.hush()
         let entry = q[i]
@@ -389,7 +400,8 @@ struct StudyView: View {
                                  let rated = store.gradeMatchFlags(systemId, ex.pairs ?? [], assign)
                                  done(rated.compactMap { r in r.rating.map { ExerciseResult(lang: r.lang, rating: $0) } })
                              },
-                             chorus: chorus)
+                             chorus: chorus, now: Self.clock)
+                    .environment(\.phraseSheets, true)
                     .id(currentKey)
             }
             .padding(.horizontal, 16)
@@ -398,6 +410,9 @@ struct StudyView: View {
             .frame(maxWidth: 900, alignment: .top)
             .frame(maxWidth: .infinity)
             FitPage { page }
+            #if DEBUG
+            .overlay(alignment: .bottom) { DrillProbeLine() }
+            #endif
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Menu {

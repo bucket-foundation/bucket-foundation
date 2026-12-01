@@ -126,6 +126,17 @@ public enum D8Fit {
         return font
     }
 
+    public static func promptFont(_ text: String, full: CGFloat, width: CGFloat = 250, typeScale: CGFloat = 1) -> CGFloat {
+        let step: CGFloat = text.count <= 12 ? 1 : text.count <= 28 ? 0.74 : 0.57
+        return wordFont(text, size: full * step, floor: full * 0.4, width: width, typeScale: typeScale)
+    }
+
+    public static func wordFont(_ text: String, size: CGFloat, floor: CGFloat, width: CGFloat, typeScale: CGFloat) -> CGFloat {
+        let unit = WordWidth.longest(text, font: "Fredoka-Bold", size: 1)
+        guard unit > 0, typeScale > 0 else { return size }
+        return min(size, max(floor, width / unit) / typeScale)
+    }
+
     static func isFullWidth(_ s: Unicode.Scalar) -> Bool {
         switch s.value {
         case 0x1100...0x11FF, 0x3040...0x30FF, 0x3400...0x9FFF, 0xAC00...0xD7AF: true
@@ -139,10 +150,13 @@ public func crossLanguageOptions(_ ex: Exercise, _ item: LangItem, _ system: Lan
     var seen = Set([ex.answer] + (ex.accept ?? []))
     var langs: [String: String] = [ex.answer: ex.answerLang]
     var picks: [String] = []
+    var meanings: [String: String] = [:]
+    let meaning = item.form(system.root)
     for l in shuffle(system.targets.filter { $0 != ex.answerLang }, &rng) {
         guard picks.count < 3, let f = item.form(l), !seen.contains(f) else { continue }
         seen.insert(f)
         langs[f] = l
+        if l != system.root { meanings[f] = meaning }
         picks.append(f)
     }
     guard !picks.isEmpty else { return ex }
@@ -154,5 +168,6 @@ public func crossLanguageOptions(_ ex: Exercise, _ item: LangItem, _ system: Lan
     var out = ex
     out.options = shuffle([ex.answer] + picks, &rng)
     out.optionLangs = langs
+    out.optionMeanings = meanings
     return out
 }
