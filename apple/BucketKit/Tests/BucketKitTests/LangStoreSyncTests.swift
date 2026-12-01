@@ -388,7 +388,6 @@ final class LangServer: @unchecked Sendable {
         await opener.value
     }
 
-
     @Test func blankOverwriteMapsToRefused() {
         #expect(LangStore.failure(409) == .refused)
         #expect(LangStore.failure(503) == .failed)

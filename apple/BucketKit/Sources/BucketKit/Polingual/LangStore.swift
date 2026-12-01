@@ -968,7 +968,8 @@ public final class LangStore {
                 await deliver(systemId, branch, epoch: ep)
             }
             let waited = !inFlight.isEmpty
-            while epoch == ep, !inFlight.isEmpty { try? await Task.sleep(for: .milliseconds(20)) }
+            let deadline = ContinuousClock.now + .seconds(30)
+            while epoch == ep, !inFlight.isEmpty, ContinuousClock.now < deadline { try? await Task.sleep(for: .milliseconds(20)) }
             guard round == 0, waited, epoch == ep, !pending.isEmpty else { return }
         }
     }
