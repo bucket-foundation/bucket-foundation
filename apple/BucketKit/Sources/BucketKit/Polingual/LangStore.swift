@@ -962,9 +962,15 @@ public final class LangStore {
         for t in pushes.values { t.cancel() }
         pushes = [:]
         let ep = epoch
-        for (branch, systemId) in pending {
-            guard epoch == ep else { return }
-            await deliver(systemId, branch, epoch: ep)
+        for round in 0..<2 {
+            for (branch, systemId) in pending {
+                guard epoch == ep else { return }
+                await deliver(systemId, branch, epoch: ep)
+            }
+            let waited = !inFlight.isEmpty
+            let deadline = ContinuousClock.now + .seconds(30)
+            while epoch == ep, !inFlight.isEmpty, ContinuousClock.now < deadline { try? await Task.sleep(for: .milliseconds(20)) }
+            guard round == 0, waited, epoch == ep, !pending.isEmpty else { return }
         }
     }
 
