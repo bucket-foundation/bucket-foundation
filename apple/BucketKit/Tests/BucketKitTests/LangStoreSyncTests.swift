@@ -368,6 +368,27 @@ final class LangServer: @unchecked Sendable {
         #expect(!s.hasUnsyncedWork)
     }
 
+    @Test func flushWaitsForATimedPushAlreadyInFlight() async {
+        let server = seeded()
+        let gate = PostGate(inner: server.api)
+        gate.open.mutate { $0 = true }
+        let s = LangStore(api: BucketAPI(transport: gate), disk: MemoryLangDisk(), cache: MemoryLangDisk(), seed: { _ in nil }, token: { "t" }, now: { 2_000 })
+        await s.load()
+        gate.open.mutate { $0 = false }
+        s.grade(Self.system.id, lang: "es", itemId: "adios", rating: 3)
+        while !gate.waiting.value { try? await Task.sleep(for: .milliseconds(20)) }
+        let opener = Task.detached {
+            try? await Task.sleep(for: .milliseconds(300))
+            gate.open.mutate { $0 = true }
+        }
+        await s.flush()
+        #expect(gate.open.value)
+        #expect(EngineState(js: server.branches.value[Self.branch]).cards.has(cardId("es", "adios")))
+        #expect(!s.hasUnsyncedWork)
+        await opener.value
+    }
+
+
     @Test func blankOverwriteMapsToRefused() {
         #expect(LangStore.failure(409) == .refused)
         #expect(LangStore.failure(503) == .failed)
