@@ -274,14 +274,14 @@ final class FeedbackScreensUITests: XCTestCase {
         let next = app.buttons["Continue"]
         XCTAssertTrue(next.waitForExistence(timeout: 60))
         XCTAssertFalse(next.isHittable)
-        let report = app.buttons["wrong-translation"]
+        shoot(app, "\(name)-top")
+        let report = app.staticTexts["Wrong translation?"]
         let flag = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND identifier == ''", flagName)).firstMatch
         XCTAssertTrue(report.exists && flag.exists)
         XCTAssertFalse(report.frame.intersects(flag.frame), "\(report.frame) covers \(flag.frame)")
         let root = app.staticTexts.matching(NSPredicate(format: "label ==[c] 'English'")).firstMatch
         XCTAssertTrue(root.exists)
         XCTAssertLessThan(root.frame.height, 70, "The root label wraps: \(root.frame)")
-        shoot(app, "\(name)-top")
         for _ in 0..<12 where !next.isHittable { app.swipeUp(velocity: .slow) }
         XCTAssertTrue(next.isHittable)
         shoot(app, "\(name)-end")
