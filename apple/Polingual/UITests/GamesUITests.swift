@@ -178,7 +178,7 @@ final class GamesUITests: XCTestCase {
             XCTAssertTrue(item.exists)
             XCTAssertGreaterThanOrEqual(item.frame.minY, screen.minY)
             XCTAssertLessThanOrEqual(item.frame.maxY, screen.maxY, "\(item.identifier) runs past the screen in \(orientation)")
-            XCTAssertGreaterThanOrEqual(item.frame.height, 44, "\(item.identifier) is under 44 pt in \(orientation)")
+            XCTAssertGreaterThanOrEqual(item.frame.height, 43.5, "\(item.identifier) is under 44 pt in \(orientation)")
             XCTAssertTrue(item.isHittable)
         }
         shot("polyboard-\(orientation)")

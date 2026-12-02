@@ -59,7 +59,7 @@ struct PolyboardGame: View {
         }
     }
 
-    var gap: CGFloat { wide ? 2 : 4 }
+    var gap: CGFloat { wide ? 0 : 4 }
     static let trayGap: CGFloat = 4
     static let least: CGFloat = 44
     static let portraitChrome: CGFloat = 236
@@ -135,11 +135,12 @@ struct PolyboardGame: View {
                     Text(label).font(.system(size: side * 0.26, weight: .bold)).foregroundStyle(PL.paper.opacity(0.9))
                 }
             }
+            .padding(wide ? 1.5 : 0)
             .frame(width: side, height: side)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .disabled(board[cell] != nil)
+        .allowsHitTesting(board[cell] == nil)
         .accessibilityLabel(letter.map { $0.uppercased() } ?? premiumLabel(cell) ?? String(localized: "Empty"))
         .accessibilityIdentifier("board-\(cell)")
     }
