@@ -363,7 +363,7 @@ struct LobbyRoom: View {
     var body: some View {
         Group {
             if let lobby = lobbies.current {
-                TimelineView(.periodic(from: .now, by: 0.25)) { _ in
+                TimelineView(.periodic(from: .now, by: LobbyFeel.tick)) { _ in
                     content(lobby, LobbyClock.phase(lobby, at: lobbies.now))
                 }
             } else {
@@ -381,6 +381,7 @@ struct LobbyRoom: View {
                     Task { await lobbies.leave() }
                     dismiss()
                 }
+                .foregroundStyle(onLattice ? AnyShapeStyle(PL.paper) : AnyShapeStyle(.tint))
             }
         }
         .task { await lobbies.follow() }
@@ -404,6 +405,11 @@ struct LobbyRoom: View {
         .task(id: "\(lobbies.current?.id ?? "")|\(lobbies.current?.seated == true)|\(lobbies.current?.nightRound != nil)") { offerCard() }
     }
 
+    var onLattice: Bool {
+        guard let l = lobbies.current, !l.watching else { return false }
+        return LobbyFeel.onLattice(lobbies.phase, race: l.game.isRace)
+    }
+
     @ViewBuilder
     func content(_ l: Lobby, _ phase: LobbyPhase) -> some View {
         if l.watching {
@@ -419,15 +425,29 @@ struct LobbyRoom: View {
     func rounds(_ l: Lobby, _ phase: LobbyPhase) -> some View {
         switch phase {
         case .waiting: waiting(l)
+        case .finished: board(l)
+        default:
+            arena(l, phase)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .plGround(.lattice, band: true)
+                .sensoryFeedback(.selection, trigger: lobbies.picks.count)
+                .sensoryFeedback(trigger: lobbies.marks) { old, new in LobbyFeel.mark(old, new) }
+        }
+    }
+
+    @ViewBuilder
+    func arena(_ l: Lobby, _ phase: LobbyPhase) -> some View {
+        switch phase {
         case .countdown(let s):
             VStack(spacing: 12) {
-                Text("Get ready").font(PL.wordFont(26)).foregroundStyle(PL.ink)
-                Text("\(Int(s.rounded(.up)))").font(PL.script(96)).foregroundStyle(PL.vermilion)
+                PLStickerLayer(Stickers.lobby).frame(height: 72).padding(.horizontal, PL.Space.s4)
+                Text("Get ready").font(PL.wordFont(26)).foregroundStyle(PL.paper)
+                Text("\(Int(s.rounded(.up)))").font(PL.script(96)).foregroundStyle(PL.ochre)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .round(let i, let remaining): round(l, i, remaining)
         case .reveal(let i, let remaining): reveal(l, i, remaining)
-        case .finished: board(l)
+        default: EmptyView()
         }
     }
 
@@ -556,18 +576,16 @@ struct LobbyRoom: View {
         } else if let p = l.prompt(i) {
             let picked = lobbies.picks[i]
             FitPage { VStack(spacing: 16) {
-                HStack {
-                    Text("Round \(i + 1) of \(l.rounds)").font(PL.heading.font(scale: 0.75)).foregroundStyle(PL.ink)
-                    Spacer()
-                    Text("\(Int(remaining.rounded(.up)))s").font(PL.heading.font(scale: 0.75)).monospacedDigit().foregroundStyle(remaining < 3 ? PL.vermilion : PL.ink)
-                }
-                ProgressView(value: max(0, remaining), total: Double(l.roundSeconds)).tint(PL.malachite)
+                roundHeader(l, i, remaining)
                 VStack(spacing: 6) {
                     if let lang = p.lang, p.mode != .flag { FlagTile(lang: lang, size: 40) }
-                    Text(p.mode == .flag ? String(localized: "Which language?") : "").font(PL.small.font()).foregroundStyle(PL.inkDim)
-                    Text(p.gloss).font(PL.wordFont(30)).foregroundStyle(PL.ink).multilineTextAlignment(.center)
+                    Text(p.mode == .flag ? String(localized: "Which language?") : "").font(PL.small.font()).foregroundStyle(PL.paper.opacity(0.75))
+                    Text(p.gloss).font(PL.wordFont(30)).foregroundStyle(PL.paper).multilineTextAlignment(.center)
                 }
                 .padding(.vertical, 8)
+                .padding(.horizontal, 64)
+                .frame(maxWidth: .infinity, minHeight: 72)
+                .background { PLStickerLayer(Stickers.lobby) }
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     ForEach(p.choices, id: \.self) { c in
                         let mark = lobbies.marks[i]
@@ -576,9 +594,9 @@ struct LobbyRoom: View {
                             Task { await lobbies.pick(c, round: i) }
                         } label: {
                             Group {
-                                if p.mode == .flag { FlagTile(lang: c, size: 64) } else { Text(c).font(PL.wordFont(22)).lineLimit(2).minimumScaleFactor(0.5) }
+                                if p.mode == .flag { FlagTile(lang: c, size: 64).padding(10) } else { LobbyChoiceFace(label: p.label(c), raw: c) }
                             }
-                                .padding(10).frame(maxWidth: .infinity, minHeight: 100)
+                                .frame(maxWidth: .infinity, minHeight: 100)
                         }
                         .buttonStyle(GameAnswerStyle(state: state))
                         .disabled(picked != nil)
@@ -598,11 +616,13 @@ struct LobbyRoom: View {
     func roundHeader(_ l: Lobby, _ i: Int, _ remaining: Double) -> some View {
         VStack(spacing: 10) {
             HStack {
-                Text("Round \(i + 1) of \(l.rounds)").font(PL.heading.font(scale: 0.75)).foregroundStyle(PL.ink)
+                Text("Round \(i + 1) of \(l.rounds)").font(PL.heading.font(scale: 0.75)).foregroundStyle(PL.paper)
                 Spacer()
-                Text("\(Int(remaining.rounded(.up)))s").font(PL.heading.font(scale: 0.75)).monospacedDigit().foregroundStyle(remaining < 3 ? PL.vermilion : PL.ink)
+                Text("\(Int(remaining.rounded(.up)))s").font(PL.heading.font(scale: 0.75)).monospacedDigit().foregroundStyle(remaining < 3 ? PL.ochre : PL.paper)
             }
-            ProgressView(value: max(0, remaining), total: Double(l.roundSeconds)).tint(PL.malachite)
+            ProgressView(value: max(0, remaining), total: Double(l.roundSeconds))
+                .tint(remaining < 3 ? PL.ochre : PL.maya)
+                .animation(.linear(duration: LobbyFeel.tick), value: remaining)
         }
     }
 
@@ -613,7 +633,7 @@ struct LobbyRoom: View {
         let sent = lobbies.picks[i] != nil
         return FitPage { VStack(spacing: 14) {
             roundHeader(l, i, remaining)
-            Text("Tap every word for \(p.gloss)").font(PL.wordFont(24)).foregroundStyle(PL.ink).multilineTextAlignment(.center)
+            Text("Tap every word for \(p.gloss)").font(PL.wordFont(24)).foregroundStyle(PL.paper).multilineTextAlignment(.center)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: 10)], spacing: 10) {
                 ForEach(Array(tiles.enumerated()), id: \.offset) { n, t in
                     let on = mine.contains(n)
@@ -634,8 +654,7 @@ struct LobbyRoom: View {
                 }
             }
             Button("Done") { submitTiles(i) }
-                .buttonStyle(.borderedProminent)
-                .tint(PL.malachite)
+                .buttonStyle(.pl(.primary, size: .md))
                 .disabled(sent)
                 .accessibilityIdentifier("lobby-tiles-done")
             if i > 0 { lastRound(l, i - 1) }
@@ -656,12 +675,11 @@ struct LobbyRoom: View {
     func onWeb(_ l: Lobby, _ p: LobbyPrompt, _ remaining: Double) -> some View {
         VStack(spacing: 16) {
             roundHeader(l, p.round, remaining)
-            Text(p.gloss).font(PL.wordFont(30)).foregroundStyle(PL.ink).multilineTextAlignment(.center)
-            Text("This round plays on polingual.com.").foregroundStyle(PL.inkDim).multilineTextAlignment(.center)
+            Text(p.gloss).font(PL.wordFont(30)).foregroundStyle(PL.paper).multilineTextAlignment(.center)
+            Text("This round plays on polingual.com.").foregroundStyle(PL.paper.opacity(0.75)).multilineTextAlignment(.center)
             if let url = URL(string: "https://polingual.com/play/\(l.code)") {
                 Link("Open polingual.com", destination: url)
-                    .buttonStyle(.borderedProminent)
-                    .tint(PL.malachite)
+                    .buttonStyle(.pl(.primary, size: .md))
             }
             Spacer(minLength: 0)
         }
@@ -671,10 +689,10 @@ struct LobbyRoom: View {
     func reveal(_ l: Lobby, _ i: Int, _ remaining: Double) -> some View {
         VStack(spacing: 16) {
             HStack {
-                Text("Round \(i + 1) of \(l.rounds)").font(PL.heading.font(scale: 0.75)).foregroundStyle(PL.ink)
+                Text("Round \(i + 1) of \(l.rounds)").font(PL.heading.font(scale: 0.75)).foregroundStyle(PL.paper)
                 Spacer()
-                Text("Next round").font(PL.small.font()).foregroundStyle(PL.inkDim)
-                Text("\(Int(remaining.rounded(.up)))s").font(PL.heading.font(scale: 0.75)).monospacedDigit().foregroundStyle(PL.ink)
+                Text("Next round").font(PL.small.font()).foregroundStyle(PL.paper.opacity(0.75))
+                Text("\(Int(remaining.rounded(.up)))s").font(PL.heading.font(scale: 0.75)).monospacedDigit().foregroundStyle(PL.paper)
             }
             if let p = l.prompt(i) {
                 if !p.revealOrdered.isEmpty {
@@ -683,13 +701,13 @@ struct LobbyRoom: View {
                 } else {
                     VStack(spacing: 6) {
                         if let lang = p.lang, p.mode != .flag { FlagTile(lang: lang, size: 40) }
-                        Text(p.gloss).font(PL.wordFont(30)).foregroundStyle(PL.ink).multilineTextAlignment(.center)
+                        Text(p.gloss).font(PL.wordFont(30)).foregroundStyle(PL.paper).multilineTextAlignment(.center)
                         if p.mode == .flag, let a = p.answer { FlagTile(lang: a, size: 56) }
-                        else if p.mode.choosesText, let a = p.answer { Text(a).font(PL.wordFont(24)).foregroundStyle(PL.malachite) }
+                        else if p.mode.choosesText, let a = p.answer { Text(a).font(PL.wordFont(24)).foregroundStyle(PL.maya) }
                         else if p.mode == .tiles, let right = LobbyTilePicks.answer(p) {
                             let tiles = LobbyTilePicks.tiles(p)
                             ForEach(right.sorted().filter { $0 < tiles.count }, id: \.self) { n in
-                                Text(tiles[n].form).font(PL.wordFont(20)).foregroundStyle(PL.malachite)
+                                Text(tiles[n].form).font(PL.wordFont(20)).foregroundStyle(PL.maya)
                             }
                         }
                     }
@@ -708,7 +726,7 @@ struct LobbyRoom: View {
             let right = pick.map { $0 == answer }
             VStack(alignment: .leading, spacing: 4) {
                 Text(right == true ? String(localized: "You got it") : right == false ? String(localized: "Not this time") : String(localized: "Time is up"))
-                    .font(PL.heading.font(scale: 0.75)).foregroundStyle(right == true ? PL.malachite : right == false ? PL.vermilion : PL.ink)
+                    .font(PL.heading.font(scale: 0.75)).foregroundStyle(right == true ? PL.maya : right == false ? PL.ochre : PL.paper)
                 choiceLine(String(localized: "Answer"), p.label(answer))
                 if let pick, pick != answer { choiceLine(String(localized: "You picked"), p.label(pick)) }
             }
@@ -719,10 +737,10 @@ struct LobbyRoom: View {
 
     func choiceLine(_ key: String, _ label: LobbyChoiceLabel) -> some View {
         HStack(spacing: 6) {
-            Text(key).font(PL.label.font()).foregroundStyle(PL.inkDim)
+            Text(key).font(PL.label.font()).foregroundStyle(PL.paper.opacity(0.75))
             if let lang = label.lang { FlagTile(lang: lang, size: 18) }
-            if let word = label.word { Text(word).font(PL.small.font()).foregroundStyle(PL.ink) }
-            if let lang = label.lang { Text(langName(lang)).font(PL.small.font()).foregroundStyle(PL.inkDim) }
+            if let word = label.word { Text(word).font(PL.small.font()).foregroundStyle(PL.paper) }
+            if let lang = label.lang { Text(langName(lang)).font(PL.small.font()).foregroundStyle(PL.paper.opacity(0.75)) }
         }
     }
 
@@ -730,7 +748,7 @@ struct LobbyRoom: View {
         let entries = p.revealOrdered
         return VStack(alignment: .leading, spacing: 6) {
             Text(p.mode == .flag ? entries.first(where: \.correct)?.meaning ?? p.gloss : p.gloss)
-                .font(PL.wordFont(22)).foregroundStyle(PL.ink).lineLimit(2).minimumScaleFactor(0.6)
+                .font(PL.wordFont(22)).foregroundStyle(PL.paper).lineLimit(2).minimumScaleFactor(0.6)
             ViewThatFits(in: .vertical) {
                 revealGrid(entries)
                 ScrollView { revealGrid(entries) }
@@ -772,20 +790,20 @@ struct LobbyRoom: View {
                         .font(PL.label.font())
                         .lineLimit(1)
                         .fixedSize()
-                        .foregroundStyle(pl.answered ? PL.malachite : PL.inkDim)
+                        .foregroundStyle(pl.answered ? PL.maya : PL.paper.opacity(0.75))
                         .accessibilityValue(pl.answered ? String(localized: "Answered") : String(localized: "Waiting"))
                 }
             }
             HStack(spacing: 6) {
                 ForEach(l.standings) { pl in
                     Image(systemName: pl.answered ? "checkmark.circle.fill" : "circle")
-                        .foregroundStyle(pl.answered ? PL.malachite : PL.inkDim)
+                        .foregroundStyle(pl.answered ? PL.maya : PL.paper.opacity(0.75))
                         .accessibilityLabel(pl.name)
                         .accessibilityValue(pl.answered ? String(localized: "Answered") : String(localized: "Waiting"))
                 }
                 Text(verbatim: "\(l.standings.filter(\.answered).count)/\(l.standings.count)")
                     .font(PL.label.font())
-                    .foregroundStyle(PL.inkDim)
+                    .foregroundStyle(PL.paper.opacity(0.75))
             }
         }
     }
@@ -803,6 +821,7 @@ struct LobbyRoom: View {
                         .foregroundStyle(r?.correct == true ? PL.malachite : PL.inkDim)
                 }
                 .font(PL.small.font())
+                .foregroundStyle(PL.ink)
             }
         }
         .padding(12)
@@ -878,5 +897,46 @@ struct LobbyRoom: View {
         Task {
             do { try await work() } catch let e as BucketError { problem = lobbyProblem(e) } catch { problem = String(localized: "Something went wrong.") }
         }
+    }
+}
+
+enum LobbyFeel {
+    static let tick = 0.25
+
+    static func onLattice(_ phase: LobbyPhase, race: Bool) -> Bool {
+        switch phase {
+        case .countdown: true
+        case .round, .reveal: !race
+        case .waiting, .finished: false
+        }
+    }
+
+    static func newMark(_ old: [Int: Bool], _ new: [Int: Bool]) -> Bool? {
+        new.filter { old[$0.key] == nil }.sorted { $0.key > $1.key }.first?.value
+    }
+
+    static func mark(_ old: [Int: Bool], _ new: [Int: Bool]) -> SensoryFeedback? {
+        newMark(old, new).map { $0 ? .success : .error }
+    }
+}
+
+struct LobbyChoiceFace: View {
+    let label: LobbyChoiceLabel
+    let raw: String
+
+    var body: some View {
+        VStack(spacing: 6) {
+            if let lang = label.lang {
+                FlagFace(flag: D8Flag.of(lang), emblem: false)
+                    .frame(height: 8)
+                    .clipShape(Capsule())
+                    .accessibilityHidden(true)
+                Text(langName(lang)).textCase(.uppercase).font(PL.label.font()).tracking(1.2).lineLimit(1).minimumScaleFactor(0.6).opacity(0.75)
+            }
+            Text(label.word ?? raw).font(PL.wordFont(22)).lineLimit(2).minimumScaleFactor(0.5)
+        }
+        .padding(10)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel([label.word ?? raw, label.lang.map(langName)].compactMap { $0 }.joined(separator: ", "))
     }
 }

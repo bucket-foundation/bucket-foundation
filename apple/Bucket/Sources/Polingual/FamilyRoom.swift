@@ -56,8 +56,8 @@ struct PlayerCardSheet: View {
     }
 
     func tap(_ on: Bool, _ label: String, id: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) { Text(label).frame(maxWidth: .infinity) }
-            .buttonStyle(.pl(on ? .success : .ghost, size: .sm))
+        Button(action: action) { Text(label).lineLimit(1).minimumScaleFactor(0.7).frame(maxWidth: .infinity) }
+            .buttonStyle(.pl(on ? .accent : .ghost, size: .sm))
             .accessibilityAddTraits(on ? .isSelected : [])
             .accessibilityIdentifier(id)
     }
@@ -88,7 +88,7 @@ struct PlayerCardSheet: View {
             ForEach(card.speaks) { s in
                 VStack(alignment: .leading, spacing: PL.Space.s2) {
                     Text(langName(s.lang)).font(PL.body.font()).foregroundStyle(PL.ink)
-                    HStack(spacing: PL.Space.s2) {
+                    LazyVGrid(columns: [GridItem(.flexible(), spacing: PL.Space.s2), GridItem(.flexible(), spacing: PL.Space.s2)], spacing: PL.Space.s2) {
                         ForEach(FamilyCard.levels, id: \.level) { lv in
                             tap(s.level == lv.level, "\(lv.face) \(lv.label)", id: "level-\(s.lang)-\(lv.level)") { card.setLevel(s.lang, lv.level) }
                         }
