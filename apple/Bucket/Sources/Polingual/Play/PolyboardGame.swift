@@ -60,7 +60,7 @@ struct PolyboardGame: View {
     }
 
     var gap: CGFloat { wide ? 2 : 4 }
-    static let trayGap: CGFloat = 6
+    static let trayGap: CGFloat = 4
     static let least: CGFloat = 44
     static let portraitChrome: CGFloat = 236
 
