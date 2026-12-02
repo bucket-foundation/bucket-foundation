@@ -7,6 +7,12 @@ enum LangRoute: Hashable {
     case place(String, String?)
     case alphabet(String, String)
     case reference(String)
+    case band(String, StudyBand)
+}
+
+struct StudyBand: Hashable {
+    let lang: String
+    let rank: Int
 }
 
 struct SaveNotice: View {

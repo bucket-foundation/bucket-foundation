@@ -214,10 +214,35 @@ struct InputLanguages: View {
 }
 
 struct InputLevels: View {
+    @Environment(LangStore.self) private var langs
     let lang: String
+    var study: (LangRoute) -> Void = { _ in }
     let open: (InputLevel) -> Void
     @State private var state: InputLoad<InputLevelList>?
     @State private var tries = 0
+    @State private var counts: [Int: BandProgress] = [:]
+
+    var system: LangSystem? {
+        langs.systems.first { $0.targets == [lang] } ?? langs.systems.first { $0.targets.contains(lang) }
+    }
+
+    func studyRoute(_ level: InputLevel) -> LangRoute? {
+        guard let system else { return nil }
+        switch level {
+        case .starter: return .study(system.id)
+        case .band(let rank): return (counts[rank]?.total ?? 0) > 0 ? .band(system.id, StudyBand(lang: lang, rank: rank)) : nil
+        }
+    }
+
+    func countBands(_ levels: [InputLevel]) async {
+        await langs.load()
+        guard let system, let corpus = langs.corpus else { return }
+        let state = langs.state(system.id)
+        let freq = FrequencyRank(LangStore.topWords(lang).map { [lang: $0] } ?? [:])
+        var found: [Int: BandProgress] = [:]
+        for case .band(let rank) in levels { found[rank] = BandStudy.progress(system, lang: lang, band: rank, corpus, state, freq: freq) }
+        counts = found
+    }
 
     var body: some View {
         List {
@@ -231,13 +256,34 @@ struct InputLevels: View {
                 }
                 Section {
                     ForEach(list.levels, id: \.self) { level in
-                        Button { open(level) } label: {
-                            Text(inputLevelName(level)).foregroundStyle(PL.ink)
-                                .frame(maxWidth: .infinity, alignment: .leading)
+                        HStack(spacing: PL.Space.s3) {
+                            Button { open(level) } label: {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(inputLevelName(level)).foregroundStyle(PL.ink)
+                                    if case .band(let rank) = level, let count = counts[rank], count.total > 0 {
+                                        Text("\(count.started) of \(count.total) words studied").font(PL.text(13)).foregroundStyle(PL.inkDim)
+                                            .accessibilityIdentifier("input-band-count")
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                                 .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier(inputLevelID(level))
+                            if let route = studyRoute(level) {
+                                Button { study(route) } label: {
+                                    Label("Flashcards", systemImage: "rectangle.on.rectangle.angled")
+                                        .font(PL.text(14, .semibold))
+                                        .foregroundStyle(PL.tyrian)
+                                        .padding(.horizontal, 12)
+                                        .frame(minHeight: 44)
+                                        .background(PL.tyrian.opacity(0.12), in: Capsule())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(Text("Flashcards, \(inputLevelName(level))"))
+                                .accessibilityIdentifier("input-study-\(inputLevelID(level))")
+                            }
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier(inputLevelID(level))
                     }
                 }
                 .listRowBackground(PL.card)
@@ -251,6 +297,7 @@ struct InputLevels: View {
             state = nil
             let got = await InputConfig.repo.levels(lang)
             if !Task.isCancelled { state = got }
+            if case .ready(let list) = got { await countBands(list.levels) }
         }
     }
 }
