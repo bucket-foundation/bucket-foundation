@@ -170,12 +170,28 @@ struct ReactionRow: View {
     let groupId: String
     @Environment(GroupStore.self) private var groups
     @State private var sent: CheerReaction?
+    @State private var nudged = false
     @State private var note: String?
+
+    var reactions: [CheerReaction] { CheerReaction.shown(streak: member.streak) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
+            if !member.studiedToday {
+                Button { Task { await nudge() } } label: {
+                    Label(nudged ? String(localized: "Nudged") : String(localized: "Nudge"), systemImage: nudged ? "checkmark" : "bell.fill")
+                        .font(PL.text(17, .bold))
+                        .foregroundStyle(PL.paper)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .modifier(GameLip(face: PL.tyrian, lip: PL.tyrian.mix(with: .black, by: 0.3), radius: 12))
+                }
+                .buttonStyle(.plain)
+                .disabled(nudged || groups.busy)
+                .accessibilityLabel(Text("Nudge \(member.name)"))
+                .accessibilityIdentifier("member-nudge")
+            }
             HStack(alignment: .top, spacing: 8) {
-                ForEach(CheerReaction.allCases, id: \.self) { r in
+                ForEach(reactions, id: \.self) { r in
                     Button { Task { await send(r) } } label: { face(r) }
                         .buttonStyle(.plain)
                         .disabled(sent != nil || groups.busy)
@@ -203,6 +219,28 @@ struct ReactionRow: View {
         .frame(maxWidth: .infinity)
         .modifier(GameLip(face: r.face, lip: r.face.mix(with: .black, by: 0.3), radius: 12))
         .opacity(sent == nil || sent == r ? 1 : 0.5)
+    }
+
+    func nudge() async {
+        #if DEBUG
+        if DemoGroup.on {
+            nudged = true
+            return
+        }
+        #endif
+        do {
+            try await groups.cheer(member, in: groupId)
+            nudged = true
+            haptic(true)
+            note = nil
+        } catch let e where e == .cheerLimit || e == .nudgeNotNeeded {
+            nudged = true
+            note = groupMessage(e)
+            await groups.load()
+        } catch {
+            note = error == .groupNotFound ? String(localized: "They are no longer in this group.") : groupMessage(error)
+            if error == .groupNotFound { await groups.load() }
+        }
     }
 
     func send(_ r: CheerReaction) async {
