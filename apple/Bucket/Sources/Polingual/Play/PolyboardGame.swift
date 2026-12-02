@@ -59,25 +59,26 @@ struct PolyboardGame: View {
         }
     }
 
-    static let gap: CGFloat = 4
+    var gap: CGFloat { wide ? 2 : 4 }
     static let trayGap: CGFloat = 6
+    static let least: CGFloat = 44
     static let portraitChrome: CGFloat = 236
 
     func cellSide(across: CGFloat, down: CGFloat) -> CGFloat {
         let n = CGFloat(Polyboard.size)
-        return max(30, min(56, (min(across, down) - Self.gap * (n - 1)) / n))
+        return max(Self.least, min(56, (min(across, down) - gap * (n - 1)) / n))
     }
 
     func traySide(_ width: CGFloat) -> CGFloat {
-        max(30, min(52, (width - Self.trayGap * CGFloat(Polyboard.rack - 1)) / CGFloat(Polyboard.rack)))
+        max(Self.least, min(52, (width - Self.trayGap * CGFloat(Polyboard.rack - 1)) / CGFloat(Polyboard.rack)))
     }
 
     @ViewBuilder
     func play(_ d: PolyboardDay) -> some View {
         let inner = span - PL.Space.s4 * 2
         if wide {
-            let side = cellSide(across: inner * 0.55, down: room - PL.Space.s6)
-            let boardWidth = side * CGFloat(Polyboard.size) + Self.gap * CGFloat(Polyboard.size - 1)
+            let side = cellSide(across: inner * 0.55, down: room - PL.Space.s2 - 4)
+            let boardWidth = side * CGFloat(Polyboard.size) + gap * CGFloat(Polyboard.size - 1)
             HStack(alignment: .top, spacing: PL.Space.s4) {
                 grid(side)
                 VStack(alignment: .leading, spacing: PL.Space.s3) {
@@ -110,9 +111,9 @@ struct PolyboardGame: View {
     }
 
     func grid(_ side: CGFloat) -> some View {
-        VStack(spacing: Self.gap) {
+        VStack(spacing: gap) {
             ForEach(0..<Polyboard.size, id: \.self) { r in
-                HStack(spacing: Self.gap) {
+                HStack(spacing: gap) {
                     ForEach(0..<Polyboard.size, id: \.self) { c in
                         square(Polyboard.cell(r, c), side: side)
                     }

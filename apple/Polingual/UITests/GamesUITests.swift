@@ -167,6 +167,37 @@ final class GamesUITests: XCTestCase {
         XCTAssertGreaterThanOrEqual(board.firstMatch.frame.height, orientation == "portrait" ? screen.height * 0.5 : 200, "\(game) board leaves the screen unused in \(orientation)")
     }
 
+    private func checkPolyboard(orientation: String) {
+        let app = launch(["-openGame", "polyboard"], orientation: orientation)
+        let first = app.buttons["board-0"]
+        XCTAssertTrue(first.waitForExistence(timeout: 90))
+        let screen = app.windows.firstMatch.frame
+        let cells = (0..<49).map { app.buttons["board-\($0)"] }
+        let rack = (0..<7).map { app.buttons["rack-\($0)"] }
+        for item in cells + rack + [app.buttons["boardPlay"]] {
+            XCTAssertTrue(item.exists)
+            XCTAssertGreaterThanOrEqual(item.frame.minY, screen.minY)
+            XCTAssertLessThanOrEqual(item.frame.maxY, screen.maxY, "\(item.identifier) runs past the screen in \(orientation)")
+            XCTAssertGreaterThanOrEqual(item.frame.height, 44, "\(item.identifier) is under 44 pt in \(orientation)")
+            XCTAssertTrue(item.isHittable)
+        }
+        shot("polyboard-\(orientation)")
+        rack[0].tap()
+        app.buttons["board-\(2 * 7 + 1)"].tap()
+        app.buttons["boardPlay"].tap()
+        let answered = app.staticTexts["boardProblem"].waitForExistence(timeout: 5) || app.staticTexts["boardScore"].label != "0"
+        XCTAssertTrue(answered, "Play word gave no feedback")
+        shot("polyboard-\(orientation)-played")
+    }
+
+    func testPolyboardFitsInPortrait() {
+        checkPolyboard(orientation: "portrait")
+    }
+
+    func testPolyboardFitsInLandscape() {
+        checkPolyboard(orientation: "landscape")
+    }
+
     func testFlagTilesStartsInBothOrientations() {
         for orientation in ["portrait", "landscape"] {
             checkPlayStarts("flagTiles", start: "Start", board: XCUIApplication().buttons.matching(identifier: "flagLane-0"), orientation: orientation)
