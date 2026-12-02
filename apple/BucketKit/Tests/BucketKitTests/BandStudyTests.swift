@@ -86,4 +86,26 @@ import Testing
         #expect(q.allSatisfy { $0.lang == "fr" })
         #expect(BandStudy.queue(sys, lang: "de", band: 30, corpus, EngineState(), now: now, freq: ranked(list, "fr")).isEmpty)
     }
+
+    @Test func heldOutWordsLeaveTheRoundAndTheCount() throws {
+        let corpus = try corpus()
+        let sys = try createSystem("en", ["fr"], [], now: now)
+        let list = Array(words(corpus, sys, "fr").prefix(10))
+        let freq = ranked(list, "fr")
+        let held = ["fr": Set([YesNoTest.normalizeWord(list[0].form("fr")!)])]
+        let q = BandStudy.queue(sys, lang: "fr", band: 10, corpus, EngineState(), now: now, freq: freq, heldOut: held)
+        #expect(!q.contains { $0.itemId == list[0].id })
+        #expect(BandStudy.progress(sys, lang: "fr", band: 10, corpus, EngineState(), freq: freq, heldOut: held).total == 9)
+    }
+
+    @Test func progressCountsOnlyTheChosenLanguageInAMixedSet() throws {
+        let corpus = try corpus()
+        let sys = try createSystem("en", ["fr", "es"], [], now: now)
+        let list = Array(words(corpus, sys, "fr").prefix(6))
+        let freq = ranked(list, "fr")
+        var st = EngineState()
+        for item in list.prefix(2) { st = gradeCard(st, "fr", item.id, 3, now: now - 1_000, tz: "UTC") }
+        if let es = list.last, es.form("es") != nil { st = gradeCard(st, "es", es.id, 3, now: now - 1_000, tz: "UTC") }
+        #expect(BandStudy.progress(sys, lang: "fr", band: 6, corpus, st, freq: freq) == BandProgress(started: 2, total: 6))
+    }
 }

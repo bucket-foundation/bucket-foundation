@@ -19,22 +19,26 @@ public enum BandStudy {
         return hits.max()
     }
 
-    public static func items(_ system: LangSystem, lang: String, band: Int, _ corpus: LangCorpus, freq: FrequencyRank) -> [(item: LangItem, rank: Int)] {
+    public static func heldOut(_ item: LangItem, _ sets: [String: Set<String>]) -> Bool {
+        item.kind == .word && item.forms.contains { l, f in sets[l]?.contains(YesNoTest.normalizeWord(f)) == true }
+    }
+
+    public static func items(_ system: LangSystem, lang: String, band: Int, _ corpus: LangCorpus, freq: FrequencyRank, heldOut sets: [String: Set<String>] = [:]) -> [(item: LangItem, rank: Int)] {
         guard system.targets.contains(lang) else { return [] }
         let found = corpus.items.compactMap { item -> (item: LangItem, rank: Int)? in
-            guard isVocab(item), usable(item, system.root, lang), let r = listedRank(item, lang, freq), r <= band else { return nil }
+            guard isVocab(item), usable(item, system.root, lang), !heldOut(item, sets), let r = listedRank(item, lang, freq), r <= band else { return nil }
             return (item, r)
         }
         return found.stableSorted { $0.rank < $1.rank }
     }
 
-    public static func progress(_ system: LangSystem, lang: String, band: Int, _ corpus: LangCorpus, _ state: EngineState, freq: FrequencyRank) -> BandProgress {
-        let all = items(system, lang: lang, band: band, corpus, freq: freq)
+    public static func progress(_ system: LangSystem, lang: String, band: Int, _ corpus: LangCorpus, _ state: EngineState, freq: FrequencyRank, heldOut sets: [String: Set<String>] = [:]) -> BandProgress {
+        let all = items(system, lang: lang, band: band, corpus, freq: freq, heldOut: sets)
         return BandProgress(started: all.filter { state.cards.started(cardId(lang, $0.item.id)) }.count, total: all.count)
     }
 
-    public static func queue(_ system: LangSystem, lang: String, band: Int, _ corpus: LangCorpus, _ state: EngineState, now: Double, freq: FrequencyRank, newLimit: Int = newPerRound, reviewLimit: Int = reviewsPerRound) -> [QueueEntry] {
-        let all = items(system, lang: lang, band: band, corpus, freq: freq)
+    public static func queue(_ system: LangSystem, lang: String, band: Int, _ corpus: LangCorpus, _ state: EngineState, now: Double, freq: FrequencyRank, heldOut sets: [String: Set<String>] = [:], newLimit: Int = newPerRound, reviewLimit: Int = reviewsPerRound) -> [QueueEntry] {
+        let all = items(system, lang: lang, band: band, corpus, freq: freq, heldOut: sets)
         let card = { (item: LangItem) in state.cards[cardId(lang, item.id)] }
         let due = all.filter { isStarted(card($0.item)) && (card($0.item)?.due ?? .infinity) <= now }
             .stableSorted { (card($0.item)?.due ?? 0) < (card($1.item)?.due ?? 0) }

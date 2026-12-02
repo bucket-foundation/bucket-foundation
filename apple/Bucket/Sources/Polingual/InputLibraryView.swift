@@ -240,7 +240,8 @@ struct InputLevels: View {
         let state = langs.state(system.id)
         let freq = FrequencyRank(LangStore.topWords(lang).map { [lang: $0] } ?? [:])
         var found: [Int: BandProgress] = [:]
-        for case .band(let rank) in levels { found[rank] = BandStudy.progress(system, lang: lang, band: rank, corpus, state, freq: freq) }
+        let held = StudyConfig.heldOut(system.targets)
+        for case .band(let rank) in levels { found[rank] = BandStudy.progress(system, lang: lang, band: rank, corpus, state, freq: freq, heldOut: held) }
         counts = found
     }
 
@@ -298,6 +299,10 @@ struct InputLevels: View {
             let got = await InputConfig.repo.levels(lang)
             if !Task.isCancelled { state = got }
             if case .ready(let list) = got { await countBands(list.levels) }
+        }
+        .onAppear {
+            guard case .ready(let list)? = state else { return }
+            Task { await countBands(list.levels) }
         }
     }
 }
