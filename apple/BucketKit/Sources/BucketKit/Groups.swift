@@ -185,6 +185,12 @@ public enum CheerReaction: String, Codable, Sendable, CaseIterable {
     case keepGoing = "keep_going"
 }
 
+extension CheerReaction {
+    public static func shown(streak: Int) -> [CheerReaction] {
+        allCases.filter { $0 != .niceStreak || streak > 0 }
+    }
+}
+
 public struct Cheer: Codable, Equatable, Sendable, Identifiable {
     public var id: String
     public var from: String
