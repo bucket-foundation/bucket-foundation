@@ -31,6 +31,15 @@ struct LobbyImageryTests {
         #expect(!LobbyFeel.onLattice(.waiting, race: false))
         #expect(!LobbyFeel.onLattice(.finished, race: false))
         #expect(!LobbyFeel.onLattice(.round(index: 0, remaining: 4), race: true))
+        #expect(LobbyFeel.onLattice(.countdown(2), race: true))
+    }
+
+    @Test func latticeTextAvoidsLowContrastTokens() throws {
+        let url = LocalizationTests.appleRoot.appendingPathComponent("Bucket/Sources/Polingual/Lobbies.swift")
+        let text = try String(contentsOf: url, encoding: .utf8)
+        #expect(!text.contains("p.answer { Text(a).font(PL.wordFont(24)).foregroundStyle(PL.malachite)"))
+        #expect(!text.contains("remaining < 3 ? PL.vermilion"))
+        #expect(!text.contains("pl.answered ? PL.malachite"))
     }
 
     @Test func lobbyStickersStayInTheDesignRange() {

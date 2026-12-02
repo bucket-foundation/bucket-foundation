@@ -442,7 +442,7 @@ struct LobbyRoom: View {
             VStack(spacing: 12) {
                 PLStickerLayer(Stickers.lobby).frame(height: 72).padding(.horizontal, PL.Space.s4)
                 Text("Get ready").font(PL.wordFont(26)).foregroundStyle(PL.paper)
-                Text("\(Int(s.rounded(.up)))").font(PL.script(96)).foregroundStyle(PL.vermilion)
+                Text("\(Int(s.rounded(.up)))").font(PL.script(96)).foregroundStyle(PL.ochre)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .round(let i, let remaining): round(l, i, remaining)
@@ -618,10 +618,10 @@ struct LobbyRoom: View {
             HStack {
                 Text("Round \(i + 1) of \(l.rounds)").font(PL.heading.font(scale: 0.75)).foregroundStyle(PL.paper)
                 Spacer()
-                Text("\(Int(remaining.rounded(.up)))s").font(PL.heading.font(scale: 0.75)).monospacedDigit().foregroundStyle(remaining < 3 ? PL.vermilion : PL.paper)
+                Text("\(Int(remaining.rounded(.up)))s").font(PL.heading.font(scale: 0.75)).monospacedDigit().foregroundStyle(remaining < 3 ? PL.ochre : PL.paper)
             }
             ProgressView(value: max(0, remaining), total: Double(l.roundSeconds))
-                .tint(remaining < 3 ? PL.vermilion : PL.maya)
+                .tint(remaining < 3 ? PL.ochre : PL.maya)
                 .animation(.linear(duration: LobbyFeel.tick), value: remaining)
         }
     }
@@ -703,11 +703,11 @@ struct LobbyRoom: View {
                         if let lang = p.lang, p.mode != .flag { FlagTile(lang: lang, size: 40) }
                         Text(p.gloss).font(PL.wordFont(30)).foregroundStyle(PL.paper).multilineTextAlignment(.center)
                         if p.mode == .flag, let a = p.answer { FlagTile(lang: a, size: 56) }
-                        else if p.mode.choosesText, let a = p.answer { Text(a).font(PL.wordFont(24)).foregroundStyle(PL.malachite) }
+                        else if p.mode.choosesText, let a = p.answer { Text(a).font(PL.wordFont(24)).foregroundStyle(PL.maya) }
                         else if p.mode == .tiles, let right = LobbyTilePicks.answer(p) {
                             let tiles = LobbyTilePicks.tiles(p)
                             ForEach(right.sorted().filter { $0 < tiles.count }, id: \.self) { n in
-                                Text(tiles[n].form).font(PL.wordFont(20)).foregroundStyle(PL.malachite)
+                                Text(tiles[n].form).font(PL.wordFont(20)).foregroundStyle(PL.maya)
                             }
                         }
                     }
@@ -726,7 +726,7 @@ struct LobbyRoom: View {
             let right = pick.map { $0 == answer }
             VStack(alignment: .leading, spacing: 4) {
                 Text(right == true ? String(localized: "You got it") : right == false ? String(localized: "Not this time") : String(localized: "Time is up"))
-                    .font(PL.heading.font(scale: 0.75)).foregroundStyle(right == true ? PL.malachite : right == false ? PL.vermilion : PL.paper)
+                    .font(PL.heading.font(scale: 0.75)).foregroundStyle(right == true ? PL.maya : right == false ? PL.ochre : PL.paper)
                 choiceLine(String(localized: "Answer"), p.label(answer))
                 if let pick, pick != answer { choiceLine(String(localized: "You picked"), p.label(pick)) }
             }
@@ -790,14 +790,14 @@ struct LobbyRoom: View {
                         .font(PL.label.font())
                         .lineLimit(1)
                         .fixedSize()
-                        .foregroundStyle(pl.answered ? PL.malachite : PL.paper.opacity(0.75))
+                        .foregroundStyle(pl.answered ? PL.maya : PL.paper.opacity(0.75))
                         .accessibilityValue(pl.answered ? String(localized: "Answered") : String(localized: "Waiting"))
                 }
             }
             HStack(spacing: 6) {
                 ForEach(l.standings) { pl in
                     Image(systemName: pl.answered ? "checkmark.circle.fill" : "circle")
-                        .foregroundStyle(pl.answered ? PL.malachite : PL.paper.opacity(0.75))
+                        .foregroundStyle(pl.answered ? PL.maya : PL.paper.opacity(0.75))
                         .accessibilityLabel(pl.name)
                         .accessibilityValue(pl.answered ? String(localized: "Answered") : String(localized: "Waiting"))
                 }
@@ -905,7 +905,8 @@ enum LobbyFeel {
 
     static func onLattice(_ phase: LobbyPhase, race: Bool) -> Bool {
         switch phase {
-        case .countdown, .round, .reveal: !race
+        case .countdown: true
+        case .round, .reveal: !race
         case .waiting, .finished: false
         }
     }
@@ -935,6 +936,7 @@ struct LobbyChoiceFace: View {
             Text(label.word ?? raw).font(PL.wordFont(22)).lineLimit(2).minimumScaleFactor(0.5)
         }
         .padding(10)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel([label.word ?? raw, label.lang.map(langName)].compactMap { $0 }.joined(separator: ", "))
     }
 }
