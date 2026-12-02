@@ -101,11 +101,13 @@ import Testing
     @Test func progressCountsOnlyTheChosenLanguageInAMixedSet() throws {
         let corpus = try corpus()
         let sys = try createSystem("en", ["fr", "es"], [], now: now)
-        let list = Array(words(corpus, sys, "fr").prefix(6))
+        let list = Array(words(corpus, sys, "fr").filter { usable($0, sys.root, "es") }.prefix(6))
         let freq = ranked(list, "fr")
         var st = EngineState()
         for item in list.prefix(2) { st = gradeCard(st, "fr", item.id, 3, now: now - 1_000, tz: "UTC") }
-        if let es = list.last, es.form("es") != nil { st = gradeCard(st, "es", es.id, 3, now: now - 1_000, tz: "UTC") }
+        let es = try #require(list.last)
+        st = gradeCard(st, "es", es.id, 3, now: now - 1_000, tz: "UTC")
+        #expect(st.cards.started(cardId("es", es.id)))
         #expect(BandStudy.progress(sys, lang: "fr", band: 6, corpus, st, freq: freq) == BandProgress(started: 2, total: 6))
     }
 }
