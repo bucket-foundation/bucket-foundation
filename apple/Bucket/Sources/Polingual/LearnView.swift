@@ -146,7 +146,7 @@ struct LearnView: View {
         case .content(let kind): ContentHub(embedded: true, start: kind).fullHeightSession()
         case .translate: TranslateScreen()
         case .input: InputLanguages { path.append(LearnRoute.inputLevels($0)) }
-        case .inputLevels(let lang): InputLevels(lang: lang) { path.append(LearnRoute.inputSets(lang, $0)) }
+        case .inputLevels(let lang): InputLevels(lang: lang, study: { path.append($0) }) { path.append(LearnRoute.inputSets(lang, $0)) }
         case .inputSets(let lang, let level): InputSets(lang: lang, level: level) { path.append(LearnRoute.inputRead($0)) }
         case .inputRead(let reading): InputReader(reading: reading)
         case .library: LibraryList { path.append(LearnRoute.book($0)) }
