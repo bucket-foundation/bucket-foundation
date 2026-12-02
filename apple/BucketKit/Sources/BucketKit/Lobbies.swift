@@ -780,7 +780,7 @@ extension Lobby {
             LobbyPlayer(userId: "staged-\(n)", name: stagedNames[n], ready: true, score: (count - n) * 120, isHost: n == 0, isMe: n == 0, online: true, answered: n % 2 == 1)
         }
         let tiles = ["es:agua", "fr:eau", "it:acqua", "pt:água", "de:Wasser", "nl:water", "es:fuego", "fr:feu", "it:fuoco", "pt:fogo", "de:Feuer", "nl:vuur"]
-        let words = ["mariposa", "mantequilla", "marinero", "mariscos"]
+        let words = mode == .mixed ? ["es:mariposa", "fr:papillon", "it:farfalla", "de:Schmetterling"] : ["mariposa", "mantequilla", "marinero", "mariscos"]
         let prompts = (0..<2).map { r in
             mode == .tiles
                 ? LobbyPrompt(round: r, mode: .tiles, lang: nil, gloss: "water", choices: tiles, answer: r == 0 ? "0,1,2,3,4,5" : nil, reveal: nil)
