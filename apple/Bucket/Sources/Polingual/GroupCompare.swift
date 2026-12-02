@@ -171,6 +171,7 @@ struct ReactionRow: View {
     @Environment(GroupStore.self) private var groups
     @State private var sent: CheerReaction?
     @State private var nudged = false
+    @State private var nudging = false
     @State private var note: String?
 
     var reactions: [CheerReaction] { CheerReaction.shown(streak: member.streak) }
@@ -186,7 +187,7 @@ struct ReactionRow: View {
                         .modifier(GameLip(face: PL.tyrian, lip: PL.tyrian.mix(with: .black, by: 0.3), radius: 12))
                 }
                 .buttonStyle(.plain)
-                .disabled(nudged || groups.busy)
+                .disabled(nudged || nudging || groups.busy)
                 .accessibilityLabel(Text("Nudge \(member.name)"))
                 .accessibilityIdentifier("member-nudge")
             }
@@ -228,13 +229,15 @@ struct ReactionRow: View {
             return
         }
         #endif
+        guard !nudging else { return }
+        nudging = true
+        defer { nudging = false }
         do {
             try await groups.cheer(member, in: groupId)
             nudged = true
             haptic(true)
             note = nil
         } catch let e where e == .cheerLimit || e == .nudgeNotNeeded {
-            nudged = true
             note = groupMessage(e)
             await groups.load()
         } catch {
