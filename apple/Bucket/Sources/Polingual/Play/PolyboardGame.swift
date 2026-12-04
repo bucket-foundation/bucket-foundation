@@ -133,7 +133,7 @@ struct PolyboardGame: View {
                 if let letter {
                     tileFace(letter, side: side, ink: pending ? PL.paper : PL.ink)
                 } else if let label = premiumLabel(cell) {
-                    Text(label).font(.system(size: side * 0.26, weight: .bold)).foregroundStyle(PL.paper.opacity(0.9))
+                    Text(label).font(PL.script(side * 0.26, .bold)).foregroundStyle(PL.paper.opacity(0.9))
                 }
             }
             .padding(wide ? 1.5 : 0)
@@ -148,8 +148,8 @@ struct PolyboardGame: View {
 
     func tileFace(_ letter: String, side: CGFloat, ink: Color) -> some View {
         ZStack(alignment: .bottomTrailing) {
-            Text(letter.uppercased()).font(.system(size: side * 0.5, weight: .bold, design: .rounded)).foregroundStyle(ink).frame(maxWidth: .infinity, maxHeight: .infinity)
-            Text("\(Polyboard.value(letter))").font(.system(size: side * 0.22, weight: .semibold)).foregroundStyle(ink.opacity(0.75)).padding(3)
+            Text(letter.uppercased()).font(PL.script(side * 0.5, .bold)).foregroundStyle(ink).frame(maxWidth: .infinity, maxHeight: .infinity)
+            Text("\(Polyboard.value(letter))").font(PL.script(side * 0.22, .semibold)).foregroundStyle(ink.opacity(0.75)).padding(3)
         }
     }
 
