@@ -3,7 +3,7 @@ import SwiftUI
 
 enum GameKind: String, CaseIterable, Identifiable, Hashable {
     case daily, mini, wordGroups, same, match, voice, flags, letters
-    case polyword, flagTiles, babel, shift, snake, atlas, forehead, ispy, duel, tiles
+    case polyword, flagTiles, babel, shift, snake, atlas, forehead, ispy, duel, tiles, polyboard
 
     var id: String { rawValue }
 
@@ -27,19 +27,20 @@ enum GameKind: String, CaseIterable, Identifiable, Hashable {
         case .ispy: String(localized: "I Spy")
         case .duel: String(localized: "Flag Duel")
         case .tiles: String(localized: "Tiles")
+        case .polyboard: String(localized: "Polyboard")
         }
     }
 
     var oncePerDay: Bool {
         switch self {
-        case .daily, .mini, .wordGroups, .polyword, .flagTiles, .shift, .atlas: true
+        case .daily, .mini, .wordGroups, .polyword, .flagTiles, .shift, .atlas, .polyboard: true
         case .same, .match, .voice, .flags, .letters, .babel, .snake, .forehead, .ispy, .duel, .tiles: false
         }
     }
 
     var dailySeeded: Bool {
         switch self {
-        case .daily, .mini, .wordGroups, .voice, .letters, .polyword, .flagTiles, .shift, .atlas: true
+        case .daily, .mini, .wordGroups, .voice, .letters, .polyword, .flagTiles, .shift, .atlas, .polyboard: true
         case .same, .match, .flags, .babel, .snake, .forehead, .ispy, .duel, .tiles: false
         }
     }
@@ -64,6 +65,7 @@ enum GameKind: String, CaseIterable, Identifiable, Hashable {
         case .ispy: String(localized: "Spot the thing, say it in the language of the round.")
         case .duel: String(localized: "Ten rounds. Name the language, then the meaning.")
         case .tiles: String(localized: "Words fall. Tap every one that means the word on top.")
+        case .polyboard: String(localized: "Daily letter board. Build crossing words in all your languages. A new language scores double.")
         }
     }
 
@@ -95,6 +97,7 @@ enum GameKind: String, CaseIterable, Identifiable, Hashable {
         case .ispy: .star
         case .duel: .seal
         case .tiles: .azulejoGrid
+        case .polyboard: .girih
         case .daily: .skSeal
         case .mini: .skAzulejo
         case .wordGroups: .skGirih
@@ -111,7 +114,7 @@ enum GameKind: String, CaseIterable, Identifiable, Hashable {
         case .daily, .voice, .wordGroups: PL.lapis
         case .same, .letters, .mini: PL.vermilion
         case .match, .flags: PL.malachite
-        case .polyword, .babel, .forehead, .tiles: PL.tyrian
+        case .polyword, .babel, .forehead, .tiles, .polyboard: PL.tyrian
         case .flagTiles, .snake, .duel: PL.vermilion
         case .shift, .atlas, .ispy: PL.lapis
         }
@@ -122,7 +125,7 @@ enum GameKind: String, CaseIterable, Identifiable, Hashable {
         case .daily, .voice, .wordGroups: PL.lapisDeep
         case .same, .letters, .mini: PL.vermilionDeep
         case .match, .flags: PL.malachiteDeep
-        case .polyword, .babel, .forehead, .tiles: PL.tyrianDeep
+        case .polyword, .babel, .forehead, .tiles, .polyboard: PL.tyrianDeep
         case .flagTiles, .snake, .duel: PL.vermilionDeep
         case .shift, .atlas, .ispy: PL.lapisDeep
         }
@@ -147,6 +150,7 @@ enum GameKind: String, CaseIterable, Identifiable, Hashable {
         case .ispy: ISpyGame()
         case .duel: DuelGame()
         case .tiles: TilesGame()
+        case .polyboard: PolyboardGame()
         }
     }
 }
