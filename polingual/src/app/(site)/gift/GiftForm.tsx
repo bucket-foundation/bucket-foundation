@@ -8,6 +8,20 @@ function today(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
+function GiftKindField({ lang, status, kind, onKind }: { lang: GiftLang; status: GiftStatus; kind: GiftKind; onKind: (k: GiftKind) => void }) {
+  const c = giftCopy(lang);
+  if (!status.price) return null;
+  if (!status.family) return <p data-testid="gift-price">{c.price(status.price)}</p>;
+  return (
+    <Field label={c.kind} hint={kind === "family" ? c.familyHint : undefined}>
+      <Select name="kind" value={kind} onChange={(e) => onKind(e.target.value === "family" ? "family" : "yearly")} data-testid="gift-kind">
+        <option value="yearly">{c.kindYearly(status.price)}</option>
+        <option value="family">{c.kindFamily(status.family)}</option>
+      </Select>
+    </Field>
+  );
+}
+
 export default function GiftForm({ lang }: { lang: GiftLang }) {
   const c = giftCopy(lang);
   const [status, setStatus] = useState<GiftStatus>(GIFT_CLOSED);
@@ -41,16 +55,7 @@ export default function GiftForm({ lang }: { lang: GiftLang }) {
   return (
     <Sheet as="form" onSubmit={submit} data-testid="gift-form">
       <Stack>
-        {status.price && status.family ? (
-          <Field label={c.kind} hint={kind === "family" ? c.familyHint : undefined}>
-            <Select name="kind" value={kind} onChange={(e) => setKind(e.target.value === "family" ? "family" : "yearly")} data-testid="gift-kind">
-              <option value="yearly">{c.kindYearly(status.price)}</option>
-              <option value="family">{c.kindFamily(status.family)}</option>
-            </Select>
-          </Field>
-        ) : status.price ? (
-          <p data-testid="gift-price">{c.price(status.price)}</p>
-        ) : null}
+        <GiftKindField lang={lang} status={status} kind={kind} onKind={setKind} />
         <Field label={c.buyerEmail} hint={c.buyerHint}>
           <Input name="buyerEmail" type="email" autoComplete="email" required />
         </Field>
