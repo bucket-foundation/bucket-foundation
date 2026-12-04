@@ -1,5 +1,5 @@
-import pandas as pd, numpy as np, sys
-R='/home/gian/agfarms/bucket-foundation/finance/lab/data/raw/'
+import pandas as pd, numpy as np, sys, os
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','raw','')
 s=pd.read_excel(R+'shiller/ie_data.xls',sheet_name='Data',header=7)
 s=s[pd.to_numeric(s['Date'],errors='coerce').notna()].copy()
 s['Date']=s['Date'].astype(float)

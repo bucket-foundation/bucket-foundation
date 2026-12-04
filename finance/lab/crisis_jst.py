@@ -1,5 +1,6 @@
+import os
 import pandas as pd, numpy as np
-d=pd.read_stata('/home/gian/agfarms/bucket-foundation/finance/lab/data/raw/jst/JSTdatasetR6.dta')
+d=pd.read_stata(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','raw','jst','JSTdatasetR6.dta'))
 d=d.sort_values(['iso','year'])
 d['cr']=d.tloans/d.gdp*100
 d['dcr5']=d.groupby('iso')['cr'].diff(5)

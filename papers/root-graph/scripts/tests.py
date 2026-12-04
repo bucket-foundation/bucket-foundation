@@ -11,8 +11,8 @@ from collections import Counter, defaultdict
 import numpy as np
 from scipy import stats
 
-ROOT = os.environ.get("ROOT_GRAPH_DIR", "/home/gian/agfarms/bucket-foundation/_intake/root-graph")
-PHOTONS = "/home/gian/agfarms/bucket-foundation/_intake/photons"
+ROOT = os.environ.get("ROOT_GRAPH_DIR", os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")), "_intake", "root-graph"))
+PHOTONS = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")), "_intake", "photons")
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 COG = os.path.join(HERE, "..", "..", "cognate-coverage", "data", "regression.json")
