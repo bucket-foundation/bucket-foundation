@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { preconnect } from "react-dom";
-import { needsConsent } from "@/lib/lobby/ads";
+import { ADS, needsConsent } from "@/lib/lobby/ads";
 import { tokens } from "@/ui/tokens";
 import styles from "../app/app.module.css";
 import { AccountCta } from "./Account";
@@ -22,7 +22,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default async function PlayLayout({ children }: { children: React.ReactNode }) {
   preconnect("https://fonts.googleapis.com");
   preconnect("https://fonts.gstatic.com", { crossOrigin: "anonymous" });
-  const country = (await headers()).get("x-vercel-ip-country");
+  const country = ADS.mode === "placeholder" ? (await headers()).get("x-vercel-ip-country") : null;
   const header = (
     <header className={`${styles.bar} ${play.playBar}`}>
       <a href="/play" className={styles.brand} aria-label="Polingual games">
