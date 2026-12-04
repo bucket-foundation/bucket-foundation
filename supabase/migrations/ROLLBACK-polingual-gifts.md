@@ -17,3 +17,12 @@ drop table if exists bucket.academy_entitlements;
 ```
 
 Rows in `bucket.academy_entitlements` with `plan = 'gift_yearly'` stay active after the first block. End them with `update bucket.academy_entitlements set status = 'canceled' where plan = 'gift_yearly'` if the gifts are being withdrawn.
+
+## Family Gift
+
+To undo `20261204120000_polingual_family_gift.sql` alone, apply this block, then rerun the `redeem_polingual_gift` and `void_polingual_gift` definitions from `20261118120000_polingual_gifts.sql`. Lifetime seats stay active; end them with `update bucket.academy_entitlements set status = 'canceled', current_period_end = now() where plan = 'gift_family_lifetime'` if the family gift is being withdrawn.
+
+```sql
+drop table if exists bucket.polingual_gift_seats;
+alter table bucket.polingual_gifts drop column if exists kind;
+```

@@ -5,11 +5,15 @@ export type GiftLocale = "en" | "es";
 export const GIFT_LOCALES: readonly GiftLocale[] = ["en", "es"];
 export const GIFT_PRODUCT = "polingual_gift";
 export const GIFT_PLAN = "gift_yearly";
+export type GiftKind = "yearly" | "family";
+export const GIFT_KINDS: readonly GiftKind[] = ["yearly", "family"];
+export const FAMILY_SEATS = 6;
 export const GIFT_LIMITS = { name: 80, note: 300, maxDaysAhead: 365, codeValidDays: 365, deliverBatch: 50, holdMs: 3_600_000, retentionDays: 30 } as const;
 export const GIFT_PAID_EVENTS = ["checkout.session.completed", "checkout.session.async_payment_succeeded"] as const;
 export const GIFT_VOID_EVENTS = ["charge.refunded", "charge.dispute.created", "charge.dispute.funds_withdrawn"] as const;
 export const GIFT_WEBHOOK_EVENTS = [...GIFT_PAID_EVENTS, "checkout.session.async_payment_failed", ...GIFT_VOID_EVENTS] as const;
 export const GIFT_ENV = ["STRIPE_SECRET_KEY", "STRIPE_PRICE_POLINGUAL_GIFT_YEARLY", "STRIPE_WEBHOOK_SECRET", "POLINGUAL_GIFT_PRICE_DISPLAY", "RESEND_API_KEY", "INVITE_POSTAL_ADDRESS"] as const;
+export const GIFT_FAMILY_ENV = ["STRIPE_PRICE_POLINGUAL_GIFT_FAMILY_LIFETIME", "POLINGUAL_GIFT_FAMILY_PRICE_DISPLAY"] as const;
 
 const DAY_MS = 86_400_000;
 const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
@@ -23,7 +27,12 @@ export interface GiftConfig {
   secretKey: string;
   price: string;
   displayPrice: string;
+  family: { price: string; displayPrice: string } | null;
   site: string;
+}
+
+export function kindPrice(cfg: GiftConfig, kind: GiftKind): string | null {
+  return kind === "family" ? (cfg.family?.price ?? null) : cfg.price;
 }
 
 export interface GiftMailConfig {
@@ -37,7 +46,10 @@ export function giftConfig(env: Env): GiftConfig | null {
   const price = env.STRIPE_PRICE_POLINGUAL_GIFT_YEARLY?.trim() ?? "";
   const displayPrice = env.POLINGUAL_GIFT_PRICE_DISPLAY?.trim() ?? "";
   if (!secretKey || !price || !displayPrice || !env.STRIPE_WEBHOOK_SECRET?.trim()) return null;
-  return { secretKey, price, displayPrice, site: (env.POLINGUAL_SITE_URL ?? "https://www.polingual.com").replace(/\/$/, "") };
+  const familyPrice = env.STRIPE_PRICE_POLINGUAL_GIFT_FAMILY_LIFETIME?.trim() ?? "";
+  const familyDisplay = env.POLINGUAL_GIFT_FAMILY_PRICE_DISPLAY?.trim() ?? "";
+  const family = familyPrice && familyDisplay ? { price: familyPrice, displayPrice: familyDisplay } : null;
+  return { secretKey, price, displayPrice, family, site: (env.POLINGUAL_SITE_URL ?? "https://www.polingual.com").replace(/\/$/, "") };
 }
 
 export function giftMailConfig(env: Env): GiftMailConfig | null {
@@ -47,10 +59,10 @@ export function giftMailConfig(env: Env): GiftMailConfig | null {
   return { apiKey, postalAddress, from: env.POLINGUAL_GIFT_FROM?.trim() || env.BETA_FROM?.trim() || "Polingual <hello@bucket.foundation>" };
 }
 
-export function giftStatus(env: Env, storeReady: boolean): { open: boolean; price: string | null } {
+export function giftStatus(env: Env, storeReady: boolean): { open: boolean; price: string | null; family: string | null } {
   const cfg = giftConfig(env);
   const open = Boolean(cfg && giftMailConfig(env) && storeReady);
-  return { open, price: open && cfg ? cfg.displayPrice : null };
+  return { open, price: open && cfg ? cfg.displayPrice : null, family: open && cfg?.family ? cfg.family.displayPrice : null };
 }
 
 export function utcDay(ms: number): string {
@@ -64,6 +76,7 @@ export interface GiftRequest {
   note: string | null;
   deliverOn: string;
   locale: GiftLocale;
+  kind: GiftKind;
 }
 
 function email(v: unknown): string | null {
@@ -106,7 +119,9 @@ export function parseGiftRequest(body: unknown, now: number): { ok: true; req: G
   if (deliverOn < utcDay(now - DAY_MS) || deliverOn > utcDay(now + GIFT_LIMITS.maxDaysAhead * DAY_MS)) return { ok: false, error: "bad_delivery_date" };
   const locale = b.locale ?? "en";
   if (locale !== "en" && locale !== "es") return { ok: false, error: "bad_locale" };
-  return { ok: true, req: { buyerEmail, recipientEmail, recipientName, note: note || null, deliverOn: deliverOn < today ? today : deliverOn, locale } };
+  const kind = b.kind ?? "yearly";
+  if (kind !== "yearly" && kind !== "family") return { ok: false, error: "bad_kind" };
+  return { ok: true, req: { buyerEmail, recipientEmail, recipientName, note: note || null, deliverOn: deliverOn < today ? today : deliverOn, locale, kind } };
 }
 
 export function giftPath(locale: GiftLocale, tail = ""): string {
@@ -114,9 +129,11 @@ export function giftPath(locale: GiftLocale, tail = ""): string {
 }
 
 export function giftForm(cfg: GiftConfig, req: GiftRequest): URLSearchParams {
+  const price = kindPrice(cfg, req.kind);
+  if (!price) throw new Error(`no price for gift kind ${req.kind}`);
   const f = new URLSearchParams();
   f.set("mode", "payment");
-  f.set("line_items[0][price]", cfg.price);
+  f.set("line_items[0][price]", price);
   f.set("line_items[0][quantity]", "1");
   f.set("success_url", `${cfg.site}${giftPath(req.locale)}?paid=1`);
   f.set("cancel_url", `${cfg.site}${giftPath(req.locale)}`);
@@ -128,6 +145,7 @@ export function giftForm(cfg: GiftConfig, req: GiftRequest): URLSearchParams {
   f.set("metadata[recipient_name]", req.recipientName);
   f.set("metadata[deliver_on]", req.deliverOn);
   f.set("metadata[locale]", req.locale);
+  f.set("metadata[gift_kind]", req.kind);
   if (req.note) f.set("metadata[note]", req.note);
   return f;
 }
@@ -187,6 +205,7 @@ function paidGiftSession(event: unknown, now: number): Omit<GiftAttention, "reas
     note: line(meta.note).slice(0, GIFT_LIMITS.note) || null,
     deliverOn: typeof meta.deliver_on === "string" && validDay(meta.deliver_on) ? meta.deliver_on : utcDay(now),
     locale: meta.locale === "es" ? "es" : "en",
+    kind: meta.gift_kind === "family" ? "family" : "yearly",
     amountSubtotal: int(o.amount_subtotal),
     amountTotal: int(o.amount_total),
     currency: str(o.currency)?.toLowerCase() ?? null,
@@ -302,7 +321,7 @@ export interface GiftRow extends Omit<GiftPurchase, "paymentIntent" | "buyerEmai
   attentionReason: AttentionReason | null;
 }
 
-export type RedeemOutcome = "redeemed" | "already" | "used" | "expired" | "invalid" | "subscribed" | "void";
+export type RedeemOutcome = "redeemed" | "already" | "used" | "expired" | "invalid" | "subscribed" | "void" | "full";
 export type VoidOutcome = { outcome: "voided" | "already" | "held"; revoked: boolean };
 
 export interface GiftStore {
@@ -360,6 +379,12 @@ const COPY = {
     how: "Open the link, sign in with your email and enter the code. Your year starts the day you redeem.",
     expires: (day: string) => `Redeem by ${day}.`,
     giftWhy: (from: string) => `You get this one email because ${from} bought you a gift and gave us your address. We send no marketing to it. To have it removed, write to privacy@polingual.com.`,
+    familyReceiptSubject: (name: string) => `Your Polingual Family for life gift for ${name}`,
+    familyReceiptLead: (name: string) => `Thank you. You gave ${name} and their family the Polingual Family plan for life, for up to ${FAMILY_SEATS} people.`,
+    familySubject: (name: string) => `${name}, Polingual Family for life is yours`,
+    familyLead: (name: string, from: string) => `${name}, ${from} gave your family Polingual for life, the app for learning several languages side by side. Up to ${FAMILY_SEATS} people can use it, with no renewals.`,
+    familyHow: `Open the link, sign in with your email and enter the code. Then share the code with up to ${FAMILY_SEATS - 1} family members: each one signs in with their own email and enters it.`,
+    familyExpires: (day: string) => `Redeem it first by ${day}. After that, family members can join any time.`,
   },
   es: {
     receiptSubject: (name: string) => `Tu regalo de Polingual para ${name}`,
@@ -376,6 +401,12 @@ const COPY = {
     how: "Abre el enlace, inicia sesión con tu correo y escribe el código. Tu año empieza el día que lo canjeas.",
     expires: (day: string) => `Canjéalo antes del ${day}.`,
     giftWhy: (from: string) => `Recibes este único correo porque ${from} te compró un regalo y nos dio tu dirección. No le enviamos publicidad. Para eliminarla, escribe a privacy@polingual.com.`,
+    familyReceiptSubject: (name: string) => `Tu regalo Polingual Familia de por vida para ${name}`,
+    familyReceiptLead: (name: string) => `Gracias. Le regalaste a ${name} y a su familia el plan Familia de Polingual de por vida, para hasta ${FAMILY_SEATS} personas.`,
+    familySubject: (name: string) => `${name}, Polingual Familia de por vida es tuyo`,
+    familyLead: (name: string, from: string) => `${name}, ${from} le regaló a tu familia Polingual de por vida, la app para aprender varios idiomas a la vez. Hasta ${FAMILY_SEATS} personas pueden usarla, sin renovaciones.`,
+    familyHow: `Abre el enlace, inicia sesión con tu correo y escribe el código. Luego comparte el código con hasta ${FAMILY_SEATS - 1} familiares: cada uno inicia sesión con su propio correo y lo escribe.`,
+    familyExpires: (day: string) => `Canjéalo primero antes del ${day}. Después, tu familia puede unirse cuando quiera.`,
   },
 } as const;
 
@@ -387,11 +418,12 @@ export function renderReceipt(gift: GiftRow, postalAddress: string): GiftEmail {
   if (!gift.recipientEmail || !gift.recipientName || !gift.buyerEmail) throw new Error("gift has no recipient");
   const c = COPY[gift.locale];
   const amount = giftAmount(gift.amountTotal, gift.currency, gift.locale);
-  const lines = [c.receiptLead(gift.recipientName), ...(amount ? [c.paid(amount)] : []), c.arrives(gift.recipientEmail, longDay(gift.deliverOn, gift.locale)), c.help];
+  const family = gift.kind === "family";
+  const lines = [family ? c.familyReceiptLead(gift.recipientName) : c.receiptLead(gift.recipientName), ...(amount ? [c.paid(amount)] : []), c.arrives(gift.recipientEmail, longDay(gift.deliverOn, gift.locale)), c.help];
   const foot = footer(c.receiptWhy, postalAddress);
   return {
     to: gift.buyerEmail,
-    subject: c.receiptSubject(gift.recipientName),
+    subject: family ? c.familyReceiptSubject(gift.recipientName) : c.receiptSubject(gift.recipientName),
     text: `${lines.join("\n\n")}\n\n${foot.text}\n`,
     html: `<div style="${BOX}">${lines.map((l) => `<p>${escapeHtml(l)}</p>`).join("")}${foot.html}</div>`,
   };
@@ -406,15 +438,18 @@ export function renderGiftEmail(gift: GiftRow, rawCode: string, site: string, po
   const c = COPY[gift.locale];
   const code = formatGiftCode(rawCode);
   const link = redeemUrl(site, gift.locale, rawCode);
-  const expires = c.expires(longDay(gift.expiresAt.slice(0, 10), gift.locale));
-  const lead = c.giftLead(gift.recipientName, gift.buyerEmail);
+  const family = gift.kind === "family";
+  const day = longDay(gift.expiresAt.slice(0, 10), gift.locale);
+  const expires = family ? c.familyExpires(day) : c.expires(day);
+  const lead = family ? c.familyLead(gift.recipientName, gift.buyerEmail) : c.giftLead(gift.recipientName, gift.buyerEmail);
+  const how = family ? c.familyHow : c.how;
   const foot = footer(c.giftWhy(gift.buyerEmail), postalAddress);
   const note = gift.note ? `${c.noteLabel} ${gift.note}` : null;
   return {
     to: gift.recipientEmail,
-    subject: c.giftSubject(gift.recipientName),
-    text: [lead, ...(note ? [note] : []), `${c.codeLabel} ${code}`, `${c.redeem}: ${link}`, `${c.how} ${expires}`, foot.text, ""].join("\n\n"),
-    html: `<div style="${BOX}"><p>${escapeHtml(lead)}</p>${note ? `<p>${escapeHtml(note)}</p>` : ""}<p>${escapeHtml(c.codeLabel)}<br><span style="${CODE_STYLE}">${code}</span></p><p><a href="${escapeHtml(link)}" style="${CTA}">${escapeHtml(c.redeem)}</a></p><p>${escapeHtml(c.how)} ${escapeHtml(expires)}</p>${foot.html}</div>`,
+    subject: family ? c.familySubject(gift.recipientName) : c.giftSubject(gift.recipientName),
+    text: [lead, ...(note ? [note] : []), `${c.codeLabel} ${code}`, `${c.redeem}: ${link}`, `${how} ${expires}`, foot.text, ""].join("\n\n"),
+    html: `<div style="${BOX}"><p>${escapeHtml(lead)}</p>${note ? `<p>${escapeHtml(note)}</p>` : ""}<p>${escapeHtml(c.codeLabel)}<br><span style="${CODE_STYLE}">${code}</span></p><p><a href="${escapeHtml(link)}" style="${CTA}">${escapeHtml(c.redeem)}</a></p><p>${escapeHtml(how)} ${escapeHtml(expires)}</p>${foot.html}</div>`,
   };
 }
 
@@ -433,6 +468,7 @@ export async function handleGiftCheckout(deps: GiftCheckoutDeps, body: unknown):
   const parsed = parseGiftRequest(body, deps.now());
   if (await deps.limited([`ip:${deps.ip}`, ...(parsed.ok ? [`buyer:${parsed.req.buyerEmail}`] : [])])) return { status: 429, body: { error: "too_many_requests" } };
   if (!parsed.ok) return { status: 400, body: { error: parsed.error } };
+  if (!kindPrice(cfg, parsed.req.kind)) return { status: 503, body: { error: "gifts_unavailable" } };
   const s = await deps.createSession(cfg, giftForm(cfg, parsed.req));
   if (!s.url) return { status: 502, body: { error: "checkout_failed" } };
   return { status: 200, body: { url: s.url, id: s.id } };
@@ -442,7 +478,7 @@ export interface GiftFulfilDeps {
   store: () => GiftStore | null;
   site: () => string;
   postalAddress: () => string | null;
-  price: () => string | null;
+  price: (kind: GiftKind) => string | null;
   lineItems: (sessionId: string) => Promise<LineItem[] | null>;
   paymentState: (paymentIntent: string) => Promise<PaymentState | null>;
   isGiftPayment: (paymentIntent: string) => Promise<boolean | null>;
@@ -520,7 +556,7 @@ export async function handleGiftEvent(deps: GiftFulfilDeps, event: unknown): Pro
   if (!purchase) return { status: 200, body: { received: true, ignored: true } };
   const store = deps.store();
   const postal = deps.postalAddress();
-  const price = deps.price();
+  const price = deps.price(purchase.kind);
   if (!store || !postal || !price) return { status: 503, body: { error: "gifts_unavailable" } };
   const items = await deps.lineItems(purchase.sessionId);
   if (!items) return { status: 502, body: { error: "price_check_failed" } };
@@ -572,7 +608,7 @@ export interface RedeemDeps {
   now: () => number;
 }
 
-const REDEEM_STATUS: Record<RedeemOutcome, number> = { redeemed: 200, already: 200, used: 409, expired: 410, invalid: 404, subscribed: 409, void: 410 };
+const REDEEM_STATUS: Record<RedeemOutcome, number> = { redeemed: 200, already: 200, used: 409, expired: 410, invalid: 404, subscribed: 409, void: 410, full: 409 };
 
 export async function handleRedeem(deps: RedeemDeps, body: unknown): Promise<HandlerResult> {
   const store = deps.store();

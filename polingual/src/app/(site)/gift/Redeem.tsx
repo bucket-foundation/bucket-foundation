@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import SignIn from "@/app/(site)/app/SignIn";
 import { appAuth } from "@/lib/app/auth";
-import { giftCopy, giftDay, redeemGift, type GiftLang } from "@/lib/gift";
+import { giftCopy, giftDone, redeemGift, type GiftLang } from "@/lib/gift";
 import { Button, ButtonLink, Field, Input, Sheet, Stack } from "@/ui";
 
 type State = { kind: "checking" } | { kind: "signed-out" } | { kind: "ready" } | { kind: "busy" } | { kind: "done"; until: string | null };
@@ -46,7 +46,7 @@ export default function Redeem({ lang }: { lang: GiftLang }) {
   if (state.kind === "done") {
     return (
       <Stack>
-        <p role="status" data-testid="gift-redeemed">{c.done(giftDay(state.until, lang))}</p>
+        <p role="status" data-testid="gift-redeemed">{giftDone(state.until, lang)}</p>
         <ButtonLink href="/app">{c.open}</ButtonLink>
       </Stack>
     );
