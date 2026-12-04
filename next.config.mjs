@@ -24,6 +24,8 @@ const nextConfig = {
 
   outputFileTracingIncludes: {
     "/api/polingual": ["./_intake/photons/all.json"],
+    "/api/academy/polyboard/move": ["./src/lib/academy/polyboard-words/*.txt.gz"],
+    "/api/academy/polyboard/create": ["./src/lib/academy/polyboard-words/*.txt.gz"],
     "/api/photon/**": ["./_intake/photons/all.json"],
     "/decks/[file]": ["./decks/catalog.json", "./decks/catalog.json.sig"],
     "/api/canon/search": [

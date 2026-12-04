@@ -1,7 +1,14 @@
+import { playMeta } from "@/lib/play-guides";
+import GameGuide from "../GameGuide";
 import WordGroups from "./WordGroups";
 
-export const metadata = { title: "Word Groups" };
+export const metadata = playMeta("word-groups");
 
 export default function Page() {
-  return <WordGroups />;
+  return (
+    <>
+      <WordGroups />
+      <GameGuide slug="word-groups" />
+    </>
+  );
 }

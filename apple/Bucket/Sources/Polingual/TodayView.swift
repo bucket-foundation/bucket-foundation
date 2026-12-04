@@ -8,6 +8,9 @@ struct TodayView: View {
     @Environment(\.scenePhase) private var phase
     @State private var path = NavigationPath()
     @State private var session: StudyLaunch?
+    @State private var chain: TodayChain?
+    @State private var mark = 0
+    @State private var visible = false
     @State private var picking = false
     @State private var dropTarget: String?
     @AppStorage("bucket.today.order") private var order = ""
@@ -136,8 +139,63 @@ struct TodayView: View {
     var streak: Double { live.days }
 
     func startNext() {
-        guard let next = nextUp(Date().timeIntervalSince1970 * 1000) ?? items.first else { return }
+        let now = Date().timeIntervalSince1970 * 1000
+        if chain?.stale(today: dayKey(now)) == true { chain = nil }
+        if let c = chain, !c.finished, let id = c.current, let item = items.first(where: { $0.id == id }) {
+            begin(item, now)
+            return
+        }
+        if let c = TodayChain(TodayChain.pick(setCandidates(now).map { ($0.id, stepKind($0)) }), day: dayKey(now)), let id = c.current, let item = items.first(where: { $0.id == id }) {
+            chain = c
+            begin(item, now)
+            return
+        }
+        guard let next = nextUp(now) ?? items.first else { return }
         open(next)
+    }
+
+    func begin(_ item: Item, _ now: Double) {
+        mark = studied(item, now)
+        chain?.began()
+        open(item)
+    }
+
+    func setCandidates(_ now: Double) -> [Item] {
+        let open = items.filter { hasWork($0, now) }
+        return open.isEmpty ? fallback : open
+    }
+
+    func stepKind(_ item: Item) -> TodayStepKind {
+        switch item {
+        case .deck, .lang: .study
+        case .read, .activity(.reading), .activity(.listen), .activity(.watch): .read
+        case .game: .play
+        case .activity: .other
+        }
+    }
+
+    func returned() {
+        guard path.isEmpty, session == nil, var c = chain, c.awaiting, let id = c.current else { return }
+        let now = Date().timeIntervalSince1970 * 1000
+        let progressed = items.first { $0.id == id }.map { studied($0, now) > mark || plan.isDone($0.id) } ?? true
+        let more = c.returned(progressed: progressed)
+        if c.finished { haptic(true) }
+        guard more, let next = c.current, items.contains(where: { $0.id == next }) else {
+            chain = more ? nil : (c.finished ? nil : c)
+            return
+        }
+        chain = c
+        Task {
+            try? await Task.sleep(for: .milliseconds(450))
+            guard visible, path.isEmpty, session == nil, chain?.current == next, chain?.awaiting == false, let nextItem = items.first(where: { $0.id == next }) else { return }
+            begin(nextItem, Date().timeIntervalSince1970 * 1000)
+        }
+    }
+
+    func setTitles(_ now: Double) -> [String] {
+        let live = chain.flatMap { $0.stale(today: dayKey(now)) ? nil : $0 }
+        let ids = live?.ids ?? TodayChain.pick(setCandidates(now).map { ($0.id, stepKind($0)) })
+        return ids.compactMap { id in items.first { $0.id == id }?.title }
     }
 
     func nextUp(_ now: Double) -> Item? {
@@ -186,6 +244,7 @@ struct TodayView: View {
         case .activity(.watch): path.append(TodayRoute.content(.watch))
         case .activity(.alphabet(let lang)):
             if let system = alphabetSystem(lang) { path.append(LangRoute.alphabet(system.id, lang)) }
+        case .activity(.reading(let lang)): path.append(TodayRoute.reading(lang))
         }
     }
 
@@ -214,6 +273,7 @@ struct TodayView: View {
         case .activity(.listen): return String(localized: "Listen for 2 minutes")
         case .activity(.watch): return String(localized: "Watch for 1 minute")
         case .activity(.alphabet): return resting(item, now) ? String(localized: "No letters due") : String(localized: "Finish one round")
+        case .activity(.reading): return String(localized: "Read one short passage")
         default: return String(localized: "Read for 30 seconds")
         }
     }
@@ -239,12 +299,13 @@ struct TodayView: View {
         case .activity(.listen): "dot.radiowaves.left.and.right"
         case .activity(.watch): "play.rectangle"
         case .activity(.alphabet): "character.book.closed"
+        case .activity(.reading): "book"
         default: nil
         }
         let branch: String? = if case .deck(let w) = item { w.entry.id } else { nil }
         let flags: [String] = switch item {
         case .lang(let s): s.targets
-        case .activity(.alphabet(let lang)): [lang]
+        case .activity(.alphabet(let lang)), .activity(.reading(let lang)): [lang]
         default: []
         }
         let look: TileLook = switch item {
@@ -255,6 +316,7 @@ struct TodayView: View {
         case .activity(.listen): TodayLooks.listen
         case .activity(.watch): TodayLooks.watch
         case .activity(.alphabet): TodayLooks.alphabet
+        case .activity(.reading): TodayLooks.reading
         }
         let share = did + (count ?? 0)
         return TodayWidget(symbol: symbol, branch: branch, flags: flags, title: item.title, detail: detail(item, now), left: badge(item, work), progress: done ? 1 : share > 0 ? Double(did) / Double(share) : 0, done: done, look: look, dragId: item.id) { open(item) }
@@ -296,7 +358,7 @@ struct TodayView: View {
         #else
         let status = real
         #endif
-        return TodayHero(status: status, done: planned.count - pending.count, total: planned.count, next: nextUp(now)?.title, languagesOnly: subjects == nil, start: startNext, browse: { picking = true })
+        return TodayHero(status: status, done: planned.count - pending.count, total: planned.count, next: nextUp(now)?.title, languagesOnly: subjects == nil, set: setTitles(now), step: chain.flatMap { $0.stale(today: dayKey(now)) ? nil : $0.position }, start: startNext, browse: { picking = true })
     }
 
     var body: some View {
@@ -372,12 +434,15 @@ struct TodayView: View {
             .plChrome()
             .toolbar { ToolbarItem(placement: .primaryAction) { ScreenShareButton() } }
             .sheet(item: $session) { subjects?.study($0) }
+            .onChange(of: path.count) { _, n in if n == 0 { returned() } }
+            .onChange(of: session == nil) { _, closed in if closed { returned() } }
             .sheet(isPresented: $picking) { TodayPicker(subjects: subjects?.decks) }
             .langDestinations(path: $path)
             .navigationDestination(for: TodayRoute.self) { route in
                 switch route {
                 case .game(let game): game.screen
                 case .read(let topic): ReadView(topic: topic, langs: langs.gameLangs.isEmpty ? ["es", "fr"] : langs.gameLangs)
+                case .reading(let lang): TodayReading(lang: lang)
                 case .content(let kind): ContentHub(embedded: true, start: kind, fromToday: true).fullHeightSession()
                 case .translate: TranslateScreen()
                 }
@@ -423,6 +488,8 @@ struct TodayView: View {
                 session = StudyLaunch(entry: entry, deck: deck)
             }
         }
+        .onAppear { visible = true }
+        .onDisappear { visible = false }
         .modifier(MilestoneMoments(ready: loaded && session == nil && !picking && path.isEmpty))
     }
 }

@@ -31,7 +31,8 @@ export interface ApnsTransport {
 
 export interface PushPayload {
   aps: { alert: { body: string }; sound: string; "thread-id": string };
-  group: string;
+  group?: string;
+  polyboard?: string;
 }
 
 export interface SendResult {

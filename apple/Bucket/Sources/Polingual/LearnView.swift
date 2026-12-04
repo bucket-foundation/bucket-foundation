@@ -273,7 +273,7 @@ struct ContentSection: View {
     var body: some View {
         Section {
             LazyVGrid(columns: learnColumns, spacing: 14) {
-                LearnTile(title: ContentKind.read.title, detail: String(localized: "Side by side in \(names)"), face: PL.malachite, lip: PL.malachiteDeep, open: { open(.content(.read)) }) {
+                LearnTile(title: ContentKind.read.title, detail: String(localized: "Side by side in \(names)"), face: PL.malachite, lip: PL.malachiteDeep, item: langs.gameLangs.first.map { .activity(.reading($0)) }, open: { open(.content(.read)) }) {
                     LearnSymbol(name: "book")
                 }
                 LearnTile(title: ContentKind.listen.title, detail: String(localized: "Live radio in \(names)"), face: PL.vermilion, lip: PL.vermilionDeep, item: .activity(.listen), open: { open(.content(.listen)) }) {

@@ -191,6 +191,7 @@ struct Studio: View {
         .linkTabs($tab)
         .onReceive(NotificationCenter.default.publisher(for: .startStudy)) { _ in tab = .today }
         .onReceive(NotificationCenter.default.publisher(for: .openToday)) { _ in tab = .today }
+        .polyboardPushSheet()
         #if DEBUG && os(iOS)
         .task {
             if let start = PolingualLaunch.value("-startTab").flatMap(AppTab.init(rawValue:)) { tab = start }
