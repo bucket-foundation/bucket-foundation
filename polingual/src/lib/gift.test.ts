@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { footerLinks, giftFooterLink } from "../app/site";
 import { siteLocale } from "../app/(site)/word/views";
-import { GIFT_CLOSED, GIFT_LANGS, giftCopy, giftDay, giftError, giftMeta, giftPath, loadGiftStatus, redeemGift, startGiftCheckout } from "./gift";
+import { FAMILY_SEATS, GIFT_CLOSED, GIFT_LANGS, giftCopy, giftDay, giftDone, giftError, giftMeta, giftPath, loadGiftStatus, redeemGift, startGiftCheckout } from "./gift";
 
 type Call = { url: string; init: RequestInit };
 
@@ -36,7 +36,9 @@ test("no price is written into the page copy", () => {
 });
 
 test("the gift status stays closed unless the API says open with a price", async () => {
-  assert.deepEqual(await loadGiftStatus(stub(200, { open: true, price: "$00 test" })), { open: true, price: "$00 test" });
+  assert.deepEqual(await loadGiftStatus(stub(200, { open: true, price: "$00 test" })), { open: true, price: "$00 test", family: null });
+  assert.deepEqual(await loadGiftStatus(stub(200, { open: true, price: "$00 test", family: "$11 test" })), { open: true, price: "$00 test", family: "$11 test" });
+  assert.deepEqual(await loadGiftStatus(stub(200, { open: false, price: null, family: "$11 test" })), GIFT_CLOSED);
   assert.deepEqual(await loadGiftStatus(stub(200, { open: true, price: null })), GIFT_CLOSED);
   assert.deepEqual(await loadGiftStatus(stub(200, { open: false, price: null })), GIFT_CLOSED);
   assert.deepEqual(await loadGiftStatus(stub(503, {})), GIFT_CLOSED);
@@ -96,4 +98,14 @@ test("the footer shows Gift only while the gift price env var is set", () => {
   assert.deepEqual(off, ["play", "words", "guides", "teachers", "privacy", "terms", "support", "appstore"]);
   assert.deepEqual(footerLinks(es, on).map((l) => l.key), ["play", "words", "guides", "teachers", "gift", "privacy", "terms", "support", "appstore"]);
   assert.equal(footerLinks(es, on).find((l) => l.key === "gift")?.href, "/es/gift");
+});
+
+test("the family gift names its seats, says forever on redeem and maps a full code", () => {
+  assert.equal(FAMILY_SEATS, 6);
+  assert.match(giftCopy("en").kindFamily("$00 test"), /Family plan for life, up to 6 people, \$00 test$/);
+  assert.match(giftCopy("es").kindFamily("$00 test"), /plan Familia de por vida, hasta 6 personas/);
+  assert.equal(giftDone(null, "en"), giftCopy("en").doneForever);
+  assert.equal(giftDone("2027-12-01T15:00:00.000Z", "en"), "Your gift is active until December 1, 2027.");
+  assert.equal(giftError("en", "full"), "All 6 places on this family gift are taken.");
+  assert.equal(giftError("es", "bad_kind"), "Elige un regalo.");
 });

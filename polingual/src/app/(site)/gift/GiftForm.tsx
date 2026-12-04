@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { GIFT_CLOSED, giftCopy, loadGiftStatus, NAME_MAX, NOTE_MAX, startGiftCheckout, type GiftLang, type GiftStatus } from "@/lib/gift";
-import { Button, Field, Input, Sheet, Stack } from "@/ui";
+import { GIFT_CLOSED, giftCopy, loadGiftStatus, NAME_MAX, NOTE_MAX, startGiftCheckout, type GiftKind, type GiftLang, type GiftStatus } from "@/lib/gift";
+import { Button, Field, Input, Select, Sheet, Stack } from "@/ui";
 
 function today(): string {
   return new Date().toISOString().slice(0, 10);
@@ -14,10 +14,15 @@ export default function GiftForm({ lang }: { lang: GiftLang }) {
   const [paid, setPaid] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [kind, setKind] = useState<GiftKind>("yearly");
 
   useEffect(() => {
-    setPaid(new URLSearchParams(window.location.search).get("paid") === "1");
-    void loadGiftStatus().then(setStatus);
+    const search = new URLSearchParams(window.location.search);
+    setPaid(search.get("paid") === "1");
+    void loadGiftStatus().then((s) => {
+      setStatus(s);
+      if (s.family && search.get("kind") === "family") setKind("family");
+    });
   }, []);
 
   async function submit(e: FormEvent<HTMLElement>) {
@@ -36,7 +41,16 @@ export default function GiftForm({ lang }: { lang: GiftLang }) {
   return (
     <Sheet as="form" onSubmit={submit} data-testid="gift-form">
       <Stack>
-        {status.price ? <p data-testid="gift-price">{c.price(status.price)}</p> : null}
+        {status.price && status.family ? (
+          <Field label={c.kind} hint={kind === "family" ? c.familyHint : undefined}>
+            <Select name="kind" value={kind} onChange={(e) => setKind(e.target.value === "family" ? "family" : "yearly")} data-testid="gift-kind">
+              <option value="yearly">{c.kindYearly(status.price)}</option>
+              <option value="family">{c.kindFamily(status.family)}</option>
+            </Select>
+          </Field>
+        ) : status.price ? (
+          <p data-testid="gift-price">{c.price(status.price)}</p>
+        ) : null}
         <Field label={c.buyerEmail} hint={c.buyerHint}>
           <Input name="buyerEmail" type="email" autoComplete="email" required />
         </Field>

@@ -3,7 +3,7 @@ import { entitlementStoreConfigured } from "./entitlement-store";
 import { layeredLimiter } from "../capture/handler";
 import { rateLimiter } from "../download/handler";
 import { getMarkStore, sharedRateLimiter } from "../download/marks";
-import { escapeHtml, GIFT_PRODUCT, giftConfig, giftMailConfig, isGiftPaymentFrom, paymentStateFrom, type AttentionReason, type GiftAttention, type GiftPurchase, type PaymentState, type GiftEmail, type GiftLocale, type GiftMailConfig, type GiftRow, type GiftStore, type LineItem, type RedeemOutcome, type VoidReason } from "./polingual-gift";
+import { escapeHtml, GIFT_PRODUCT, giftConfig, kindPrice, type GiftKind, giftMailConfig, isGiftPaymentFrom, paymentStateFrom, type AttentionReason, type GiftAttention, type GiftPurchase, type PaymentState, type GiftEmail, type GiftLocale, type GiftMailConfig, type GiftRow, type GiftStore, type LineItem, type RedeemOutcome, type VoidReason } from "./polingual-gift";
 
 let bucket: SupabaseClient | null = null;
 
@@ -15,7 +15,7 @@ function client(): SupabaseClient {
 }
 
 const COLUMNS =
-  "id,stripe_event_id,stripe_session_id,stripe_payment_intent,paid_at,buyer_email,recipient_email,recipient_name,note,deliver_on,deliver_after,locale,amount_subtotal,amount_total,currency,expires_at,receipt_sent_at,delivered_at,redeemed_at,voided_at,void_reason,attention_reason";
+  "id,stripe_event_id,stripe_session_id,stripe_payment_intent,paid_at,buyer_email,recipient_email,recipient_name,note,deliver_on,deliver_after,locale,amount_subtotal,amount_total,currency,expires_at,receipt_sent_at,delivered_at,redeemed_at,voided_at,void_reason,attention_reason,kind";
 
 interface DbGift {
   id: string;
@@ -40,6 +40,7 @@ interface DbGift {
   voided_at: string | null;
   void_reason: string | null;
   attention_reason: string | null;
+  kind: string;
 }
 
 export function giftFromDb(r: DbGift): GiftRow {
@@ -66,10 +67,11 @@ export function giftFromDb(r: DbGift): GiftRow {
     voidedAt: r.voided_at,
     voidReason: (r.void_reason as VoidReason | null) ?? null,
     attentionReason: (r.attention_reason as AttentionReason | null) ?? null,
+    kind: r.kind === "family" ? "family" : "yearly",
   };
 }
 
-const OUTCOMES: readonly RedeemOutcome[] = ["redeemed", "already", "used", "expired", "invalid", "subscribed", "void"];
+const OUTCOMES: readonly RedeemOutcome[] = ["redeemed", "already", "used", "expired", "invalid", "subscribed", "void", "full"];
 const VOID_OUTCOMES = ["voided", "already", "held"] as const;
 
 export function supabaseGiftStore(): GiftStore | null {
@@ -96,6 +98,7 @@ export function supabaseGiftStore(): GiftStore | null {
       amount_subtotal: p.amountSubtotal,
       amount_total: p.amountTotal,
       currency: p.currency,
+      kind: p.kind,
       ...extra,
     };
     const { error } = await table().upsert(row, { onConflict: "stripe_session_id", ignoreDuplicates: true });
@@ -247,7 +250,7 @@ export function giftFulfilDeps(env: Record<string, string | undefined> = process
     store: supabaseGiftStore,
     site: () => (env.POLINGUAL_SITE_URL ?? "https://www.polingual.com").replace(/\/$/, ""),
     postalAddress: () => mail?.postalAddress ?? null,
-    price: () => cfg?.price ?? null,
+    price: (kind: GiftKind) => (cfg ? kindPrice(cfg, kind) : null),
     lineItems: async (sessionId: string) => (cfg ? fetchLineItems(cfg.secretKey, sessionId) : null),
     paymentState: async (paymentIntent: string) => (cfg ? fetchPaymentState(cfg.secretKey, paymentIntent) : null),
     isGiftPayment: async (paymentIntent: string) => (cfg ? fetchIsGiftPayment(cfg.secretKey, paymentIntent) : null),

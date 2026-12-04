@@ -6,6 +6,8 @@ export type GiftLang = "en" | "es";
 export const GIFT_LANGS: readonly GiftLang[] = ["en", "es"];
 export const NOTE_MAX = 300;
 export const NAME_MAX = 80;
+export const FAMILY_SEATS = 6;
+export type GiftKind = "yearly" | "family";
 
 export function giftPath(lang: GiftLang, tail: "" | "/redeem" = ""): string {
   return `${lang === "es" ? "/es" : ""}/gift${tail}`;
@@ -17,6 +19,10 @@ const EN = {
   title: "Give a year of Polingual",
   lede: "One year of Polingual on the web at polingual.com. You pay once. We email a gift code to the person you choose on the day you pick.",
   price: (p: string) => `${p}, paid once.`,
+  kind: "Gift",
+  kindYearly: (p: string) => `One year for one person, ${p}`,
+  kindFamily: (p: string) => `Holiday gift: Family plan for life, up to ${FAMILY_SEATS} people, ${p}`,
+  familyHint: `Paid once, no renewals. One code opens Polingual on the web for up to ${FAMILY_SEATS} family members, each with their own account.`,
   buyerEmail: "Your email",
   buyerHint: "Your receipt goes here.",
   recipientName: "Their name",
@@ -38,6 +44,7 @@ const EN = {
   redeeming: "Redeeming",
   signIn: { label: "Polingual gift", title: "Sign in to redeem", intro: "Use the email you want the gift on. We send a one-time code." },
   done: (day: string) => `Your gift is active until ${day}.`,
+  doneForever: `Your Family plan for life is active. Share the code with up to ${FAMILY_SEATS - 1} family members so each can redeem it on their own account.`,
   open: "Start learning",
   errors: {
     bad_buyer_email: "Enter your email like name@example.com.",
@@ -53,6 +60,8 @@ const EN = {
     expired: "That code has expired. Write to support@polingual.com.",
     void: "That gift was refunded, so the code is closed. Write to support@polingual.com.",
     subscribed: "You already have a Polingual subscription. Keep the code for later or pass it to a friend.",
+    full: `All ${FAMILY_SEATS} places on this family gift are taken.`,
+    bad_kind: "Pick a gift.",
     unauthorized: "Sign in first, then redeem.",
     offline: "No connection. Check your network and try again.",
     fallback: "That did not go through. Try again in a minute.",
@@ -65,6 +74,10 @@ const ES: typeof EN = {
   title: "Regala un año de Polingual",
   lede: "Un año de Polingual en la web, en polingual.com. Pagas una vez. Enviamos un código de regalo a quien elijas, el día que elijas.",
   price: (p: string) => `${p}, un solo pago.`,
+  kind: "Regalo",
+  kindYearly: (p: string) => `Un año para una persona, ${p}`,
+  kindFamily: (p: string) => `Regalo de fiestas: plan Familia de por vida, hasta ${FAMILY_SEATS} personas, ${p}`,
+  familyHint: `Un solo pago, sin renovaciones. Un código abre Polingual en la web para hasta ${FAMILY_SEATS} familiares, cada uno con su propia cuenta.`,
   buyerEmail: "Tu correo",
   buyerHint: "Aquí llega tu recibo.",
   recipientName: "Su nombre",
@@ -86,6 +99,7 @@ const ES: typeof EN = {
   redeeming: "Canjeando",
   signIn: { label: "Regalo de Polingual", title: "Inicia sesión para canjear", intro: "Usa el correo donde quieres el regalo. Enviamos un código de un solo uso." },
   done: (day: string) => `Tu regalo está activo hasta el ${day}.`,
+  doneForever: `Tu plan Familia de por vida está activo. Comparte el código con hasta ${FAMILY_SEATS - 1} familiares para que cada uno lo canjee en su propia cuenta.`,
   open: "Empezar a aprender",
   errors: {
     bad_buyer_email: "Escribe tu correo, como nombre@ejemplo.com.",
@@ -101,6 +115,8 @@ const ES: typeof EN = {
     expired: "Ese código venció. Escribe a support@polingual.com.",
     void: "Ese regalo se reembolsó y el código quedó cerrado. Escribe a support@polingual.com.",
     subscribed: "Ya tienes una suscripción de Polingual. Guarda el código o dáselo a un amigo.",
+    full: `Las ${FAMILY_SEATS} plazas de este regalo familiar ya están ocupadas.`,
+    bad_kind: "Elige un regalo.",
     unauthorized: "Inicia sesión y luego canjea.",
     offline: "Sin conexión. Revisa tu red y prueba otra vez.",
     fallback: "No se completó. Prueba otra vez en un minuto.",
@@ -135,16 +151,17 @@ export function giftMeta(lang: GiftLang, tail: "" | "/redeem"): Metadata {
 export interface GiftStatus {
   open: boolean;
   price: string | null;
+  family: string | null;
 }
 
-export const GIFT_CLOSED: GiftStatus = { open: false, price: null };
+export const GIFT_CLOSED: GiftStatus = { open: false, price: null, family: null };
 
 export async function loadGiftStatus(f: typeof fetch = fetch): Promise<GiftStatus> {
   try {
     const r = await f("/api/academy/gift", { cache: "no-store" });
-    const b = (await r.json().catch(() => null)) as { open?: unknown; price?: unknown } | null;
+    const b = (await r.json().catch(() => null)) as { open?: unknown; price?: unknown; family?: unknown } | null;
     if (!r.ok || b?.open !== true || typeof b.price !== "string" || !b.price) return GIFT_CLOSED;
-    return { open: true, price: b.price };
+    return { open: true, price: b.price, family: typeof b.family === "string" && b.family ? b.family : null };
   } catch {
     return GIFT_CLOSED;
   }
@@ -175,6 +192,11 @@ export async function redeemGift(code: string, token: string | null, lang: GiftL
   const outcome = typeof r.body.outcome === "string" ? r.body.outcome : typeof r.body.error === "string" ? r.body.error : undefined;
   if (r.status !== 200) return { ok: false, error: giftError(lang, outcome) };
   return { ok: true, value: typeof r.body.until === "string" ? r.body.until : null };
+}
+
+export function giftDone(until: string | null, lang: GiftLang): string {
+  const day = giftDay(until, lang);
+  return day ? giftCopy(lang).done(day) : giftCopy(lang).doneForever;
 }
 
 export function giftDay(iso: string | null, lang: GiftLang): string {

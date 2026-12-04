@@ -10,7 +10,8 @@ q "create schema if not exists auth; create table if not exists auth.users (id u
 for r in anon authenticated service_role; do q "do \$\$ begin create role $r; exception when duplicate_object then null; end \$\$"; done
 psql "$DB" -v ON_ERROR_STOP=1 -qX -f "$here/20261118110000_academy_entitlements.sql" >/dev/null 2>&1
 psql "$DB" -v ON_ERROR_STOP=1 -qX -f "$here/20261118120000_polingual_gifts.sql" >/dev/null
-q "truncate bucket.polingual_gifts, bucket.polingual_gift_voids, bucket.academy_entitlements; delete from auth.users"
+psql "$DB" -v ON_ERROR_STOP=1 -qX -f "$here/20261204120000_polingual_family_gift.sql" >/dev/null
+q "truncate bucket.polingual_gift_seats, bucket.polingual_gifts, bucket.polingual_gift_voids, bucket.academy_entitlements; delete from auth.users"
 A=00000000-0000-4000-8000-00000000000a
 B=00000000-0000-4000-8000-00000000000b
 C=00000000-0000-4000-8000-00000000000c
@@ -87,4 +88,30 @@ q "insert into bucket.polingual_gifts (stripe_event_id, stripe_session_id, paid_
 [ "$(q "select count(*) from bucket.polingual_gifts where attention_reason is not null and stripe_payment_intent is null and voided_at is null")" = 2 ] || fail "rows with no payment intent insert through the trigger"
 [ "$(q "select count(*) from information_schema.columns where table_schema = 'bucket' and table_name = 'polingual_gifts' and column_name = 'code'")" = 0 ] || fail "no plaintext code column"
 [ "$(q "select has_table_privilege('anon', 'bucket.polingual_gifts', 'select') or has_table_privilege('authenticated', 'bucket.polingual_gifts', 'select')")" = f ] || fail "table closed to anon and authenticated"
+life() { q "select status || ' ' || (current_period_end is null) from bucket.academy_entitlements where user_id = '$1'"; }
+fam() { gift "$1" "$2"; q "update bucket.polingual_gifts set kind = 'family' where stripe_session_id = 'cs_$1'"; }
+users=()
+for i in $(seq 1 8); do u=00000000-0000-4000-8000-0000000001$(printf %02d $i); users+=($u); q "insert into auth.users values ('$u')"; done
+fam f1 2027-12-25T00:00:00Z
+for i in 0 1 2 3 4 5; do [ "$(redeem f1 ${users[$i]})" = redeemed ] || fail "family seat $i"; done
+[ "$(redeem f1 ${users[0]})" = already ] || fail "a seat holder sees already"
+[ "$(redeem f1 ${users[6]})" = full ] || fail "a seventh account is refused"
+[ "$(q "select count(*) from bucket.polingual_gift_seats")" = 6 ] || fail "six seats stored"
+[ "$(q "select redeemed_by = '${users[0]}' from bucket.polingual_gifts where stripe_session_id = 'cs_f1'")" = t ] || fail "first seat owns the gift"
+[ "$(q "select status || ' ' || plan || ' ' || (current_period_end is null) from bucket.academy_entitlements where user_id = '${users[3]}'")" = "active gift_family_lifetime true" ] || fail "a seat is lifetime"
+gift y1 2027-12-25T00:00:00Z
+[ "$(redeem y1 ${users[1]})" = subscribed ] || fail "a yearly gift leaves a lifetime seat alone"
+[ "$(life ${users[1]})" = "active true" ] || fail "lifetime seat keeps no end date"
+fam f2 2026-12-01T00:00:00Z
+[ "$(redeem f2 ${users[7]})" = expired ] || fail "an unopened family code expires"
+fam f3 2026-12-30T00:00:00Z
+[ "$(redeem f3 ${users[6]})" = redeemed ] || fail "first seat before expiry"
+[ "$(redeem f3 ${users[7]} 2028-06-01T00:00:00Z)" = redeemed ] || fail "family joins after the first seat, past the date"
+q "update bucket.academy_entitlements set plan = 'yearly', stripe_subscription = 'sub_f', current_period_end = '2027-06-01T00:00:00Z' where user_id = '${users[5]}'"
+[ "$(void f1 refund)" = "voided:true" ] || fail "family refund revokes"
+[ "$(q "select count(*) from bucket.academy_entitlements where plan = 'gift_family_lifetime' and status = 'canceled'")" = 5 ] || fail "every lifetime seat of the gift ends"
+[ "$(ends ${users[5]})" = "active 2027-06-01T00:00" ] || fail "a seat that moved to Stripe is untouched"
+[ "$(life ${users[6]})" = "active true" ] || fail "another family gift's seats stay"
+[ "$(redeem f1 ${users[7]})" = void ] || fail "voided family code is refused"
+[ "$(q "select has_table_privilege('anon', 'bucket.polingual_gift_seats', 'select') or has_table_privilege('authenticated', 'bucket.polingual_gift_seats', 'select')")" = f ] || fail "seats closed to anon and authenticated"
 echo "polingual gifts: ok"
