@@ -22,6 +22,15 @@ export function boardLang(lang: string): boolean {
   return Boolean(f && existsSync(f));
 }
 
+export const THIN_LIST = 5000;
+
+export function thinList(lang: string): boolean {
+  const set = wordSet(lang);
+  return Boolean(set && set.size < THIN_LIST);
+}
+
 export function knownWord(word: string, lang: string): boolean {
-  return wordSet(lang)?.has(word) ?? false;
+  const set = wordSet(lang);
+  if (!set) return false;
+  return set.size < THIN_LIST ? /^[a-z]{2,15}$/.test(word) : set.has(word);
 }

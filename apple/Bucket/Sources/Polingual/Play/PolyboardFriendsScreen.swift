@@ -18,14 +18,30 @@ extension Notification.Name {
     static let openPolyboard = Notification.Name("polingual.openPolyboard")
 }
 
+@MainActor
+enum PolyboardPushInbox {
+    static var pending: String?
+
+    static func deliver(_ id: String) {
+        pending = id
+        NotificationCenter.default.post(name: .openPolyboard, object: id)
+    }
+
+    static func take() -> String? {
+        defer { pending = nil }
+        return pending
+    }
+}
+
 struct PolyboardPushSheet: ViewModifier {
     @State private var matchId: String?
 
     func body(content: Content) -> some View {
         content
-            .onReceive(NotificationCenter.default.publisher(for: .openPolyboard)) { note in
-                if let id = note.object as? String { matchId = id }
+            .onReceive(NotificationCenter.default.publisher(for: .openPolyboard)) { _ in
+                if let id = PolyboardPushInbox.take() { matchId = id }
             }
+            .task { if let id = PolyboardPushInbox.take() { matchId = id } }
             .sheet(item: Binding(get: { matchId.map(PolyboardLink.init) }, set: { matchId = $0?.id })) { link in
                 NavigationStack { PolyboardFriendsScreen(startMatch: link.id) }
             }

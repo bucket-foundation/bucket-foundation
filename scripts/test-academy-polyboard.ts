@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { NextRequest } from "next/server";
 import * as groups from "../src/lib/academy/groups-server";
 import { fakeDb, type Row } from "./lobby-fake-db";
-import { knownWord, boardLang } from "../src/lib/academy/polyboard-words";
+import { boardLang, knownWord, thinList, wordSet, THIN_LIST } from "../src/lib/academy/polyboard-words";
 import { erasePolyboardUser } from "../src/lib/academy/polyboard-server";
 import {
   boardMap,
@@ -364,4 +364,40 @@ test("the app offers exactly the languages the server has word lists for", () =>
   const declared = /serverLangs: Set<String> = \[([^\]]*)\]/.exec(swift)?.[1].match(/[a-z]+/g)?.sort();
   const shipped = fs.readdirSync("src/lib/academy/polyboard-words").map((f) => f.split(".")[0]).sort();
   assert.deepEqual(declared, shipped);
+});
+
+test("a list too thin to judge accepts any well-formed word, a full list still rejects gibberish", () => {
+  assert.equal(thinList("vi"), true);
+  assert.ok((wordSet("vi")?.size ?? 0) < THIN_LIST);
+  assert.equal(knownWord("xq", "vi"), true);
+  assert.equal(knownWord("x", "vi"), false);
+  for (const l of ["en", "es", "fr", "de", "it", "pt"]) assert.equal(thinList(l), false, l);
+  assert.equal(knownWord("qzxw", "es"), false);
+});
+
+test("erase retries when another write bumps the version first", async () => {
+  const shared = { ...playing({ a: ["c"], b: ["d"] }), id: "m-race", code: "RACE22" };
+  const { db, tables } = fakeDb({ polyboard_matches: [shared] as unknown as Row[] });
+  let raced = false;
+  const racing = {
+    ...db,
+    from: (t: string) => {
+      const q = db.from(t);
+      return {
+        ...q,
+        update: (p: Row) => {
+          if (!raced) {
+            raced = true;
+            (tables.polyboard_matches[0] as Row).version = 7;
+          }
+          return (q.update as (p: Row) => unknown)(p);
+        },
+      };
+    },
+  };
+  const r = await erasePolyboardUser(racing as never, "a", NOW, () => "tomb");
+  assert.deepEqual(r, { failed: false });
+  const kept = tables.polyboard_matches[0] as unknown as MatchRow;
+  assert.equal(kept.version, 8);
+  assert.deepEqual(kept.player_ids, ["tomb", "b"]);
 });

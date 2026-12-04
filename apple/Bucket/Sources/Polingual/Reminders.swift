@@ -373,7 +373,7 @@ final class NotificationPresenter: NSObject, UNUserNotificationCenterDelegate, S
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         let info = response.notification.request.content.userInfo
         if let match = PolyboardRules.matchId(info) {
-            await MainActor.run { NotificationCenter.default.post(name: .openPolyboard, object: match) }
+            await MainActor.run { PolyboardPushInbox.deliver(match) }
             return
         }
         guard PushToken.isCheer(info) else { return }

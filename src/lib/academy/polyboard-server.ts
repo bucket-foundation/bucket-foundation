@@ -80,18 +80,33 @@ export function announceJoin(before: MatchRow, saved: MatchRow, uid: string): vo
   for (const p of saved.players) if (p.id !== uid && !p.deleted) pushLater(p.id, joinPushText(name, started), saved.id);
 }
 
+export const ERASE_TRIES = 3;
+
 export async function erasePolyboardUser(db: SupabaseClient, uid: string, now = new Date().toISOString(), tomb: () => string = () => crypto.randomUUID()): Promise<{ failed: boolean }> {
   const res = await db.from(MATCHES).select(MATCH_COLS).contains("player_ids", [uid]);
   if (res.error) return { failed: true };
-  for (const m of (res.data ?? []) as MatchRow[]) {
-    const next = scrubPlayer(m, uid, tomb(), now);
-    if (next === m) continue;
-    if (!next) {
-      if ((await db.from(MATCHES).delete().eq("id", m.id)).error) return { failed: true };
-      continue;
+  for (const first of (res.data ?? []) as MatchRow[]) {
+    let m: MatchRow | null = first;
+    let done = false;
+    for (let i = 0; i < ERASE_TRIES && m && !done; i++) {
+      const next = scrubPlayer(m, uid, tomb(), now);
+      if (next === m) break;
+      const write = next
+        ? (() => {
+            const { id: _id, code: _code, created_at: _created, ...patch } = { ...next, version: m.version + 1 };
+            return db.from(MATCHES).update(patch).eq("id", m.id).eq("version", m.version).select("id");
+          })()
+        : db.from(MATCHES).delete().eq("id", m.id).eq("version", m.version).select("id");
+      const out = await write;
+      if (out.error) return { failed: true };
+      done = ((out.data ?? []) as unknown[]).length > 0;
+      if (!done) {
+        const again = await db.from(MATCHES).select(MATCH_COLS).eq("id", m.id).maybeSingle();
+        if (again.error) return { failed: true };
+        m = again.data as MatchRow | null;
+      }
     }
-    const { id: _id, code: _code, created_at: _created, ...patch } = { ...next, version: m.version + 1 };
-    if ((await db.from(MATCHES).update(patch).eq("id", m.id)).error) return { failed: true };
+    if (m && !done && m.player_ids.includes(uid)) return { failed: true };
   }
   return { failed: false };
 }
