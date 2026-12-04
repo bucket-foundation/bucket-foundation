@@ -71,7 +71,7 @@ test("a phone signs in with an email code and round-trips a review with the web 
     const link = await admin.auth.admin.generateLink({ type: "magiclink", email });
     const code = link.data.properties?.email_otp;
     assert.ok(code, "local auth returned an email code");
-    assert.deepEqual(await phone.verifyCode(email, code!), { ok: true });
+    assert.deepEqual(await phone.verifyCode(email, code!), { ok: true, newAccount: true });
     assert.equal((await vault.get())?.user_id, uid);
 
     const webAuth = await createClient(SB, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { persistSession: false } }).auth.verifyOtp({ type: "magiclink", token_hash: (await admin.auth.admin.generateLink({ type: "magiclink", email })).data.properties!.hashed_token });
