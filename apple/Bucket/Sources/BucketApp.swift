@@ -166,6 +166,7 @@ struct RootView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: .startStudy)) { _ in tab = .today }
         .onReceive(NotificationCenter.default.publisher(for: .openToday)) { _ in tab = .today }
+        .polyboardPushSheet()
         #if DEBUG
         .task {
             if let link = Launch.value("-openLink").flatMap(URL.init(string:)) { DeepLink.shared.open(link) }
