@@ -114,7 +114,7 @@ export const PLAY_GUIDES: PlayGuide[] = [
       "A word falls toward the bottom of the board.",
       "Tap the flag of the language it is written in. On a keyboard the flags map to D, F, J and K.",
       "The fall speeds up every ten words.",
-      "One miss ends the run.",
+      "A miss ends the run. You get one continue per run.",
     ],
     practice: "The game builds recognition of spelling and script. After a few runs, letters such as ñ in Spanish and ß in German become signals you read at a glance.",
   },
