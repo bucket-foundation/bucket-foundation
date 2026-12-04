@@ -175,6 +175,7 @@ struct LanguageSections: View {
                 let made: LangSystem? = if let existing { existing } else { try? await store.create(root: r, targets: picked) }
                 guard let made else { return }
                 haptic(true)
+                TodayPlanStore.shared.add(.system(made))
                 path.append(LangRoute.system(made.id))
             }
         }

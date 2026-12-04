@@ -186,6 +186,7 @@ struct TodayView: View {
         case .activity(.watch): path.append(TodayRoute.content(.watch))
         case .activity(.alphabet(let lang)):
             if let system = alphabetSystem(lang) { path.append(LangRoute.alphabet(system.id, lang)) }
+        case .activity(.reading(let lang)): path.append(TodayRoute.reading(lang))
         }
     }
 
@@ -214,6 +215,7 @@ struct TodayView: View {
         case .activity(.listen): return String(localized: "Listen for 2 minutes")
         case .activity(.watch): return String(localized: "Watch for 1 minute")
         case .activity(.alphabet): return resting(item, now) ? String(localized: "No letters due") : String(localized: "Finish one round")
+        case .activity(.reading): return String(localized: "Read one short passage")
         default: return String(localized: "Read for 30 seconds")
         }
     }
@@ -239,12 +241,13 @@ struct TodayView: View {
         case .activity(.listen): "dot.radiowaves.left.and.right"
         case .activity(.watch): "play.rectangle"
         case .activity(.alphabet): "character.book.closed"
+        case .activity(.reading): "book"
         default: nil
         }
         let branch: String? = if case .deck(let w) = item { w.entry.id } else { nil }
         let flags: [String] = switch item {
         case .lang(let s): s.targets
-        case .activity(.alphabet(let lang)): [lang]
+        case .activity(.alphabet(let lang)), .activity(.reading(let lang)): [lang]
         default: []
         }
         let look: TileLook = switch item {
@@ -255,6 +258,7 @@ struct TodayView: View {
         case .activity(.listen): TodayLooks.listen
         case .activity(.watch): TodayLooks.watch
         case .activity(.alphabet): TodayLooks.alphabet
+        case .activity(.reading): TodayLooks.reading
         }
         let share = did + (count ?? 0)
         return TodayWidget(symbol: symbol, branch: branch, flags: flags, title: item.title, detail: detail(item, now), left: badge(item, work), progress: done ? 1 : share > 0 ? Double(did) / Double(share) : 0, done: done, look: look, dragId: item.id) { open(item) }
@@ -378,6 +382,7 @@ struct TodayView: View {
                 switch route {
                 case .game(let game): game.screen
                 case .read(let topic): ReadView(topic: topic, langs: langs.gameLangs.isEmpty ? ["es", "fr"] : langs.gameLangs)
+                case .reading(let lang): TodayReading(lang: lang)
                 case .content(let kind): ContentHub(embedded: true, start: kind, fromToday: true).fullHeightSession()
                 case .translate: TranslateScreen()
                 }

@@ -31,6 +31,10 @@ enum GameKind: String, CaseIterable, Identifiable, Hashable {
         }
     }
 
+    static let featured: [GameKind] = [.daily, .polyboard, .polyword, .wordGroups, .match, .forehead]
+
+    var featured: Bool { Self.featured.contains(self) }
+
     var oncePerDay: Bool {
         switch self {
         case .daily, .mini, .wordGroups, .polyword, .flagTiles, .shift, .atlas, .polyboard: true
@@ -333,6 +337,7 @@ struct GamesBoard: View {
     var onDark = false
     var startsSet = false
     let open: (GameKind) -> Void
+    @AppStorage("games.archiveOpen") private var archive = false
 
     var body: some View {
         VStack(spacing: 16) {
@@ -349,16 +354,14 @@ struct GamesBoard: View {
                 LobbiesTile()
                 LiveNowRow()
                 ForEach(groups.groups.compactMap { GroupQuest($0) }, id: \.group.id) { QuestCard(quest: $0) }
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 14)], spacing: 14) {
-                    ForEach(GameKind.allCases.filter { $0 != .daily }) { kind in
-                        if available(kind) || kind == .same {
-                            VStack(spacing: 6) {
-                                GameTile(kind: kind, enabled: available(kind), open: { open(kind) })
-                                if available(kind) { PlayLiveLink(kind: kind) }
-                            }
-                        }
-                    }
+                grid(GameKind.featured.filter { $0 != .daily })
+                DisclosureGroup(isExpanded: $archive) {
+                    grid(GameKind.allCases.filter { !$0.featured })
+                } label: {
+                    Text("More games").font(PL.heading.font(scale: 0.75)).foregroundStyle(onDark ? PL.paper : PL.ink)
                 }
+                .tint(onDark ? PL.paper : PL.ink)
+                .accessibilityIdentifier("games.archive")
                 Text("\(langs.gameWords.count) words from your reviews. A finished game keeps your streak. Misses come back in study.")
                     .font(PL.small.font())
                     .foregroundStyle(onDark ? PL.paper.opacity(0.85) : PL.inkDim)
@@ -366,6 +369,17 @@ struct GamesBoard: View {
             }
         }
         .task { await groups.load() }
+    }
+
+    func grid(_ kinds: [GameKind]) -> some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 14)], spacing: 14) {
+            ForEach(kinds.filter(available)) { kind in
+                VStack(spacing: 6) {
+                    GameTile(kind: kind, enabled: true, open: { open(kind) })
+                    PlayLiveLink(kind: kind)
+                }
+            }
+        }
     }
 
     func available(_ kind: GameKind) -> Bool {
