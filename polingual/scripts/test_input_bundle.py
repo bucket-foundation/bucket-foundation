@@ -199,6 +199,42 @@ class Lemma(unittest.TestCase):
         self.assertEqual((rate, [w[0] for w in wrong]), (0.5, ["casas"]))
 
 
+class ContextLemma(unittest.TestCase):
+    def lemmas(self, text, lang="de"):
+        toks = [{"surface": w, "lemma": w.lower()} for w in text.split()]
+        return [t["lemma"] for t in ib.context_lemmas(toks, ib.CONTEXT_LEMMAS.get(lang))]
+
+    def test_weiss_after_a_subject_is_wissen(self):
+        self.assertEqual(self.lemmas("Ich weiß nicht"), ["ich", "wissen", "nicht"])
+        self.assertEqual(self.lemmas("Tom weiß alles"), ["tom", "wissen", "alles"])
+        self.assertEqual(self.lemmas("Weiß er das"), ["wissen", "er", "das"])
+        self.assertEqual(self.lemmas("Und ich weiß es"), ["und", "ich", "wissen", "es"])
+        self.assertEqual(self.lemmas("Wie weiß er das"), ["wie", "wissen", "er", "das"])
+        self.assertEqual(self.lemmas("Mein Vater weiß es")[2], "wissen")
+        self.assertEqual(self.lemmas("Der Lehrer weiß alles")[2], "wissen")
+        self.assertEqual(self.lemmas("Weiß Tom das")[0], "wissen")
+        self.assertEqual(self.lemmas("Ist es wahr dass Tom es weiß")[-1], "wissen")
+
+    def test_weiss_as_a_color_keeps_its_lemma(self):
+        self.assertEqual(self.lemmas("Die Katze ist weiß sie schläft"), ["die", "katze", "ist", "weiß", "sie", "schläft"])
+        self.assertEqual(self.lemmas("Ist es weiß"), ["ist", "es", "weiß"])
+        self.assertEqual(self.lemmas("Das Weiß des Schnees"), ["das", "weiß", "des", "schnees"])
+        self.assertEqual(self.lemmas("Schwarz und weiß"), ["schwarz", "und", "weiß"])
+        self.assertEqual(self.lemmas("Sie malte die Wand weiß")[-1], "weiß")
+        self.assertEqual(self.lemmas("Ich mache es weiß")[-1], "weiß")
+        self.assertEqual(self.lemmas("Ich habe das Haus weiß gestrichen")[4], "weiß")
+        self.assertEqual(self.lemmas("Sie malte die Wand weiß an")[4], "weiß")
+        self.assertEqual(self.lemmas("ihre Haare weiß")[-1], "weiß")
+
+    def test_other_languages_are_untouched(self):
+        self.assertEqual(self.lemmas("Ich weiß nicht", lang="nl"), ["ich", "weiß", "nicht"])
+
+    def test_tokens_for_applies_the_lexicon_context(self):
+        lex = lexicon()
+        lex.context = ib.CONTEXT_LEMMAS["de"]
+        self.assertEqual([t["lemma"] for t in ib.tokens_for("Ich weiß", lex)][1], "wissen")
+
+
 class CyclicForms(unittest.TestCase):
     def test_mutual_form_targets_pick_a_base(self):
         lex_data = {
