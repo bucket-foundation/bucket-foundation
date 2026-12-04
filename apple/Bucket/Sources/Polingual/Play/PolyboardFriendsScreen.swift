@@ -288,11 +288,11 @@ struct PolyboardMatchScreen: View {
         let fresh = m.moves.last?.cells.contains(cell) == true
         return Button { tap(m, cell) } label: {
             ZStack {
-                RoundedRectangle(cornerRadius: 3).fill(letter == nil ? premiumColor(cell, m.size) : pending ? PL.ochre : fresh ? PL.maya : PL.card)
+                RoundedRectangle(cornerRadius: PL.Radius.sm).fill(letter == nil ? premiumColor(cell, m.size) : pending ? PL.ochre : fresh ? PL.maya : PL.card)
                 if let letter {
-                    Text(letter.uppercased()).font(.system(size: side * 0.55, weight: .bold, design: .rounded)).foregroundStyle(pending ? PL.paper : PL.ink)
+                    Text(letter.uppercased()).font(PL.script(side * 0.55, .bold)).foregroundStyle(pending ? PL.paper : PL.ink)
                 } else if cell == Polyboard.center(size: m.size) {
-                    Image(systemName: "star.fill").font(.system(size: side * 0.4)).foregroundStyle(PL.paper.opacity(0.6))
+                    Image(systemName: "star.fill").font(PL.icon(side * 0.4)).foregroundStyle(PL.paper.opacity(0.6))
                 }
             }
             .frame(width: side, height: side)
@@ -319,8 +319,8 @@ struct PolyboardMatchScreen: View {
             ForEach(Array(rack.enumerated()), id: \.offset) { i, letter in
                 Button { picked = picked == i ? nil : i } label: {
                     ZStack(alignment: .bottomTrailing) {
-                        Text(letter.uppercased()).font(.system(size: 24, weight: .bold, design: .rounded)).foregroundStyle(PL.ink).frame(maxWidth: .infinity, maxHeight: .infinity)
-                        Text("\(Polyboard.value(letter))").font(.system(size: 10, weight: .semibold)).foregroundStyle(PL.ink.opacity(0.75)).padding(3)
+                        Text(letter.uppercased()).font(PL.script(24, .bold)).foregroundStyle(PL.ink).frame(maxWidth: .infinity, maxHeight: .infinity)
+                        Text("\(Polyboard.value(letter))").font(PL.script(10, .semibold)).foregroundStyle(PL.ink.opacity(0.75)).padding(3)
                     }
                     .frame(width: 44, height: 44)
                     .background(picked == i ? PL.ochre : PL.card, in: .rect(cornerRadius: PL.Radius.sm))

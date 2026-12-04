@@ -1,6 +1,6 @@
-import json,sys,re
+import json,sys,os,re
 vid=sys.argv[1]; spec=sys.argv[2]
-R='/home/gian/agfarms/bucket-foundation/finance/06-youtube/videos/'+vid
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','videos',vid)
 ch=json.load(open(R+'/transcript.json')); m=json.load(open(R+'/metadata.json'))
 def sec(s):
     h,mm,x=s.split(':'); return int(h)*3600+int(mm)*60+float(x)

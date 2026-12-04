@@ -1,5 +1,5 @@
 #!/bin/bash
-ROOT=/home/gian/agfarms/bucket-foundation/finance/06-youtube
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
 LIST=${1:-$ROOT/_tools/pull-list.txt}
 STATUS=$ROOT/_tools/pull-status.txt
 LOGD=$ROOT/_tools/logs
@@ -12,7 +12,7 @@ while IFS='|' read -r tag id title dur; do
   free=$(df --output=avail -BG / | tail -1 | tr -dc 0-9)
   if [ "$free" -lt 30 ]; then echo "STOP disk $free" >> $STATUS; break; fi
   log=$LOGD/$id.log
-  python3 -W ignore /home/gian/agfarms/tools/youtube/yt.py pull "https://www.youtube.com/watch?v=$id" --out "$ROOT/videos/$id" > $log 2>&1
+  python3 -W ignore "${YT_PY:-$HOME/agfarms/tools/youtube/yt.py}" pull "https://www.youtube.com/watch?v=$id" --out "$ROOT/videos/$id" > $log 2>&1
   if [ -s "$ROOT/videos/$id/transcript.txt" ]; then
     consec=0
     sed -i '1s/^/<!-- voice-ignore-file -->\n/' "$ROOT/videos/$id/info.md"

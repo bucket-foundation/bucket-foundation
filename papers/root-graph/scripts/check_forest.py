@@ -9,7 +9,7 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_graph import entry_name  # noqa: E402
 
-ROOT = os.environ.get("ROOT_GRAPH_DIR", "/home/gian/agfarms/bucket-foundation/_intake/root-graph")
+ROOT = os.environ.get("ROOT_GRAPH_DIR", os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")), "_intake", "root-graph"))
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 SPOT = [("es", "agua", "la", "aqua"), ("fr", "lait", "la", "lac"), ("it", "latte", "la", "lac"),
