@@ -18,7 +18,8 @@ struct PolyboardFriendsButton: View {
             NavigationStack { PolyboardFriendsScreen() }
         }
         .task {
-            guard !live, let friends = lobbies.polyboardFriends() else { return }
+            guard !live else { return }
+            let friends = lobbies.polyboardFriends()
             await friends.refresh()
             live = friends.live == true
         }
