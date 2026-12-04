@@ -182,7 +182,8 @@ final class GamesUITests: XCTestCase {
             XCTAssertTrue(item.isHittable)
         }
         shot("polyboard-\(orientation)")
-        rack[0].tap()
+        if !rack[0].isSelected { rack[0].tap() }
+        XCTAssertTrue(rack[0].isSelected, "first rack tile is not picked")
         app.buttons["board-\(2 * 7 + 1)"].tap()
         app.buttons["boardPlay"].tap()
         let answered = app.staticTexts["boardProblem"].waitForExistence(timeout: 5) || app.staticTexts["boardScore"].label != "0"
