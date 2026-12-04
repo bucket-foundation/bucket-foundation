@@ -74,6 +74,52 @@ struct PolyboardTests {
         #expect(Polyboard.check(b, placed: bad, dictionary: Self.dict, used: []) == .bad(.unknown))
     }
 
+    @Test func sevenTilesEarnTheBingoBonus() {
+        let dict: [String: [BoardEntry]] = [
+            "abierto": [BoardEntry(lang: "es", form: "abierto", meaning: "open")],
+            "la": [BoardEntry(lang: "es", form: "la", meaning: "the")],
+        ]
+        let b = [Polyboard.cell(2, 0): "l"]
+        let placed = Self.board("abierto", row: 3, col: 0)
+        guard case .ok(let move) = Polyboard.check(b, placed: placed, dictionary: dict, used: ["es"]) else { Issue.record("rejected bingo"); return }
+        #expect(move.bingo)
+        #expect(move.words.map(\.word) == ["abierto", "la"])
+        #expect(move.words[0].score == 2 + 3 + 1 + 1 + 1 + 1 + 2)
+        #expect(move.words[1].score == 1 + 2)
+        #expect(move.score == 11 + 3 + Polyboard.bingoBonus)
+        let short = [Polyboard.cell(3, 0): "a"]
+        guard case .ok(let one) = Polyboard.check([Polyboard.cell(3, 1): "l"], placed: short, dictionary: ["al": dict["la"]!], used: ["es"]) else { Issue.record("rejected al"); return }
+        #expect(!one.bingo)
+        #expect(one.score == 2 + 1)
+    }
+
+    @Test func wordPremiumsCountOnlyForNewTiles() {
+        let dict: [String: [BoardEntry]] = ["so": [BoardEntry(lang: "es", form: "so", meaning: "whoa")]]
+        guard case .ok(let onCorner) = Polyboard.check([Polyboard.cell(0, 1): "o"], placed: [Polyboard.cell(0, 0): "s"], dictionary: dict, used: ["es"]) else { Issue.record("rejected corner tile"); return }
+        #expect(onCorner.score == (1 + 1) * 3)
+        guard case .ok(let besideCorner) = Polyboard.check([Polyboard.cell(0, 0): "s"], placed: [Polyboard.cell(0, 1): "o"], dictionary: dict, used: ["es"]) else { Issue.record("rejected beside corner"); return }
+        #expect(besideCorner.score == 1 + 1)
+    }
+
+    @Test func aNewLanguageDoublesOnlyItsFirstWordInAMove() {
+        var dict = Self.dict
+        dict["on"] = [BoardEntry(lang: "es", form: "on", meaning: "on")]
+        let placed = [Polyboard.cell(2, 0): "s", Polyboard.cell(2, 1): "o"]
+        guard case .ok(let move) = Polyboard.check(Self.board("noche"), placed: placed, dictionary: dict, used: []) else { Issue.record("rejected so"); return }
+        #expect(move.words.map(\.word) == ["so", "on"])
+        #expect(move.words.map(\.newLanguage) == [true, false])
+        #expect(move.score == (1 + 1) * 2 + (1 + 1))
+    }
+
+    @Test func aSingleTileBelowALetterPlaysDown() {
+        let placed = [Polyboard.cell(4, 2): "n"]
+        guard case .ok(let move) = Polyboard.check(Self.board("noche"), placed: placed, dictionary: Self.dict, used: ["fr"]) else { Issue.record("rejected on"); return }
+        #expect(move.words.map(\.word) == ["on"])
+        #expect(move.words[0].cells == [Polyboard.cell(3, 2), Polyboard.cell(4, 2)])
+        #expect(move.score == 1 + 1 * 3)
+        #expect(Polyboard.draw(Array(repeating: "a", count: Polyboard.rack), bag: ["b"]).bag == ["b"])
+    }
+
     @Test func drawFillsTheRackFromTheBag() {
         let d = Polyboard.draw(["a"], bag: ["b", "c", "d", "e", "f", "g", "h", "i"])
         #expect(d.rack == ["a", "b", "c", "d", "e", "f", "g"])
