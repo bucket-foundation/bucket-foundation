@@ -33,9 +33,15 @@ struct PolyboardGame: View {
         PlayScene(game: .polyboard, feel: feel, burst: false) {
             if let day {
                 if !entered && !round.practicing {
-                    RecordedRound(kind: .polyboard, deck: deck, practice: round.score, root: root) { start(day) }
+                    VStack(spacing: PL.Space.s3) {
+                        RecordedRound(kind: .polyboard, deck: deck, practice: round.score, root: root) { start(day) }
+                        PolyboardFriendsButton()
+                    }
                 } else if done {
-                    results(day)
+                    VStack(spacing: PL.Space.s3) {
+                        results(day)
+                        PolyboardFriendsButton()
+                    }
                 } else {
                     play(day)
                 }
@@ -235,6 +241,7 @@ struct PolyboardGame: View {
         case .line: String(localized: "Keep your tiles in one row or one column.")
         case .gap: String(localized: "Your tiles need to join into one word.")
         case .alone: String(localized: "Touch a word already on the board.")
+        case .center: String(localized: "The first word must cover the star.")
         case .unknown: String(localized: "Not a word in your languages yet.")
         }
     }
