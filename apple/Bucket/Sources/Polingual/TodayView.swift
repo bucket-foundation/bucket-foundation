@@ -10,6 +10,7 @@ struct TodayView: View {
     @State private var session: StudyLaunch?
     @State private var chain: TodayChain?
     @State private var mark = 0
+    @State private var visible = false
     @State private var picking = false
     @State private var dropTarget: String?
     @AppStorage("bucket.today.order") private var order = ""
@@ -186,7 +187,7 @@ struct TodayView: View {
         chain = c
         Task {
             try? await Task.sleep(for: .milliseconds(450))
-            guard path.isEmpty, session == nil, chain?.current == next, chain?.awaiting == false, let nextItem = items.first(where: { $0.id == next }) else { return }
+            guard visible, path.isEmpty, session == nil, chain?.current == next, chain?.awaiting == false, let nextItem = items.first(where: { $0.id == next }) else { return }
             begin(nextItem, Date().timeIntervalSince1970 * 1000)
         }
     }
@@ -487,6 +488,8 @@ struct TodayView: View {
                 session = StudyLaunch(entry: entry, deck: deck)
             }
         }
+        .onAppear { visible = true }
+        .onDisappear { visible = false }
         .modifier(MilestoneMoments(ready: loaded && session == nil && !picking && path.isEmpty))
     }
 }
