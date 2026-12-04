@@ -139,12 +139,12 @@ struct TodayView: View {
 
     func startNext() {
         let now = Date().timeIntervalSince1970 * 1000
+        if chain?.stale(today: dayKey(now)) == true { chain = nil }
         if let c = chain, !c.finished, let id = c.current, let item = items.first(where: { $0.id == id }) {
-            chain?.resume()
             begin(item, now)
             return
         }
-        if let c = TodayChain(TodayChain.pick(setCandidates(now).map { ($0.id, stepKind($0)) })), let id = c.current, let item = items.first(where: { $0.id == id }) {
+        if let c = TodayChain(TodayChain.pick(setCandidates(now).map { ($0.id, stepKind($0)) }), day: dayKey(now)), let id = c.current, let item = items.first(where: { $0.id == id }) {
             chain = c
             begin(item, now)
             return
@@ -155,6 +155,7 @@ struct TodayView: View {
 
     func begin(_ item: Item, _ now: Double) {
         mark = studied(item, now)
+        chain?.began()
         open(item)
     }
 
@@ -173,22 +174,26 @@ struct TodayView: View {
     }
 
     func returned() {
-        guard path.isEmpty, session == nil, var c = chain, let id = c.current else { return }
+        guard path.isEmpty, session == nil, var c = chain, c.awaiting, let id = c.current else { return }
         let now = Date().timeIntervalSince1970 * 1000
-        let item = items.first { $0.id == id }
-        let progressed = item.map { studied($0, now) > mark || plan.isDone($0.id) || !hasWork($0, now) } ?? true
+        let progressed = items.first { $0.id == id }.map { studied($0, now) > mark || plan.isDone($0.id) } ?? true
         let more = c.returned(progressed: progressed)
-        chain = c.finished ? nil : c
         if c.finished { haptic(true) }
-        guard more, let next = c.current, let nextItem = items.first(where: { $0.id == next }) else { return }
+        guard more, let next = c.current, items.contains(where: { $0.id == next }) else {
+            chain = more ? nil : (c.finished ? nil : c)
+            return
+        }
+        chain = c
         Task {
             try? await Task.sleep(for: .milliseconds(450))
+            guard path.isEmpty, session == nil, chain?.current == next, chain?.awaiting == false, let nextItem = items.first(where: { $0.id == next }) else { return }
             begin(nextItem, Date().timeIntervalSince1970 * 1000)
         }
     }
 
     func setTitles(_ now: Double) -> [String] {
-        let ids = chain?.ids ?? TodayChain.pick(setCandidates(now).map { ($0.id, stepKind($0)) })
+        let live = chain.flatMap { $0.stale(today: dayKey(now)) ? nil : $0 }
+        let ids = live?.ids ?? TodayChain.pick(setCandidates(now).map { ($0.id, stepKind($0)) })
         return ids.compactMap { id in items.first { $0.id == id }?.title }
     }
 
@@ -352,7 +357,7 @@ struct TodayView: View {
         #else
         let status = real
         #endif
-        return TodayHero(status: status, done: planned.count - pending.count, total: planned.count, next: nextUp(now)?.title, languagesOnly: subjects == nil, set: setTitles(now), step: chain.map(\.position), start: startNext, browse: { picking = true })
+        return TodayHero(status: status, done: planned.count - pending.count, total: planned.count, next: nextUp(now)?.title, languagesOnly: subjects == nil, set: setTitles(now), step: chain.flatMap { $0.stale(today: dayKey(now)) ? nil : $0.position }, start: startNext, browse: { picking = true })
     }
 
     var body: some View {

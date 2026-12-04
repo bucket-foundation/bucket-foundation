@@ -284,12 +284,15 @@ struct TodayPickTile: View {
     }
 }
 
+enum TodayPickerRoute: Hashable {
+    case newSet
+}
+
 struct TodayPicker: View {
     @Environment(LangStore.self) private var langs
     let subjects: [DeckEntry]?
     @Environment(\.dismiss) private var dismiss
     @State private var path = NavigationPath()
-    @State private var building = false
     @AppStorage("today.picker.widgets") private var widgets = true
     @AppStorage(SetSort.storageKey) private var setSort = SetSort.recent.rawValue
 
@@ -331,7 +334,7 @@ struct TodayPicker: View {
     }
 
     var newSet: some View {
-        Button { building = true } label: {
+        Button { path.append(TodayPickerRoute.newSet) } label: {
             Label("New language set", systemImage: "plus.circle.fill").font(PL.text(16, .bold)).frame(maxWidth: .infinity, minHeight: 44)
         }
         .buttonStyle(D8Primary())
@@ -384,7 +387,7 @@ struct TodayPicker: View {
                 if widgets { grid } else { list }
             }
             .paper()
-            .navigationDestination(isPresented: $building) {
+            .navigationDestination(for: TodayPickerRoute.self) { _ in
                 ScrollViewReader { proxy in
                     List {
                         if let corpus = langs.corpus { LanguageSections(path: $path, corpus: corpus, proxy: proxy) }

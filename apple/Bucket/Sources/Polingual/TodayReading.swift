@@ -11,10 +11,6 @@ enum TodayReadLog {
     static func mark(_ unit: String, _ defaults: UserDefaults = .standard) {
         defaults.set(Array((read(defaults).union([unit])).suffix(500)), forKey: key)
     }
-
-    static func next(_ readings: [InputReading], read: Set<String>) -> InputReading? {
-        readings.first { !read.contains($0.unit) } ?? readings.first
-    }
 }
 
 struct TodayReading: View {
@@ -32,8 +28,7 @@ struct TodayReading: View {
                     .safeAreaInset(edge: .bottom) {
                         Button("I read it") {
                             TodayReadLog.mark(reading.unit)
-                            TodayPlanStore.shared.finish(TodayActivity.reading(lang).id)
-                            dismiss()
+                            finish()
                         }
                         .buttonStyle(D8Primary())
                         .padding(PL.Space.s4)
@@ -42,7 +37,14 @@ struct TodayReading: View {
             case nil:
                 List { InputLoading() }.paper()
             case .some(let other):
-                List { InputNotice(state: other) { tries += 1 } }.paper()
+                List {
+                    InputNotice(state: other) { tries += 1 }
+                    if case .empty = other {
+                        Button("Take it off today's list") { finish() }
+                            .accessibilityIdentifier("today.reading.skip")
+                    }
+                }
+                .paper()
             }
         }
         .navigationTitle(TodayActivity.reading(lang).title)
@@ -53,10 +55,27 @@ struct TodayReading: View {
         }
     }
 
+    func finish() {
+        TodayPlanStore.shared.finish(TodayActivity.reading(lang).id)
+        dismiss()
+    }
+
     func load() async -> InputLoad<InputReading> {
-        guard case .ready(let list) = await InputConfig.repo.levels(lang), let level = list.levels.first else { return .empty }
-        switch await inputReadings(langs, lang: lang, level: level, page: InputConfig.repo.sets(lang, level: level)) {
-        case .ready(let readings): return TodayReadLog.next(readings, read: TodayReadLog.read()).map(InputLoad.ready) ?? .empty
+        switch await InputConfig.repo.levels(lang) {
+        case .ready(let list):
+            let read = TodayReadLog.read()
+            var fallback: InputReading?
+            for level in list.levels {
+                switch await inputReadings(langs, lang: lang, level: level, page: InputConfig.repo.sets(lang, level: level)) {
+                case .ready(let readings):
+                    if let fresh = readings.first(where: { !read.contains($0.unit) }) { return .ready(fresh) }
+                    fallback = fallback ?? readings.first
+                case .offline: return .offline
+                case .badData: return .badData
+                case .empty: continue
+                }
+            }
+            return fallback.map(InputLoad.ready) ?? .empty
         case .empty: return .empty
         case .offline: return .offline
         case .badData: return .badData

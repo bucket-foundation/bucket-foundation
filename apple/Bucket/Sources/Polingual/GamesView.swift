@@ -353,13 +353,16 @@ struct GamesBoard: View {
                 LiveNowRow()
                 ForEach(groups.groups.compactMap { GroupQuest($0) }, id: \.group.id) { QuestCard(quest: $0) }
                 grid(GameKind.featured.filter { $0 != .daily })
-                DisclosureGroup(isExpanded: $archive) {
-                    grid(GameKind.allCases.filter { !$0.featured })
-                } label: {
-                    Text("More games").font(PL.heading.font(scale: 0.75)).foregroundStyle(onDark ? PL.paper : PL.ink)
+                let more = GameKind.allCases.filter { !$0.featured && shown($0) }
+                if !more.isEmpty {
+                    DisclosureGroup(isExpanded: $archive) {
+                        grid(more)
+                    } label: {
+                        Text("More games").font(PL.heading.font(scale: 0.75)).foregroundStyle(onDark ? PL.paper : PL.ink)
+                            .accessibilityIdentifier("games.archive")
+                    }
+                    .tint(onDark ? PL.paper : PL.ink)
                 }
-                .tint(onDark ? PL.paper : PL.ink)
-                .accessibilityIdentifier("games.archive")
                 Text("\(langs.gameWords.count) words from your reviews. A finished game keeps your streak. Misses come back in study.")
                     .font(PL.small.font())
                     .foregroundStyle(onDark ? PL.paper.opacity(0.85) : PL.inkDim)
@@ -371,14 +374,16 @@ struct GamesBoard: View {
 
     func grid(_ kinds: [GameKind]) -> some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 14)], spacing: 14) {
-            ForEach(kinds.filter(available)) { kind in
+            ForEach(kinds.filter(shown)) { kind in
                 VStack(spacing: 6) {
-                    GameTile(kind: kind, enabled: true, open: { open(kind) })
-                    PlayLiveLink(kind: kind)
+                    GameTile(kind: kind, enabled: available(kind), open: { open(kind) })
+                    if available(kind) { PlayLiveLink(kind: kind) }
                 }
             }
         }
     }
+
+    func shown(_ kind: GameKind) -> Bool { available(kind) || kind == .same }
 
     func available(_ kind: GameKind) -> Bool {
         switch kind {

@@ -8,13 +8,23 @@ public struct TodayChain: Equatable, Sendable {
     public static let size = 3
 
     public let ids: [String]
+    public let day: String
     public private(set) var step = 0
     public private(set) var paused = false
+    public private(set) var awaiting = false
 
-    public init?(_ ids: [String]) {
+    public init?(_ ids: [String], day: String = "") {
         let picked = Array(ids.prefix(Self.size))
         guard !picked.isEmpty else { return nil }
         self.ids = picked
+        self.day = day
+    }
+
+    public func stale(today: String) -> Bool { day != today }
+
+    public mutating func began() {
+        awaiting = !finished
+        paused = false
     }
 
     public var current: String? { step < ids.count ? ids[step] : nil }
@@ -22,7 +32,8 @@ public struct TodayChain: Equatable, Sendable {
     public var position: Int { min(step + 1, ids.count) }
 
     public mutating func returned(progressed: Bool) -> Bool {
-        guard !finished else { return false }
+        guard !finished, awaiting else { return false }
+        awaiting = false
         guard progressed else {
             paused = true
             return false
