@@ -1,0 +1,249 @@
+import "./lobby-test-env";
+import test from "node:test";
+import assert from "node:assert/strict";
+import { NextRequest } from "next/server";
+import * as groups from "../src/lib/academy/groups-server";
+import { fakeDb, type Row } from "./lobby-fake-db";
+import {
+  boardMap,
+  center,
+  fullBag,
+  joinMatch,
+  matchView,
+  newMatch,
+  normalizeClaims,
+  normalizeLangs,
+  normalizePlacement,
+  passMove,
+  playGeometry,
+  playMove,
+  premium,
+  resignMatch,
+  sortViews,
+  swapMove,
+  type MatchRow,
+} from "../src/lib/academy/polyboard";
+
+const ID = "00000000-0000-4000-8000-0000000000b7";
+const NOW = "2026-12-04T10:00:00.000Z";
+const first = () => 0;
+
+function playing(racks: Record<string, string[]>, over: Partial<MatchRow> = {}): MatchRow {
+  const m = newMatch({ id: ID, creator: "a", name: "Ana", langs: ["en", "es"], seats: 2, now: NOW, code: "ABC234", random: first });
+  return {
+    ...m,
+    player_ids: ["a", "b"],
+    players: [
+      { id: "a", name: "Ana", score: 0, resigned: false, used: [] },
+      { id: "b", name: "Bo", score: 0, resigned: false, used: [] },
+    ],
+    status: "playing",
+    racks,
+    bag: m.bag.slice(0, 40),
+    ...over,
+  };
+}
+
+const place = (pairs: [number, string][]) => new Map(pairs);
+
+test("bag holds 98 tiles and the board has a symmetric premium layout", () => {
+  assert.equal(fullBag().length, 98);
+  assert.equal(premium(0, 11), "tw");
+  assert.equal(premium(120, 11), "tw");
+  assert.equal(premium(12, 11), "dw");
+  assert.equal(premium(center(11), 11), "none");
+  assert.equal(center(11), 60);
+});
+
+test("input normalizers reject malformed payloads", () => {
+  assert.deepEqual(normalizeLangs(["EN", "es", "en"]), ["en", "es"]);
+  assert.equal(normalizeLangs(["en"]), null);
+  assert.equal(normalizePlacement([{ cell: 60, letter: "a" }, { cell: 60, letter: "b" }], 11), null);
+  assert.equal(normalizePlacement([{ cell: 121, letter: "a" }], 11), null);
+  assert.equal(normalizeClaims([{ word: "CAT", lang: "en" }]), null);
+});
+
+test("the first play must cross the center and stay in one line", () => {
+  const empty = boardMap({});
+  assert.deepEqual(playGeometry(empty, place([[0, "a"], [1, "t"]]), 11), { ok: false, error: "center" });
+  assert.deepEqual(playGeometry(empty, place([[60, "a"], [72, "t"]]), 11), { ok: false, error: "line" });
+  assert.deepEqual(playGeometry(empty, place([[59, "a"], [61, "t"]]), 11), { ok: false, error: "gap" });
+  assert.equal(playGeometry(empty, place([[59, "a"], [60, "t"]]), 11).ok, true);
+});
+
+test("a play scores on the server and doubles the first word in each language", () => {
+  const m = playing({ a: ["c", "a", "t", "e", "e", "e", "e"], b: ["s", "o", "o", "o", "o", "o", "o"] });
+  const r = playMove(m, "a", place([[59, "c"], [60, "a"], [61, "t"]]), [{ word: "cat", lang: "en" }], NOW);
+  assert.ok(r.ok);
+  assert.equal(r.scored, 8);
+  assert.equal(r.match.racks.a.length, 7);
+  assert.equal(r.match.bag.length, 37);
+  assert.equal(r.match.turn, 1);
+  assert.deepEqual(r.match.players[0].used, ["en"]);
+
+  const r2 = playMove(r.match, "b", place([[71, "s"]]), [{ word: "as", lang: "es" }], NOW);
+  assert.ok(r2.ok);
+  assert.equal(r2.scored, 4);
+});
+
+test("cross words score each run and repeat languages lose the fresh bonus", () => {
+  const m = playing(
+    { a: ["e", "x", "x", "x", "x", "x", "x"], b: ["o"] },
+    { board: { "59": "c", "60": "a", "61": "t", "71": "s" }, players: [
+      { id: "a", name: "Ana", score: 8, resigned: false, used: ["en"] },
+      { id: "b", name: "Bo", score: 4, resigned: false, used: ["es"] },
+    ] },
+  );
+  const r = playMove(m, "a", place([[72, "e"]]), [{ word: "se", lang: "es" }, { word: "te", lang: "en" }], NOW);
+  assert.ok(r.ok);
+  assert.equal(r.scored, 6);
+  assert.deepEqual(r.match.players[0].used.sort(), ["en", "es"]);
+});
+
+test("the server refuses wrong turns, tiles off the rack, mislabeled words and other languages", () => {
+  const m = playing({ a: ["c", "a", "t"], b: ["d", "o", "g"] });
+  assert.deepEqual(playMove(m, "b", place([[60, "d"], [61, "o"]]), [{ word: "do", lang: "en" }], NOW), { ok: false, error: "not_your_turn" });
+  assert.deepEqual(playMove(m, "z", place([[60, "c"]]), [{ word: "c", lang: "en" }], NOW), { ok: false, error: "not_member" });
+  assert.deepEqual(playMove(m, "a", place([[60, "d"], [61, "o"]]), [{ word: "do", lang: "en" }], NOW), { ok: false, error: "not_in_rack" });
+  assert.deepEqual(playMove(m, "a", place([[60, "c"], [61, "a"]]), [{ word: "cat", lang: "en" }], NOW), { ok: false, error: "words" });
+  assert.deepEqual(playMove(m, "a", place([[60, "c"], [61, "a"]]), [{ word: "ca", lang: "fr" }], NOW), { ok: false, error: "lang" });
+});
+
+test("emptying the rack with an empty bag ends the match and moves the leftover tiles", () => {
+  const m = playing({ a: ["a", "t"], b: ["q"] }, { bag: [] });
+  const r = playMove(m, "a", place([[60, "a"], [61, "t"]]), [{ word: "at", lang: "en" }], NOW);
+  assert.ok(r.ok);
+  assert.equal(r.match.status, "done");
+  assert.equal(r.match.players[0].score, 4 + 10);
+  assert.equal(r.match.players[1].score, 0);
+});
+
+test("passes, swaps and resigns move the turn and end stalled games", () => {
+  const m = playing({ a: ["a", "b"], b: ["c"] });
+  const s = swapMove(m, "a", ["a"], NOW, first);
+  assert.ok(s.ok);
+  assert.equal(s.match.racks.a.length, 7);
+  assert.equal(s.match.bag.length, 40 - 6 + 1);
+  assert.equal(s.match.turn, 1);
+  assert.deepEqual(swapMove(playing({ a: ["a"], b: [] }, { bag: [] }), "a", ["a"], NOW), { ok: false, error: "bag_low" });
+
+  let cur = m;
+  for (let i = 0; i < 4; i++) {
+    const p = passMove(cur, i % 2 === 0 ? "a" : "b", NOW);
+    assert.ok(p.ok);
+    cur = p.match;
+  }
+  assert.equal(cur.status, "done");
+
+  const q = resignMatch(m, "b", NOW);
+  assert.ok(q.ok);
+  assert.equal(q.match.status, "done");
+  assert.deepEqual(q.match.racks.b, []);
+});
+
+test("joining fills a seat and starts the match with full racks", () => {
+  const m = newMatch({ id: ID, creator: "a", name: "Ana", langs: ["en", "es"], seats: 2, now: NOW, code: "ABC234", random: first });
+  const j = joinMatch(m, "b", "Bo", NOW);
+  assert.ok(j.ok);
+  assert.equal(j.match.status, "playing");
+  assert.equal(j.match.racks.a.length, 7);
+  assert.equal(j.match.racks.b.length, 7);
+  assert.equal(j.match.bag.length, 84);
+  assert.deepEqual(joinMatch(j.match, "c", "Cy", NOW), { ok: false, error: "match_started" });
+});
+
+test("a view shows only the caller's rack and sorts my turn first", () => {
+  const m = playing({ a: ["a"], b: ["b"] });
+  const v = matchView(m, "b");
+  assert.deepEqual(v.rack, ["b"]);
+  assert.equal(JSON.stringify(v).includes('"racks"'), false);
+  assert.equal(JSON.stringify(v).includes('"bag"'), false);
+  const views = sortViews([{ ...v, id: "x", updatedAt: "2026-12-05" }, matchView(m, "a")]);
+  assert.equal(views[0].me, "a");
+});
+
+function setup(rows: Row[]) {
+  const { db, tables } = fakeDb({ polyboard_matches: rows, group_blocks: [] }, { polyboard_matches: ["code"] });
+  const g = groups as unknown as Record<string, unknown>;
+  g.service = () => db;
+  g.requestUser = async (r: NextRequest) => r.headers.get("x-test-user");
+  g.blocksTouching = async () => [];
+  return tables;
+}
+
+function post(path: string, uid: string | null, body: Row) {
+  const headers: Record<string, string> = { "content-type": "application/json", "x-polingual-client": "web" };
+  if (uid) headers["x-test-user"] = uid;
+  return new NextRequest(`http://x/api/academy/polyboard/${path}`, { method: "POST", headers, body: JSON.stringify(body) });
+}
+
+function get(path: string, uid: string) {
+  return new NextRequest(`http://x/api/academy/polyboard/${path}`, { headers: { "x-test-user": uid } });
+}
+
+type View = { id: string; code: string; status: string; turn: string | null; rack: string[]; version: number; players: { id: string; score: number }[] };
+
+test("routes: create, join by code, play, poll and list", async () => {
+  const tables = setup([]);
+  const create = await import("../src/app/api/academy/polyboard/create/route");
+  const join = await import("../src/app/api/academy/polyboard/join/route");
+  const move = await import("../src/app/api/academy/polyboard/move/route");
+  const state = await import("../src/app/api/academy/polyboard/state/route");
+  const list = await import("../src/app/api/academy/polyboard/list/route");
+
+  assert.equal((await create.POST(post("create", null, { langs: ["en", "es"], displayName: "Ana" }))).status, 401);
+  assert.equal((await create.POST(post("create", "a", { langs: ["en"], displayName: "Ana" }))).status, 400);
+  const made = (await (await create.POST(post("create", "a", { langs: ["en", "es"], displayName: "Ana" }))).json()) as { match: View };
+  assert.equal(made.match.status, "waiting");
+
+  assert.equal((await join.POST(post("join", "b", { code: "ZZZ999", displayName: "Bo" }))).status, 404);
+  const joined = (await (await join.POST(post("join", "b", { code: made.match.code, displayName: "Bo" }))).json()) as { match: View };
+  assert.equal(joined.match.status, "playing");
+  assert.equal(joined.match.rack.length, 7);
+  assert.equal(joined.match.turn, "a");
+
+  const row = tables.polyboard_matches[0] as unknown as MatchRow;
+  row.racks.a = ["c", "a", "t", "e", "e", "e", "e"];
+
+  assert.equal((await move.POST(post("move", "b", { matchId: row.id, tiles: [{ cell: 60, letter: "c" }], words: [{ word: "c", lang: "en" }] }))).status, 400);
+  assert.equal((await move.POST(post("move", "c", { matchId: row.id, tiles: [{ cell: 60, letter: "c" }, { cell: 61, letter: "a" }], words: [{ word: "ca", lang: "en" }] }))).status, 404);
+  const wrong = await move.POST(post("move", "b", { matchId: row.id, tiles: [{ cell: 60, letter: "c" }, { cell: 61, letter: "a" }], words: [{ word: "ca", lang: "en" }] }));
+  assert.equal(wrong.status, 409);
+  assert.equal(((await wrong.json()) as { error: string }).error, "not_your_turn");
+
+  const played = await move.POST(post("move", "a", { matchId: row.id, tiles: [{ cell: 59, letter: "c" }, { cell: 60, letter: "a" }, { cell: 61, letter: "t" }], words: [{ word: "cat", lang: "en" }] }));
+  assert.equal(played.status, 200);
+  const after = ((await played.json()) as { match: View }).match;
+  assert.equal(after.players[0].score, 8);
+  assert.equal(after.turn, "b");
+
+  const same = (await (await state.GET(get(`state?matchId=${row.id}&since=${after.version}`, "b"))).json()) as { changed: boolean };
+  assert.equal(same.changed, false);
+  const fresh = (await (await state.GET(get(`state?matchId=${row.id}&since=0`, "b"))).json()) as { changed: boolean; match: View };
+  assert.equal(fresh.match.rack.length, 7);
+  assert.notDeepEqual(fresh.match.rack, after.rack);
+  assert.equal((await state.GET(get(`state?matchId=${row.id}`, "c"))).status, 404);
+
+  const listed = (await (await list.GET(get("list", "b"))).json()) as { matches: View[] };
+  assert.equal(listed.matches.length, 1);
+  assert.equal(listed.matches[0].turn, "b");
+  assert.equal(((await (await list.GET(get("list", "c"))).json()) as { matches: View[] }).matches.length, 0);
+});
+
+test("routes: a stale version is refused with 409", async () => {
+  const m = playing({ a: ["c", "a", "t"], b: ["o"] });
+  const tables = setup([m as unknown as Row]);
+  const move = await import("../src/app/api/academy/polyboard/move/route");
+  const g = groups as unknown as Record<string, unknown>;
+  const real = g.service as () => { from: (t: string) => Record<string, unknown> };
+  g.service = () => ({
+    ...real(),
+    from: (t: string) => {
+      const q = real().from(t);
+      return { ...q, update: (p: Row) => ((tables.polyboard_matches[0] as Row).version = 99, (q.update as (p: Row) => unknown)(p)) };
+    },
+  });
+  const r = await move.POST(post("move", "a", { matchId: ID, tiles: [{ cell: 60, letter: "c" }, { cell: 61, letter: "a" }], words: [{ word: "ca", lang: "en" }] }));
+  assert.equal(r.status, 409);
+  assert.equal(((await r.json()) as { error: string }).error, "stale_match");
+});

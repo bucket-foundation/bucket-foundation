@@ -223,12 +223,12 @@ export function boardMap(board: Record<string, string>): Map<number, string> {
 export type Geometry = { ok: true; runs: number[][] } | { ok: false; error: "taken" | "line" | "gap" | "alone" | "center" | "short" };
 
 export function playGeometry(board: Map<number, string>, placed: Placement, size: number): Geometry {
-  const cells = [...placed.keys()].sort((a, b) => a - b);
+  const cells = Array.from(placed.keys()).sort((a, b) => a - b);
   if (cells.some((c) => board.has(c))) return { ok: false, error: "taken" };
   const rows = new Set(cells.map((c) => Math.floor(c / size))), cols = new Set(cells.map((c) => c % size));
   if (rows.size !== 1 && cols.size !== 1) return { ok: false, error: "line" };
   const merged = new Map(board);
-  for (const [c, l] of placed) merged.set(c, l);
+  placed.forEach((l, c) => merged.set(c, l));
   const horizontal = cells.length > 1 ? rows.size === 1 : runThrough(merged, cells[0], true, size).length > 1 || runThrough(merged, cells[0], false, size).length === 1;
   const main = runThrough(merged, cells[0], horizontal, size);
   if (!cells.every((c) => main.includes(c))) return { ok: false, error: "gap" };
@@ -271,7 +271,7 @@ export type Scored = { ok: true; words: MoveWord[]; score: number; used: string[
 export function scorePlay(board: Map<number, string>, placed: Placement, runs: number[][], claims: readonly Claim[], used: readonly string[], langs: readonly string[], size: number): Scored {
   if (claims.length !== runs.length) return { ok: false, error: "words" };
   const merged = new Map(board);
-  for (const [c, l] of placed) merged.set(c, l);
+  placed.forEach((l, c) => merged.set(c, l));
   const seen = new Set(used);
   const words: MoveWord[] = [];
   for (let i = 0; i < runs.length; i++) {
@@ -283,7 +283,7 @@ export function scorePlay(board: Map<number, string>, placed: Placement, runs: n
     words.push({ word, lang: claims[i].lang, score: runScore(runs[i], merged, placed, size, fresh), fresh });
   }
   const bingo = placed.size === RACK_SIZE ? BINGO_BONUS : 0;
-  return { ok: true, words, score: words.reduce((s, w) => s + w.score, 0) + bingo, used: [...seen] };
+  return { ok: true, words, score: words.reduce((s, w) => s + w.score, 0) + bingo, used: Array.from(seen) };
 }
 
 function clone(m: MatchRow): MatchRow {
@@ -401,7 +401,7 @@ export function joinMatch(m: MatchRow, uid: string, name: string, now: string): 
 export function playMove(m: MatchRow, uid: string, placed: Placement, claims: readonly Claim[], now: string): Applied {
   const bad = guard(m, uid);
   if (bad) return { ok: false, error: bad };
-  const left = takeFromRack(m.racks[uid] ?? [], [...placed.values()]);
+  const left = takeFromRack(m.racks[uid] ?? [], Array.from(placed.values()));
   if (!left) return { ok: false, error: "not_in_rack" };
   const board = boardMap(m.board);
   const geo = playGeometry(board, placed, m.size);
@@ -410,13 +410,13 @@ export function playMove(m: MatchRow, uid: string, placed: Placement, claims: re
   const scored = scorePlay(board, placed, geo.runs, claims, player.used, m.langs, m.size);
   if (!scored.ok) return { ok: false, error: scored.error };
   const next = clone(m);
-  for (const [c, l] of placed) next.board[String(c)] = l;
+  placed.forEach((l, c) => (next.board[String(c)] = l));
   next.racks[uid] = left;
   const me = next.players[next.turn];
   me.score += scored.score;
   me.used = scored.used;
   next.passes = 0;
-  next.moves.push({ by: uid, kind: "play", cells: [...placed.keys()].sort((a, b) => a - b), words: scored.words, score: scored.score, at: now });
+  next.moves.push({ by: uid, kind: "play", cells: Array.from(placed.keys()).sort((a, b) => a - b), words: scored.words, score: scored.score, at: now });
   draw(next, uid);
   settle(next, uid);
   next.updated_at = now;
