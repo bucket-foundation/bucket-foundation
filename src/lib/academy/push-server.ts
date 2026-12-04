@@ -1,6 +1,6 @@
 import { service } from "./groups-server";
-import { fcmConfig, mergeResults, pushFcmCheer, pushFcmStreak, type FcmDevice, type FcmStore } from "./fcm";
-import { apnsConfig, pushCheer, pushStreak, withBudget, type CheerPushKind, type PushDevice, type PushEnv, type PushPlatform, type PushStore, type SendResult } from "./apns";
+import { fcmConfig, mergeResults, pushFcmCheer, pushFcmStreak, sendFcm, type FcmDevice, type FcmStore } from "./fcm";
+import { apnsConfig, pushCheer, pushStreak, sendPush, withBudget, type CheerPushKind, type PushDevice, type PushEnv, type PushPlatform, type PushStore, type SendResult } from "./apns";
 
 export const PUSH_DEVICES = "push_devices";
 
@@ -70,4 +70,22 @@ export function pushStreakToDevices(userId: string, streak: number): Promise<Sen
     ]).then(([a, b]) => mergeResults(a, b)),
     PUSH_BUDGET_MS,
   );
+}
+
+async function polyboardApns(userId: string, body: string, matchId: string): Promise<SendResult | null> {
+  const cfg = apnsConfig();
+  if (!cfg) return null;
+  const devices = await supabasePushStore.devices(userId);
+  return sendPush(devices, { aps: { alert: { body }, sound: "default", "thread-id": `polyboard:${matchId}` }, polyboard: matchId }, { cfg, prune: supabasePushStore.prune, setEnv: supabasePushStore.setEnv });
+}
+
+async function polyboardFcm(userId: string, body: string, matchId: string): Promise<SendResult | null> {
+  const cfg = fcmConfig();
+  if (!cfg) return null;
+  const devices = await supabaseFcmStore.devices(userId);
+  return sendFcm(devices, { body, tag: `polyboard:${matchId}`, data: { polyboard: matchId } }, { cfg, prune: supabaseFcmStore.prune });
+}
+
+export function pushPolyboardTurn(userId: string, body: string, matchId: string): Promise<SendResult | null> {
+  return withBudget(Promise.all([polyboardApns(userId, body, matchId), polyboardFcm(userId, body, matchId)]).then(([a, b]) => mergeResults(a, b)), PUSH_BUDGET_MS);
 }
