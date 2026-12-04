@@ -14,7 +14,44 @@ struct PolyboardFriendsButton: View {
     }
 }
 
+extension Notification.Name {
+    static let openPolyboard = Notification.Name("polingual.openPolyboard")
+}
+
+struct PolyboardPushSheet: ViewModifier {
+    @State private var matchId: String?
+
+    func body(content: Content) -> some View {
+        content
+            .onReceive(NotificationCenter.default.publisher(for: .openPolyboard)) { note in
+                if let id = note.object as? String { matchId = id }
+            }
+            .sheet(item: Binding(get: { matchId.map(PolyboardLink.init) }, set: { matchId = $0?.id })) { link in
+                NavigationStack { PolyboardFriendsScreen(startMatch: link.id) }
+            }
+    }
+}
+
+struct PolyboardLink: Identifiable {
+    let id: String
+}
+
+extension View {
+    func polyboardPushSheet() -> some View { modifier(PolyboardPushSheet()) }
+}
+
+func polyboardProblem(_ e: BucketError) -> String {
+    switch e {
+    case .server(_, "unknown_word"): String(localized: "The server does not know that word in that language.")
+    case .server(_, "not_your_turn"): String(localized: "Wait for your turn.")
+    case .server(_, "stale_match"): String(localized: "The board changed. Try again.")
+    case .server(_, "unsupported_lang"): String(localized: "Polyboard matches use languages with the Latin alphabet.")
+    default: lobbyProblem(e)
+    }
+}
+
 struct PolyboardFriendsScreen: View {
+    var startMatch: String?
     @Environment(LobbyStore.self) private var lobbies
     @Environment(LangStore.self) private var langs
     @Environment(\.dismiss) private var dismiss
@@ -54,6 +91,10 @@ struct PolyboardFriendsScreen: View {
         }
         .task {
             if friends == nil { friends = lobbies.polyboardFriends() }
+            if let startMatch, friends?.current?.id != startMatch {
+                await friends?.open(id: startMatch)
+                if friends?.current?.id == startMatch { inMatch = true }
+            }
             await langs.load()
             if let corpus = langs.corpus { matchLangs = PolyboardRules.matchLangs(langs.playTargets, items: corpus.items) }
             while !Task.isCancelled {
@@ -114,7 +155,7 @@ struct PolyboardFriendsScreen: View {
                     }
                 }
             }
-            if let e = f.error { Text(lobbyProblem(e)).font(PL.body.font()).foregroundStyle(PL.ochre) }
+            if let e = f.error { Text(polyboardProblem(e)).font(PL.body.font()).foregroundStyle(PL.ochre) }
         }
         .padding(PL.Space.s4)
     }
@@ -318,7 +359,7 @@ struct PolyboardMatchScreen: View {
         if let problem {
             Text(LocalizedStringKey(message(problem))).font(PL.small.font()).foregroundStyle(PL.paper).accessibilityIdentifier("matchProblem")
         } else if let e = friends.error {
-            Text(lobbyProblem(e)).font(PL.small.font()).foregroundStyle(PL.ochre)
+            Text(polyboardProblem(e)).font(PL.small.font()).foregroundStyle(PL.ochre)
         } else if m.status == .done {
             Text("\(m.leader?.name ?? "") won with \(m.leader?.score ?? 0) points.").font(PL.heading.font(scale: 0.8)).foregroundStyle(PL.paper)
         } else if let last = m.moves.last, let word = last.words.first {
@@ -395,10 +436,10 @@ struct PolyboardMatchScreen: View {
     func loadDictionary() async {
         await langs.load()
         guard let m = friends.current, let corpus = langs.corpus else { return }
-        let items = corpus.items, matchLangs = m.langs, root = langs.deckRoot(corpus)
+        let items = corpus.items, matchLangs = m.langs, root = langs.deckRoot(corpus), size = m.size
         dictionary = await Task.detached(priority: .userInitiated) {
-            let base = Polyboard.dictionary(items, langs: matchLangs, root: root)
-            return Polyboard.extend(base, lexicons: matchLangs.compactMap { TranslateCard.lexicons.lexicon($0) })
+            let base = Polyboard.dictionary(items, langs: matchLangs, root: root, longest: size)
+            return Polyboard.extend(base, lexicons: matchLangs.compactMap { TranslateCard.lexicons.lexicon($0) }, longest: size)
         }.value
     }
 }

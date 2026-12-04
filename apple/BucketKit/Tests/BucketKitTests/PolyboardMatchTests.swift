@@ -75,3 +75,21 @@ struct PolyboardMatchTests {
         #expect(store.error == .revoked)
     }
 }
+
+struct PolyboardMatchLinkTests {
+    @Test func pushPayloadNamesTheMatch() {
+        #expect(PolyboardRules.matchId(["polyboard": "m1", "aps": [:]]) == "m1")
+        #expect(PolyboardRules.matchId(["group": "g"]) == nil)
+    }
+
+    @Test func matchDictionariesKeepWordsUpToTheBoardSize() {
+        #expect(Polyboard.fold("ordinateur") == nil)
+        #expect(Polyboard.fold("ordinateur", longest: 11) == "ordinateur")
+        #expect(Polyboard.fold("Café", longest: 11) == "cafe")
+    }
+
+    @Test func matchLanguagesStayInsideTheServerLists() {
+        #expect(PolyboardRules.serverLangs.contains("es"))
+        #expect(!PolyboardRules.serverLangs.contains("ja"))
+    }
+}

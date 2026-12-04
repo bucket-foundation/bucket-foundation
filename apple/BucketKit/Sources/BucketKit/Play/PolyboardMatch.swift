@@ -83,16 +83,21 @@ public struct PolyboardClaim: Sendable, Equatable {
 }
 
 public enum PolyboardRules {
+    public static func matchId(_ userInfo: [AnyHashable: Any]) -> String? {
+        userInfo["polyboard"] as? String
+    }
+
     public static let maxSeats = 4
     public static let minLangs = 2
     public static let maxLangs = 4
+    public static let serverLangs: Set<String> = ["ang", "cs", "de", "en", "es", "fi", "fr", "id", "it", "la", "nl", "pl", "pt", "sv", "tr", "vi"]
 
     public static func claims(_ move: BoardMove) -> [PolyboardClaim] {
         move.words.map { PolyboardClaim(word: $0.word, lang: $0.entry.lang) }
     }
 
     public static func matchLangs(_ targets: [String], items: [LangItem]) -> [String] {
-        Array(Polyboard.boardLangs(targets, items: items).prefix(maxLangs))
+        Array(Polyboard.boardLangs(targets.filter(serverLangs.contains), items: items).prefix(maxLangs))
     }
 }
 
@@ -183,6 +188,12 @@ public final class PolyboardFriends {
     public func open(_ match: PolyboardMatch) {
         current = match
         error = nil
+    }
+
+    public func open(id: String) async {
+        await run { t in
+            if let m = try await self.api.polyboardState(token: t, matchId: id, since: nil) { self.adopt(m) }
+        }
     }
 
     public func close() {

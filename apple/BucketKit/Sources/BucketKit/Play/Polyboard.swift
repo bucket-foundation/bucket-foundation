@@ -79,18 +79,18 @@ public enum Polyboard {
 
     public static func cell(_ row: Int, _ col: Int) -> Int { row * size + col }
 
-    public static func fold(_ form: String) -> String? {
+    public static func fold(_ form: String, longest: Int = size) -> String? {
         let f = Polyword.fold(form)
-        guard wordLengths.contains(f.count), Polyword.isAsciiLower(f) else { return nil }
+        guard (2...longest).contains(f.count), Polyword.isAsciiLower(f) else { return nil }
         return f
     }
 
-    public static func dictionary(_ items: [LangItem], langs: [String], root: String) -> [String: [BoardEntry]] {
+    public static func dictionary(_ items: [LangItem], langs: [String], root: String, longest: Int = size) -> [String: [BoardEntry]] {
         var out: [String: [BoardEntry]] = [:]
         for item in items where item.kind == .word {
             let meaning = item.form(root) ?? item.gloss
             for lang in langs {
-                guard let form = item.form(lang), let key = fold(form) else { continue }
+                guard let form = item.form(lang), let key = fold(form, longest: longest) else { continue }
                 if out[key]?.contains(where: { $0.lang == lang }) == true { continue }
                 out[key, default: []].append(BoardEntry(lang: lang, form: form, meaning: meaning))
             }
@@ -98,11 +98,11 @@ public enum Polyboard {
         return out
     }
 
-    public static func extend(_ base: [String: [BoardEntry]], lexicons: [Lexicon]) -> [String: [BoardEntry]] {
+    public static func extend(_ base: [String: [BoardEntry]], lexicons: [Lexicon], longest: Int = size) -> [String: [BoardEntry]] {
         var out = base
         for lex in lexicons {
             for entry in lex.entries {
-                guard let key = fold(entry.word), out[key]?.contains(where: { $0.lang == lex.lang }) != true else { continue }
+                guard let key = fold(entry.word, longest: longest), out[key]?.contains(where: { $0.lang == lex.lang }) != true else { continue }
                 guard let meaning = entry.meaning ?? entry.lemma.flatMap({ lemmaMeaning(lex, $0) }) else { continue }
                 out[key, default: []].append(BoardEntry(lang: lex.lang, form: entry.word, meaning: meaning))
             }
