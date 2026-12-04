@@ -7,6 +7,8 @@ struct TodayHero: View {
     let total: Int
     let next: String?
     var languagesOnly = false
+    var set: [String] = []
+    var step: Int?
     let start: () -> Void
     let browse: () -> Void
 
@@ -45,7 +47,12 @@ struct TodayHero: View {
         case .empty: String(localized: "Build my list")
         case .atRisk: next.map { String(localized: "Save my streak · \($0)") }
         case .done: nil
-        default: next.map { String(localized: "Start · \($0)") }
+        default:
+            if set.count > 1 {
+                step.map { String(localized: "Continue set · \($0) of \(set.count)") } ?? String(localized: "Start a set of \(set.count)")
+            } else {
+                next.map { String(localized: "Start · \($0)") }
+            }
         }
     }
 
@@ -60,6 +67,21 @@ struct TodayHero: View {
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("today.status")
+            if set.count > 1, action != nil {
+                HStack(spacing: 6) {
+                    ForEach(Array(set.enumerated()), id: \.offset) { i, name in
+                        Text(name)
+                            .font(PL.text(12, .bold))
+                            .lineLimit(1)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(i + 1 < (step ?? 1) ? PL.malachite.opacity(0.18) : i + 1 == (step ?? 1) ? PL.lapisSoft : PL.paper3.opacity(0.5), in: .capsule)
+                            .foregroundStyle(PL.ink)
+                    }
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("today.set")
+            }
             if let action {
                 Button(action) { if case .empty = status { browse() } else { start() } }.buttonStyle(D8Primary())
             }
