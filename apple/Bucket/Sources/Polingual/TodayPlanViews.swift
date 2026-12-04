@@ -7,6 +7,8 @@ struct TodayHero: View {
     let total: Int
     let next: String?
     var languagesOnly = false
+    var set: [String] = []
+    var step: Int?
     let start: () -> Void
     let browse: () -> Void
 
@@ -45,7 +47,12 @@ struct TodayHero: View {
         case .empty: String(localized: "Build my list")
         case .atRisk: next.map { String(localized: "Save my streak · \($0)") }
         case .done: nil
-        default: next.map { String(localized: "Start · \($0)") }
+        default:
+            if set.count > 1 {
+                step.map { String(localized: "Continue set · \($0) of \(set.count)") } ?? String(localized: "Start a set of \(set.count)")
+            } else {
+                next.map { String(localized: "Start · \($0)") }
+            }
         }
     }
 
@@ -60,6 +67,21 @@ struct TodayHero: View {
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("today.status")
+            if set.count > 1, action != nil {
+                HStack(spacing: 6) {
+                    ForEach(Array(set.enumerated()), id: \.offset) { i, name in
+                        Text(name)
+                            .font(PL.text(12, .bold))
+                            .lineLimit(1)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(i + 1 < (step ?? 1) ? PL.malachite.opacity(0.18) : i + 1 == (step ?? 1) ? PL.lapisSoft : PL.paper3.opacity(0.5), in: .capsule)
+                            .foregroundStyle(PL.ink)
+                    }
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("today.set")
+            }
             if let action {
                 Button(action) { if case .empty = status { browse() } else { start() } }.buttonStyle(D8Primary())
             }
@@ -81,6 +103,7 @@ enum TodayLooks {
     static let listen = TileLook.vivid(PL.vermilion, PL.vermilionDeep)
     static let watch = TileLook.vivid(PL.lapis, PL.lapisDeep)
     static let alphabet = TileLook.vivid(PL.malachite, PL.malachiteDeep)
+    static let reading = TileLook.vivid(PL.tyrian, PL.tyrianDeep)
     static func branch(_ b: String) -> TileLook { .vivid(BranchTile.face(b)) }
 
     static func lang(_ targets: [String]) -> TileLook {
@@ -261,15 +284,20 @@ struct TodayPickTile: View {
     }
 }
 
+enum TodayPickerRoute: Hashable {
+    case newSet
+}
+
 struct TodayPicker: View {
     @Environment(LangStore.self) private var langs
     let subjects: [DeckEntry]?
     @Environment(\.dismiss) private var dismiss
+    @State private var path = NavigationPath()
     @AppStorage("today.picker.widgets") private var widgets = true
     @AppStorage(SetSort.storageKey) private var setSort = SetSort.recent.rawValue
 
     var games: [GameKind] {
-        GameKind.allCases.filter { $0 != .letters && ($0 != .wordGroups || langs.wordGroupsPuzzle != nil) }
+        GameKind.featured.filter { $0 != .wordGroups || langs.wordGroupsPuzzle != nil }
     }
 
     var alphabets: [String] { langs.gameLangs.filter { LangScript.alphabetUnit($0) != nil } }
@@ -291,7 +319,8 @@ struct TodayPicker: View {
         var drills = alphabets.map { PickEntry(item: .activity(.alphabet($0)), title: TodayActivity.alphabet($0).title, symbol: "character.book.closed", flags: [$0], look: TodayLooks.alphabet, detail: String(localized: "Finish one round")) }
         if langs.hasLetterGame { drills.append(PickEntry(item: .game(.letters), title: GameKind.letters.title, symbol: GameKind.letters.symbol, look: TodayLooks.game(.letters), detail: String(localized: "Play one round"))) }
         if !drills.isEmpty { out.append(PickSection(title: "Drills", entries: drills)) }
-        out.append(PickSection(title: "Read", entries: ContentCatalog.topics.map { PickEntry(item: .topic($0), title: $0.title, symbol: "book", look: TodayLooks.branch($0.branch), detail: String(localized: "Read for 30 seconds")) }))
+        let readings = langs.gameLangs.map { PickEntry(item: .activity(.reading($0)), title: TodayActivity.reading($0).title, symbol: "book", flags: [$0], look: TodayLooks.reading, detail: String(localized: "Read one short passage")) }
+        out.append(PickSection(title: "Read", entries: readings + ContentCatalog.topics.map { PickEntry(item: .topic($0), title: $0.title, symbol: "book", look: TodayLooks.branch($0.branch), detail: String(localized: "Read for 30 seconds")) }))
         return out
     }
 
@@ -304,9 +333,18 @@ struct TodayPicker: View {
         }
     }
 
+    var newSet: some View {
+        Button { path.append(TodayPickerRoute.newSet) } label: {
+            Label("New language set", systemImage: "plus.circle.fill").font(PL.text(16, .bold)).frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .buttonStyle(D8Primary())
+        .accessibilityIdentifier("today.picker.newSet")
+    }
+
     var grid: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
+                newSet
                 ForEach(sections) { section in
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
@@ -327,6 +365,7 @@ struct TodayPicker: View {
 
     var list: some View {
         List {
+            Section { newSet }.listRowBackground(Color.clear)
             ForEach(sections) { section in
                 Section {
                     ForEach(section.entries) { row($0) }
@@ -343,11 +382,22 @@ struct TodayPicker: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             Group {
                 if widgets { grid } else { list }
             }
             .paper()
+            .navigationDestination(for: TodayPickerRoute.self) { _ in
+                ScrollViewReader { proxy in
+                    List {
+                        if let corpus = langs.corpus { LanguageSections(path: $path, corpus: corpus, proxy: proxy) }
+                    }
+                }
+                .paper()
+                .navigationTitle("New set")
+                .inlineTitle()
+            }
+            .langDestinations(path: $path)
             .navigationTitle("Add to Today")
             .inlineTitle()
             .toolbar {
@@ -373,6 +423,7 @@ enum TodayRoute: Hashable {
     case game(GameKind)
     case read(ContentTopic)
     case content(ContentKind)
+    case reading(String)
     case translate
 }
 

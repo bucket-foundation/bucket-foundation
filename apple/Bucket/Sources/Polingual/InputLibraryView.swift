@@ -120,7 +120,7 @@ struct InputInfoRows: View {
     }
 }
 
-private struct InputNotice<Value: Sendable>: View {
+struct InputNotice<Value: Sendable>: View {
     let state: InputLoad<Value>
     let retry: () -> Void
 
@@ -141,7 +141,7 @@ private struct InputNotice<Value: Sendable>: View {
     }
 }
 
-private struct InputLoading: View {
+struct InputLoading: View {
     var body: some View {
         Section { ProgressView { InputLabel(.loading) }.frame(maxWidth: .infinity) }
             .listRowBackground(Color.clear)
@@ -367,23 +367,28 @@ struct InputSets: View {
     }
 
     func readings(_ page: InputPage) async -> InputLoad<[InputReading]> {
-        await langs.load()
-        switch page.sets {
-        case .empty: return .empty
-        case .offline: return .offline
-        case .badData: return .badData
-        case .ready(let bundle):
-            let system = langs.systems.first { $0.targets.contains(lang) }
-            let state = system.map { langs.state($0.id) } ?? EngineState()
-            let tier = Int(system?.placement[lang] ?? 0)
-            let resolve = InputStage.resolver([lang: langs.corpus.map { InputStage.lemmaCardMap($0, lang: lang) } ?? [:]])
-            let freq = InputStage.freqIndex((LangStore.topWords(lang) ?? []).map { ($0.word, Double($0.rank), false) })
-            let learner = InputStage.learner(state, lang: lang, resolve: resolve, now: Date().timeIntervalSince1970 * 1000, tier: tier, due: [], freq: freq)
-            let map = bundle.byId
-            return .ready(InputStage.bestFirst(bundle, learner: learner).map { row in
-                InputReading(lang: lang, level: level, unit: row.unit.id, beta: page.info?.beta == true, attribution: bundle.attribution, items: row.unit.itemIds.compactMap { map[$0] }.map { InputReadingItem($0, in: row.unit) })
-            })
-        }
+        await inputReadings(langs, lang: lang, level: level, page: page)
+    }
+}
+
+@MainActor
+func inputReadings(_ langs: LangStore, lang: String, level: InputLevel, page: InputPage) async -> InputLoad<[InputReading]> {
+    await langs.load()
+    switch page.sets {
+    case .empty: return .empty
+    case .offline: return .offline
+    case .badData: return .badData
+    case .ready(let bundle):
+        let system = langs.systems.first { $0.targets.contains(lang) }
+        let state = system.map { langs.state($0.id) } ?? EngineState()
+        let tier = Int(system?.placement[lang] ?? 0)
+        let resolve = InputStage.resolver([lang: langs.corpus.map { InputStage.lemmaCardMap($0, lang: lang) } ?? [:]])
+        let freq = InputStage.freqIndex((LangStore.topWords(lang) ?? []).map { ($0.word, Double($0.rank), false) })
+        let learner = InputStage.learner(state, lang: lang, resolve: resolve, now: Date().timeIntervalSince1970 * 1000, tier: tier, due: [], freq: freq)
+        let map = bundle.byId
+        return .ready(InputStage.bestFirst(bundle, learner: learner).map { row in
+            InputReading(lang: lang, level: level, unit: row.unit.id, beta: page.info?.beta == true, attribution: bundle.attribution, items: row.unit.itemIds.compactMap { map[$0] }.map { InputReadingItem($0, in: row.unit) })
+        })
     }
 }
 
