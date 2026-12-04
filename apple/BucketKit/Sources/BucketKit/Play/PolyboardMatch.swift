@@ -168,6 +168,7 @@ public final class PolyboardFriends {
     public private(set) var current: PolyboardMatch?
     public private(set) var busy = false
     public private(set) var error: BucketError?
+    public private(set) var live: Bool?
 
     let api: BucketAPI
     let token: @MainActor () async -> String?
@@ -180,9 +181,10 @@ public final class PolyboardFriends {
     public var yourTurnCount: Int { matches.filter(\.myTurn).count }
 
     public func refresh() async {
-        await run { t in
+        let ok = await run { t in
             self.matches = try await self.api.polyboardMatches(token: t)
         }
+        if ok { live = true } else if error == .groupNotFound { live = false }
     }
 
     public func open(_ match: PolyboardMatch) {

@@ -2,15 +2,26 @@ import BucketKit
 import SwiftUI
 
 struct PolyboardFriendsButton: View {
+    @Environment(LobbyStore.self) private var lobbies
     @State private var open = false
+    @State private var live = false
 
     var body: some View {
-        Button("Play with friends") { open = true }
-            .buttonStyle(.pl(.ghost, size: .md))
-            .accessibilityIdentifier("polyboardFriends")
-            .sheet(isPresented: $open) {
-                NavigationStack { PolyboardFriendsScreen() }
+        Group {
+            if live {
+                Button("Play with friends") { open = true }
+                    .buttonStyle(.pl(.ghost, size: .md))
+                    .accessibilityIdentifier("polyboardFriends")
             }
+        }
+        .sheet(isPresented: $open) {
+            NavigationStack { PolyboardFriendsScreen() }
+        }
+        .task {
+            guard !live, let friends = lobbies.polyboardFriends() else { return }
+            await friends.refresh()
+            live = friends.live == true
+        }
     }
 }
 
