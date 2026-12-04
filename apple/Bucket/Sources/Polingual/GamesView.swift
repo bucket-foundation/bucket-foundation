@@ -115,10 +115,9 @@ enum GameKind: String, CaseIterable, Identifiable, Hashable {
 
     var color: Color {
         switch self {
-        case .daily, .voice, .wordGroups: PL.lapis
-        case .same, .letters, .mini: PL.vermilion
-        case .match, .flags: PL.malachite
-        case .polyword, .babel, .forehead, .tiles, .polyboard: PL.tyrian
+        case .daily, .voice, .wordGroups, .tiles: PL.lapis
+        case .same, .letters, .mini, .polyboard, .match: PL.vermilion
+        case .flags, .polyword, .babel, .forehead: PL.malachite
         case .flagTiles, .snake, .duel: PL.vermilion
         case .shift, .atlas, .ispy: PL.lapis
         }
@@ -126,10 +125,9 @@ enum GameKind: String, CaseIterable, Identifiable, Hashable {
 
     var lip: Color {
         switch self {
-        case .daily, .voice, .wordGroups: PL.lapisDeep
-        case .same, .letters, .mini: PL.vermilionDeep
-        case .match, .flags: PL.malachiteDeep
-        case .polyword, .babel, .forehead, .tiles, .polyboard: PL.tyrianDeep
+        case .daily, .voice, .wordGroups, .tiles: PL.lapisDeep
+        case .same, .letters, .mini, .polyboard, .match: PL.vermilionDeep
+        case .flags, .polyword, .babel, .forehead: PL.malachiteDeep
         case .flagTiles, .snake, .duel: PL.vermilionDeep
         case .shift, .atlas, .ispy: PL.lapisDeep
         }
