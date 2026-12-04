@@ -18,6 +18,7 @@ struct PolyboardGame: View {
     @State private var score = 0
     @State private var problem: BoardProblem?
     @State private var finished = false
+    @State private var confirmFinish = false
     @State private var root = "en"
     @State private var entered = false
     @State private var round = PracticeRound()
@@ -199,8 +200,15 @@ struct PolyboardGame: View {
             Button(placed.isEmpty ? "Swap" : "Clear") { placed.isEmpty ? swap() : clear() }
                 .buttonStyle(.pl(.ghost, size: .md, full: false))
                 .disabled(placed.isEmpty && bag.isEmpty)
-            Button("Finish") { clear(); finished = true }
+            Button("Finish") { confirmFinish = true }
                 .buttonStyle(.pl(.quiet, size: .md, full: false))
+                .accessibilityIdentifier("boardFinish")
+                .confirmationDialog("End today's board?", isPresented: $confirmFinish, titleVisibility: .visible) {
+                    Button("End with \(score) points", role: .destructive) { clear(); finished = true }
+                    Button("Keep playing", role: .cancel) {}
+                } message: {
+                    Text("Your score for today's board is final.")
+                }
         }
     }
 

@@ -40,8 +40,8 @@ enum GameKind: String, CaseIterable, Identifiable, Hashable {
 
     var dailySeeded: Bool {
         switch self {
-        case .daily, .mini, .wordGroups, .voice, .letters, .polyword, .flagTiles, .shift, .atlas: true
-        case .same, .match, .flags, .babel, .snake, .forehead, .ispy, .duel, .tiles, .polyboard: false
+        case .daily, .mini, .wordGroups, .voice, .letters, .polyword, .flagTiles, .shift, .atlas, .polyboard: true
+        case .same, .match, .flags, .babel, .snake, .forehead, .ispy, .duel, .tiles: false
         }
     }
 
