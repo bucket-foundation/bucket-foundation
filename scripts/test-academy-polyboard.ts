@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import { NextRequest } from "next/server";
 import * as groups from "../src/lib/academy/groups-server";
 import { fakeDb, type Row } from "./lobby-fake-db";
+import { knownWord, boardLang } from "../src/lib/academy/polyboard-words";
+import { erasePolyboardUser } from "../src/lib/academy/polyboard-server";
 import {
   boardMap,
   center,
@@ -19,6 +21,8 @@ import {
   playMove,
   premium,
   resignMatch,
+  scrubPlayer,
+  DELETED_NAME,
   sortViews,
   swapMove,
   type MatchRow,
@@ -73,7 +77,7 @@ test("the first play must cross the center and stay in one line", () => {
 
 test("a play scores on the server and doubles the first word in each language", () => {
   const m = playing({ a: ["c", "a", "t", "e", "e", "e", "e"], b: ["s", "o", "o", "o", "o", "o", "o"] });
-  const r = playMove(m, "a", place([[59, "c"], [60, "a"], [61, "t"]]), [{ word: "cat", lang: "en" }], NOW);
+  const r = playMove(m, "a", place([[59, "c"], [60, "a"], [61, "t"]]), [{ word: "cat", lang: "en" }], NOW, knownWord);
   assert.ok(r.ok);
   assert.equal(r.scored, 8);
   assert.equal(r.match.racks.a.length, 7);
@@ -81,7 +85,7 @@ test("a play scores on the server and doubles the first word in each language", 
   assert.equal(r.match.turn, 1);
   assert.deepEqual(r.match.players[0].used, ["en"]);
 
-  const r2 = playMove(r.match, "b", place([[71, "s"]]), [{ word: "as", lang: "es" }], NOW);
+  const r2 = playMove(r.match, "b", place([[71, "s"]]), [{ word: "as", lang: "es" }], NOW, knownWord);
   assert.ok(r2.ok);
   assert.equal(r2.scored, 4);
 });
@@ -94,7 +98,7 @@ test("cross words score each run and repeat languages lose the fresh bonus", () 
       { id: "b", name: "Bo", score: 4, resigned: false, used: ["es"] },
     ] },
   );
-  const r = playMove(m, "a", place([[72, "e"]]), [{ word: "se", lang: "es" }, { word: "te", lang: "en" }], NOW);
+  const r = playMove(m, "a", place([[72, "e"]]), [{ word: "se", lang: "es" }, { word: "te", lang: "es" }], NOW, knownWord);
   assert.ok(r.ok);
   assert.equal(r.scored, 6);
   assert.deepEqual(r.match.players[0].used.sort(), ["en", "es"]);
@@ -102,16 +106,16 @@ test("cross words score each run and repeat languages lose the fresh bonus", () 
 
 test("the server refuses wrong turns, tiles off the rack, mislabeled words and other languages", () => {
   const m = playing({ a: ["c", "a", "t"], b: ["d", "o", "g"] });
-  assert.deepEqual(playMove(m, "b", place([[60, "d"], [61, "o"]]), [{ word: "do", lang: "en" }], NOW), { ok: false, error: "not_your_turn" });
-  assert.deepEqual(playMove(m, "z", place([[60, "c"]]), [{ word: "c", lang: "en" }], NOW), { ok: false, error: "not_member" });
-  assert.deepEqual(playMove(m, "a", place([[60, "d"], [61, "o"]]), [{ word: "do", lang: "en" }], NOW), { ok: false, error: "not_in_rack" });
-  assert.deepEqual(playMove(m, "a", place([[60, "c"], [61, "a"]]), [{ word: "cat", lang: "en" }], NOW), { ok: false, error: "words" });
-  assert.deepEqual(playMove(m, "a", place([[60, "c"], [61, "a"]]), [{ word: "ca", lang: "fr" }], NOW), { ok: false, error: "lang" });
+  assert.deepEqual(playMove(m, "b", place([[60, "d"], [61, "o"]]), [{ word: "do", lang: "en" }], NOW, knownWord), { ok: false, error: "not_your_turn" });
+  assert.deepEqual(playMove(m, "z", place([[60, "c"]]), [{ word: "c", lang: "en" }], NOW, knownWord), { ok: false, error: "not_member" });
+  assert.deepEqual(playMove(m, "a", place([[60, "d"], [61, "o"]]), [{ word: "do", lang: "en" }], NOW, knownWord), { ok: false, error: "not_in_rack" });
+  assert.deepEqual(playMove(m, "a", place([[60, "c"], [61, "a"]]), [{ word: "cat", lang: "en" }], NOW, knownWord), { ok: false, error: "words" });
+  assert.deepEqual(playMove(m, "a", place([[60, "c"], [61, "a"]]), [{ word: "ca", lang: "fr" }], NOW, knownWord), { ok: false, error: "lang" });
 });
 
 test("emptying the rack with an empty bag ends the match and moves the leftover tiles", () => {
   const m = playing({ a: ["a", "t"], b: ["q"] }, { bag: [] });
-  const r = playMove(m, "a", place([[60, "a"], [61, "t"]]), [{ word: "at", lang: "en" }], NOW);
+  const r = playMove(m, "a", place([[60, "a"], [61, "t"]]), [{ word: "at", lang: "en" }], NOW, knownWord);
   assert.ok(r.ok);
   assert.equal(r.match.status, "done");
   assert.equal(r.match.players[0].score, 4 + 10);
@@ -243,7 +247,113 @@ test("routes: a stale version is refused with 409", async () => {
       return { ...q, update: (p: Row) => ((tables.polyboard_matches[0] as Row).version = 99, (q.update as (p: Row) => unknown)(p)) };
     },
   });
-  const r = await move.POST(post("move", "a", { matchId: ID, tiles: [{ cell: 60, letter: "c" }, { cell: 61, letter: "a" }], words: [{ word: "ca", lang: "en" }] }));
+  const r = await move.POST(post("move", "a", { matchId: ID, tiles: [{ cell: 60, letter: "a" }, { cell: 61, letter: "t" }], words: [{ word: "at", lang: "en" }] }));
   assert.equal(r.status, 409);
   assert.equal(((await r.json()) as { error: string }).error, "stale_match");
+});
+
+test("the server rejects gibberish, words from another language and fake new-language claims", () => {
+  const m = playing({ a: ["x", "q", "g", "a", "t", "o", "c"], b: ["o"] });
+  assert.deepEqual(playMove(m, "a", place([[60, "x"], [61, "q"]]), [{ word: "xq", lang: "en" }], NOW, knownWord), { ok: false, error: "unknown_word" });
+  assert.deepEqual(playMove(m, "a", place([[59, "g"], [60, "a"], [61, "t"], [62, "o"]]), [{ word: "gato", lang: "en" }], NOW, knownWord), { ok: false, error: "unknown_word" });
+  assert.ok(playMove(m, "a", place([[59, "g"], [60, "a"], [61, "t"], [62, "o"]]), [{ word: "gato", lang: "es" }], NOW, knownWord).ok);
+
+  const used = playing({ a: ["c", "a", "t", "e", "e", "e", "e"], b: ["o"] }, { players: [
+    { id: "a", name: "Ana", score: 0, resigned: false, used: ["en"] },
+    { id: "b", name: "Bo", score: 0, resigned: false, used: [] },
+  ] });
+  assert.deepEqual(playMove(used, "a", place([[59, "c"], [60, "a"], [61, "t"]]), [{ word: "cat", lang: "es" }], NOW, knownWord), { ok: false, error: "unknown_word" });
+  const honest = playMove(used, "a", place([[59, "c"], [60, "a"], [61, "t"]]), [{ word: "cat", lang: "en" }], NOW, knownWord);
+  assert.ok(honest.ok);
+  assert.equal(honest.scored, 4);
+});
+
+test("word lists load for Latin-script languages and refuse unknown or unsafe codes", () => {
+  for (const l of ["en", "es", "fr", "de", "it", "pt"]) assert.equal(boardLang(l), true, l);
+  assert.equal(boardLang("ja"), false);
+  assert.equal(boardLang("../en"), false);
+  assert.equal(knownWord("chat", "fr"), true);
+  assert.equal(knownWord("chat", "ja"), false);
+});
+
+test("deleting an account resigns the player and keeps the match for the others", () => {
+  const three = playing({ a: ["c"], b: ["d"], c: ["e"] }, {
+    seats: 3,
+    player_ids: ["a", "b", "c"],
+    players: [
+      { id: "a", name: "Ana", score: 5, resigned: false, used: [] },
+      { id: "b", name: "Bo", score: 0, resigned: false, used: [] },
+      { id: "c", name: "Cy", score: 0, resigned: false, used: [] },
+    ],
+    moves: [{ by: "a", kind: "play", cells: [60], words: [], score: 5, at: NOW }],
+  });
+  const s = scrubPlayer(three, "a", "tomb", NOW);
+  assert.ok(s);
+  assert.equal(s.status, "playing");
+  assert.equal(s.turn, 1);
+  assert.deepEqual(s.player_ids, ["tomb", "b", "c"]);
+  assert.equal(s.creator_id, "tomb");
+  assert.deepEqual(s.players[0], { id: "tomb", name: DELETED_NAME, score: 5, resigned: true, used: [], deleted: true });
+  assert.equal(JSON.stringify([s.player_ids, s.players, s.moves, Object.keys(s.racks), s.creator_id]).includes('"a"'), false);
+
+  const two = scrubPlayer(playing({ a: ["c"], b: ["d"] }), "a", "tomb", NOW);
+  assert.ok(two);
+  assert.equal(two.status, "done");
+  assert.equal(two.players[0].name, DELETED_NAME);
+
+  assert.equal(scrubPlayer(s, "b", "tomb2", NOW) !== null, true);
+  const lastHuman = scrubPlayer(two, "b", "tomb2", NOW);
+  assert.equal(lastHuman, null);
+
+  const waiting = joinMatch(newMatch({ id: ID, creator: "a", name: "Ana", langs: ["en", "es"], seats: 3, now: NOW, code: "ABC234", random: first }), "b", "Bo", NOW);
+  assert.ok(waiting.ok);
+  const left = scrubPlayer(waiting.match, "b", "tomb", NOW);
+  assert.ok(left);
+  assert.deepEqual(left.player_ids, ["a"]);
+  assert.equal(left.status, "waiting");
+  const host = scrubPlayer(waiting.match, "a", "tomb", NOW);
+  assert.ok(host);
+  assert.equal(host.status, "done");
+});
+
+test("erase deletes solo matches, scrubs shared ones and leaves others alone", async () => {
+  const solo = { ...newMatch({ id: "m-solo", creator: "a", name: "Ana", langs: ["en", "es"], seats: 2, now: NOW, code: "SOLO22", random: first }) };
+  const shared = { ...playing({ a: ["c"], b: ["d"] }), id: "m-shared", code: "SHAR22" };
+  const other = { ...playing({ x: ["c"], y: ["d"] }, { player_ids: ["x", "y"] }), id: "m-other", code: "OTHR22" };
+  const { db, tables } = fakeDb({ polyboard_matches: [solo, shared, other] as unknown as Row[] });
+  const r = await erasePolyboardUser(db as never, "a", NOW, () => "tomb");
+  assert.deepEqual(r, { failed: false });
+  const ids = tables.polyboard_matches.map((m) => m.id);
+  assert.deepEqual(ids, ["m-shared", "m-other"]);
+  const kept = tables.polyboard_matches[0] as unknown as MatchRow;
+  assert.deepEqual(kept.player_ids, ["tomb", "b"]);
+  assert.equal(kept.players[0].name, DELETED_NAME);
+  assert.equal(kept.version, 2);
+  assert.equal(JSON.stringify([kept.player_ids, kept.players, kept.moves, Object.keys(kept.racks), kept.creator_id]).includes('"a"'), false);
+  assert.deepEqual((tables.polyboard_matches[1] as unknown as MatchRow).player_ids, ["x", "y"]);
+});
+
+test("routes: unsupported languages, rate limits, gibberish and blocked players are refused", async () => {
+  const create = await import("../src/app/api/academy/polyboard/create/route");
+  const move = await import("../src/app/api/academy/polyboard/move/route");
+  const join = await import("../src/app/api/academy/polyboard/join/route");
+  setup([]);
+  assert.equal((await create.POST(post("create", "a", { langs: ["en", "ja"], displayName: "Ana" }))).status, 400);
+
+  const m = playing({ a: ["x", "q", "c", "a", "t"], b: ["o"] });
+  setup([m as unknown as Row]);
+  const bad = await move.POST(post("move", "a", { matchId: ID, tiles: [{ cell: 60, letter: "x" }, { cell: 61, letter: "q" }], words: [{ word: "xq", lang: "en" }] }));
+  assert.equal(bad.status, 409);
+  assert.equal(((await bad.json()) as { error: string }).error, "unknown_word");
+
+  const g = groups as unknown as Record<string, unknown>;
+  const real = g.service as () => Record<string, unknown>;
+  g.service = () => ({ ...real(), rpc: async () => ({ data: false, error: null }) });
+  assert.equal((await move.POST(post("move", "a", { matchId: ID, tiles: [{ cell: 60, letter: "c" }, { cell: 61, letter: "a" }], words: [{ word: "ca", lang: "en" }] }))).status, 429);
+
+  const open = newMatch({ id: ID, creator: "a", name: "Ana", langs: ["en", "es"], seats: 3, now: NOW, code: "ABC234", random: first });
+  const tables = setup([{ ...open, player_ids: ["a", "b"], players: [...open.players, { id: "b", name: "Bo", score: 0, resigned: false, used: [] }] } as unknown as Row]);
+  g.blocksTouching = async () => [{ blocker_id: "b", target_user_id: "c" }];
+  assert.equal((await join.POST(post("join", "c", { code: "ABC234", displayName: "Cy" }))).status, 404);
+  assert.deepEqual((tables.polyboard_matches[0] as unknown as MatchRow).player_ids, ["a", "b"]);
 });

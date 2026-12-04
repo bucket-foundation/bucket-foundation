@@ -8,6 +8,7 @@ import { jsonResponse, readJson } from "@/lib/academy/device-server";
 import { GOOGLE_SUB_KEY, googleClientId, googleKeys, mintGoogleSession, verifyGoogleIdToken } from "@/lib/academy/google-token";
 import { findUserByEmail, isMissingRpc, mintReviewSession, reviewDemoConfig, rpcLookupWithFallback } from "@/lib/academy/review-demo";
 import { appleAudiences, bearerToken, createSessionHandler, sessionClientIp } from "@/lib/academy/session-server";
+import { erasePolyboardUser } from "@/lib/academy/polyboard-server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -46,6 +47,7 @@ const deleteAccountFor = (accessToken: string) =>
       },
       deleteRows: async (table, userId) => ({ failed: Boolean((await bucketClient().from(table).delete().eq("user_id", userId)).error) }),
       deleteLobbyData: async (userId) => {
+        if ((await erasePolyboardUser(bucketClient(), userId)).failed) return { failed: true };
         if ((await bucketClient().rpc("delete_polyboard_user", { p_user: userId })).error) return { failed: true };
         return { failed: Boolean((await bucketClient().rpc("delete_lobby_user", { p_user: userId })).error) };
       },

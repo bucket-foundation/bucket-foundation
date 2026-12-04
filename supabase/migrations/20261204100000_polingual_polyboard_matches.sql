@@ -32,9 +32,8 @@ returns int language plpgsql security definer set search_path = bucket as $$
 declare
   n int;
 begin
-  delete from bucket.polyboard_matches where p_user = any (player_ids);
-  get diagnostics n = row_count;
   delete from bucket.lobby_limits where bucket_key like 'polyboard:%' || p_user::text;
+  get diagnostics n = row_count;
   return n;
 end $$;
 

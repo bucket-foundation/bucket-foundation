@@ -1,6 +1,8 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { vercelDefer } from "../capture/legs";
 import { GroupsError, service } from "./groups-server";
 import { pushPolyboardTurn } from "./push-server";
-import { DONE_SHOWN_MS, matchView, turnOf, turnPushText, type Applied, type MatchRow, type MatchView } from "./polyboard";
+import { DONE_SHOWN_MS, joinPushText, matchView, scrubPlayer, turnOf, turnPushText, type Applied, type MatchRow, type MatchView } from "./polyboard";
 
 export const MATCHES = "polyboard_matches";
 export const MATCH_COLS = "id,code,creator_id,langs,size,seats,player_ids,players,board,bag,racks,turn,passes,status,moves,version,created_at,updated_at";
@@ -56,12 +58,40 @@ export function appliedOrThrow(r: Applied): MatchRow {
   throw new GroupsError(r.error, status);
 }
 
+export function pushLater(userId: string, body: string, matchId: string): void {
+  const work = pushPolyboardTurn(userId, body, matchId).catch(() => null);
+  vercelDefer(work);
+}
+
 export async function commitTurn(before: MatchRow, r: Applied, uid: string): Promise<MatchView> {
   const saved = await saveMatch(before, appliedOrThrow(r));
   const next = turnOf(saved);
   if (next && next !== uid && turnOf(before) !== next) {
     const name = saved.players.find((p) => p.id === uid)?.name ?? "A friend";
-    await pushPolyboardTurn(next, turnPushText(name), saved.id);
+    pushLater(next, turnPushText(name), saved.id);
   }
   return matchView(saved, uid);
+}
+
+export function announceJoin(before: MatchRow, saved: MatchRow, uid: string): void {
+  if (saved === before) return;
+  const name = saved.players.find((p) => p.id === uid)?.name ?? "A friend";
+  const started = before.status === "waiting" && saved.status === "playing";
+  for (const p of saved.players) if (p.id !== uid && !p.deleted) pushLater(p.id, joinPushText(name, started), saved.id);
+}
+
+export async function erasePolyboardUser(db: SupabaseClient, uid: string, now = new Date().toISOString(), tomb: () => string = () => crypto.randomUUID()): Promise<{ failed: boolean }> {
+  const res = await db.from(MATCHES).select(MATCH_COLS).contains("player_ids", [uid]);
+  if (res.error) return { failed: true };
+  for (const m of (res.data ?? []) as MatchRow[]) {
+    const next = scrubPlayer(m, uid, tomb(), now);
+    if (next === m) continue;
+    if (!next) {
+      if ((await db.from(MATCHES).delete().eq("id", m.id)).error) return { failed: true };
+      continue;
+    }
+    const { id: _id, code: _code, created_at: _created, ...patch } = { ...next, version: m.version + 1 };
+    if ((await db.from(MATCHES).update(patch).eq("id", m.id)).error) return { failed: true };
+  }
+  return { failed: false };
 }

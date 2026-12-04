@@ -8,6 +8,7 @@ import { CREATE_PER_MINUTE, generateLobbyCode } from "@/lib/academy/lobbies";
 import { limited } from "@/lib/academy/lobbies-server";
 import { MAX_ACTIVE_MATCHES, matchView, newMatch, normalizeLangs, normalizeSeats } from "@/lib/academy/polyboard";
 import { insertMatch, matchesOf } from "@/lib/academy/polyboard-server";
+import { boardLang } from "@/lib/academy/polyboard-words";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -24,6 +25,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   const name = normalizeDisplayName(a.body?.displayName);
   if (!langs || !seats || !name) return json({ error: "bad_request" }, 400);
   if (!nameAllowed(name)) return json({ error: NAME_NOT_ALLOWED }, 422);
+  if (!langs.every(boardLang)) return json({ error: "unsupported_lang" }, 400);
   try {
     if ((await limited(`polyboard:create:${a.uid}`, CREATE_PER_MINUTE)) || (await limited(`polyboard:ip:${clientIp(req)}`, CREATE_PER_MINUTE * 3))) return json({ error: "rate_limited" }, 429);
     const now = Date.now();

@@ -9,6 +9,8 @@ export const MIN_LANGS = 2;
 export const MAX_LANGS = 4;
 export const MAX_ACTIVE_MATCHES = 20;
 export const DONE_SHOWN_MS = 14 * 86_400_000;
+export const MOVE_PER_MINUTE = 30;
+export const DELETED_NAME = "Deleted player";
 
 export type MatchStatus = "waiting" | "playing" | "done";
 export type Premium = "none" | "dl" | "tl" | "dw" | "tw";
@@ -19,6 +21,7 @@ export interface MatchPlayer {
   score: number;
   resigned: boolean;
   used: string[];
+  deleted?: boolean;
 }
 
 export interface MoveWord {
@@ -79,6 +82,7 @@ export interface MatchView {
 export type Placement = Map<number, string>;
 export type Claim = { word: string; lang: string };
 export type Random = (n: number) => number;
+export type WordCheck = (word: string, lang: string) => boolean;
 export type Applied = { ok: true; match: MatchRow; scored: number } | { ok: false; error: string };
 
 const LETTER_COUNTS: Record<string, number> = {
@@ -266,9 +270,9 @@ function runScore(cells: number[], merged: Map<number, string>, placed: Placemen
   return sum * mult * (fresh ? 2 : 1);
 }
 
-export type Scored = { ok: true; words: MoveWord[]; score: number; used: string[] } | { ok: false; error: "words" | "lang" };
+export type Scored = { ok: true; words: MoveWord[]; score: number; used: string[] } | { ok: false; error: "words" | "lang" | "unknown_word" };
 
-export function scorePlay(board: Map<number, string>, placed: Placement, runs: number[][], claims: readonly Claim[], used: readonly string[], langs: readonly string[], size: number): Scored {
+export function scorePlay(board: Map<number, string>, placed: Placement, runs: number[][], claims: readonly Claim[], used: readonly string[], langs: readonly string[], size: number, known: WordCheck): Scored {
   if (claims.length !== runs.length) return { ok: false, error: "words" };
   const merged = new Map(board);
   placed.forEach((l, c) => merged.set(c, l));
@@ -278,6 +282,7 @@ export function scorePlay(board: Map<number, string>, placed: Placement, runs: n
     const word = runs[i].map((c) => merged.get(c)).join("");
     if (claims[i].word !== word) return { ok: false, error: "words" };
     if (!langs.includes(claims[i].lang)) return { ok: false, error: "lang" };
+    if (!known(word, claims[i].lang)) return { ok: false, error: "unknown_word" };
     const fresh = !seen.has(claims[i].lang);
     seen.add(claims[i].lang);
     words.push({ word, lang: claims[i].lang, score: runScore(runs[i], merged, placed, size, fresh), fresh });
@@ -398,7 +403,7 @@ export function joinMatch(m: MatchRow, uid: string, name: string, now: string): 
   return { ok: true, match: next, scored: 0 };
 }
 
-export function playMove(m: MatchRow, uid: string, placed: Placement, claims: readonly Claim[], now: string): Applied {
+export function playMove(m: MatchRow, uid: string, placed: Placement, claims: readonly Claim[], now: string, known: WordCheck): Applied {
   const bad = guard(m, uid);
   if (bad) return { ok: false, error: bad };
   const left = takeFromRack(m.racks[uid] ?? [], Array.from(placed.values()));
@@ -407,7 +412,7 @@ export function playMove(m: MatchRow, uid: string, placed: Placement, claims: re
   const geo = playGeometry(board, placed, m.size);
   if (!geo.ok) return { ok: false, error: geo.error };
   const player = m.players[m.turn];
-  const scored = scorePlay(board, placed, geo.runs, claims, player.used, m.langs, m.size);
+  const scored = scorePlay(board, placed, geo.runs, claims, player.used, m.langs, m.size, known);
   if (!scored.ok) return { ok: false, error: scored.error };
   const next = clone(m);
   placed.forEach((l, c) => (next.board[String(c)] = l));
@@ -511,4 +516,30 @@ export function matchCode(input: unknown): string | null {
 
 export function turnPushText(fromName: string): string {
   return `${fromName} played. Your turn in Polyboard.`;
+}
+
+export function joinPushText(name: string, started: boolean): string {
+  return started ? `${name} joined. Your Polyboard match has started.` : `${name} joined your Polyboard match.`;
+}
+
+export function scrubPlayer(m: MatchRow, uid: string, tomb: string, now: string): MatchRow | null {
+  if (!m.player_ids.includes(uid)) return m;
+  if (!m.players.some((p) => p.id !== uid && !p.deleted)) return null;
+  let next = clone(m);
+  if (next.status !== "done") {
+    const r = resignMatch(next, uid, now);
+    if (r.ok) next = r.match;
+  }
+  const swap = (id: string) => (id === uid ? tomb : id);
+  next.player_ids = next.player_ids.map(swap);
+  next.creator_id = swap(next.creator_id);
+  next.players = next.players.map((p) => (p.id === uid ? { ...p, id: tomb, name: DELETED_NAME, resigned: true, deleted: true } : p));
+  next.moves = next.moves.map((mv) => (mv.by === uid ? { ...mv, by: tomb } : mv));
+  if (uid in next.racks) {
+    next.racks[tomb] = next.racks[uid];
+    delete next.racks[uid];
+  }
+  if (next.status === "waiting" && next.creator_id === tomb) next.status = "done";
+  next.updated_at = now;
+  return next;
 }
