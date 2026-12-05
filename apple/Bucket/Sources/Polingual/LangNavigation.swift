@@ -49,7 +49,7 @@ extension View {
             case .place(let id, let lang): PlacementView(path: path, systemId: id, requested: lang).fullHeightSession()
             case .alphabet(let id, let lang): AlphabetStudy(systemId: id, lang: lang).fullHeightSession()
             case .reference(let lang): LanguageReference(lang: lang)
-            case .band(let id, let band): StudyView(path: path, systemId: id, band: band).fullHeightSession().id("\(id)-\(band.lang)-\(band.rank)")
+            case .band(let id, let band): StudyView(path: path, systemId: id, band: band).fullHeightSession().id("\(id)-\(band.lang)-\(band.rank)-\(band.holiday)")
             }
         }
     }
