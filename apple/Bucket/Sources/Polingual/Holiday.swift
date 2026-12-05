@@ -12,15 +12,15 @@ enum SeasonClock {
     static var season: Season { Season.at(now) }
     static var festive: Bool { season.festive }
 
+    static var greetingKind: Season.Greeting? { Season.greeting(now) }
+
     static var greeting: String? {
-        switch Season.greeting(now) {
+        switch greetingKind {
         case .holidays: String(localized: "Happy holidays")
         case .newYear: String(localized: "Happy New Year")
         case nil: nil
         }
     }
-
-    static let giftLink = URL(string: "https://www.polingual.com/gift")!
 }
 
 enum HolidayPalette {
@@ -131,7 +131,8 @@ extension LangStore {
     }
 
     func holidayGreetings(_ langs: [String]) -> [(lang: String, text: String)] {
-        langs.compactMap { l in HolidayWords.greeting(corpus, lang: l).map { (l, $0.prefix(1).uppercased() + $0.dropFirst()) } }
+        let kind = SeasonClock.greetingKind ?? .holidays
+        return langs.compactMap { l in HolidayWords.greeting(corpus, lang: l, kind: kind).map { (l, $0.prefix(1).uppercased() + $0.dropFirst()) } }
     }
 
     var wordsLearned: Int {
@@ -228,7 +229,7 @@ struct HolidayCard: View {
                     Text("\(learned) words learned").font(PL.script(28, .heavy)).foregroundStyle(PL.paper)
                 }
             }
-            Text("Give a language: polingual.com/gift").font(PL.capsFont(16)).tracking(1.2).foregroundStyle(HolidayPalette.gold)
+            Text("Learning languages with \(Feedback.appName)").font(PL.capsFont(16)).tracking(1.2).foregroundStyle(HolidayPalette.gold)
         }
         .padding(.horizontal, 44)
         .padding(.top, 64)
@@ -265,7 +266,9 @@ struct HolidayShareSheet: View {
         return HolidayCard(greetings: greetings, streak: langStreak(langs), learned: langs.wordsLearned)
     }
 
-    @MainActor var image: Image? {
+    @State private var image: Image?
+
+    func render() -> Image? {
         let r = ImageRenderer(content: card)
         r.scale = 2
         return r.cgImage.map { Image(decorative: $0, scale: 2) }
@@ -283,8 +286,8 @@ struct HolidayShareSheet: View {
                         .accessibilityElement()
                         .accessibilityLabel(Text("Share a holiday card"))
                     if let image {
-                        let message = String(localized: "Happy holidays from \(Feedback.appName). Give someone a language:")
-                        ShareLink(item: SeasonClock.giftLink, subject: Text(SeasonClock.greeting ?? ""), message: Text(message), preview: SharePreview(message, image: image)) {
+                        let message = String(localized: "I'm learning languages together on \(Feedback.appName). Join me:")
+                        ShareLink(item: Share.appLink, subject: Text(SeasonClock.greeting ?? ""), message: Text(message), preview: SharePreview(message, image: image)) {
                             Label("Share", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                         }
                         .buttonStyle(D8Primary())
@@ -296,6 +299,7 @@ struct HolidayShareSheet: View {
                 .padding(.top, 16)
             }
             .paper()
+            .task { if image == nil { image = render() } }
             .navigationTitle("Share a holiday card")
             .inlineTitle()
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }

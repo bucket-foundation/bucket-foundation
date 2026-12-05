@@ -3,7 +3,12 @@ import Foundation
 public enum HolidayWords {
     public static let file = "lang-holiday.json"
     public static let category = "holiday"
-    public static let greetingId = "hol-happy-holidays"
+    public static func greetingId(_ kind: Season.Greeting) -> String {
+        switch kind {
+        case .holidays: "hol-happy-holidays"
+        case .newYear: "hol-happy-new-year"
+        }
+    }
 
     static func items(_ json: JSValue?) -> [LangItem] {
         (json?["atoms"]?.array ?? []).enumerated().compactMap { index, a in
@@ -41,7 +46,7 @@ public enum HolidayWords {
         return BandStudy.queue(items(corpus, root: system.root, lang: lang), lang: lang, state, now: now)
     }
 
-    public static func greeting(_ corpus: LangCorpus?, lang: String) -> String? {
-        corpus?.byId[greetingId]?.form(lang)
+    public static func greeting(_ corpus: LangCorpus?, lang: String, kind: Season.Greeting) -> String? {
+        corpus?.byId[greetingId(kind)]?.form(lang)
     }
 }

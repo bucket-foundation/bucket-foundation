@@ -29,6 +29,20 @@ import Testing
         #expect(Season.greeting(day(2027, 2, 1), calendar: calendar) == nil)
     }
 
+    @Test func greetingKeyFollowsTheDate() {
+        let cases: [(Date, String?)] = [
+            (day(2026, 12, 1), "hol-happy-holidays"),
+            (day(2026, 12, 30, hour: 23), "hol-happy-holidays"),
+            (day(2026, 12, 31, hour: 0), "hol-happy-new-year"),
+            (day(2027, 1, 6, hour: 23), "hol-happy-new-year"),
+            (day(2027, 1, 7), nil),
+            (day(2026, 11, 30), nil),
+        ]
+        for (date, id) in cases {
+            #expect(Season.greeting(date, calendar: calendar).map(HolidayWords.greetingId) == id, "\(date)")
+        }
+    }
+
     @Test func launchArgumentParsesToNoonOfThatDay() throws {
         let date = try #require(Season.date(argument: "2026-12-20", calendar: calendar))
         let c = calendar.dateComponents([.year, .month, .day, .hour], from: date)
@@ -75,7 +89,18 @@ import Testing
         #expect(!c.items.contains { $0.category == HolidayWords.category })
         #expect(c.byId["hol-snowman"]?.form("de") == "Schneemann")
         #expect(c.byId["hol-snowman"]?.readings["ja"]?.roman == "yukidaruma")
-        #expect(HolidayWords.greeting(c, lang: "es") == "felices fiestas")
+        #expect(HolidayWords.greeting(c, lang: "es", kind: .holidays) == "felices fiestas")
+        #expect(HolidayWords.greeting(c, lang: "es", kind: .newYear) == "feliz Año Nuevo")
+    }
+
+    @Test func everyModernLanguageHasBothGreetings() throws {
+        let c = try corpus()
+        for lang in Self.modern {
+            #expect(HolidayWords.greeting(c, lang: lang, kind: .holidays) != nil, "\(lang)")
+            #expect(HolidayWords.greeting(c, lang: lang, kind: .newYear) != nil, "\(lang)")
+        }
+        #expect(HolidayWords.greeting(c, lang: "ja", kind: .holidays) == "よいお年を")
+        #expect(HolidayWords.greeting(c, lang: "he", kind: .holidays) == "חגים שמחים")
     }
 
     @Test func roundIntroducesHolidayWordsInTheChosenLanguage() throws {
