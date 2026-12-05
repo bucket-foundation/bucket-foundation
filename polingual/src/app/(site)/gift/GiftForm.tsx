@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { GIFT_CLOSED, giftCopy, loadGiftStatus, NAME_MAX, NOTE_MAX, startGiftCheckout, type GiftKind, type GiftLang, type GiftStatus } from "@/lib/gift";
+import { familyValue, GIFT_CLOSED, giftCopy, holidayCopy, loadGiftStatus, NAME_MAX, NOTE_MAX, startGiftCheckout, type GiftKind, type GiftLang, type GiftStatus } from "@/lib/gift";
 import { Button, Field, Input, Select, Sheet, Stack } from "@/ui";
+import styles from "./holiday.module.css";
 
 function today(): string {
   return new Date().toISOString().slice(0, 10);
@@ -22,7 +23,36 @@ function GiftKindField({ lang, status, kind, onKind }: { lang: GiftLang; status:
   );
 }
 
-export default function GiftForm({ lang }: { lang: GiftLang }) {
+function GiftCards({ lang, status, kind, onKind }: { lang: GiftLang; status: GiftStatus; kind: GiftKind; onKind: (k: GiftKind) => void }) {
+  const h = holidayCopy(lang);
+  if (!status.price) return null;
+  const value = familyValue(lang);
+  function pick(k: GiftKind) {
+    onKind(k);
+    document.getElementById("gift-form")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  return (
+    <div className={styles.cards} data-testid="gift-cards">
+      {status.family ? (
+        <article className={`${styles.card} ${styles.family}`} data-selected={kind === "family" || undefined} data-testid="gift-card-family">
+          <h2>{h.familyName}</h2>
+          {value ? <p className={styles.value}>{h.familyValue(value)}</p> : null}
+          <p className={styles.price}>{h.familyPrice(status.family)}</p>
+          <p className={styles.fine}>{h.familySeats}</p>
+          <Button type="button" variant="accent" size="md" onClick={() => pick("family")}>{h.choose}</Button>
+        </article>
+      ) : null}
+      <article className={styles.card} data-selected={kind === "yearly" || undefined} data-testid="gift-card-yearly">
+        <h2>{h.yearlyName}</h2>
+        <p className={styles.price}>{h.yearlyPrice(status.price)}</p>
+        <p className={styles.fine}>{h.yearlySeats}</p>
+        <Button type="button" variant="secondary" size="md" onClick={() => pick("yearly")}>{h.choose}</Button>
+      </article>
+    </div>
+  );
+}
+
+export default function GiftForm({ lang, holiday = false }: { lang: GiftLang; holiday?: boolean }) {
   const c = giftCopy(lang);
   const [status, setStatus] = useState<GiftStatus>(GIFT_CLOSED);
   const [paid, setPaid] = useState(false);
@@ -53,7 +83,9 @@ export default function GiftForm({ lang }: { lang: GiftLang }) {
 
   if (paid) return <p role="status" data-testid="gift-paid">{c.paid}</p>;
   return (
-    <Sheet as="form" onSubmit={submit} data-testid="gift-form">
+    <>
+    {holiday ? <GiftCards lang={lang} status={status} kind={kind} onKind={setKind} /> : null}
+    <Sheet as="form" onSubmit={submit} data-testid="gift-form" id="gift-form">
       <Stack>
         <GiftKindField lang={lang} status={status} kind={kind} onKind={setKind} />
         <Field label={c.buyerEmail} hint={c.buyerHint}>
@@ -77,5 +109,6 @@ export default function GiftForm({ lang }: { lang: GiftLang }) {
         {error ? <p role="alert">{error}</p> : null}
       </Stack>
     </Sheet>
+    </>
   );
 }

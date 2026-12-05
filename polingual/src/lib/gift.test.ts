@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { footerLinks, giftFooterLink } from "../app/site";
 import { siteLocale } from "../app/(site)/word/views";
-import { FAMILY_SEATS, GIFT_CLOSED, GIFT_LANGS, giftCopy, giftDay, giftDone, giftError, giftMeta, giftPath, loadGiftStatus, redeemGift, startGiftCheckout } from "./gift";
+import { familyValue, FAMILY_SEATS, GIFT_CLOSED, GIFT_LANGS, giftCopy, giftDay, giftDone, giftError, giftMeta, giftPath, loadGiftStatus, redeemGift, startGiftCheckout } from "./gift";
 
 type Call = { url: string; init: RequestInit };
 
@@ -108,4 +108,18 @@ test("the family gift names its seats, says forever on redeem and maps a full co
   assert.equal(giftDone("2027-12-01T15:00:00.000Z", "en"), "Your gift is active until December 1, 2027.");
   assert.equal(giftError("en", "full"), "All 6 places on this family gift are taken.");
   assert.equal(giftError("es", "bad_kind"), "Elige un regalo.");
+});
+
+test("the family gift value is four years of the yearly Family price", () => {
+  assert.equal(familyValue("en", "$89.99"), "$360");
+  assert.equal(familyValue("en", ""), null);
+});
+
+test("the gift page carries the holiday share image only in season", () => {
+  const og = (m: ReturnType<typeof giftMeta>) => JSON.stringify(m.openGraph);
+  assert.match(og(giftMeta("en", "", true)), /\/gift\/og\.png/);
+  assert.match(og(giftMeta("es", "", true)), /\/es\/gift\/og\.png/);
+  assert.doesNotMatch(og(giftMeta("en", "", false)), /gift\/og\.png/);
+  assert.doesNotMatch(og(giftMeta("en", "/card", true)), /gift\/og\.png/);
+  assert.deepEqual(giftMeta("en", "/card").robots, { index: false, follow: true });
 });

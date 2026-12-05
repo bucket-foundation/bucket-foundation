@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { SITE } from "./facts";
-import { pageMeta } from "./meta";
+import { pageMeta, type OgImage } from "./meta";
+import { PLANS } from "./app/plans";
+import { currentHolidaySeason } from "@/lib/holiday-season";
 
 export type GiftLang = "en" | "es";
 export const GIFT_LANGS: readonly GiftLang[] = ["en", "es"];
@@ -9,7 +11,9 @@ export const NAME_MAX = 80;
 export const FAMILY_SEATS = 6;
 export type GiftKind = "yearly" | "family";
 
-export function giftPath(lang: GiftLang, tail: "" | "/redeem" = ""): string {
+export type GiftTail = "" | "/redeem" | "/card";
+
+export function giftPath(lang: GiftLang, tail: GiftTail = ""): string {
   return `${lang === "es" ? "/es" : ""}/gift${tail}`;
 }
 
@@ -37,8 +41,11 @@ const EN = {
   paid: "Thank you. Your receipt is in your inbox, and the gift email goes out on the day you picked.",
   terms: "The code works once and lasts a year from the delivery date. The year starts when it is redeemed at polingual.com. Refunds: support@polingual.com. A refund closes the code and ends the year it opened.",
   redeemMetaTitle: "Redeem a Polingual gift",
+  cardMetaTitle: "Your Polingual gift card",
   redeemTitle: "Redeem your gift",
   redeemLede: "Sign in with your email, enter the code from your gift email, and your year of Polingual on the web starts today.",
+  stepsLabel: "How to redeem",
+  steps: ["Sign in with the email you want the gift on.", "Enter the 16-character code from your gift card. The link in the card fills it in.", "Open Polingual on the web at polingual.com/app and start learning.", `Family gift: share the code with up to ${FAMILY_SEATS - 1} family members. Each one signs in and enters it.`],
   code: "Gift code",
   redeem: "Redeem",
   redeeming: "Redeeming",
@@ -92,8 +99,11 @@ const ES: typeof EN = {
   paid: "Gracias. Tu recibo está en tu correo y el regalo sale el día que elegiste.",
   terms: "El código sirve una vez y dura un año desde la fecha de entrega. El año empieza cuando se canjea en polingual.com. Reembolsos: support@polingual.com. Un reembolso cierra el código y termina el año que abrió.",
   redeemMetaTitle: "Canjea un regalo de Polingual",
+  cardMetaTitle: "Tu tarjeta de regalo de Polingual",
   redeemTitle: "Canjea tu regalo",
   redeemLede: "Inicia sesión con tu correo, escribe el código de tu correo de regalo y tu año de Polingual en la web empieza hoy.",
+  stepsLabel: "Cómo canjearlo",
+  steps: ["Inicia sesión con el correo donde quieres el regalo.", "Escribe el código de 16 caracteres de tu tarjeta. El enlace de la tarjeta lo completa.", "Abre Polingual en la web en polingual.com/app y empieza a aprender.", `Regalo Familia: comparte el código con hasta ${FAMILY_SEATS - 1} familiares. Cada uno inicia sesión y lo escribe.`],
   code: "Código de regalo",
   redeem: "Canjear",
   redeeming: "Canjeando",
@@ -123,6 +133,73 @@ const ES: typeof EN = {
   },
 };
 
+export const FAMILY_VALUE_YEARS = 4;
+
+export function familyYearly(): string {
+  return PLANS.find((p) => p.id === "family")?.price ?? "";
+}
+
+export function familyValue(lang: GiftLang, yearly: string = familyYearly()): string | null {
+  const n = Number(yearly.replace(/[^0-9.]/g, ""));
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return new Intl.NumberFormat(lang === "es" ? "es-US" : "en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(Math.round(n * FAMILY_VALUE_YEARS));
+}
+
+export const HOLIDAY_GREETINGS: readonly { text: string; lang: string; dir?: "rtl" }[] = [
+  { text: "Happy holidays", lang: "en" },
+  { text: "Feliz Navidad", lang: "es" },
+  { text: "חג חנוכה שמח", lang: "he", dir: "rtl" },
+  { text: "Heri ya Kwanzaa", lang: "sw" },
+  { text: "شب یلدا مبارک", lang: "fa", dir: "rtl" },
+  { text: "冬至快乐", lang: "zh" },
+  { text: "Joyeuses fêtes", lang: "fr" },
+  { text: "С Новым годом", lang: "ru" },
+  { text: "あけましておめでとう", lang: "ja" },
+  { text: "Feliz Día de Reyes", lang: "es" },
+];
+
+const HOLIDAY_EN = {
+  eyebrow: "Holiday gift card",
+  title: "Give a language for life",
+  lede: "Pick a gift and add a note. On the day you choose, we email them a holiday card with their code, a QR code and a printable copy.",
+  familyName: "Family for life",
+  familyValue: (value: string) => `${FAMILY_VALUE_YEARS} years of Family, a ${value} value.`,
+  familyPrice: (p: string) => `Yours for life: ${p}`,
+  familySeats: `Up to ${FAMILY_SEATS} people, paid once, no renewals.`,
+  yearlyName: "One year",
+  yearlyPrice: (p: string) => `${p} for one person`,
+  yearlySeats: "A full year of Polingual on the web.",
+  choose: "Choose this gift",
+  greetings: "Season's greetings in ten languages",
+  ogAlt: "Give a language for life: a Polingual holiday gift card",
+};
+
+const HOLIDAY_ES: typeof HOLIDAY_EN = {
+  eyebrow: "Tarjeta de regalo de fiestas",
+  title: "Regala un idioma de por vida",
+  lede: "Elige un regalo y añade una nota. El día que elijas, le enviamos una tarjeta de fiestas con su código, un código QR y una copia para imprimir.",
+  familyName: "Familia de por vida",
+  familyValue: (value: string) => `${FAMILY_VALUE_YEARS} años de Familia, un valor de ${value}.`,
+  familyPrice: (p: string) => `Tuyo de por vida: ${p}`,
+  familySeats: `Hasta ${FAMILY_SEATS} personas, un solo pago, sin renovaciones.`,
+  yearlyName: "Un año",
+  yearlyPrice: (p: string) => `${p} para una persona`,
+  yearlySeats: "Un año completo de Polingual en la web.",
+  choose: "Elegir este regalo",
+  greetings: "Felices fiestas en diez idiomas",
+  ogAlt: "Regala un idioma de por vida: tarjeta de regalo de Polingual",
+};
+
+export type HolidayCopy = typeof HOLIDAY_EN;
+
+export function holidayCopy(lang: GiftLang): HolidayCopy {
+  return lang === "es" ? HOLIDAY_ES : HOLIDAY_EN;
+}
+
+export function giftOgImage(lang: GiftLang): OgImage {
+  return { url: `${SITE}${lang === "es" ? "/es" : ""}/gift/og.png`, width: 1200, height: 630, type: "image/png", alt: holidayCopy(lang).ogAlt };
+}
+
 export type GiftCopy = typeof EN;
 
 export function giftCopy(lang: GiftLang): GiftCopy {
@@ -134,9 +211,9 @@ export function giftError(lang: GiftLang, code: string | undefined): string {
   return errors[code ?? ""] ?? errors.fallback;
 }
 
-export function giftMeta(lang: GiftLang, tail: "" | "/redeem"): Metadata {
+export function giftMeta(lang: GiftLang, tail: GiftTail, holiday: boolean = currentHolidaySeason() !== null): Metadata {
   const c = giftCopy(lang);
-  const title = tail ? c.redeemMetaTitle : c.metaTitle;
+  const title = tail === "/card" ? c.cardMetaTitle : tail ? c.redeemMetaTitle : c.metaTitle;
   return pageMeta({
     path: giftPath(lang, tail),
     title,
@@ -144,7 +221,8 @@ export function giftMeta(lang: GiftLang, tail: "" | "/redeem"): Metadata {
     description: tail ? c.redeemLede : c.description,
     locale: lang === "es" ? "es_US" : "en_US",
     languages: { en: `${SITE}${giftPath("en", tail)}`, es: `${SITE}${giftPath("es", tail)}`, "x-default": `${SITE}${giftPath("en", tail)}` },
-    noindex: tail === "/redeem",
+    noindex: tail !== "",
+    ...(holiday && !tail ? { image: giftOgImage(lang) } : {}),
   });
 }
 
