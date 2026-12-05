@@ -13,7 +13,7 @@ export async function giftOgResponse(lang: GiftLang): Promise<Response> {
   const value = familyValue(lang);
   const sub = value ? h.familyValue(value) : h.familySeats;
   const greetings = HOLIDAY_GREETINGS.slice(0, 6).map((g) => (g.dir === "rtl" ? visualOrder(g.text) : g.text));
-  const fonts = await loadOgFonts(`polingual.com ${sub} ${greetings.join(" ")}`, `${h.title} ${h.eyebrow} Polingual`);
+  const fonts = await loadOgFonts(`polingual.com ${sub} ${greetings.join(" ")}`, `${h.title} ${h.eyebrow.toUpperCase()} Polingual`);
   return renderOg(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", position: "relative", background: `linear-gradient(160deg, ${C["tyrian-deep"]}, ${C.tyrian} 55%, ${C["lapis-deep"]})`, color: C.white, fontFamily: OG_FONT_STACK }}>
@@ -25,7 +25,7 @@ export async function giftOgResponse(lang: GiftLang): Promise<Response> {
         {FLAKES.map(([x, y, r], i) => (
           <div key={i} style={{ position: "absolute", left: x, top: y, width: r * 2, height: r * 2, borderRadius: r, background: C.white, opacity: 0.7 }} />
         ))}
-        <div style={{ display: "flex", fontSize: 26, fontWeight: 700, letterSpacing: 4, textTransform: "uppercase", color: C["tyrian-deep"], background: C.ochre, padding: "8px 20px", borderRadius: 999 }}>{h.eyebrow}</div>
+        <div style={{ display: "flex", fontSize: 26, fontWeight: 700, letterSpacing: 4, color: C["tyrian-deep"], background: C.ochre, padding: "8px 20px", borderRadius: 999 }}>{h.eyebrow.toUpperCase()}</div>
         <div style={{ display: "flex", fontSize: 84, fontWeight: 700, marginTop: 24, textAlign: "center", lineHeight: 1.05, maxWidth: 1000 }}>{h.title}</div>
         <div style={{ display: "flex", fontSize: 34, marginTop: 18, color: C["lapis-soft"] }}>{sub}</div>
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 14, marginTop: 34, maxWidth: 1060 }}>

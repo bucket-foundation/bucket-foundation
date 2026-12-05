@@ -1,7 +1,7 @@
 .hero{position:relative;overflow:hidden;margin:8px 0 28px;padding:44px 28px 52px;border-radius:var(--pl-radius-xl);background:radial-gradient(120% 90% at 85% 0%,var(--pl-lapis) 0%,transparent 60%),linear-gradient(160deg,var(--pl-tyrian-deep),var(--pl-tyrian) 55%,var(--pl-lapis-deep));color:var(--pl-white);box-shadow:0 6px 0 var(--pl-tyrian-deep);text-align:center}
 .hero > *{position:relative}
 .eyebrow{display:inline-block;font:var(--pl-type-label);letter-spacing:.12em;text-transform:uppercase;color:var(--pl-tyrian-deep);background:var(--pl-ochre);padding:6px 12px;border-radius:var(--pl-radius-pill);margin:0 0 14px}
-.title{font:var(--pl-type-hero);color:var(--pl-white);margin:0 auto 12px;max-width:16ch;text-shadow:0 3px 0 var(--pl-tyrian-deep)}
+.hero h1.title{font:var(--pl-type-hero);color:var(--pl-white);margin:0 auto 12px;max-width:16ch;text-shadow:0 3px 0 var(--pl-tyrian-deep)}
 .lede{font:var(--pl-type-body);color:var(--pl-lapis-soft);max-width:40rem;margin:0 auto 22px}
 .greetings{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0;margin:0 auto;max-width:44rem}
 .greetings li{font:600 15px/1.2 var(--pl-font-display);padding:7px 12px;border-radius:var(--pl-radius-sm);background:var(--pl-gloss);color:var(--pl-white);box-shadow:inset 0 0 0 1px var(--pl-gloss)}
@@ -13,7 +13,7 @@
 @keyframes fall{to{background-position:40px 140px,120px 320px,50px 120px}}
 @keyframes twinkle{from{opacity:.6}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.snow,.lights{animation:none}}
-@media (max-width:600px){.hero{padding:36px 16px 40px}.title{font-size:38px}}
+@media (max-width:600px){.hero{padding:36px 16px 40px}.hero h1.title{font-size:38px}}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0 0 24px}
 .card{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:var(--pl-radius-lg);background:var(--pl-card);box-shadow:inset 0 0 0 2px var(--pl-hairline),0 4px 0 var(--pl-hairline)}
 .card h2{font:var(--pl-type-heading);color:var(--pl-tyrian);margin:0}
