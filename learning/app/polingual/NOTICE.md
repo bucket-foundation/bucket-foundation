@@ -13,5 +13,6 @@ The code in this repository is MIT. The data files under `learning/app/polingual
 | `sources/pa_wikipedia.tsv`, `top1000/pa.json` ranks | Punjabi Wikipedia dump, https://dumps.wikimedia.org/pawiki/ | CC-BY-SA 4.0 | Wikipedia contributors |
 | `phrases/*.json` rows with `"source": "tatoeba"` | Tatoeba, https://tatoeba.org | CC-BY 2.0 FR | Per row: `author` and `url` for the sentence, `english_author` and `english_url` for its translation |
 | `phrases/*.json` rows with `"source": "wiktionary"` | Wiktionary usage examples via Kaikki | CC-BY-SA 4.0 | Wiktionary contributors, page in `url` |
+| `holiday.json`, copied to `apple/Shared/Corpus/lang-holiday.json` | Authored for Polingual, December 2026; awaiting native-speaker review | CC-BY-SA 4.0 | Polingual |
 
 The derived files (`top1000/`, `phrases/`, `sources/`) are shared under CC-BY-SA 4.0, the license of their share-alike inputs.

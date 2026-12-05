@@ -210,7 +210,7 @@ public enum SessionMix {
 
     public static func frequencyFirst(_ corpus: LangCorpus, _ freq: FrequencyRank, langs: [String]) -> LangCorpus {
         LangCorpus(items: frequencyOrder(corpus.items, freq, langs: langs), byId: corpus.byId, attribution: corpus.attribution, sources: corpus.sources, pool: corpus.pool,
-                   poolKeys: corpus.poolKeys, persons: corpus.persons, falseFriends: corpus.falseFriends, units: corpus.units)
+                   poolKeys: corpus.poolKeys, persons: corpus.persons, falseFriends: corpus.falseFriends, units: corpus.units, holiday: corpus.holiday)
     }
 
     public static func compareReady(_ item: LangItem, _ state: EngineState, langs: [String], bar: Double = masteryBar) -> Bool {
