@@ -11,7 +11,7 @@ export const GIFT_PLAN = "gift_yearly";
 export type GiftKind = "yearly" | "family";
 export const GIFT_KINDS: readonly GiftKind[] = ["yearly", "family"];
 export const FAMILY_SEATS = 6;
-export const GIFT_LIMITS = { name: 80, note: 300, maxDaysAhead: 365, codeValidDays: 365, deliverBatch: 50, holdMs: 3_600_000, retentionDays: 30 } as const;
+export const GIFT_LIMITS = { name: 80, note: 300, maxDaysAhead: 365, codeValidDays: 3653, deliverBatch: 50, holdMs: 3_600_000, retentionDays: 30 } as const;
 export const GIFT_PAID_EVENTS = ["checkout.session.completed", "checkout.session.async_payment_succeeded"] as const;
 export const GIFT_VOID_EVENTS = ["charge.refunded", "charge.dispute.created", "charge.dispute.funds_withdrawn"] as const;
 export const GIFT_WEBHOOK_EVENTS = [...GIFT_PAID_EVENTS, "checkout.session.async_payment_failed", ...GIFT_VOID_EVENTS] as const;
@@ -380,14 +380,12 @@ const COPY = {
     codeLabel: "Your gift code:",
     redeem: "Redeem your gift",
     how: "Open the link, sign in with your email and enter the code. Your year starts the day you redeem.",
-    expires: (day: string) => `Redeem by ${day}.`,
     giftWhy: (from: string) => `You get this one email because ${from} bought you a gift and gave us your address. We send no marketing to it. To have it removed, write to privacy@polingual.com.`,
     familyReceiptSubject: (name: string) => `Your Polingual Family for life gift for ${name}`,
     familyReceiptLead: (name: string) => `Thank you. You gave ${name} and their family the Polingual Family plan for life, for up to ${FAMILY_SEATS} people.`,
     familySubject: (name: string) => `${name}, Polingual Family for life is yours`,
     familyLead: (name: string, from: string) => `${name}, ${from} gave your family Polingual for life, the app for learning several languages side by side. Up to ${FAMILY_SEATS} people can use it, with no renewals.`,
     familyHow: `Open the link, sign in with your email and enter the code. Then share the code with up to ${FAMILY_SEATS - 1} family members: each one signs in with their own email and enters it.`,
-    familyExpires: (day: string) => `Redeem it first by ${day}. After that, family members can join any time.`,
   },
   es: {
     receiptSubject: (name: string) => `Tu regalo de Polingual para ${name}`,
@@ -402,14 +400,12 @@ const COPY = {
     codeLabel: "Tu código de regalo:",
     redeem: "Canjear tu regalo",
     how: "Abre el enlace, inicia sesión con tu correo y escribe el código. Tu año empieza el día que lo canjeas.",
-    expires: (day: string) => `Canjéalo antes del ${day}.`,
     giftWhy: (from: string) => `Recibes este único correo porque ${from} te compró un regalo y nos dio tu dirección. No le enviamos publicidad. Para eliminarla, escribe a privacy@polingual.com.`,
     familyReceiptSubject: (name: string) => `Tu regalo Polingual Familia de por vida para ${name}`,
     familyReceiptLead: (name: string) => `Gracias. Le regalaste a ${name} y a su familia el plan Familia de Polingual de por vida, para hasta ${FAMILY_SEATS} personas.`,
     familySubject: (name: string) => `${name}, Polingual Familia de por vida es tuyo`,
     familyLead: (name: string, from: string) => `${name}, ${from} le regaló a tu familia Polingual de por vida, la app para aprender varios idiomas a la vez. Hasta ${FAMILY_SEATS} personas pueden usarla, sin renovaciones.`,
     familyHow: `Abre el enlace, inicia sesión con tu correo y escribe el código. Luego comparte el código con hasta ${FAMILY_SEATS - 1} familiares: cada uno inicia sesión con su propio correo y lo escribe.`,
-    familyExpires: (day: string) => `Canjéalo primero antes del ${day}. Después, tu familia puede unirse cuando quiera.`,
   },
 } as const;
 
@@ -499,8 +495,6 @@ export function renderGiftEmail(gift: GiftRow, rawCode: string, site: string, po
   const link = redeemUrl(site, gift.locale, rawCode);
   const family = gift.kind === "family";
   const holiday = holidaySeason(now) !== null;
-  const day = longDay(gift.expiresAt.slice(0, 10), gift.locale);
-  const expires = family ? c.familyExpires(day) : c.expires(day);
   const lead = family ? c.familyLead(gift.recipientName, gift.buyerEmail) : c.giftLead(gift.recipientName, gift.buyerEmail);
   const how = family ? c.familyHow : c.how;
   const foot = footer(c.giftWhy(gift.buyerEmail), postalAddress);
@@ -509,8 +503,8 @@ export function renderGiftEmail(gift: GiftRow, rawCode: string, site: string, po
   return {
     to: gift.recipientEmail,
     subject: family ? c.familySubject(gift.recipientName) : c.giftSubject(gift.recipientName),
-    text: [lead, ...(note ? [note] : []), `${c.codeLabel} ${code}`, `${c.redeem}: ${link}`, `${CARD_COPY[gift.locale].print}: ${card}`, `${how} ${expires}`, foot.text, ""].join("\n\n"),
-    html: `<div style="${BOX}"><p>${escapeHtml(lead)}</p>${renderGiftCardHtml(gift, rawCode, site, holiday)}<p>${escapeHtml(how)} ${escapeHtml(expires)}</p>${foot.html}</div>`,
+    text: [lead, ...(note ? [note] : []), `${c.codeLabel} ${code}`, `${c.redeem}: ${link}`, `${CARD_COPY[gift.locale].print}: ${card}`, how, foot.text, ""].join("\n\n"),
+    html: `<div style="${BOX}"><p>${escapeHtml(lead)}</p>${renderGiftCardHtml(gift, rawCode, site, holiday)}<p>${escapeHtml(how)}</p>${foot.html}</div>`,
   };
 }
 
