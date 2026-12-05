@@ -3,7 +3,7 @@ import SwiftUI
 
 enum GameKind: String, CaseIterable, Identifiable, Hashable {
     case daily, mini, wordGroups, same, match, voice, flags, letters
-    case polyword, flagTiles, babel, shift, snake, atlas, forehead, ispy, duel, tiles
+    case polyword, flagTiles, babel, shift, snake, atlas, forehead, ispy, duel, tiles, polyboard
 
     var id: String { rawValue }
 
@@ -27,19 +27,24 @@ enum GameKind: String, CaseIterable, Identifiable, Hashable {
         case .ispy: String(localized: "I Spy")
         case .duel: String(localized: "Flag Duel")
         case .tiles: String(localized: "Tiles")
+        case .polyboard: String(localized: "Polyboard")
         }
     }
 
+    static let featured: [GameKind] = [.daily, .polyboard, .polyword, .wordGroups, .match, .forehead]
+
+    var featured: Bool { Self.featured.contains(self) }
+
     var oncePerDay: Bool {
         switch self {
-        case .daily, .mini, .wordGroups, .polyword, .flagTiles, .shift, .atlas: true
+        case .daily, .mini, .wordGroups, .polyword, .flagTiles, .shift, .atlas, .polyboard: true
         case .same, .match, .voice, .flags, .letters, .babel, .snake, .forehead, .ispy, .duel, .tiles: false
         }
     }
 
     var dailySeeded: Bool {
         switch self {
-        case .daily, .mini, .wordGroups, .voice, .letters, .polyword, .flagTiles, .shift, .atlas: true
+        case .daily, .mini, .wordGroups, .voice, .letters, .polyword, .flagTiles, .shift, .atlas, .polyboard: true
         case .same, .match, .flags, .babel, .snake, .forehead, .ispy, .duel, .tiles: false
         }
     }
@@ -64,6 +69,7 @@ enum GameKind: String, CaseIterable, Identifiable, Hashable {
         case .ispy: String(localized: "Spot the thing, say it in the language of the round.")
         case .duel: String(localized: "Ten rounds. Name the language, then the meaning.")
         case .tiles: String(localized: "Words fall. Tap every one that means the word on top.")
+        case .polyboard: String(localized: "Daily letter board. Build crossing words in all your languages. A new language scores double.")
         }
     }
 
@@ -95,6 +101,7 @@ enum GameKind: String, CaseIterable, Identifiable, Hashable {
         case .ispy: .star
         case .duel: .seal
         case .tiles: .azulejoGrid
+        case .polyboard: .girih
         case .daily: .skSeal
         case .mini: .skAzulejo
         case .wordGroups: .skGirih
@@ -108,10 +115,9 @@ enum GameKind: String, CaseIterable, Identifiable, Hashable {
 
     var color: Color {
         switch self {
-        case .daily, .voice, .wordGroups: PL.lapis
-        case .same, .letters, .mini: PL.vermilion
-        case .match, .flags: PL.malachite
-        case .polyword, .babel, .forehead, .tiles: PL.tyrian
+        case .daily, .voice, .wordGroups, .tiles: PL.lapis
+        case .same, .letters, .mini, .polyboard, .match: PL.vermilion
+        case .flags, .polyword, .babel, .forehead: PL.malachite
         case .flagTiles, .snake, .duel: PL.vermilion
         case .shift, .atlas, .ispy: PL.lapis
         }
@@ -119,10 +125,9 @@ enum GameKind: String, CaseIterable, Identifiable, Hashable {
 
     var lip: Color {
         switch self {
-        case .daily, .voice, .wordGroups: PL.lapisDeep
-        case .same, .letters, .mini: PL.vermilionDeep
-        case .match, .flags: PL.malachiteDeep
-        case .polyword, .babel, .forehead, .tiles: PL.tyrianDeep
+        case .daily, .voice, .wordGroups, .tiles: PL.lapisDeep
+        case .same, .letters, .mini, .polyboard, .match: PL.vermilionDeep
+        case .flags, .polyword, .babel, .forehead: PL.malachiteDeep
         case .flagTiles, .snake, .duel: PL.vermilionDeep
         case .shift, .atlas, .ispy: PL.lapisDeep
         }
@@ -147,6 +152,7 @@ enum GameKind: String, CaseIterable, Identifiable, Hashable {
         case .ispy: ISpyGame()
         case .duel: DuelGame()
         case .tiles: TilesGame()
+        case .polyboard: PolyboardGame()
         }
     }
 }
@@ -329,6 +335,7 @@ struct GamesBoard: View {
     var onDark = false
     var startsSet = false
     let open: (GameKind) -> Void
+    @AppStorage("games.archiveOpen") private var archive = false
 
     var body: some View {
         VStack(spacing: 16) {
@@ -345,15 +352,16 @@ struct GamesBoard: View {
                 LobbiesTile()
                 LiveNowRow()
                 ForEach(groups.groups.compactMap { GroupQuest($0) }, id: \.group.id) { QuestCard(quest: $0) }
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 14)], spacing: 14) {
-                    ForEach(GameKind.allCases.filter { $0 != .daily }) { kind in
-                        if available(kind) || kind == .same {
-                            VStack(spacing: 6) {
-                                GameTile(kind: kind, enabled: available(kind), open: { open(kind) })
-                                if available(kind) { PlayLiveLink(kind: kind) }
-                            }
-                        }
+                grid(GameKind.featured.filter { $0 != .daily })
+                let more = GameKind.allCases.filter { !$0.featured && shown($0) }
+                if !more.isEmpty {
+                    DisclosureGroup(isExpanded: $archive) {
+                        grid(more)
+                    } label: {
+                        Text("More games").font(PL.heading.font(scale: 0.75)).foregroundStyle(onDark ? PL.paper : PL.ink)
+                            .accessibilityIdentifier("games.archive")
                     }
+                    .tint(onDark ? PL.paper : PL.ink)
                 }
                 Text("\(langs.gameWords.count) words from your reviews. A finished game keeps your streak. Misses come back in study.")
                     .font(PL.small.font())
@@ -363,6 +371,19 @@ struct GamesBoard: View {
         }
         .task { await groups.load() }
     }
+
+    func grid(_ kinds: [GameKind]) -> some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 14)], spacing: 14) {
+            ForEach(kinds.filter(shown)) { kind in
+                VStack(spacing: 6) {
+                    GameTile(kind: kind, enabled: available(kind), open: { open(kind) })
+                    if available(kind) { PlayLiveLink(kind: kind) }
+                }
+            }
+        }
+    }
+
+    func shown(_ kind: GameKind) -> Bool { available(kind) || kind == .same }
 
     func available(_ kind: GameKind) -> Bool {
         switch kind {

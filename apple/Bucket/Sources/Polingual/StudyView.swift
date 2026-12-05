@@ -9,6 +9,7 @@ struct StudyView: View {
     @Environment(\.verticalSizeClass) private var vertical
     @Binding var path: NavigationPath
     let systemId: String
+    var band: StudyBand? = nil
     @State private var queue: [QueueEntry]?
     @State private var tally = SoundTally()
     @State private var i = 0
@@ -58,7 +59,7 @@ struct StudyView: View {
         .sharePage(sharePage)
         .shareObjects(wordObjects)
         .environment(\.lessonSystem, systemId)
-        .navigationTitle(store.system(systemId)?.title ?? String(localized: "Study"))
+        .navigationTitle(band.map { inputLevelName(.band($0.rank)) } ?? store.system(systemId)?.title ?? String(localized: "Study"))
         .inlineTitle()
         .task {
             LangVoice.shared.warm()
@@ -97,13 +98,15 @@ struct StudyView: View {
         store.adoptSiblings(systemId)
         let state = store.state(systemId)
         xpStart = state.xp
-        let wanted = WantedWords.take(systemId, carded: { id in system.targets.contains { state.cards.has(cardId($0, id)) } })
+        let wanted = band == nil ? WantedWords.take(systemId, carded: { id in system.targets.contains { state.cards.has(cardId($0, id)) } }) : []
         let asked = wanted.flatMap { id in
             system.targets.filter { corpus.byId[id]?.form($0) != nil }.flatMap { l in [QueueEntry(itemId: id, lang: l, stage: .intro), QueueEntry(itemId: id, lang: l, stage: .check)] }
         }
         let replay = GameLedger.queue(system, state)
         let now = Date().timeIntervalSince1970 * 1000
-        queue = budgeted(InputExperiment.withoutHeldOut(SessionMix.session(system, corpus, state, now: now, freq: frequency(system), lead: asked, replay: replay, writing: WritingMode.queue(system, state, now: now, corpus: corpus), heritage: HeritageMode.on(systemId)), corpus: corpus, sets: StudyConfig.heldOut(system.targets)), state, now: now)
+        let planned = band.map { BandStudy.queue(system, lang: $0.lang, band: $0.rank, corpus, state, now: now, freq: frequency(system), heldOut: StudyConfig.heldOut(system.targets)) }
+            ?? SessionMix.session(system, corpus, state, now: now, freq: frequency(system), lead: asked, replay: replay, writing: WritingMode.queue(system, state, now: now, corpus: corpus), heritage: HeritageMode.on(systemId))
+        queue = budgeted(InputExperiment.withoutHeldOut(planned, corpus: corpus, sets: StudyConfig.heldOut(system.targets)), state, now: now)
         for id in wanted where queue?.contains(where: { $0.itemId == id }) != true { WantedWords.add(id, to: systemId) }
         Beta.shared.studyStarted("lang:\(system.targets.joined(separator: ","))")
         makeExercise()
@@ -222,7 +225,18 @@ struct StudyView: View {
         cardStart = .now
     }
 
+    static func clock() -> Date {
+        #if DEBUG
+        DrillProbe.shared.time()
+        #else
+        Date()
+        #endif
+    }
+
     func done(_ results: [ExerciseResult]) {
+        #if DEBUG
+        for r in results { DrillProbe.shared.record("rated:\(r.rating)") }
+        #endif
         guard let q = queue, i < q.count else { return }
         LangVoice.shared.hush()
         let entry = q[i]
@@ -258,13 +272,25 @@ struct StudyView: View {
         makeExercise()
     }
 
+    func progressBar(_ total: Int) -> some View {
+        HStack(spacing: 10) {
+            ProgressView(value: Double(i), total: Double(total)).tint(PL.malachite)
+                .accessibilityIdentifier("lesson-progress")
+            Text("\(i + 1)/\(total)").font(PL.text(12, .semibold)).foregroundStyle(PL.inkDim).monospacedDigit()
+        }
+    }
+
     @ViewBuilder
     func content(_ system: LangSystem, _ corpus: LangCorpus, _ queue: [QueueEntry]) -> some View {
         let state = store.state(systemId)
         if limited {
             ScrollView { DailyLimitCard(place: "lesson").padding(PL.Space.s4).frame(maxWidth: 520) }.frame(maxWidth: .infinity)
         } else if queue.isEmpty {
-            StateMessage(title: "Nothing due", detail: "You have met today's new words in every language of this set. Come back tomorrow.", retry: nil)
+            if band != nil {
+                StateMessage(title: "Nothing due", detail: "No words from this band are ready to study.", retry: nil)
+            } else {
+                StateMessage(title: "Nothing due", detail: "You have met today's new words in every language of this set. Come back tomorrow.", retry: nil)
+            }
         } else if (i >= queue.count || current == nil) && SilentDeck.onlySound(graded: graded, deferred: deferred) {
             VStack(spacing: PL.Space.s4) {
                 PLArtView(.scriptKo).frame(width: 70).padding(PL.Space.s3).background(PL.tyrian, in: .rect(cornerRadius: PL.Radius.md))
@@ -281,19 +307,25 @@ struct StudyView: View {
             }
             .padding(PL.Space.s5)
         } else if let input, i < queue.count, let choice = input.due(answered: i) {
-            GeometryReader { outer in
-                ScrollView {
-                    InputStageView(choice: choice, lang: input.lang, viewport: outer.size, gloss: { input.itemId($0).flatMap { corpus.byId[$0]?.gloss } }) { rows, seconds in
-                        store.log(input.finish(rows, seconds: seconds))
-                        inputTick += 1
-                    }
-                    .id("input-\(i)-\(inputTick)")
-                    .padding(PL.Space.s4)
+            VStack(spacing: 0) {
+                progressBar(queue.count)
+                    .padding(.horizontal, PL.Space.s4)
+                    .padding(.vertical, PL.Space.s1)
                     .frame(maxWidth: 640)
-                    .frame(maxWidth: .infinity)
+                GeometryReader { outer in
+                    ScrollView {
+                        InputStageView(choice: choice, lang: input.lang, viewport: outer.size, gloss: { input.itemId($0).flatMap { corpus.byId[$0]?.gloss } }) { rows, seconds in
+                            store.log(input.finish(rows, seconds: seconds))
+                            inputTick += 1
+                        }
+                        .id("input-\(i)-\(inputTick)")
+                        .padding(PL.Space.s4)
+                        .frame(maxWidth: 640)
+                        .frame(maxWidth: .infinity)
+                    }
                 }
+                .coordinateSpace(name: InputStageView.space)
             }
-            .coordinateSpace(name: InputStageView.space)
         } else if i >= queue.count || current == nil {
             FitPage(center: true) {
                 let gap = vertical == .compact ? 10.0 : 16.0
@@ -326,7 +358,9 @@ struct StudyView: View {
                         }
                         Button("Next lesson") {
                             let now = Date().timeIntervalSince1970 * 1000
-                            self.queue = budgeted(SessionMix.session(system, corpus, state, now: now, freq: frequency(system), writing: WritingMode.queue(system, state, now: now, corpus: corpus), heritage: HeritageMode.on(systemId)), state, now: now)
+                            let planned = band.map { BandStudy.queue(system, lang: $0.lang, band: $0.rank, corpus, state, now: now, freq: frequency(system), heldOut: StudyConfig.heldOut(system.targets)) }
+                                ?? SessionMix.session(system, corpus, state, now: now, freq: frequency(system), writing: WritingMode.queue(system, state, now: now, corpus: corpus), heritage: HeritageMode.on(systemId))
+                            self.queue = budgeted(InputExperiment.withoutHeldOut(planned, corpus: corpus, sets: StudyConfig.heldOut(system.targets)), state, now: now)
                             tally = SoundTally()
                             i = 0
                             graded = 0
@@ -367,10 +401,7 @@ struct StudyView: View {
         } else if let ex = current {
             let maps = readingMaps(ex, corpus)
             let page = VStack(alignment: .leading, spacing: 12) {
-                HStack(spacing: 10) {
-                    ProgressView(value: Double(i), total: Double(queue.count)).tint(PL.malachite)
-                    Text("\(i + 1)/\(queue.count)").font(PL.text(12, .semibold)).foregroundStyle(PL.inkDim).monospacedDigit()
-                }
+                progressBar(queue.count)
                 ExerciseView(ex: ex, readings: readings, reading: { form, lang in maps[lang]?[form] }, onDone: done,
                              flagNamed: { store.showsFlagName(systemId, lang: $0) },
                              onSlip: { store.recordFlagMiss(systemId, lang: $0) },
@@ -378,7 +409,8 @@ struct StudyView: View {
                                  let rated = store.gradeMatchFlags(systemId, ex.pairs ?? [], assign)
                                  done(rated.compactMap { r in r.rating.map { ExerciseResult(lang: r.lang, rating: $0) } })
                              },
-                             chorus: chorus)
+                             chorus: chorus, now: Self.clock)
+                    .environment(\.phraseSheets, true)
                     .id(currentKey)
             }
             .padding(.horizontal, 16)
@@ -387,6 +419,9 @@ struct StudyView: View {
             .frame(maxWidth: 900, alignment: .top)
             .frame(maxWidth: .infinity)
             FitPage { page }
+            #if DEBUG
+            .overlay(alignment: .bottom) { DrillProbeLine() }
+            #endif
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Menu {

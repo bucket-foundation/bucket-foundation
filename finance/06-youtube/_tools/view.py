@@ -1,6 +1,6 @@
-import json,sys
+import json,sys,os
 vid=sys.argv[1]; maxw=int(sys.argv[2]) if len(sys.argv)>2 else 1200
-R='/home/gian/agfarms/bucket-foundation/finance/06-youtube/videos/'+vid
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','videos',vid)
 ch=json.load(open(R+'/transcript.json'))
 def sec(s):
     h,m,x=s.split(':'); return int(h)*3600+int(m)*60+float(x)

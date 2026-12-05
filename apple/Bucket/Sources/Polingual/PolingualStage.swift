@@ -32,6 +32,12 @@ enum Stickers {
         PLSticker(.star, .topTrailing, width: 46, x: -4, y: 4, angle: 10),
         PLSticker(.scriptKo, .bottomTrailing, width: 50, x: -10, y: 0, angle: -8, shadow: false),
     ]
+    static let lobby: [PLSticker] = [
+        PLSticker(.scriptKo, .leading, width: 48, x: 0, y: -4, angle: -9, shadow: false),
+        PLSticker(.seal, .trailing, width: 48, x: 0, y: -6, angle: 8),
+        PLSticker(.pebble, .bottomLeading, width: 22, x: 34, y: 0, angle: -6),
+        PLSticker(.star, .bottomTrailing, width: 30, x: -40, y: 2, angle: 11),
+    ]
     static let onboarding: [PLSticker] = [
         PLSticker(.ticket, .topLeading, width: 140, x: 0, y: 6, angle: -6),
         PLSticker(.tornLabel, .bottomLeading, width: 96, x: 36, y: 0, angle: 6),

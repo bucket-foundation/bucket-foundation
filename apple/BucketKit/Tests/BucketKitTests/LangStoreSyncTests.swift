@@ -268,6 +268,30 @@ final class LangServer: @unchecked Sendable {
         #expect(server.posts.value.filter { $0 == Self.branch }.count == 1)
     }
 
+    @Test(.timeLimit(.minutes(1))) func slowPullOnAFreshDeviceWaitsForTheServer() async {
+        let server = seeded()
+        let gate = LockedBox(false)
+        let s = store(server, MemoryLangDisk(), signedIn: LockedBox(true), api: BucketAPI(transport: ProgressGate(inner: server.api, gate: gate)))
+        let loading = Task { await s.load() }
+        try? await Task.sleep(for: .milliseconds(100))
+        #expect(s.status == .loading)
+        gate.mutate { $0 = true }
+        await loading.value
+        #expect(s.state(Self.system.id).cards.count == 1)
+        #expect(s.pulled)
+    }
+
+    @Test(.timeLimit(.minutes(1))) func storedClipIndexDoesNotWaitForTheNetwork() async {
+        let server = seeded()
+        let cache = MemoryLangDisk()
+        cache.write("clip-index.json", Data(#"{"es":["k"]}"#.utf8))
+        let gate = LockedBox(false)
+        let s = LangStore(api: BucketAPI(transport: ProgressGate(inner: server.api, gate: gate, suffix: "index.json")), disk: MemoryLangDisk(), cache: cache, seed: { _ in nil }, token: { "t" }, now: { 2_000 })
+        await s.load()
+        #expect(s.clips["es"] == ["k"])
+        gate.mutate { $0 = true }
+    }
+
     @Test func signOutDuringLoadKeepsPreviousAccountOffDisk() async {
         let server = seeded()
         let gate = LockedBox(false)
@@ -342,6 +366,26 @@ final class LangServer: @unchecked Sendable {
         await syncing.value
         #expect(EngineState(js: server.branches.value[Self.branch]).cards.has(cardId("es", "gracias")))
         #expect(!s.hasUnsyncedWork)
+    }
+
+    @Test func flushWaitsForATimedPushAlreadyInFlight() async {
+        let server = seeded()
+        let gate = PostGate(inner: server.api)
+        gate.open.mutate { $0 = true }
+        let s = LangStore(api: BucketAPI(transport: gate), disk: MemoryLangDisk(), cache: MemoryLangDisk(), seed: { _ in nil }, token: { "t" }, now: { 2_000 })
+        await s.load()
+        gate.open.mutate { $0 = false }
+        s.grade(Self.system.id, lang: "es", itemId: "adios", rating: 3)
+        while !gate.waiting.value { try? await Task.sleep(for: .milliseconds(20)) }
+        let opener = Task.detached {
+            try? await Task.sleep(for: .milliseconds(300))
+            gate.open.mutate { $0 = true }
+        }
+        await s.flush()
+        #expect(gate.open.value)
+        #expect(EngineState(js: server.branches.value[Self.branch]).cards.has(cardId("es", "adios")))
+        #expect(!s.hasUnsyncedWork)
+        await opener.value
     }
 
     @Test func blankOverwriteMapsToRefused() {
@@ -497,6 +541,16 @@ final class PostGate: Transport, @unchecked Sendable {
             waiting.mutate { $0 = true }
             while !open.value { try await Task.sleep(for: .milliseconds(5)) }
         }
+        return try await inner.transport.send(request)
+    }
+}
+
+struct ProgressGate: Transport {
+    let inner: BucketAPI
+    let gate: LockedBox<Bool>
+    var suffix = "api/academy/progress"
+    func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+        if request.httpMethod != "POST", request.url?.path.hasSuffix(suffix) == true { while !gate.value { try await Task.sleep(for: .milliseconds(10)) } }
         return try await inner.transport.send(request)
     }
 }

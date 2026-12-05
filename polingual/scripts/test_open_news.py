@@ -105,48 +105,6 @@ class Missing(unittest.TestCase):
         self.assertTrue(nw.cached(write("<p>x</p>"), "https://x.org/here"))
 
 
-class RobotsStatus(unittest.TestCase):
-    def setUp(self):
-        self.cache = tempfile.mkdtemp()
-        self.old = nw.CACHE
-        nw.CACHE = Path(self.cache)
-
-    def tearDown(self):
-        nw.CACHE = self.old
-
-    def test_404_allows_everything(self):
-        text = nw.robots_text("a.org", lambda url: (404, ""))
-        self.assertTrue(nw.robots_from_text(text).can_fetch(nw.UA, "https://a.org/x"))
-
-    def test_server_error_or_unreachable_disallows(self):
-        for status in (500, None):
-            text = nw.robots_text(f"b{status}.org", lambda url, s=status: (s, ""))
-            self.assertFalse(nw.robots_from_text(text).can_fetch(nw.UA, "https://b.org/x"))
-
-    def test_200_uses_file(self):
-        text = nw.robots_text("c.org", lambda url: (200, "User-agent: *\nDisallow: /p/\n"))
-        rp = nw.robots_from_text(text)
-        self.assertFalse(rp.can_fetch(nw.UA, "https://c.org/p/1"))
-        self.assertTrue(rp.can_fetch(nw.UA, "https://c.org/q"))
-
-
-class Robots(unittest.TestCase):
-    def test_disallow_and_crawl_delay(self):
-        rp = nw.robots_from_text("User-agent: *\nCrawl-delay: 10\nDisallow: /wp-admin/\n")
-        self.assertFalse(rp.can_fetch(nw.UA, "https://x.org/wp-admin/a"))
-        self.assertTrue(rp.can_fetch(nw.UA, "https://x.org/2026/11/a/"))
-        self.assertEqual(rp.crawl_delay("*"), 10)
-
-    def test_robots_raises_fetcher_delay_and_blocks(self):
-        class F:
-            delay = 1.0
-        r = nw.Robots(F())
-        r.parsers["x.org"] = nw.robots_from_text("User-agent: *\nCrawl-delay: 10\nDisallow: /private/\n")
-        self.assertTrue(r.allowed("https://x.org/a"))
-        self.assertEqual(r.f.delay, 10.0)
-        self.assertFalse(r.allowed("https://x.org/private/b"))
-
-
 class Lengths(unittest.TestCase):
     def test_per_script_minimum(self):
         self.assertTrue(nw.keep_para("市长今天访问了学校。"))

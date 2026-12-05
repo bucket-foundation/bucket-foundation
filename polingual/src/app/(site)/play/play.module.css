@@ -405,3 +405,11 @@
 .voteGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .voteGrid>button{min-height:56px;font-size:20px}
 @media (max-width:380px){.reaction{font-size:20px;padding:6px 0}}
+.guide{width:100%;max-width:720px;margin:var(--pl-space-5) auto 0;padding:20px;box-sizing:border-box;background:var(--pl-card);border:2px solid var(--pl-ink);border-radius:var(--pl-radius-lg);color:var(--pl-ink);font-size:16px;line-height:1.55}
+.guide p{margin:0 0 12px}
+.guide a{color:var(--pl-lapis);font-weight:700}
+.guideTitle{font-family:var(--pl-font-display);font-size:22px;color:var(--pl-tyrian);margin:16px 0 8px}
+.guideTitle:first-child{margin-top:0}
+.guideKind{font-family:var(--pl-font-display);font-size:18px;color:var(--pl-tyrian);margin:16px 0 6px}
+.guideSteps{list-style:decimal;margin:0 0 12px;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.guideMore{list-style:disc;margin:0 0 12px;padding-left:20px;display:flex;flex-direction:column;gap:6px}

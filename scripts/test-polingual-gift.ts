@@ -46,6 +46,7 @@ import { handleEntitlement } from "../src/app/api/app-store/notifications/handle
 const NOW = Date.parse("2026-12-01T15:00:00Z");
 const PAID = Math.floor(NOW / 1000);
 const ENV = { STRIPE_SECRET_KEY: "sk_test_x", STRIPE_PRICE_POLINGUAL_GIFT_YEARLY: "price_gift", STRIPE_WEBHOOK_SECRET: "whsec_x", POLINGUAL_GIFT_PRICE_DISPLAY: "$00.00 test", RESEND_API_KEY: "re_x", INVITE_POSTAL_ADDRESS: "1 Test Street, Testville" };
+const FAMILY_ENV = { STRIPE_PRICE_POLINGUAL_GIFT_FAMILY_LIFETIME: "price_family", POLINGUAL_GIFT_FAMILY_PRICE_DISPLAY: "$11.11 family" };
 const BODY = { buyerEmail: "Buyer@Example.com", recipientEmail: "kid@example.com", recipientName: "Ana", note: "Feliz Navidad", deliverOn: "2026-12-25", locale: "es" };
 const POSTAL = "1 Test Street, Testville";
 const ITEM: LineItem = { priceId: "price_gift", quantity: 1, unitAmount: 1234, currency: "usd" };
@@ -77,12 +78,13 @@ function event(over: Record<string, unknown> = {}, meta: Record<string, unknown>
 
 const charge = (type: string, over: Record<string, unknown> = {}) => ({ id: `evt_${type}`, type, created: PAID, data: { object: { payment_intent: "pi_1", refunded: true, ...(type === "charge.refunded" ? { metadata: { product: "polingual_gift" } } : {}), ...over } } });
 
-type Grant = { until: string; active: boolean; source: "gift" | "stripe" };
+type Grant = { until: string; active: boolean; source: "gift" | "stripe" | "family" };
 
 function memoryStore() {
   const rows: (GiftRow & { codeHash: string | null; redeemedBy: string | null; purgedAt: string | null })[] = [];
   const access = new Map<string, Grant>();
   const voids = new Map<string, { reason: VoidReason; at: string }>();
+  const familySeats = new Map<string, string[]>();
   const year = (iso: string, n: number) => {
     const d = new Date(iso);
     d.setUTCFullYear(d.getUTCFullYear() + n);
@@ -117,6 +119,18 @@ function memoryStore() {
       if (!g) return out("invalid");
       if (g.voidedAt) return out("void");
       const mine = access.get(userId);
+      if (g.kind === "family") {
+        const seats = familySeats.get(g.id) ?? [];
+        if (seats.includes(userId)) return out("already");
+        if (!g.redeemedAt && g.expiresAt <= at) return out("expired");
+        if (seats.length >= 6) return out("full");
+        if (mine?.active && (mine.source === "stripe" || mine.source === "family")) return out("subscribed");
+        access.set(userId, { until: "", active: true, source: "family" });
+        familySeats.set(g.id, [...seats, userId]);
+        if (!g.redeemedAt) Object.assign(g, { redeemedAt: at, redeemedBy: userId });
+        return out("redeemed");
+      }
+      if (mine?.active && mine.source === "family") return out("subscribed");
       if (g.redeemedAt) return g.redeemedBy === userId ? out("already", mine?.until ?? null) : out("used");
       if (g.expiresAt <= at) return out("expired");
       if (mine?.source === "stripe" && mine.active) return out("subscribed");
@@ -131,6 +145,11 @@ function memoryStore() {
       if (!g) return { outcome: "held", revoked: false };
       if (g.voidedAt) return { outcome: "already", revoked: false };
       Object.assign(g, { voidedAt: at, voidReason: reason });
+      if (g.kind === "family") {
+        const seats = (familySeats.get(g.id) ?? []).filter((u) => access.get(u)?.source === "family");
+        for (const u of seats) access.set(u, { until: at, active: false, source: "family" });
+        return { outcome: "voided", revoked: seats.length > 0 };
+      }
       const mine = g.redeemedBy ? access.get(g.redeemedBy) : undefined;
       if (!g.redeemedBy || !mine || mine.source !== "gift") return { outcome: "voided", revoked: false };
       const end = year(mine.until, -1);
@@ -143,7 +162,7 @@ function memoryStore() {
       return old.length;
     },
   };
-  return { rows, store, access, voids };
+  return { rows, store, access, voids, familySeats };
 }
 
 function fulfil(now = NOW, ok: (e: GiftEmail) => boolean = () => true, items: LineItem[] | null = [ITEM], state: PaymentState | null = "clear") {
@@ -158,7 +177,7 @@ function fulfil(now = NOW, ok: (e: GiftEmail) => boolean = () => true, items: Li
     store: () => mem.store,
     site: () => "https://www.polingual.com",
     postalAddress: () => POSTAL,
-    price: () => "price_gift",
+    price: (kind) => (kind === "family" ? "price_family" : "price_gift"),
     lineItems: async (id) => (asked.push(id), items),
     paymentState: async (pi) => (asked.push(pi), state),
     isGiftPayment: async () => stripe.gift,
@@ -184,17 +203,19 @@ async function delivered(f: ReturnType<typeof fulfil>, ev: unknown = event({}, {
 }
 
 test("gifts stay closed until every env var and the store exist, and the price comes from config", () => {
-  assert.deepEqual(giftStatus({}, true), { open: false, price: null });
-  for (const k of Object.keys(ENV)) assert.deepEqual(giftStatus({ ...ENV, [k]: "" }, true), { open: false, price: null }, k);
-  assert.deepEqual(giftStatus(ENV, false), { open: false, price: null });
-  assert.deepEqual(giftStatus(ENV, true), { open: true, price: "$00.00 test" });
+  assert.deepEqual(giftStatus({}, true), { open: false, price: null, family: null });
+  for (const k of Object.keys(ENV)) assert.deepEqual(giftStatus({ ...ENV, ...FAMILY_ENV, [k]: "" }, true), { open: false, price: null, family: null }, k);
+  assert.deepEqual(giftStatus({ ...ENV, ...FAMILY_ENV }, false), { open: false, price: null, family: null });
+  assert.deepEqual(giftStatus(ENV, true), { open: true, price: "$00.00 test", family: null });
+  assert.deepEqual(giftStatus({ ...ENV, ...FAMILY_ENV }, true), { open: true, price: "$00.00 test", family: "$11.11 family" });
+  for (const k of Object.keys(FAMILY_ENV)) assert.deepEqual(giftStatus({ ...ENV, ...FAMILY_ENV, [k]: " " }, true), { open: true, price: "$00.00 test", family: null }, k);
   assert.equal(giftConfig({ ...ENV, POLINGUAL_SITE_URL: "https://example.test/" })?.site, "https://example.test");
   assert.deepEqual([...GIFT_WEBHOOK_EVENTS], ["checkout.session.completed", "checkout.session.async_payment_succeeded", "checkout.session.async_payment_failed", "charge.refunded", "charge.dispute.created", "charge.dispute.funds_withdrawn"]);
 });
 
 test("parseGiftRequest validates emails, name, note, date and locale", () => {
   const ok = parseGiftRequest(BODY, NOW);
-  assert.deepEqual(ok, { ok: true, req: { buyerEmail: "buyer@example.com", recipientEmail: "kid@example.com", recipientName: "Ana", note: "Feliz Navidad", deliverOn: "2026-12-25", locale: "es" } });
+  assert.deepEqual(ok, { ok: true, req: { buyerEmail: "buyer@example.com", recipientEmail: "kid@example.com", recipientName: "Ana", note: "Feliz Navidad", deliverOn: "2026-12-25", locale: "es", kind: "yearly" } });
   const err = (over: Record<string, unknown>) => (parseGiftRequest({ ...BODY, ...over }, NOW) as { error?: string }).error;
   assert.equal(err({ buyerEmail: "nope" }), "bad_buyer_email");
   assert.equal(err({ recipientEmail: "a@b" }), "bad_recipient_email");
@@ -569,7 +590,7 @@ test("recipient name, email and note go 30 days after redeem, expiry or void; th
 });
 
 function row(over: Partial<GiftRow> = {}): GiftRow {
-  return { id: "gift_1", eventId: "evt_1", sessionId: "cs_1", buyerEmail: "buyer@example.com", recipientEmail: "kid@example.com", recipientName: "Ana <3", note: "Enjoy <b>it</b>", deliverOn: "2026-12-25", locale: "en", paymentIntent: "pi_1", paidAt: "2026-12-01T15:00:00.000Z", amountSubtotal: 1234, amountTotal: 1234, currency: "usd", expiresAt: "2027-12-25T00:00:00.000Z", deliverAfter: "2026-12-25T00:00:00.000Z", receiptSentAt: null, deliveredAt: null, redeemedAt: null, voidedAt: null, voidReason: null, attentionReason: null, ...over };
+  return { id: "gift_1", eventId: "evt_1", sessionId: "cs_1", buyerEmail: "buyer@example.com", recipientEmail: "kid@example.com", recipientName: "Ana <3", note: "Enjoy <b>it</b>", deliverOn: "2026-12-25", locale: "en", paymentIntent: "pi_1", paidAt: "2026-12-01T15:00:00.000Z", amountSubtotal: 1234, amountTotal: 1234, currency: "usd", expiresAt: "2027-12-25T00:00:00.000Z", deliverAfter: "2026-12-25T00:00:00.000Z", receiptSentAt: null, deliveredAt: null, redeemedAt: null, voidedAt: null, voidReason: null, attentionReason: null, kind: "yearly", ...over };
 }
 
 test("the receipt names the recipient, the amount Stripe charged, the delivery date and the postal footer", () => {
@@ -735,4 +756,71 @@ test("void events are stored only for gift payments", async () => {
   assert.equal(await fetchIsGiftPayment("sk_test_x", "pi_1", pi({ id: "pi_1", metadata: {} })), false);
   assert.equal(await fetchIsGiftPayment("sk_test_x", "pi_1", pi({})), null);
   assert.equal(await fetchIsGiftPayment("sk_test_x", "pi_1", (async () => { throw new Error("down"); }) as unknown as typeof fetch), null);
+});
+
+const FAMILY_BODY = { ...BODY, kind: "family" };
+const FAMILY_ITEM: LineItem = { priceId: "price_family", quantity: 1, unitAmount: 1234, currency: "usd" };
+
+test("the family for life gift checks out at its own env price and stays closed without it", async () => {
+  const cfg = giftConfig({ ...ENV, ...FAMILY_ENV })!;
+  const parsed = parseGiftRequest(FAMILY_BODY, NOW);
+  assert.ok(parsed.ok && parsed.req.kind === "family");
+  if (!parsed.ok) return;
+  const f = giftForm(cfg, parsed.req);
+  assert.deepEqual([f.get("line_items[0][price]"), f.get("metadata[gift_kind]"), f.get("mode")], ["price_family", "family", "payment"]);
+  assert.equal(giftForm(cfg, { ...parsed.req, kind: "yearly" }).get("line_items[0][price]"), "price_gift");
+  assert.equal((parseGiftRequest({ ...BODY, kind: "forever" }, NOW) as { error?: string }).error, "bad_kind");
+  const deps = { config: () => giftConfig({ ...ENV, ...FAMILY_ENV }), ready: () => true, now: () => NOW, ip: "9.9.9.9", limited: open, createSession: async () => ({ url: "https://checkout.stripe.test/c/2", id: "cs_2" }) };
+  assert.equal((await handleGiftCheckout(deps, FAMILY_BODY)).status, 200);
+  assert.deepEqual(await handleGiftCheckout({ ...deps, config: () => giftConfig(ENV) }, FAMILY_BODY), { status: 503, body: { error: "gifts_unavailable" } });
+  assert.equal((await handleGiftCheckout({ ...deps, config: () => giftConfig(ENV) }, BODY)).status, 200);
+});
+
+test("a paid family gift is checked against the family price and its emails name the family plan for life", async () => {
+  const ev = event({}, { gift_kind: "family", deliver_on: "2026-12-01" });
+  assert.equal(giftFromEvent(ev, NOW)?.kind, "family");
+  assert.equal(giftFromEvent(event(), NOW)?.kind, "yearly");
+  const wrong = fulfil();
+  await handleGiftEvent(wrong.deps, ev);
+  assert.equal(wrong.rows[0].voidReason, "price_mismatch");
+  const f = fulfil(NOW, () => true, [FAMILY_ITEM]);
+  await delivered(f, ev);
+  assert.equal(f.rows[0].kind, "family");
+  const [receipt, gift] = f.sent.map((s) => s.email);
+  assert.equal(receipt.subject, "Your Polingual Family for life gift for Ana");
+  assert.match(receipt.text, /Family plan for life, for up to 6 people/);
+  assert.equal(gift.subject, "Ana, Polingual Family for life is yours");
+  assert.match(gift.text, /share the code with up to 5 family members/);
+  assert.match(gift.text, /Redeem it first by December 1, 2027\./);
+});
+
+test("one family code opens lifetime access for six accounts, then reports full", async () => {
+  const f = fulfil(NOW, () => true, [FAMILY_ITEM]);
+  await delivered(f, event({}, { gift_kind: "family", deliver_on: "2026-12-01" }));
+  for (const u of ["u1", "u2", "u3", "u4", "u5", "u6"]) assert.deepEqual(await f.redeem("ABCD-EFGH-JKMN-PQRS", u), { status: 200, body: { outcome: "redeemed", until: null } }, u);
+  assert.equal((await f.redeem("ABCD-EFGH-JKMN-PQRS", "u1")).body.outcome, "already");
+  assert.deepEqual(await f.redeem("ABCD-EFGH-JKMN-PQRS", "u7"), { status: 409, body: { outcome: "full", until: null } });
+  assert.equal(f.rows[0].redeemedBy, "u1");
+  const later = fulfil(NOW, () => true, [FAMILY_ITEM]);
+  await delivered(later, event({}, { gift_kind: "family", deliver_on: "2026-12-01" }));
+  await later.redeem("ABCD-EFGH-JKMN-PQRS", "u1");
+  assert.equal((await later.redeem("ABCD-EFGH-JKMN-PQRS", "u2", Date.parse("2029-01-01T00:00:00Z"))).body.outcome, "redeemed");
+  const unopened = fulfil(NOW, () => true, [FAMILY_ITEM]);
+  await delivered(unopened, event({}, { gift_kind: "family", deliver_on: "2026-12-01" }));
+  assert.equal((await unopened.redeem("ABCD-EFGH-JKMN-PQRS", "u1", Date.parse("2027-12-02T00:00:00Z"))).body.outcome, "expired");
+});
+
+test("a refund of a family gift ends every seat it opened", async () => {
+  const f = fulfil(NOW, () => true, [FAMILY_ITEM]);
+  await delivered(f, event({}, { gift_kind: "family", deliver_on: "2026-12-01" }));
+  await f.redeem("ABCD-EFGH-JKMN-PQRS", "u1");
+  await f.redeem("ABCD-EFGH-JKMN-PQRS", "u2");
+  const r = await handleGiftEvent(f.deps, charge("charge.refunded"));
+  assert.deepEqual(r?.body, { received: true, void: "voided", revoked: true });
+  assert.deepEqual([f.access.get("u1")?.active, f.access.get("u2")?.active], [false, false]);
+  assert.equal((await f.redeem("ABCD-EFGH-JKMN-PQRS", "u3")).body.outcome, "void");
+});
+
+test("a lifetime family seat reads as open with no end date", () => {
+  assert.deepEqual(withWebEntitlement(NO_ENTITLEMENT, { status: "active", plan: "gift_family_lifetime", current_period_end: null }, NOW), { active: true, productId: "web.polingual.gift.family.lifetime", expiresAt: null, trial: false });
 });

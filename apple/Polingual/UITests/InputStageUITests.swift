@@ -27,29 +27,38 @@ final class InputStageUITests: XCTestCase {
     func testInputStageTapAndReveal() throws {
         let base = ProcessInfo.processInfo.environment["INPUT_BASE"] ?? "http://127.0.0.1:8765"
         let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-adsOff", "-startTab", "learn", "-openLang", "en:es:study", "-inputNow", "-inputBase", base]
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-polingual.onboarded", "YES", "-polingualOpen", "-freshGuest", "-polingual.saveProgress", "NO", "-polingual.knownAskedOwners", "guest", "-adsOff", "-startTab", "learn", "-openLang", "en:es:study", "-inputNow", "-inputBase", base]
         app.launch()
 
         let start = app.buttons["input-start"]
         dismissPrompts(app, until: start)
         XCTAssertTrue(start.waitForExistence(timeout: 30))
+        XCTAssertTrue(app.descendants(matching: .any)["lesson-progress"].exists)
         shot("1-gloss")
         start.tap()
 
         let done = app.buttons["input-done"]
         XCTAssertTrue(done.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.descendants(matching: .any)["lesson-progress"].exists)
         shot("2-play")
 
         let word = app.buttons.matching(NSPredicate(format: "value == %@", "not tapped")).firstMatch
         XCTAssertTrue(word.waitForExistence(timeout: 5))
         let label = word.label
         word.tap()
+        let close = app.buttons["input-close"]
+        XCTAssertTrue(close.waitForExistence(timeout: 5))
+        shot("3-word-help")
+        close.tap()
+        XCTAssertTrue(close.waitForNonExistence(timeout: 5))
         XCTAssertEqual(app.buttons[label].firstMatch.value as? String, "tapped")
-        shot("3-tapped")
+        XCTAssertTrue(app.descendants(matching: .any)["lesson-progress"].exists)
+        XCTAssertFalse(app.staticTexts["Read with help"].exists)
+        shot("4-tapped")
 
         let meaning = app.buttons["Show meaning"].firstMatch
         XCTAssertTrue(meaning.waitForExistence(timeout: 5))
         meaning.tap()
-        shot("4-meaning")
+        shot("5-meaning")
     }
 }

@@ -16,19 +16,46 @@ struct InputReadingItem: Hashable, Identifiable {
         text = item.text
         meaning = InputStage.meaning(item)
         credit = InputStage.credit(item, in: unit)
-        words = item.tokens.map { InputReadingWord(surface: $0.surface, lemma: $0.lemma) }
+        lines = InputStage.pieces(item.text, item.tokens)
     }
 
     let id: String
     let text: String
     let meaning: InputMeaning?
     let credit: InputCredit
-    let words: [InputReadingWord]
+    let lines: [[InputPiece]]
 }
 
-struct InputReadingWord: Hashable {
-    let surface: String
-    let lemma: String
+struct InputText<Word: View>: View {
+    let lines: [[InputPiece]]
+    let lang: String
+    @ViewBuilder let word: (InputToken) -> Word
+
+    var body: some View {
+        let rtl = Lang.isRTL(lang)
+        VStack(alignment: .leading, spacing: 2) {
+            ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
+                FlowLayout(spacing: 0) {
+                    ForEach(Array(line.enumerated()), id: \.offset) { _, piece in
+                        HStack(spacing: 0) {
+                            gap(piece.before, rtl)
+                            if let w = piece.word { word(w) }
+                            gap(piece.after, rtl)
+                        }
+                        .frame(minHeight: 44)
+                    }
+                }
+            }
+        }
+        .environment(\.layoutDirection, rtl ? .rightToLeft : .leftToRight)
+    }
+
+    @ViewBuilder func gap(_ text: String, _ rtl: Bool) -> some View {
+        if !text.isEmpty {
+            Text(verbatim: InputStage.shown(text, rtl: rtl)).font(PL.text(20)).foregroundStyle(PL.ink)
+                .accessibilityHidden(!text.contains { $0.isLetter || $0.isNumber })
+        }
+    }
 }
 
 struct InputWord: Identifiable {
@@ -93,7 +120,7 @@ struct InputInfoRows: View {
     }
 }
 
-private struct InputNotice<Value: Sendable>: View {
+struct InputNotice<Value: Sendable>: View {
     let state: InputLoad<Value>
     let retry: () -> Void
 
@@ -114,7 +141,7 @@ private struct InputNotice<Value: Sendable>: View {
     }
 }
 
-private struct InputLoading: View {
+struct InputLoading: View {
     var body: some View {
         Section { ProgressView { InputLabel(.loading) }.frame(maxWidth: .infinity) }
             .listRowBackground(Color.clear)
@@ -187,10 +214,36 @@ struct InputLanguages: View {
 }
 
 struct InputLevels: View {
+    @Environment(LangStore.self) private var langs
     let lang: String
+    var study: (LangRoute) -> Void = { _ in }
     let open: (InputLevel) -> Void
     @State private var state: InputLoad<InputLevelList>?
     @State private var tries = 0
+    @State private var counts: [Int: BandProgress] = [:]
+
+    var system: LangSystem? {
+        langs.systems.first { $0.targets == [lang] } ?? langs.systems.first { $0.targets.contains(lang) }
+    }
+
+    func studyRoute(_ level: InputLevel) -> LangRoute? {
+        guard let system else { return nil }
+        switch level {
+        case .starter: return .study(system.id)
+        case .band(let rank): return (counts[rank]?.total ?? 0) > 0 ? .band(system.id, StudyBand(lang: lang, rank: rank)) : nil
+        }
+    }
+
+    func countBands(_ levels: [InputLevel]) async {
+        await langs.load()
+        guard let system, let corpus = langs.corpus else { return }
+        let state = langs.state(system.id)
+        let freq = FrequencyRank(LangStore.topWords(lang).map { [lang: $0] } ?? [:])
+        var found: [Int: BandProgress] = [:]
+        let held = StudyConfig.heldOut(system.targets)
+        for case .band(let rank) in levels { found[rank] = BandStudy.progress(system, lang: lang, band: rank, corpus, state, freq: freq, heldOut: held) }
+        counts = found
+    }
 
     var body: some View {
         List {
@@ -204,13 +257,34 @@ struct InputLevels: View {
                 }
                 Section {
                     ForEach(list.levels, id: \.self) { level in
-                        Button { open(level) } label: {
-                            Text(inputLevelName(level)).foregroundStyle(PL.ink)
-                                .frame(maxWidth: .infinity, alignment: .leading)
+                        HStack(spacing: PL.Space.s3) {
+                            Button { open(level) } label: {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(inputLevelName(level)).foregroundStyle(PL.ink)
+                                    if case .band(let rank) = level, let count = counts[rank], count.total > 0 {
+                                        Text("\(count.started) of \(count.total) words studied").font(PL.text(13)).foregroundStyle(PL.inkDim)
+                                            .accessibilityIdentifier("input-band-count")
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                                 .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier(inputLevelID(level))
+                            if let route = studyRoute(level) {
+                                Button { study(route) } label: {
+                                    Label("Flashcards", systemImage: "rectangle.on.rectangle.angled")
+                                        .font(PL.text(14, .semibold))
+                                        .foregroundStyle(PL.tyrian)
+                                        .padding(.horizontal, 12)
+                                        .frame(minHeight: 44)
+                                        .background(PL.tyrian.opacity(0.12), in: Capsule())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(Text("Flashcards, \(inputLevelName(level))"))
+                                .accessibilityIdentifier("input-study-\(inputLevelID(level))")
+                            }
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier(inputLevelID(level))
                     }
                 }
                 .listRowBackground(PL.card)
@@ -224,6 +298,11 @@ struct InputLevels: View {
             state = nil
             let got = await InputConfig.repo.levels(lang)
             if !Task.isCancelled { state = got }
+            if case .ready(let list) = got { await countBands(list.levels) }
+        }
+        .onAppear {
+            guard case .ready(let list)? = state else { return }
+            Task { await countBands(list.levels) }
         }
     }
 }
@@ -288,23 +367,28 @@ struct InputSets: View {
     }
 
     func readings(_ page: InputPage) async -> InputLoad<[InputReading]> {
-        await langs.load()
-        switch page.sets {
-        case .empty: return .empty
-        case .offline: return .offline
-        case .badData: return .badData
-        case .ready(let bundle):
-            let system = langs.systems.first { $0.targets.contains(lang) }
-            let state = system.map { langs.state($0.id) } ?? EngineState()
-            let tier = Int(system?.placement[lang] ?? 0)
-            let resolve = InputStage.resolver([lang: langs.corpus.map { InputStage.lemmaCardMap($0, lang: lang) } ?? [:]])
-            let freq = InputStage.freqIndex((LangStore.topWords(lang) ?? []).map { ($0.word, Double($0.rank), false) })
-            let learner = InputStage.learner(state, lang: lang, resolve: resolve, now: Date().timeIntervalSince1970 * 1000, tier: tier, due: [], freq: freq)
-            let map = bundle.byId
-            return .ready(InputStage.bestFirst(bundle, learner: learner).map { row in
-                InputReading(lang: lang, level: level, unit: row.unit.id, beta: page.info?.beta == true, attribution: bundle.attribution, items: row.unit.itemIds.compactMap { map[$0] }.map { InputReadingItem($0, in: row.unit) })
-            })
-        }
+        await inputReadings(langs, lang: lang, level: level, page: page)
+    }
+}
+
+@MainActor
+func inputReadings(_ langs: LangStore, lang: String, level: InputLevel, page: InputPage) async -> InputLoad<[InputReading]> {
+    await langs.load()
+    switch page.sets {
+    case .empty: return .empty
+    case .offline: return .offline
+    case .badData: return .badData
+    case .ready(let bundle):
+        let system = langs.systems.first { $0.targets.contains(lang) }
+        let state = system.map { langs.state($0.id) } ?? EngineState()
+        let tier = Int(system?.placement[lang] ?? 0)
+        let resolve = InputStage.resolver([lang: langs.corpus.map { InputStage.lemmaCardMap($0, lang: lang) } ?? [:]])
+        let freq = InputStage.freqIndex((LangStore.topWords(lang) ?? []).map { ($0.word, Double($0.rank), false) })
+        let learner = InputStage.learner(state, lang: lang, resolve: resolve, now: Date().timeIntervalSince1970 * 1000, tier: tier, due: [], freq: freq)
+        let map = bundle.byId
+        return .ready(InputStage.bestFirst(bundle, learner: learner).map { row in
+            InputReading(lang: lang, level: level, unit: row.unit.id, beta: page.info?.beta == true, attribution: bundle.attribution, items: row.unit.itemIds.compactMap { map[$0] }.map { InputReadingItem($0, in: row.unit) })
+        })
     }
 }
 
@@ -319,17 +403,13 @@ struct InputReader: View {
                     Text("Sentence set").font(PL.text(13, .semibold)).foregroundStyle(PL.inkDim)
                     if reading.beta { InputBeta() }
                     ForEach(reading.items) { item in
-                        FlowLayout(spacing: 2) {
-                            ForEach(Array(item.words.enumerated()), id: \.offset) { _, w in
-                                Button { word = InputWord(surface: w.surface, lemma: w.lemma, item: item, attribution: reading.attribution) } label: {
-                                    Text(w.surface).font(PL.text(20)).foregroundStyle(PL.ink)
-                                        .padding(.horizontal, 3).frame(minHeight: 44)
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityIdentifier("input-word")
+                        InputText(lines: item.lines, lang: reading.lang) { w in
+                            Button { word = InputWord(surface: w.surface, lemma: w.lemma, item: item, attribution: reading.attribution) } label: {
+                                Text(w.surface).font(PL.text(20)).foregroundStyle(PL.ink).frame(minHeight: 44)
                             }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("input-word")
                         }
-                        .environment(\.layoutDirection, Lang.isRTL(reading.lang) ? .rightToLeft : .leftToRight)
                     }
                     InputSourceRow(items: reading.items, attribution: reading.attribution)
                 }

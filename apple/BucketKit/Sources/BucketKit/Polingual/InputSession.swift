@@ -4,6 +4,14 @@ import Foundation
 public typealias LemmaResolver = (_ lang: String, _ lemma: String) -> String?
 
 extension InputStage {
+    public static let lessonKinds: Set<String> = []
+
+    static func lessonUnits(_ b: InputBundle, kinds: Set<String>) -> InputBundle {
+        var out = b
+        out.units = b.units.filter { kinds.contains($0.kind) }
+        return out
+    }
+
     static func lemmaKey(_ s: String) -> String {
         s.precomposedStringWithCanonicalMapping.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
     }
@@ -116,13 +124,15 @@ public final class InputPlanState {
         self.started = started; self.allowFallback = allowFallback; self.device = device; self.clock = clock; self.ids = ids; self.tz = tz
     }
 
-    public static func plan(mode: InputMode, lang: String, bundle: InputBundle, resolve: @escaping LemmaResolver, state: EngineState, cards: Int, tier: Int, systemId: String, device: String, now: Double,
+    public static func plan(mode: InputMode, lang: String, bundle all: InputBundle, resolve: @escaping LemmaResolver, state: EngineState, cards: Int, tier: Int, systemId: String, device: String, now: Double,
                             clock: @escaping () -> Double = { Date().timeIntervalSince1970 * 1000 }, ids: @escaping () -> String = { UUID().uuidString.lowercased() }, tz: String = TimeZone.current.identifier,
                             freq: @escaping (String) -> FreqPrior? = { _ in nil },
-                            consent: InputExperiment.Consent? = nil, enrolment: InputExperiment.Enrolment? = nil, key: String? = nil) -> InputPlanState? {
+                            consent: InputExperiment.Consent? = nil, enrolment: InputExperiment.Enrolment? = nil, key: String? = nil,
+                            lessonKinds: Set<String> = InputStage.lessonKinds) -> InputPlanState? {
         if mode == .off { return nil }
+        let bundle = mode == .demo ? all : InputStage.lessonUnits(all, kinds: lessonKinds)
         let l = InputStage.learner(state, lang: lang, resolve: resolve, now: now, tier: tier, due: InputStage.dueLemmas(bundle, state: state, lang: lang, resolve: resolve, now: now), freq: freq)
-        let fallback = mode != .off
+        let fallback = mode == .demo
         var eligible = InputStage.eligibleUnitSeconds(bundle, learner: l)
         if eligible.isEmpty && fallback, let c = InputStage.choose(bundle, learner: l, allowFallback: true) { eligible = [Double(c.plan.tokens) * 1.5] }
         let planned = InputExperiment.mix(consent: consent ?? InputExperiment.Consent(flag: false, uploadOpen: false, disclosed: false, optedOut: false), enrolment: enrolment, key: key, tier: tier, cards: cards, eligibleUnitSeconds: eligible, now: now)

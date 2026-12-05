@@ -138,6 +138,58 @@ def is_tag_only(sense, vocab=FORM_WORDS):
     words = sense.lower().replace(",", " ").replace("/", " ").rstrip(":. ").split()
     return bool(words) and set(words) <= vocab
 
+GERMAN_SUBJECTS = frozenset("ich du er wir ihr man wer jemand niemand keiner jeder".split())
+GERMAN_OBJECTS = frozenset("es sie das dies".split())
+GERMAN_COPULAS = frozenset("ist sind war waren bin bist seid wird werden wurde wurden wirst bleibt bleiben blieb blieben sein".split())
+GERMAN_LEADERS = frozenset("ganz sehr so zu fast rein schwarz und oder nicht".split())
+GERMAN_SUBORDINATORS = frozenset("dass daß ob wenn weil was wie wo obwohl warum".split())
+CONTEXT_LEMMAS = {
+    "de": [{"surfaces": frozenset({"weiß", "weiss"}), "lemma": "wissen", "subjects": GERMAN_SUBJECTS,
+            "objects": GERMAN_OBJECTS, "copulas": GERMAN_COPULAS, "leaders": GERMAN_LEADERS,
+            "subordinators": GERMAN_SUBORDINATORS}],
+}
+
+
+COLOR_PARTICLES = frozenset("an aus ab ein machen streichen färben".split())
+
+
+def participle_like(w):
+    return w in COLOR_PARTICLES or (w.startswith("ge") and w.endswith(("t", "en")))
+
+
+def context_rule_applies(rule, toks, i):
+    surface = toks[i]["surface"]
+    if surface.lower() not in rule["surfaces"] or toks[i]["lemma"].lower() == rule["lemma"]:
+        return False
+    if i > 0 and surface[:1].isupper():
+        return False
+    low = [t["surface"].lower() for t in toks]
+    if any(w in rule["copulas"] for w in low[max(0, i - 2):i]):
+        return False
+    nxt = low[i + 1] if i + 1 < len(low) else None
+    if i == 0:
+        if nxt is None:
+            return False
+        return nxt in rule["subjects"] or nxt in rule["objects"] or (toks[1]["surface"][:1].isupper() and nxt != "gott")
+    if i == 1:
+        return low[0] not in rule["leaders"]
+    if low[i - 1] in rule["subjects"] or nxt in rule["subjects"]:
+        return True
+    if nxt is not None and toks[i - 1]["surface"][:1].isupper() and nxt not in rule["copulas"] and nxt not in rule["leaders"] \
+            and not participle_like(nxt):
+        return True
+    return nxt is None and any(w in rule["subordinators"] for w in low[:i])
+
+
+def context_lemmas(toks, rules):
+    out = [dict(t) for t in toks]
+    for i in range(len(toks)):
+        rule = next((r for r in rules or () if context_rule_applies(r, toks, i)), None)
+        if rule:
+            out[i]["lemma"] = rule["lemma"]
+            out[i].pop("unmapped", None)
+    return out
+
 
 def lemma_of_meaning(sense, vocab=FORM_WORDS):
     head, sep, rest = sense.strip().partition(" of ")
@@ -154,8 +206,9 @@ def lemma_of_meaning(sense, vocab=FORM_WORDS):
 
 class Lexicon:
     def __init__(self, lookup, noun_caps=False, closed=None, key=None, variants=None, wide=False, analyze=None,
-                 fallback=None, fixed=None):
+                 fallback=None, fixed=None, context=None):
         self.lookup = lookup
+        self.context = context
         self.fixed = fixed or {}
         self.key = key or (lambda s: s)
         self.variants = variants
@@ -323,7 +376,7 @@ def tokens_for(text, lex):
     for s, initial, hints in (lex.analyze or analyze_default)(text, lex):
         lemma, mapped = lex.lemma(s, initial, hints)
         toks.append({"surface": s, "lemma": lemma, **({} if mapped else {"unmapped": True})})
-    return toks
+    return context_lemmas(toks, lex.context)
 
 
 def make_item(id_, lang, kind, text, lex, source, license_, translation=None, media=None):
@@ -518,7 +571,7 @@ def open_lexicon(lang, packs, scratch, index_db):
         subprocess.run(["zstd", "-dqf", str(zst), "-o", str(db)], check=True)
     if lang in LANGS:
         return Lexicon(sqlite_lookup(index_db, db, lang), noun_caps=lang == "de", closed=CLOSED_CLASS.get(lang),
-                       fixed=FIXED.get(lang))
+                       fixed=FIXED.get(lang), context=CONTEXT_LEMMAS.get(lang))
     return Lexicon(sqlite_lookup(index_db, db, lang), closed=CLOSED_CLASS.get(lang), key=lookup_key(lang),
                    variants=VARIANTS.get(lang), wide=True, analyze=analyzer(lang), fallback=lemmatizer(lang))
 

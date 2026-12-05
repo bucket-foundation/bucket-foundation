@@ -72,3 +72,11 @@ Status keys: **ship** means use now, **cond** means ship with the listed conditi
 - Reconcile 28 language codes with the 34 named in the brief.
 - Read the Global Storybooks per-site licence footer.
 - Founder outreach: Easy Languages licence for stored subtitles; VOA language services contact at learningenglish@voanews.com.
+
+## Catalog Trust Limit
+
+`polingual/scripts/catalog_approved.py` holds the reviewed sha256 of the source pins, the reviewer registry and the release record. `open_catalog.py build` and `verify` refuse any other version, and `pin` cannot change that file. A picture also needs a registered reviewer and a download receipt for its exact source file. Audio and video have no rule that clears them. The reviewer registry is empty.
+
+These are hashes checked by code. They are not signatures. Anyone who can change the reviewed code and its hashes can bypass every check, so each change to them needs review. The text pages were saved before receipts existed. Their pins show that the files have not changed since they were pinned; they cannot prove what the sites served. A receipt is a local file that can be forged, so it counts only after its pin is reviewed.
+
+No rule clears an English original or a translation shown beside its text.

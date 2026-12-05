@@ -1,7 +1,14 @@
+import { playMeta } from "@/lib/play-guides";
+import GameGuide from "../GameGuide";
 import FlagTiles from "./FlagTiles";
 
-export const metadata = { title: "Flag Tiles" };
+export const metadata = playMeta("flag-tiles");
 
 export default function Page() {
-  return <FlagTiles />;
+  return (
+    <>
+      <FlagTiles />
+      <GameGuide slug="flag-tiles" />
+    </>
+  );
 }

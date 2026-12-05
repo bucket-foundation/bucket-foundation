@@ -1,7 +1,14 @@
+import { playMeta } from "@/lib/play-guides";
+import GameGuide from "../GameGuide";
 import WhichVoice from "./WhichVoice";
 
-export const metadata = { title: "Which Voice" };
+export const metadata = playMeta("which-voice");
 
 export default function Page() {
-  return <WhichVoice />;
+  return (
+    <>
+      <WhichVoice />
+      <GameGuide slug="which-voice" />
+    </>
+  );
 }

@@ -7,6 +7,12 @@ enum LangRoute: Hashable {
     case place(String, String?)
     case alphabet(String, String)
     case reference(String)
+    case band(String, StudyBand)
+}
+
+struct StudyBand: Hashable {
+    let lang: String
+    let rank: Int
 }
 
 struct SaveNotice: View {
@@ -169,6 +175,7 @@ struct LanguageSections: View {
                 let made: LangSystem? = if let existing { existing } else { try? await store.create(root: r, targets: picked) }
                 guard let made else { return }
                 haptic(true)
+                TodayPlanStore.shared.add(.system(made))
                 path.append(LangRoute.system(made.id))
             }
         }

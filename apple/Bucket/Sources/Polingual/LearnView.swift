@@ -146,7 +146,7 @@ struct LearnView: View {
         case .content(let kind): ContentHub(embedded: true, start: kind).fullHeightSession()
         case .translate: TranslateScreen()
         case .input: InputLanguages { path.append(LearnRoute.inputLevels($0)) }
-        case .inputLevels(let lang): InputLevels(lang: lang) { path.append(LearnRoute.inputSets(lang, $0)) }
+        case .inputLevels(let lang): InputLevels(lang: lang, study: { path.append($0) }) { path.append(LearnRoute.inputSets(lang, $0)) }
         case .inputSets(let lang, let level): InputSets(lang: lang, level: level) { path.append(LearnRoute.inputRead($0)) }
         case .inputRead(let reading): InputReader(reading: reading)
         case .library: LibraryList { path.append(LearnRoute.book($0)) }
@@ -273,7 +273,7 @@ struct ContentSection: View {
     var body: some View {
         Section {
             LazyVGrid(columns: learnColumns, spacing: 14) {
-                LearnTile(title: ContentKind.read.title, detail: String(localized: "Side by side in \(names)"), face: PL.malachite, lip: PL.malachiteDeep, open: { open(.content(.read)) }) {
+                LearnTile(title: ContentKind.read.title, detail: String(localized: "Side by side in \(names)"), face: PL.malachite, lip: PL.malachiteDeep, item: langs.gameLangs.first.map { .activity(.reading($0)) }, open: { open(.content(.read)) }) {
                     LearnSymbol(name: "book")
                 }
                 LearnTile(title: ContentKind.listen.title, detail: String(localized: "Live radio in \(names)"), face: PL.vermilion, lip: PL.vermilionDeep, item: .activity(.listen), open: { open(.content(.listen)) }) {

@@ -52,6 +52,7 @@ export function fakeDb(tables: Record<string, Row[]>, keys: Record<string, strin
       eq: (c: string, v: unknown) => (filters.push((r) => r[c] === v), chain),
       neq: (c: string, v: unknown) => (filters.push((r) => r[c] !== v), chain),
       lt: (c: string, v: string) => (filters.push((r) => String(r[c]) < v), chain),
+      contains: (c: string, vs: unknown[]) => (filters.push((r) => Array.isArray(r[c]) && vs.every((v) => (r[c] as unknown[]).includes(v))), chain),
       in: (c: string, vs: unknown[]) => (filters.push((r) => vs.includes(r[c])), chain),
       order: (col: string, o?: { ascending?: boolean }) => ((order = { col, asc: o?.ascending !== false }), chain),
       limit: (n: number) => ((lim = n), chain),

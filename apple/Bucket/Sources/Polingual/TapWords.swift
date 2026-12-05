@@ -1,8 +1,8 @@
 import BucketKit
 import SwiftUI
 
-func tapText(_ text: String, _ lang: String, color: Color = PL.ink) -> AttributedString {
-    var out = WordTaps.attributed(text, lang: lang)
+func tapText(_ text: String, _ lang: String, color: Color = PL.ink, phrase: String? = nil) -> AttributedString {
+    var out = WordTaps.attributed(text, lang: lang, phrase: phrase)
     for range in out.runs.filter({ $0.link != nil }).map(\.range) {
         out[range].foregroundColor = color
     }
@@ -12,10 +12,11 @@ func tapText(_ text: String, _ lang: String, color: Color = PL.ink) -> Attribute
 struct PhraseWords: View {
     let text: String
     let lang: String
+    @Environment(\.phraseRoot) private var phraseRoot
 
     var body: some View {
         if WordTaps.words(text).count > 1 {
-            Text(tapText(text, lang))
+            Text(tapText(text, lang, phrase: WordTaps.phrase(text, lang: lang, root: phraseRoot)))
                 .font(PL.script(18, .semibold))
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
@@ -26,34 +27,100 @@ struct PhraseWords: View {
 
 extension EnvironmentValues {
     @Entry var wordTapsHosted = false
+    @Entry var phraseSheets = false
+    @Entry var phraseRoot: String? = nil
     @Entry var lessonSystem: String? = nil
 }
 
 extension View {
-    func wordTaps(reveal: Bool) -> some View { modifier(WordTapHost(reveal: reveal)) }
+    func wordTaps(reveal: Bool, card: Exercise? = nil) -> some View { modifier(WordTapHost(reveal: reveal, card: card)) }
+}
+
+struct PhraseTap: Hashable {
+    let word: String
+    let lang: String
+    let phrase: String
+}
+
+enum TapSheet: Hashable, Identifiable {
+    case word(WordDetail)
+    case phrase(PhraseTap)
+
+    var id: Self { self }
 }
 
 struct WordTapHost: ViewModifier {
     let reveal: Bool
+    var card: Exercise?
     @Environment(LangStore.self) private var store: LangStore?
     @Environment(\.lessonSystem) private var lessonSystem
-    @State private var shown: WordDetail?
+    @State private var shown: TapSheet?
 
     func body(content: Content) -> some View {
         content
             .environment(\.openURL, OpenURLAction { url in
                 guard let p = WordTaps.parse(url) else { return .systemAction }
                 if !LangListener.shared.active { LangVoice.shared.speak(p.word, p.lang) }
-                shown = WordLookup.detail(p.word, lang: p.lang, corpus: store?.corpus, top: LangStore.topWords(p.lang) ?? [], root: store?.meaningRoot(p.lang, lesson: lessonSystem) ?? "en")
+                if card != nil, let phrase = WordTaps.phrase(in: url) {
+                    shown = .phrase(PhraseTap(word: p.word, lang: p.lang, phrase: phrase))
+                    return .handled
+                }
+                shown = .word(WordLookup.detail(p.word, lang: p.lang, corpus: store?.corpus, top: LangStore.topWords(p.lang) ?? [], root: store?.meaningRoot(p.lang, lesson: lessonSystem) ?? "en"))
                 return .handled
             })
             .environment(\.wordTapsHosted, true)
-            .sheet(item: $shown) { d in
-                WordCard(detail: d, reveal: reveal)
+            .environment(\.phraseRoot, card?.root)
+            .sheet(item: $shown) { s in
+                sheet(s)
                     .presentationDetents([.height(260)])
                     .presentationBackgroundInteraction(.enabled)
                     .presentationBackground(PL.card)
             }
+    }
+
+    @ViewBuilder func sheet(_ s: TapSheet) -> some View {
+        switch s {
+        case .word(let detail): WordCard(detail: detail, reveal: reveal)
+        case .phrase(let tap):
+            PhraseCard(tap: tap, meaning: card.flatMap { PhraseMeaning.text(tap.phrase, lang: tap.lang, in: $0, revealed: reveal) }, root: card?.root ?? "en")
+        }
+    }
+}
+
+struct PhraseCard: View {
+    let tap: PhraseTap
+    let meaning: String?
+    let root: String
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 10) {
+                    FlagTile(lang: tap.lang, size: 30)
+                    Text(tap.word).font(PL.wordFont(26)).foregroundStyle(PL.ink).fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                    PlayButton(text: tap.word, lang: tap.lang)
+                }
+                .environment(\.layoutDirection, Lang.isRTL(tap.lang) ? .rightToLeft : .leftToRight)
+                Text(langName(tap.lang)).plType(PL.label).foregroundStyle(PL.inkDim)
+                line(tap.phrase, tap.lang, font: PL.script(19, .semibold), color: PL.ink)
+                    .accessibilityIdentifier("phraseText")
+                if let meaning {
+                    line(meaning, root, font: PL.text(17), color: PL.inkDim)
+                        .accessibilityIdentifier("phraseMeaning")
+                }
+            }
+            .padding(20)
+            .frame(maxWidth: .infinity, alignment: .topLeading)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+    }
+
+    func line(_ text: String, _ lang: String, font: Font, color: Color) -> some View {
+        Text(text).font(font).foregroundStyle(color)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .environment(\.layoutDirection, Lang.isRTL(lang) ? .rightToLeft : .leftToRight)
     }
 }
 

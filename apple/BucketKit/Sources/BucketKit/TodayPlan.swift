@@ -27,6 +27,7 @@ public struct TodayItem: Codable, Hashable, Identifiable, Sendable {
 public enum TodayActivity: Hashable, Sendable {
     case listen, watch
     case alphabet(String)
+    case reading(String)
 
     static let prefix = "activity:"
 
@@ -35,6 +36,7 @@ public enum TodayActivity: Hashable, Sendable {
         case .listen: "\(Self.prefix)listen"
         case .watch: "\(Self.prefix)watch"
         case .alphabet(let lang): "\(Self.prefix)alphabet:\(lang)"
+        case .reading(let lang): "\(Self.prefix)reading:\(lang)"
         }
     }
 
@@ -47,6 +49,7 @@ public enum TodayActivity: Hashable, Sendable {
         case ("listen", 1): self = .listen
         case ("watch", 1): self = .watch
         case ("alphabet", 2): self = .alphabet(parts[1])
+        case ("reading", 2): self = .reading(parts[1])
         default: return nil
         }
     }

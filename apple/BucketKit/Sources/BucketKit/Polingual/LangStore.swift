@@ -78,6 +78,7 @@ public final class LangStore {
     let disk: LangDisk
     let cache: LangDisk
     let seed: @Sendable (String) -> Data?
+    let user: @MainActor () -> String?
     let token: @MainActor () async -> String?
     let now: @MainActor () -> Double
     @ObservationIgnored public let study: StudyUploader
@@ -90,14 +91,19 @@ public final class LangStore {
     public static let heldTTL: Double = 30 * 24 * 3600 * 1000
     public static let unknownOwner = "unknown-owner"
     @ObservationIgnored private var reloadAfter = false
+    @ObservationIgnored private var sending: Task<Void, Never>?
+    @ObservationIgnored private var syncUser: String?
+    @ObservationIgnored private var choosing = false
     @ObservationIgnored private(set) var replacing: Set<String> = [] { didSet { if replacing != oldValue { saveReplacing() } } }
 
-    public init(api: BucketAPI, disk: LangDisk = FileLangDisk(), cache: LangDisk? = nil, seed: @escaping @Sendable (String) -> Data? = LangStore.bundled, token: @escaping @MainActor () async -> String?, now: @escaping @MainActor () -> Double = { Date().timeIntervalSince1970 * 1000 }, studyPrefs: StudyPrefs = StudyPrefs()) {
+    public init(api: BucketAPI, disk: LangDisk = FileLangDisk(), cache: LangDisk? = nil, seed: @escaping @Sendable (String) -> Data? = LangStore.bundled, user: @escaping @MainActor () -> String? = { nil }, token: @escaping @MainActor () async -> String?, now: @escaping @MainActor () -> Double = { Date().timeIntervalSince1970 * 1000 }, studyPrefs: StudyPrefs = StudyPrefs()) {
         self.api = api
         self.disk = disk
         self.cache = cache ?? FileLangDisk(root: BucketAPI.offlineDirectory("polingual-corpus") ?? FileManager.default.temporaryDirectory.appending(path: "polingual-corpus", directoryHint: .isDirectory))
         self.seed = seed
+        self.user = user
         self.token = token
+        self.syncUser = user()
         self.now = now
         self.study = StudyUploader(api: api, disk: disk, prefs: studyPrefs, token: token, now: now)
         self.pending = Self.readPending(disk)
@@ -138,7 +144,7 @@ public final class LangStore {
     }
 
     func send(_ token: String, _ branch: String, _ data: JSValue, over server: JSObject, epoch ep: Int) async -> Int {
-        guard epoch == ep else { return 0 }
+        guard live(ep) else { return 0 }
         if Self.isBlank(branch, data) && !Self.isBlank(branch, server[branch]?["data"]) { return 409 }
         return await api.progressPush(token: token, branch: branch, data: data)
     }
@@ -151,6 +157,7 @@ public final class LangStore {
     public func system(_ id: String) -> LangSystem? { systems.first { $0.id == id } }
 
     public func load(force: Bool = false) async {
+        if choosing { return }
         if status == .loading {
             if force { reloadAfter = true }
             return
@@ -161,13 +168,15 @@ public final class LangStore {
         let mine = epoch
         async let c = loadCorpus()
         async let clipIndex = loadClips()
-        let server = await pull()
+        let reply = await pull()
+        let server = reply.branches
         guard epoch == mine else { return }
         let list = loadSystems(server)
         known = loadKnown(server)
+        let edits = generation
         var st: [String: EngineState] = [:]
         for s in list {
-            guard epoch == mine, let state = await loadBranch(progressBranch(s), server, epoch: mine) else { return }
+            guard epoch == mine, let state = await loadBranch(progressBranch(s), reply, epoch: mine) else { return }
             st[s.id] = state
         }
         let loadedCorpus = await c
@@ -175,7 +184,10 @@ public final class LangStore {
         guard epoch == mine else { return }
         corpus = loadedCorpus
         clips = loadedClips
-        systems = list
+        systems = generation[Self.systemsBranch] == edits[Self.systemsBranch] ? list : readLocalSystems().systems
+        for s in systems where generation[progressBranch(s)] != edits[progressBranch(s)] {
+            if let edited = readLocal(progressBranch(s)) { st[s.id] = edited }
+        }
         states = st
         pulled = pulled || server != nil
         status = corpus == nil ? .error : .ready
@@ -191,6 +203,37 @@ public final class LangStore {
             status = .idle
             await load(force: true)
         }
+    }
+
+    struct Reply: Sendable {
+        var token: String?
+        var branches: JSObject?
+    }
+
+    func live(_ ep: Int) -> Bool { epoch == ep && !choosing && user() == syncUser }
+
+    func exclusive<T: Sendable>(_ body: @escaping @MainActor () async -> T) async -> T {
+        let previous = sending
+        let next = Task { @MainActor in
+            await previous?.value
+            return await body()
+        }
+        sending = Task { _ = await next.value }
+        return await next.value
+    }
+
+    func invalidate() {
+        for t in pushes.values { t.cancel() }
+        pushes = [:]
+        epoch += 1
+        inFlight = [:]
+        reloadAfter = false
+        if status == .loading { status = .idle }
+    }
+
+    public func signInStarted() {
+        invalidate()
+        choosing = true
     }
 
     public func retryPending() async {
@@ -257,9 +300,19 @@ public final class LangStore {
     }
 
     func loadClips() async -> [String: Set<String>] {
-        let fresh = try? await api.raw("\(LangAudio.base)/index.json")
-        if let fresh { cache.write("clip-index.json", fresh) }
-        guard let d = fresh ?? cache.read("clip-index.json"), let j = try? JSON.parse(d) else { return [:] }
+        let path = "\(LangAudio.base)/index.json"
+        let stored = cache.read("clip-index.json")
+        let fresh: Data?
+        if stored != nil {
+            let api = api
+            let cache = cache
+            Task.detached(priority: .background) { if let d = try? await api.raw(path) { cache.write("clip-index.json", d) } }
+            fresh = nil
+        } else {
+            fresh = try? await api.raw(path)
+            if let fresh { cache.write("clip-index.json", fresh) }
+        }
+        guard let d = fresh ?? stored, let j = try? JSON.parse(d) else { return [:] }
         var out: [String: Set<String>] = [:]
         for (l, keys) in j.object?.entries ?? [] { out[l] = Set(keys.stringArray ?? []) }
         return out
@@ -268,9 +321,11 @@ public final class LangStore {
     public func hasClip(_ lang: String, _ text: String) -> Bool { clips[lang]?.contains(LangAudio.key(lang, text)) ?? false }
     public func clipURL(_ lang: String, _ text: String) -> URL { api.base.appending(path: LangAudio.path(lang, text)) }
 
-    func pull() async -> JSObject? {
-        guard let t = await token() else { return nil }
-        return await api.progressPull(token: t)
+    func pull() async -> Reply {
+        let mine = epoch
+        guard live(mine), let t = await token(), live(mine) else { return Reply() }
+        let branches = await api.progressPull(token: t)
+        return live(mine) ? Reply(token: t, branches: branches) : Reply()
     }
 
     func readLocalSystems() -> SystemsDoc { SystemsDoc(js: disk.read("systems.json").flatMap { try? JSON.parse($0) }) }
@@ -318,22 +373,25 @@ public final class LangStore {
         inFlight[branch] = mine
         defer { if inFlight[branch] == mine { inFlight[branch] = nil } }
         while epoch == mine {
-            let gen = generation[branch, default: 0]
-            let server = await pull()
-            let t = await token()
+            let reply = await pull()
+            let t = reply.token
             guard epoch == mine else { return }
-            guard let server, let t else {
+            guard let server = reply.branches, let t else {
                 saveState = t == nil ? .localOnly : .offline
                 return
             }
-            let remote = KnownLanguages(js: server[branch]?["data"])
-            let merged = KnownLanguages.merged(readLocalKnown(), remote)
-            if merged != known {
-                known = merged
-                writeLocalKnown(merged)
+            let (status, gen) = await exclusive { [self] in
+                let gen = generation[branch, default: 0]
+                guard live(mine) else { return (0, gen) }
+                let remote = KnownLanguages(js: server[branch]?["data"])
+                let merged = KnownLanguages.merged(readLocalKnown(), remote)
+                if merged != known {
+                    known = merged
+                    writeLocalKnown(merged)
+                }
+                return (merged == remote ? 200 : await send(t, branch, merged.js, over: server, epoch: mine), gen)
             }
-            let status = merged == remote ? 200 : await send(t, branch, merged.js, over: server, epoch: mine)
-            guard epoch == mine else { return }
+            guard live(mine) else { return }
             if status == 409 {
                 let wait = min((refusedUntil[branch]?.wait ?? 15_000) * 2, 3_600_000)
                 refusedUntil[branch] = (now() + wait, wait)
@@ -361,7 +419,13 @@ public final class LangStore {
 
     func writeLocal(_ branch: String, _ s: EngineState) { disk.write("branch-\(branch).json", JSON.data(s.js)) }
 
-    func loadBranch(_ branch: String, _ server: JSObject?, epoch mine: Int) async -> EngineState? {
+    func loadBranch(_ branch: String, _ reply: Reply, epoch mine: Int) async -> EngineState? {
+        await exclusive { [self] in await loadBranchNow(branch, reply, epoch: mine) }
+    }
+
+    func loadBranchNow(_ branch: String, _ reply: Reply, epoch mine: Int) async -> EngineState? {
+        let server = live(mine) ? reply.branches : nil
+        let gen = generation[branch, default: 0]
         guard epoch == mine else { return nil }
         let stored = readLocal(branch)
         let local = stored.map { spreadingUntouchedPlaced($0, now: now()) }
@@ -371,11 +435,10 @@ public final class LangStore {
         }
         if replacing.contains(branch), let local {
             if stored != local { writeLocal(branch, local) }
-            if let server, let t = await token() {
-                guard epoch == mine else { return nil }
+            if let server, let t = reply.token {
                 let status = await send(t, branch, local.js, over: server, epoch: mine)
                 guard epoch == mine else { return nil }
-                if (200..<300).contains(status) {
+                if live(mine), (200..<300).contains(status), generation[branch, default: 0] == gen {
                     replacing.remove(branch)
                     pending[branch] = nil
                     savePending()
@@ -387,9 +450,7 @@ public final class LangStore {
         let merged = mergeState(local, spreadingUntouchedPlaced(remote, now: now()))
         if stored != merged { writeLocal(branch, merged) }
         if remote != merged, let server {
-            let t = await token()
-            guard epoch == mine else { return nil }
-            if let t { _ = await send(t, branch, merged.js, over: server, epoch: mine) }
+            if let t = reply.token { _ = await send(t, branch, merged.js, over: server, epoch: mine) }
             guard epoch == mine else { return nil }
         }
         return merged
@@ -400,7 +461,7 @@ public final class LangStore {
         guard epoch == mine else { return }
         saveState = .saving
         let delta = SystemsDoc(systems: upsert.map { [$0] } ?? [], removed: remove.map { [$0: now()] } ?? [:])
-        var doc = mergeSystems(readLocalSystems(), delta)
+        let doc = mergeSystems(readLocalSystems(), delta)
         writeLocalSystems(doc)
         systems = doc.systems
         let branch = Self.systemsBranch
@@ -411,18 +472,24 @@ public final class LangStore {
         for wait in [0.0, 0.8, 2.5] {
             if wait > 0 { try? await Task.sleep(for: .seconds(wait)) }
             guard epoch == mine else { return }
-            let server = await pull()
-            let t = await token()
+            let reply = await pull()
+            let t = reply.token
             guard epoch == mine else { return }
-            guard let server, let t else {
+            guard let server = reply.branches, let t else {
                 saveState = t == nil ? .localOnly : .offline
                 return
             }
-            doc = mergeSystems(mergeSystems(doc, SystemsDoc(js: server[Self.systemsBranch]?["data"])), delta)
-            writeLocalSystems(doc)
-            systems = doc.systems
-            let status = await send(t, Self.systemsBranch, doc.js, over: server, epoch: mine)
-            guard epoch == mine else { return }
+            let status = await exclusive { [self] in
+                guard live(mine) else { return 0 }
+                let doc = mergeSystems(mergeSystems(readLocalSystems(), SystemsDoc(js: server[Self.systemsBranch]?["data"])), delta)
+                writeLocalSystems(doc)
+                systems = doc.systems
+                return await send(t, Self.systemsBranch, doc.js, over: server, epoch: mine)
+            }
+            guard live(mine) else {
+                if epoch == mine { saveState = .localOnly }
+                return
+            }
             if status == 409 {
                 let wait = min((refusedUntil[branch]?.wait ?? 15_000) * 2, 3_600_000)
                 refusedUntil[branch] = (now() + wait, wait)
@@ -638,25 +705,28 @@ public final class LangStore {
     }
 
     func pushOnce(_ systemId: String, _ branch: String, epoch ep: Int) async -> Bool {
-        let gen = generation[branch, default: 0]
-        let server = await pull()
-        let t = await token()
+        let reply = await pull()
+        let t = reply.token
         guard epoch == ep else { return false }
-        guard let server, let t else {
+        guard let server = reply.branches, let t else {
             saveState = t == nil ? .localOnly : .offline
             return false
         }
-        let mine = state(systemId)
-        let merged = replacing.contains(branch) ? mine : server[branch].map { mergeState(mine, spreadingUntouchedPlaced(EngineState(js: $0["data"]), now: now())) } ?? mine
-        if merged != mine {
-            states[systemId] = merged
-            writeLocal(branch, merged)
-            if let s = system(systemId) {
-                for (sibling, shared) in sharedCards(from: s, before: mine, next: merged) { store(sibling, shared) }
+        let (status, gen) = await exclusive { [self] in
+            guard live(ep) else { return (0, generation[branch, default: 0]) }
+            let mine = state(systemId)
+            let merged = replacing.contains(branch) ? mine : server[branch].map { mergeState(mine, spreadingUntouchedPlaced(EngineState(js: $0["data"]), now: now())) } ?? mine
+            if merged != mine {
+                states[systemId] = merged
+                writeLocal(branch, merged)
+                if let s = system(systemId) {
+                    for (sibling, shared) in sharedCards(from: s, before: mine, next: merged) { store(sibling, shared) }
+                }
             }
+            let gen = generation[branch, default: 0]
+            return (await send(t, branch, merged.js, over: server, epoch: ep), gen)
         }
-        let status = await send(t, branch, merged.js, over: server, epoch: ep)
-        guard epoch == ep else { return false }
+        guard live(ep) else { return false }
         if status == 409 {
             let wait = min((refusedUntil[branch]?.wait ?? 15_000) * 2, 3_600_000)
             refusedUntil[branch] = (now() + wait, wait)
@@ -769,7 +839,10 @@ public final class LangStore {
     }
 
     public func accountCards() async -> Int? {
-        guard let server = await pull() else { return nil }
+        let mine = epoch
+        let who = user()
+        guard let t = await token(), epoch == mine, user() == who,
+              let server = await api.progressPull(token: t), epoch == mine, user() == who else { return nil }
         return SystemsDoc(js: server[Self.systemsBranch]?["data"]).systems.reduce(0) { n, s in
             n + (server[progressBranch(s)]?["data"].map { EngineState(js: $0).cards.count } ?? 0)
         }
@@ -789,6 +862,10 @@ public final class LangStore {
     }
 
     public func syncAfterSignIn(account: String, keep: ProgressKeep = .both) async {
+        if let id = user(), id != account { return }
+        invalidate()
+        choosing = false
+        syncUser = user()
         let ep = epoch
         let device = keep == .device ? deviceBranches() : [:]
         if keep == .account { dropDeviceProgress() }
@@ -807,22 +884,39 @@ public final class LangStore {
         status = .idle
         await load(force: true)
         guard epoch == ep else { return }
-        let server = await pull()
-        let t = await token()
-        guard epoch == ep, let server, let t else { return }
+        let reply = await pull()
+        guard live(ep), let server = reply.branches, let t = reply.token else { return }
         for s in systems {
             let branch = progressBranch(s)
-            if server[branch] == nil, let local = readLocal(branch) {
+            await exclusive { [self] in
+                guard live(ep), server[branch] == nil, let local = readLocal(branch) else { return }
                 _ = await send(t, branch, local.js, over: server, epoch: ep)
-                guard epoch == ep else { return }
             }
+            guard live(ep) else { return }
         }
         disk.write("guest-lesson.json", Data())
     }
 
     public func resync() async {
         let mine = epoch
-        guard status != .loading, let server = await pull(), let t = await token(), epoch == mine else { return }
+        guard status != .loading else { return }
+        let reply = await pull()
+        guard live(mine), reply.branches != nil else { return }
+        let (changed, failure) = await exclusive { [self] in await mergeNow(reply, epoch: mine) }
+        for (id, branch) in changed {
+            guard live(mine) else { return }
+            await push(id, branch)
+        }
+        guard live(mine) else { return }
+        if pending[KnownLanguages.branch] != nil { await persistKnown(epoch: mine) }
+        guard live(mine) else { return }
+        if let failure { saveState = failure }
+    }
+
+    func mergeNow(_ reply: Reply, epoch mine: Int) async -> (changed: [(String, String)], failure: SaveResult?) {
+        guard live(mine), let server = reply.branches, let t = reply.token else { return ([], nil) }
+        let listed = generation[Self.systemsBranch, default: 0]
+        var changed: [(String, String)] = []
         let remoteDoc = SystemsDoc(js: server[Self.systemsBranch]?["data"])
         let doc = mergeSystems(readLocalSystems(), remoteDoc)
         writeLocalSystems(doc)
@@ -830,7 +924,7 @@ public final class LangStore {
         var statuses: [Int] = []
         if hasLocalSystems, doc != remoteDoc { statuses.append(await send(t, Self.systemsBranch, doc.js, over: server, epoch: mine)) }
         for s in systems {
-            guard epoch == mine else { return }
+            guard live(mine) else { return (changed, nil) }
             let branch = progressBranch(s)
             let stored = readLocal(branch)
             let remote = server[branch].map { spreadingUntouchedPlaced(EngineState(js: $0["data"]), now: now()) }
@@ -840,7 +934,7 @@ public final class LangStore {
             if server[branch].map({ EngineState(js: $0["data"]) }) != merged {
                 let gen = generation[branch, default: 0]
                 let status = await send(t, branch, merged.js, over: server, epoch: mine)
-                guard epoch == mine else { return }
+                guard live(mine) else { return (changed, nil) }
                 statuses.append(status)
                 if status == 409 {
                     let wait = min((refusedUntil[branch]?.wait ?? 15_000) * 2, 3_600_000)
@@ -848,29 +942,35 @@ public final class LangStore {
                 } else if (200..<300).contains(status) {
                     refusedUntil[branch] = nil
                     replacing.remove(branch)
-                    if generation[branch, default: 0] == gen { pending[branch] = nil } else { await push(s.id, branch) }
+                    if generation[branch, default: 0] == gen { pending[branch] = nil } else { changed.append((s.id, branch)) }
                 }
             } else {
                 pending[branch] = nil
             }
         }
-        guard epoch == mine else { return }
+        guard live(mine) else { return (changed, nil) }
         known = loadKnown(server)
-        if pending[KnownLanguages.branch] != nil { await persistKnown(epoch: mine) }
-        guard epoch == mine else { return }
-        if statuses.allSatisfy({ (200..<300).contains($0) }) { pending[Self.systemsBranch] = nil }
+        if statuses.allSatisfy({ (200..<300).contains($0) }), generation[Self.systemsBranch, default: 0] == listed { pending[Self.systemsBranch] = nil }
         savePending()
-        if let bad = statuses.first(where: { !(200..<300).contains($0) }) { saveState = Self.failure(statuses.contains(403) ? 403 : bad) }
+        let failure = statuses.first { !(200..<300).contains($0) }.map { Self.failure(statuses.contains(403) ? 403 : $0) }
+        if let failure { saveState = failure }
         else if saveState != .idle && pending.isEmpty { saveState = .synced }
+        return (changed, failure)
     }
 
     public func flush() async {
         for t in pushes.values { t.cancel() }
         pushes = [:]
         let ep = epoch
-        for (branch, systemId) in pending {
-            guard epoch == ep else { return }
-            await deliver(systemId, branch, epoch: ep)
+        for round in 0..<2 {
+            for (branch, systemId) in pending {
+                guard epoch == ep else { return }
+                await deliver(systemId, branch, epoch: ep)
+            }
+            let waited = !inFlight.isEmpty
+            let deadline = ContinuousClock.now + .seconds(30)
+            while epoch == ep, !inFlight.isEmpty, ContinuousClock.now < deadline { try? await Task.sleep(for: .milliseconds(20)) }
+            guard round == 0, waited, epoch == ep, !pending.isEmpty else { return }
         }
     }
 
@@ -896,6 +996,8 @@ public final class LangStore {
         inFlight = [:]
         refusedUntil = [:]
         replacing = []
+        choosing = false
+        syncUser = user()
         pulled = false
         status = .idle
     }

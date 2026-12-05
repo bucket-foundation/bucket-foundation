@@ -12,6 +12,7 @@ import { fixtureSource } from "./fixtures";
 import { fixturesEnabled } from "./gate";
 import { toRevenueRow, type RevenueEventRow, type StoredRevenueRow } from "./revenue";
 import type { OverviewRow, UserQuery } from "./users";
+import { erasePolyboardUser } from "@/lib/academy/polyboard-server";
 
 export interface AdminSource {
   users: (q: UserQuery, limit: number) => Promise<OverviewRow[]>;
@@ -111,6 +112,8 @@ function supabaseSource(): AdminSource | null {
       },
       revokeApple: (id) => revokeForAccountDelete(appleTokens, id),
       deleteUser: async (id) => {
+        if ((await erasePolyboardUser(bucket(), id)).failed) throw new Error("polyboard erase failed");
+        must("delete polyboard data", await bucket().rpc("delete_polyboard_user", { p_user: id }));
         must("delete lobby data", await bucket().rpc("delete_lobby_user", { p_user: id }));
         for (const table of PERSONAL_TABLES) must("delete " + table, await bucket().from(table).delete().eq("user_id", id));
         const { error } = await authAdmin().auth.admin.deleteUser(id);

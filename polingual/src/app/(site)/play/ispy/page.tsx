@@ -1,7 +1,14 @@
+import { playMeta } from "@/lib/play-guides";
+import GameGuide from "../GameGuide";
 import ISpy from "./ISpy";
 
-export const metadata = { title: "I Spy" };
+export const metadata = playMeta("ispy");
 
 export default function Page() {
-  return <ISpy />;
+  return (
+    <>
+      <ISpy />
+      <GameGuide slug="ispy" />
+    </>
+  );
 }

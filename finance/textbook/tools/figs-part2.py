@@ -10,11 +10,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.stats import norm
 
-LAB = Path("/home/gian/agfarms/bucket-foundation/finance/lab")
+LAB = Path(__file__).resolve().parents[2] / "lab"
 sys.path.insert(0, str(LAB))
 from lab import data
 
-OUT = Path("/home/gian/agfarms/bucket-foundation/finance/textbook/figures")
+OUT = Path(__file__).resolve().parents[1] / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 INK, BLUE, ORANGE, GREY, RED, GREEN = "#222222", "#1f5fa8", "#d9822b", "#9a9a9a", "#b8322a", "#2e8540"
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,

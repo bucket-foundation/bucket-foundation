@@ -1,7 +1,14 @@
+import { playMeta } from "@/lib/play-guides";
+import GameGuide from "../GameGuide";
 import Shift from "./Shift";
 
-export const metadata = { title: "Shift" };
+export const metadata = playMeta("shift");
 
 export default function Page() {
-  return <Shift />;
+  return (
+    <>
+      <Shift />
+      <GameGuide slug="shift" />
+    </>
+  );
 }
