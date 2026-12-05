@@ -123,3 +123,11 @@ test("the gift page carries the holiday share image only in season", () => {
   assert.doesNotMatch(og(giftMeta("en", "/card", true)), /gift\/og/);
   assert.deepEqual(giftMeta("en", "/card").robots, { index: false, follow: true });
 });
+
+test("family terms describe one shared code and the yearly terms one use", () => {
+  for (const lang of GIFT_LANGS) {
+    assert.match(giftCopy(lang).termsFamily, /5/);
+    assert.notEqual(giftCopy(lang).termsFamily, giftCopy(lang).terms);
+  }
+  assert.match(giftCopy("en").termsFamily, /up to 6 people/);
+});

@@ -8,10 +8,8 @@ export function holidayGiftHref(code: string): string {
 }
 
 export default function HolidayBanner({ code, text, cta }: { code: string; text: string; cta: string }) {
-  const season = currentHolidaySeason();
-  if (!season) return null;
   return (
-    <HolidayGuard end={season.end}>
+    <HolidayGuard initial={currentHolidaySeason() !== null}>
       <aside className={styles.bar} data-testid="holiday-banner" aria-label={text}>
         <span className={styles.snow} aria-hidden="true" />
         <span>{text}</span>

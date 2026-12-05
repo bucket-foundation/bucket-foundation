@@ -42,20 +42,14 @@ export function HolidayHero({ lang, title, lede }: { lang: GiftLang; title: stri
 }
 
 export function GiftView({ lang }: { lang: GiftLang }) {
-  const c = giftCopy(lang);
   const h = holidayCopy(lang);
   const season = currentHolidaySeason();
   return (
     <Shell lang={lang}>
-      {season ? (
-        <HolidayGuard end={season.end} fallback={<PlainHero lang={lang} />}>
-          <HolidayHero lang={lang} title={h.title} lede={h.lede} />
-        </HolidayGuard>
-      ) : (
-        <PlainHero lang={lang} />
-      )}
+      <HolidayGuard initial={season !== null} fallback={<PlainHero lang={lang} />}>
+        <HolidayHero lang={lang} title={h.title} lede={h.lede} />
+      </HolidayGuard>
       <GiftForm lang={lang} holiday={season !== null} />
-      <p>{c.terms}</p>
     </Shell>
   );
 }
@@ -65,12 +59,17 @@ export function RedeemView({ lang }: { lang: GiftLang }) {
   const season = currentHolidaySeason();
   return (
     <Shell lang={lang}>
-      {season ? <HolidayHero lang={lang} title={c.redeemTitle} lede={c.redeemLede} /> : (
-        <>
-          <h1>{c.redeemTitle}</h1>
-          <p className="lede">{c.redeemLede}</p>
-        </>
-      )}
+      <HolidayGuard
+        initial={season !== null}
+        fallback={
+          <>
+            <h1>{c.redeemTitle}</h1>
+            <p className="lede">{c.redeemLede}</p>
+          </>
+        }
+      >
+        <HolidayHero lang={lang} title={c.redeemTitle} lede={c.redeemLede} />
+      </HolidayGuard>
       <section className={styles.steps} aria-label={c.stepsLabel}>
         <h2>{c.stepsLabel}</h2>
         <ol>

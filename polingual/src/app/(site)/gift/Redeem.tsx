@@ -22,7 +22,13 @@ export default function Redeem({ lang }: { lang: GiftLang }) {
   }
 
   useEffect(() => {
-    setCode(new URLSearchParams(window.location.search).get("code") ?? "");
+    const search = new URLSearchParams(window.location.search);
+    setCode(search.get("code") ?? "");
+    if (search.has("code")) {
+      search.delete("code");
+      const rest = search.toString();
+      window.history.replaceState(window.history.state, "", `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`);
+    }
     void check();
   }, []);
 

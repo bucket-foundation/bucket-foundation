@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { familyValue, GIFT_CLOSED, giftCopy, holidayCopy, loadGiftStatus, NAME_MAX, NOTE_MAX, startGiftCheckout, type GiftKind, type GiftLang, type GiftStatus } from "@/lib/gift";
+import { familyValue, familyYearly, GIFT_CLOSED, giftCopy, holidayCopy, loadGiftStatus, NAME_MAX, NOTE_MAX, startGiftCheckout, type GiftKind, type GiftLang, type GiftStatus } from "@/lib/gift";
+import { useHoliday } from "@/app/holiday/HolidayGuard";
 import { Button, Field, Input, Select, Sheet, Stack } from "@/ui";
 import styles from "./holiday.module.css";
 
@@ -36,7 +37,7 @@ function GiftCards({ lang, status, kind, onKind }: { lang: GiftLang; status: Gif
       {status.family ? (
         <article className={`${styles.card} ${styles.family}`} data-selected={kind === "family" || undefined} data-testid="gift-card-family">
           <h2>{h.familyName}</h2>
-          {value ? <p className={styles.value}>{h.familyValue(value)}</p> : null}
+          {value ? <p className={styles.value}>{h.familyValue(value)} {h.familyBasis(familyYearly())}</p> : null}
           <p className={styles.price}>{h.familyPrice(status.family)}</p>
           <p className={styles.fine}>{h.familySeats}</p>
           <Button type="button" variant="accent" size="md" onClick={() => pick("family")}>{h.choose}</Button>
@@ -59,13 +60,14 @@ export default function GiftForm({ lang, holiday = false }: { lang: GiftLang; ho
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [kind, setKind] = useState<GiftKind>("yearly");
+  const showCards = useHoliday(holiday);
 
   useEffect(() => {
     const search = new URLSearchParams(window.location.search);
     setPaid(search.get("paid") === "1");
     void loadGiftStatus().then((s) => {
       setStatus(s);
-      if (s.family && search.get("kind") === "family") setKind("family");
+      if (s.family && search.get("kind") !== "yearly") setKind("family");
     });
   }, []);
 
@@ -81,10 +83,17 @@ export default function GiftForm({ lang, holiday = false }: { lang: GiftLang; ho
     }
   }
 
-  if (paid) return <p role="status" data-testid="gift-paid">{c.paid}</p>;
+  const terms = <p data-testid="gift-terms">{kind === "family" && status.family ? c.termsFamily : c.terms}</p>;
+  if (paid)
+    return (
+      <>
+        <p role="status" data-testid="gift-paid">{c.paid}</p>
+        {terms}
+      </>
+    );
   return (
     <>
-    {holiday ? <GiftCards lang={lang} status={status} kind={kind} onKind={setKind} /> : null}
+    {showCards ? <GiftCards lang={lang} status={status} kind={kind} onKind={setKind} /> : null}
     <Sheet as="form" onSubmit={submit} data-testid="gift-form" id="gift-form">
       <Stack>
         <GiftKindField lang={lang} status={status} kind={kind} onKind={setKind} />
@@ -109,6 +118,7 @@ export default function GiftForm({ lang, holiday = false }: { lang: GiftLang; ho
         {error ? <p role="alert">{error}</p> : null}
       </Stack>
     </Sheet>
+    {terms}
     </>
   );
 }
