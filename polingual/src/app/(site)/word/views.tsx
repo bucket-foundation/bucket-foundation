@@ -14,7 +14,7 @@ import { ButtonLink } from "@/ui";
 export function siteLocale(code: string): SiteLocale {
   const info = localeInfo(code);
   const s = strings(code);
-  return { code, rtl: info.rtl, words: s.words, labels: info.labels, footer: { tagline: s.footerTagline, data: s.footerData, published: s.footerPublished } };
+  return { code, rtl: info.rtl, words: s.words, labels: info.labels, footer: { tagline: s.footerTagline, data: s.footerData, published: s.footerPublished }, holiday: { text: s.holidayBanner, cta: s.holidayCta } };
 }
 
 type Strings = ReturnType<typeof strings>;

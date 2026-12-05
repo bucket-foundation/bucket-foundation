@@ -2,6 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { handleWebhook } from "../src/lib/billing/polingual-checkout";
+import { giftCardHash, parseGiftCardHash, qrRuns } from "../src/lib/billing/gift-card";
+import { qrModules } from "../src/lib/billing/gift-qr";
+import { currentHolidaySeason, holidaySeason } from "../src/lib/holiday-season";
 import {
   deliverDueGifts,
   formatGiftCode,
@@ -308,7 +311,7 @@ test("a repeated event records one gift and sends one receipt, and no code is st
   assert.equal(f.rows.length, 1);
   assert.equal(f.rows[0].codeHash, null);
   assert.equal("code" in f.rows[0], false);
-  assert.equal(f.rows[0].expiresAt, "2027-12-25T00:00:00.000Z");
+  assert.equal(f.rows[0].expiresAt, "2036-12-25T00:00:00.000Z");
   assert.deepEqual(f.sent.map((s) => s.key), ["polingual-gift/receipt/gift_1"]);
   assert.equal(await handleGiftEvent(f.deps, { type: "customer.subscription.updated", data: { object: {} } }), null);
   assert.deepEqual((await handleGiftEvent(f.deps, event({ payment_status: "unpaid" })))?.body, { received: true, ignored: true });
@@ -431,7 +434,10 @@ test("a code redeems once, expires, needs a signed-in user and is rate limited p
   assert.equal((await handleRedeem({ store: () => null, userId: async () => "u1", limited: open, ip: "x", now: () => at }, { code: "x" })).status, 503);
   const old = fulfil();
   await delivered(old);
-  assert.deepEqual(await old.redeem("ABCD-EFGH-JKMN-PQRS", "u1", Date.parse("2027-12-02T00:00:00Z")), { status: 410, body: { outcome: "expired", until: null } });
+  const late = fulfil();
+  await delivered(late);
+  assert.equal((await late.redeem("ABCD-EFGH-JKMN-PQRS", "u1", Date.parse("2031-12-02T00:00:00Z"))).body.outcome, "redeemed");
+  assert.deepEqual(await old.redeem("ABCD-EFGH-JKMN-PQRS", "u1", Date.parse("2036-12-02T00:00:00Z")), { status: 410, body: { outcome: "expired", until: null } });
   old.access.set("u3", { until: "2027-06-01T00:00:00.000Z", active: true, source: "stripe" });
   assert.equal((await old.redeem("ABCD-EFGH-JKMN-PQRS", "u3")).status, 409);
   assert.equal(old.rows[0].redeemedAt, null);
@@ -609,12 +615,12 @@ test("the receipt names the recipient, the amount Stripe charged, the delivery d
   assert.match(es.text, /25 de diciembre de 2026/);
 });
 
-test("the gift email carries the code, the redeem link, the note, the deadline and the postal footer", () => {
+test("the gift email carries the code, the redeem link, the note and the postal footer, with no redeem deadline", () => {
   const g = renderGiftEmail(row(), "ABCDEFGHJKMNPQRS", "https://www.polingual.com", POSTAL);
   assert.equal(g.to, "kid@example.com");
   assert.match(g.text, /Your gift code: ABCD-EFGH-JKMN-PQRS/);
   assert.match(g.text, /https:\/\/www\.polingual\.com\/gift\/redeem\?code=ABCD-EFGH-JKMN-PQRS/);
-  assert.match(g.text, /Redeem by December 25, 2027\./);
+  assert.doesNotMatch(g.text + g.html, /Redeem by|Redeem it first|2027/);
   assert.match(g.text, /privacy@polingual\.com/);
   assert.match(g.text, /1 Test Street, Testville/);
   assert.match(g.html, /Enjoy &lt;b&gt;it&lt;\/b&gt;/);
@@ -791,7 +797,7 @@ test("a paid family gift is checked against the family price and its emails name
   assert.match(receipt.text, /Family plan for life, for up to 6 people/);
   assert.equal(gift.subject, "Ana, Polingual Family for life is yours");
   assert.match(gift.text, /share the code with up to 5 family members/);
-  assert.match(gift.text, /Redeem it first by December 1, 2027\./);
+  assert.doesNotMatch(gift.text + gift.html, /Redeem it first|Redeem by/);
 });
 
 test("one family code opens lifetime access for six accounts, then reports full", async () => {
@@ -807,7 +813,7 @@ test("one family code opens lifetime access for six accounts, then reports full"
   assert.equal((await later.redeem("ABCD-EFGH-JKMN-PQRS", "u2", Date.parse("2029-01-01T00:00:00Z"))).body.outcome, "redeemed");
   const unopened = fulfil(NOW, () => true, [FAMILY_ITEM]);
   await delivered(unopened, event({}, { gift_kind: "family", deliver_on: "2026-12-01" }));
-  assert.equal((await unopened.redeem("ABCD-EFGH-JKMN-PQRS", "u1", Date.parse("2027-12-02T00:00:00Z"))).body.outcome, "expired");
+  assert.equal((await unopened.redeem("ABCD-EFGH-JKMN-PQRS", "u1", Date.parse("2036-12-02T00:00:00Z"))).body.outcome, "expired");
 });
 
 test("a refund of a family gift ends every seat it opened", async () => {
@@ -823,4 +829,41 @@ test("a refund of a family gift ends every seat it opened", async () => {
 
 test("a lifetime family seat reads as open with no end date", () => {
   assert.deepEqual(withWebEntitlement(NO_ENTITLEMENT, { status: "active", plan: "gift_family_lifetime", current_period_end: null }, NOW), { active: true, productId: "web.polingual.gift.family.lifetime", expiresAt: null, trial: false });
+});
+
+test("the gift email card carries the name, the note, the code, a QR and a printable card link", () => {
+  const dec = Date.parse("2026-12-20T12:00:00Z");
+  const g = renderGiftEmail(row({ kind: "family" }), "ABCDEFGHJKMNPQRS", "https://www.polingual.com", POSTAL, dec);
+  assert.match(g.html, /A language for life/);
+  assert.match(g.html, /For Ana &lt;3/);
+  assert.match(g.html, /ABCD-EFGH-JKMN-PQRS/);
+  assert.match(g.html, /bgcolor="#231F20"/);
+  assert.match(g.html, /Heri ya Kwanzaa/);
+  const card = g.text.match(/Print or save this card: (\S+)/)?.[1] ?? "";
+  assert.match(card, /^https:\/\/www\.polingual\.com\/gift\/card#/);
+  assert.deepEqual(parseGiftCardHash(card.split("#")[1]), { code: "ABCD-EFGH-JKMN-PQRS", to: "Ana <3", from: "buyer@example.com", note: "Enjoy <b>it</b>", kind: "family", locale: "en", holiday: true });
+  const june = renderGiftEmail(row(), "ABCDEFGHJKMNPQRS", "https://www.polingual.com", POSTAL, Date.parse("2027-06-20T12:00:00Z"));
+  assert.match(june.html, /A year of languages/);
+  assert.doesNotMatch(june.html, /Heri ya Kwanzaa/);
+  assert.ok(Buffer.byteLength(g.html) < 90_000);
+});
+
+test("a gift card hash rejects a missing or malformed code", () => {
+  assert.equal(parseGiftCardHash("t=Ana"), null);
+  assert.equal(parseGiftCardHash(giftCardHash({ code: "ABCD", to: "A", from: "b", note: null, kind: "yearly", locale: "es", holiday: false })), null);
+  assert.equal(parseGiftCardHash(giftCardHash({ code: "ABCD-EFGH-JKMN-PQRS", to: "A", from: "b", note: null, kind: "yearly", locale: "es", holiday: false }))?.locale, "es");
+});
+
+test("qr runs cover every module of each row", () => {
+  const rows = qrModules("https://www.polingual.com/gift/redeem?code=ABCD-EFGH-JKMN-PQRS");
+  for (const r of rows) assert.equal(qrRuns(r).reduce((n, x) => n + x.span, 0), rows.length);
+});
+
+test("the holiday season runs from December 1 through January 6 and takes a date override", () => {
+  assert.equal(holidaySeason(Date.parse("2026-11-30T23:59:59Z")), null);
+  assert.deepEqual(holidaySeason(Date.parse("2026-12-01T00:00:00Z")), { start: "2026-12-01T00:00:00.000Z", end: "2027-01-07T00:00:00.000Z" });
+  assert.equal(holidaySeason(Date.parse("2027-01-06T23:00:00Z"))?.start, "2026-12-01T00:00:00.000Z");
+  assert.equal(holidaySeason(Date.parse("2027-01-07T00:00:00Z")), null);
+  assert.equal(currentHolidaySeason({ POLINGUAL_HOLIDAY_DATE: "2027-12-24" }, Date.parse("2027-06-01T00:00:00Z"))?.end, "2028-01-07T00:00:00.000Z");
+  assert.equal(currentHolidaySeason({}, Date.parse("2027-06-01T00:00:00Z")), null);
 });

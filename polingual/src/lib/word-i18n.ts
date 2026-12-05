@@ -40,6 +40,8 @@ type WordStrings = {
   bodyRoot: string;
   bodyNoRoot: string;
   bodySay: string;
+  holidayBanner: string;
+  holidayCta: string;
   themes: Record<string, string>;
 };
 

@@ -89,7 +89,25 @@ def localize(code, lang):
     html = html.replace('href="/word"', f'href="/{code}/word"').replace("__HW__", browse(code, lang["strip"]))
     tr = json.dumps(lang["modal"], ensure_ascii=False).replace("</", "<\\/")
     html = html.replace("__CREDIT__", credit(code))
+    html = holiday(html, code)
     return html.replace('<script src="/d8/beta.js">', f"<script>window.PL_TR={tr}</script>\n<script src=\"/d8/beta.js\">", 1)
+
+
+HOLI_EN = json.loads((BUNDLES / "en.json").read_text())
+HOLI_A = '<a class="holi" href="/gift" hidden>'
+
+
+def holiday(html, code):
+    b = json.loads((BUNDLES / f"{code}.json").read_text())
+    rtl = ' dir="rtl"' if code in RTL else ""
+    pairs = [(f"<span>{escape(HOLI_EN['holidayBanner'], quote=False)}</span>", f"<span{rtl}>{escape(b['holidayBanner'], quote=False)}</span>"), (f"<b>{escape(HOLI_EN['holidayCta'], quote=False)}</b>", f"<b>{escape(b['holidayCta'], quote=False)}</b>")]
+    if code == "es":
+        pairs.append((HOLI_A, HOLI_A.replace('href="/gift"', 'href="/es/gift"')))
+    for a, z in pairs:
+        if html.count(a) != 2:
+            raise SystemExit(f"{code}: holiday banner anchors moved")
+        html = html.replace(a, z)
+    return html
 
 
 for code, lang in LANGS.items():
