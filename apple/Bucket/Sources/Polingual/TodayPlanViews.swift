@@ -320,6 +320,10 @@ struct TodayPicker: View {
         if langs.hasLetterGame { drills.append(PickEntry(item: .game(.letters), title: GameKind.letters.title, symbol: GameKind.letters.symbol, look: TodayLooks.game(.letters), detail: String(localized: "Play one round"))) }
         if !drills.isEmpty { out.append(PickSection(title: "Drills", entries: drills)) }
         let readings = langs.gameLangs.map { PickEntry(item: .activity(.reading($0)), title: TodayActivity.reading($0).title, symbol: "book", flags: [$0], look: TodayLooks.reading, detail: String(localized: "Read one short passage")) }
+        if SeasonClock.festive {
+            let holiday = langs.holidayLangs().map { PickEntry(item: .activity(.holiday($0)), title: TodayActivity.holiday($0).title, symbol: "snowflake", flags: [$0], look: TodayLooks.holiday, detail: String(localized: "Learn the season's words")) }
+            if !holiday.isEmpty { out.insert(PickSection(title: "Holidays", entries: holiday), at: 0) }
+        }
         out.append(PickSection(title: "Read", entries: readings + ContentCatalog.topics.map { PickEntry(item: .topic($0), title: $0.title, symbol: "book", look: TodayLooks.branch($0.branch), detail: String(localized: "Read for 30 seconds")) }))
         return out
     }

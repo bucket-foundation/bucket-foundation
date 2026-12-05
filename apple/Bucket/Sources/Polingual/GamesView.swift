@@ -303,7 +303,8 @@ struct GamesView: View {
     var page: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: PL.Space.s4) {
-                PLScreenTop(title: "Games", subtitle: "Free to play, every day", stickers: Stickers.games, onDark: true)
+                PLScreenTop(title: "Games", subtitle: SeasonClock.festive ? SeasonClock.greeting : "Free to play, every day", stickers: Stickers.games, onDark: true)
+                    .holidayDecor(SeasonClock.festive, snow: PL.paper)
                 GamesBoard(onDark: true, startsSet: true) { open = $0 }
             }
             .padding(.horizontal, PL.Space.s4)
