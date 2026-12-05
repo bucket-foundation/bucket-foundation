@@ -28,6 +28,7 @@ public enum TodayActivity: Hashable, Sendable {
     case listen, watch
     case alphabet(String)
     case reading(String)
+    case holiday(String)
 
     static let prefix = "activity:"
 
@@ -37,6 +38,7 @@ public enum TodayActivity: Hashable, Sendable {
         case .watch: "\(Self.prefix)watch"
         case .alphabet(let lang): "\(Self.prefix)alphabet:\(lang)"
         case .reading(let lang): "\(Self.prefix)reading:\(lang)"
+        case .holiday(let lang): "\(Self.prefix)holiday:\(lang)"
         }
     }
 
@@ -50,6 +52,7 @@ public enum TodayActivity: Hashable, Sendable {
         case ("watch", 1): self = .watch
         case ("alphabet", 2): self = .alphabet(parts[1])
         case ("reading", 2): self = .reading(parts[1])
+        case ("holiday", 2): self = .holiday(parts[1])
         default: return nil
         }
     }

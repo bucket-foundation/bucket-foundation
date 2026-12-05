@@ -15,6 +15,7 @@ struct TodayView: View {
     @State private var dropTarget: String?
     @AppStorage("bucket.today.order") private var order = ""
     @State private var scienceReady = false
+    @State private var holidayCard = false
     private let plan = TodayPlanStore.shared
     var subjects: (any Subjects)?
     var opening: (@MainActor (Binding<NavigationPath>) async -> Void)?
@@ -113,6 +114,7 @@ struct TodayView: View {
 
     func resolve(_ item: TodayItem) -> Item? {
         if case .alphabet(let lang)? = item.activity, alphabetSystem(lang) == nil { return nil }
+        if case .holiday(let lang)? = item.activity, !SeasonClock.festive || langs.holidaySystem(lang) == nil { return nil }
         if let activity = item.activity { return .activity(activity) }
         switch item.kind {
         case .system: return langs.systems.first { $0.id == item.ref }.map(Item.lang)
@@ -167,7 +169,7 @@ struct TodayView: View {
 
     func stepKind(_ item: Item) -> TodayStepKind {
         switch item {
-        case .deck, .lang: .study
+        case .deck, .lang, .activity(.holiday): .study
         case .read, .activity(.reading), .activity(.listen), .activity(.watch): .read
         case .game: .play
         case .activity: .other
@@ -179,7 +181,10 @@ struct TodayView: View {
         let now = Date().timeIntervalSince1970 * 1000
         let progressed = items.first { $0.id == id }.map { studied($0, now) > mark || plan.isDone($0.id) } ?? true
         let more = c.returned(progressed: progressed)
-        if c.finished { haptic(true) }
+        if c.finished {
+            haptic(true)
+            if HolidayOffer.due(today: dayKey(now)) { holidayCard = true }
+        }
         guard more, let next = c.current, items.contains(where: { $0.id == next }) else {
             chain = more ? nil : (c.finished ? nil : c)
             return
@@ -245,6 +250,8 @@ struct TodayView: View {
         case .activity(.alphabet(let lang)):
             if let system = alphabetSystem(lang) { path.append(LangRoute.alphabet(system.id, lang)) }
         case .activity(.reading(let lang)): path.append(TodayRoute.reading(lang))
+        case .activity(.holiday(let lang)):
+            if let system = langs.holidaySystem(lang) { path.append(LangRoute.band(system.id, .holiday(lang))) }
         }
     }
 
@@ -274,6 +281,10 @@ struct TodayView: View {
         case .activity(.watch): return String(localized: "Watch for 1 minute")
         case .activity(.alphabet): return resting(item, now) ? String(localized: "No letters due") : String(localized: "Finish one round")
         case .activity(.reading): return String(localized: "Read one short passage")
+        case .activity(.holiday(let lang)):
+            guard let system = langs.holidaySystem(lang), let corpus = langs.corpus else { return String(localized: "Finish one round") }
+            let p = HolidayWords.progress(system, lang: lang, corpus, langs.state(system.id))
+            return String(localized: "\(p.started) of \(p.total) holiday words")
         default: return String(localized: "Read for 30 seconds")
         }
     }
@@ -300,12 +311,13 @@ struct TodayView: View {
         case .activity(.watch): "play.rectangle"
         case .activity(.alphabet): "character.book.closed"
         case .activity(.reading): "book"
+        case .activity(.holiday): "snowflake"
         default: nil
         }
         let branch: String? = if case .deck(let w) = item { w.entry.id } else { nil }
         let flags: [String] = switch item {
         case .lang(let s): s.targets
-        case .activity(.alphabet(let lang)), .activity(.reading(let lang)): [lang]
+        case .activity(.alphabet(let lang)), .activity(.reading(let lang)), .activity(.holiday(let lang)): [lang]
         default: []
         }
         let look: TileLook = switch item {
@@ -317,6 +329,7 @@ struct TodayView: View {
         case .activity(.watch): TodayLooks.watch
         case .activity(.alphabet): TodayLooks.alphabet
         case .activity(.reading): TodayLooks.reading
+        case .activity(.holiday): TodayLooks.holiday
         }
         let share = did + (count ?? 0)
         return TodayWidget(symbol: symbol, branch: branch, flags: flags, title: item.title, detail: detail(item, now), left: badge(item, work), progress: done ? 1 : share > 0 ? Double(did) / Double(share) : 0, done: done, look: look, dragId: item.id) { open(item) }
@@ -375,6 +388,7 @@ struct TodayView: View {
             + langs.systems.reduce(0) { t, s in t + langs.state(s.id).history[today].map { Int($0.new + $0.reviews) }.orZero }
         let pending = planned.filter { hasWork($0, now) }
         let finished = planned.filter { !hasWork($0, now) }
+        let festive = SeasonClock.festive
         let later = TodayExtras.shown(days: deckStates.flatMap { Array($0.history.keys) } + langs.systems.flatMap { Array(langs.state($0.id).history.keys) }, today: today)
         NavigationStack(path: $path) {
             Group {
@@ -383,7 +397,11 @@ struct TodayView: View {
             } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    PLScreenTop(title: "Today", stickers: Stickers.today)
+                    PLScreenTop(title: "Today", subtitle: festive ? SeasonClock.greeting : nil, stickers: Stickers.today)
+                        .holidayDecor(festive)
+                    if festive {
+                        HolidayTodayCard { holidayCard = true }
+                    }
                     goalCard(done: done, later: later).todayCard()
                     VStack(spacing: 12) {
                         TimelineView(.periodic(from: .now, by: 60)) { context in
@@ -437,6 +455,7 @@ struct TodayView: View {
             .onChange(of: path.count) { _, n in if n == 0 { returned() } }
             .onChange(of: session == nil) { _, closed in if closed { returned() } }
             .sheet(isPresented: $picking) { TodayPicker(subjects: subjects?.decks) }
+            .sheet(isPresented: $holidayCard) { HolidayShareSheet() }
             .langDestinations(path: $path)
             .navigationDestination(for: TodayRoute.self) { route in
                 switch route {
@@ -455,6 +474,7 @@ struct TodayView: View {
                     plan.finish(TodayActivity.watch.id)
                 }
                 if Launch.flag("-todayPicker") { picking = true }
+                if Launch.flag("-holidayCard") { holidayCard = true }
             }
             #endif
             .onChange(of: loaded) { _, ready in if ready { plan.adopt(defaultItems) } }

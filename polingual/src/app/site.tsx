@@ -4,13 +4,14 @@ import { FlagBand } from "@/ui";
 import styles from "./site.module.css";
 import { ButtonLink } from "@/ui";
 import FOOTER_LINKS from "@/lib/footer-links.json";
+import HolidayBanner from "./holiday/HolidayBanner";
 
 const SITE_FONTS =
   "https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700;800;900&family=Space+Mono:wght@400;700&family=Noto+Sans:wght@400;700&family=Noto+Sans+Arabic:wght@700&family=Noto+Sans+Hebrew:wght@700&family=Noto+Sans+Devanagari:wght@700&family=Noto+Sans+Tamil:wght@700&family=Noto+Sans+Thai:wght@700&family=Noto+Sans+JP:wght@700&family=Noto+Sans+KR:wght@700&display=swap";
 
-export type SiteLocale = { code: string; rtl: boolean; words: string; labels: { app: string; support: string; privacy: string; terms: string; play: string; guides: string; teachers: string; nav: string; footerNav: string }; footer: { tagline: string; data: string; published: string } };
+export type SiteLocale = { code: string; rtl: boolean; words: string; labels: { app: string; support: string; privacy: string; terms: string; play: string; guides: string; teachers: string; nav: string; footerNav: string }; footer: { tagline: string; data: string; published: string }; holiday: { text: string; cta: string } };
 
-const EN_SITE: SiteLocale = { code: "en", rtl: false, words: "Words", labels: { app: "Get the app", support: "Support", privacy: "Privacy", terms: "Terms", play: "Play", guides: "Guides", teachers: "Teachers", nav: "Main", footerNav: "Footer" }, footer: { tagline: "Polingual · for iPhone and iPad", data: "Word data:", published: "Published by AGFarms LLC." } };
+const EN_SITE: SiteLocale = { code: "en", rtl: false, words: "Words", labels: { app: "Get the app", support: "Support", privacy: "Privacy", terms: "Terms", play: "Play", guides: "Guides", teachers: "Teachers", nav: "Main", footerNav: "Footer" }, footer: { tagline: "Polingual · for iPhone and iPad", data: "Word data:", published: "Published by AGFarms LLC." }, holiday: { text: "Holiday gift: give a language for life", cta: "See gifts" } };
 
 function home(code: string): string {
   return code === "en" ? "/" : `/${code}`;
@@ -75,6 +76,7 @@ export default function Site({ children, wide = false, bare = false, loc = EN_SI
   return (
     <div className={styles.site} lang={loc.code} dir={loc.rtl ? "rtl" : undefined}>
       <link rel="stylesheet" href={SITE_FONTS} precedence="default" />
+      <HolidayBanner code={loc.code} text={loc.holiday.text} cta={loc.holiday.cta} />
       <SiteHeader loc={loc} />
       {body}
       <SiteFooter loc={loc} />

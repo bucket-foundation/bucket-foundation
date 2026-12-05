@@ -20,6 +20,7 @@ extension TodayActivity {
         case .watch: ContentKind.watch.title
         case .alphabet(let lang): LangScript.alphabetUnit(lang)?.title ?? langName(lang)
         case .reading(let lang): String(localized: "Read \(langName(lang))")
+        case .holiday(let lang): String(localized: "\(langName(lang)) holiday words")
         }
     }
 }
