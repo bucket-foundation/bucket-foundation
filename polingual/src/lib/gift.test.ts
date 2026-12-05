@@ -117,9 +117,9 @@ test("the family gift value is four years of the yearly Family price", () => {
 
 test("the gift page carries the holiday share image only in season", () => {
   const og = (m: ReturnType<typeof giftMeta>) => JSON.stringify(m.openGraph);
-  assert.match(og(giftMeta("en", "", true)), /\/gift\/og\.png/);
-  assert.match(og(giftMeta("es", "", true)), /\/es\/gift\/og\.png/);
-  assert.doesNotMatch(og(giftMeta("en", "", false)), /gift\/og\.png/);
-  assert.doesNotMatch(og(giftMeta("en", "/card", true)), /gift\/og\.png/);
+  assert.match(og(giftMeta("en", "", true)), /\/gift\/og/);
+  assert.match(og(giftMeta("es", "", true)), /\/es\/gift\/og/);
+  assert.doesNotMatch(og(giftMeta("en", "", false)), /gift\/og/);
+  assert.doesNotMatch(og(giftMeta("en", "/card", true)), /gift\/og/);
   assert.deepEqual(giftMeta("en", "/card").robots, { index: false, follow: true });
 });

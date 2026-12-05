@@ -197,7 +197,7 @@ export function holidayCopy(lang: GiftLang): HolidayCopy {
 }
 
 export function giftOgImage(lang: GiftLang): OgImage {
-  return { url: `${SITE}${lang === "es" ? "/es" : ""}/gift/og.png`, width: 1200, height: 630, type: "image/png", alt: holidayCopy(lang).ogAlt };
+  return { url: `${SITE}${lang === "es" ? "/es" : ""}/gift/og`, width: 1200, height: 630, type: "image/png", alt: holidayCopy(lang).ogAlt };
 }
 
 export type GiftCopy = typeof EN;
