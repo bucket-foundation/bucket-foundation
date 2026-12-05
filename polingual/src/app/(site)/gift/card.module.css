@@ -24,7 +24,7 @@
 .actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center}
 .link{font-weight:800;color:var(--pl-lapis)}
 @media print{
-  :global(header),:global(footer),:global(aside),.actions{display:none!important}
+  :global(body):has(.wrap) :global(header),:global(body):has(.wrap) :global(footer),:global(body):has(.wrap) :global(aside),.actions{display:none!important}
   .card{box-shadow:none;border:2px solid var(--pl-tyrian)}
   .top,.code,.note{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .snow,.lights{animation:none}
