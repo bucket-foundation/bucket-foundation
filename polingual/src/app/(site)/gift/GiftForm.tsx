@@ -53,6 +53,29 @@ function GiftCards({ lang, status, kind, onKind }: { lang: GiftLang; status: Gif
   );
 }
 
+function GiftFields({ lang }: { lang: GiftLang }) {
+  const c = giftCopy(lang);
+  return (
+    <>
+      <Field label={c.buyerEmail} hint={c.buyerHint}>
+        <Input name="buyerEmail" type="email" autoComplete="email" required />
+      </Field>
+      <Field label={c.recipientName}>
+        <Input name="recipientName" required maxLength={NAME_MAX} />
+      </Field>
+      <Field label={c.recipientEmail}>
+        <Input name="recipientEmail" type="email" required />
+      </Field>
+      <Field label={c.note} hint={c.noteHint}>
+        <Input name="note" maxLength={NOTE_MAX} />
+      </Field>
+      <Field label={c.deliverOn} hint={c.deliverHint}>
+        <Input name="deliverOn" type="date" min={today()} defaultValue={today()} required />
+      </Field>
+    </>
+  );
+}
+
 export default function GiftForm({ lang, holiday = false }: { lang: GiftLang; holiday?: boolean }) {
   const c = giftCopy(lang);
   const [status, setStatus] = useState<GiftStatus>(GIFT_CLOSED);
@@ -97,21 +120,7 @@ export default function GiftForm({ lang, holiday = false }: { lang: GiftLang; ho
     <Sheet as="form" onSubmit={submit} data-testid="gift-form" id="gift-form">
       <Stack>
         <GiftKindField lang={lang} status={status} kind={kind} onKind={setKind} />
-        <Field label={c.buyerEmail} hint={c.buyerHint}>
-          <Input name="buyerEmail" type="email" autoComplete="email" required />
-        </Field>
-        <Field label={c.recipientName}>
-          <Input name="recipientName" required maxLength={NAME_MAX} />
-        </Field>
-        <Field label={c.recipientEmail}>
-          <Input name="recipientEmail" type="email" required />
-        </Field>
-        <Field label={c.note} hint={c.noteHint}>
-          <Input name="note" maxLength={NOTE_MAX} />
-        </Field>
-        <Field label={c.deliverOn} hint={c.deliverHint}>
-          <Input name="deliverOn" type="date" min={today()} defaultValue={today()} required />
-        </Field>
+        <GiftFields lang={lang} />
         <Button type="submit" variant="accent" size="md" disabled={!status.open || busy} data-testid="gift-buy">
           {!status.open ? c.soon : busy ? c.sending : c.buy}
         </Button>

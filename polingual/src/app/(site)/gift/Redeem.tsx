@@ -8,6 +8,17 @@ import { Button, ButtonLink, Field, Input, Sheet, Stack } from "@/ui";
 
 type State = { kind: "checking" } | { kind: "signed-out" } | { kind: "ready" } | { kind: "busy" } | { kind: "done"; until: string | null };
 
+function takeCodeFromUrl(): string {
+  const search = new URLSearchParams(window.location.search);
+  const code = search.get("code") ?? "";
+  if (search.has("code")) {
+    search.delete("code");
+    const rest = search.toString();
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`);
+  }
+  return code;
+}
+
 export default function Redeem({ lang }: { lang: GiftLang }) {
   const c = giftCopy(lang);
   const [state, setState] = useState<State>({ kind: "checking" });
@@ -22,13 +33,7 @@ export default function Redeem({ lang }: { lang: GiftLang }) {
   }
 
   useEffect(() => {
-    const search = new URLSearchParams(window.location.search);
-    setCode(search.get("code") ?? "");
-    if (search.has("code")) {
-      search.delete("code");
-      const rest = search.toString();
-      window.history.replaceState(window.history.state, "", `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`);
-    }
+    setCode(takeCodeFromUrl());
     void check();
   }, []);
 
