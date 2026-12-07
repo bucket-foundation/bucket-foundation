@@ -60,6 +60,7 @@ import Testing
         #expect(rows["ar"] == "شتاء")
         #expect(rows["tr"] == "kış")
         #expect(rows["pt"]?.hasPrefix("inverno") == true)
+        #expect(rows["ja"]?.hasPrefix("冬") == true)
         #expect(rows.count >= 24)
     }
 }
