@@ -20,7 +20,9 @@ public struct Lexicon: Sendable {
     let exact: [String: [Int]]
     let loose: [String: [Int]]
     let fromEnglish: [String: [String]]
+    private let senses = SenseIndex()
     let roman: [String: [Int]]
+    static let senseWords = 3
 
     public static let foldsMarks: Set<String> = ["en", "es", "fr", "it", "pt", "de", "nl", "sv", "pl", "fi", "tr", "cs", "id", "vi", "la", "ang", "ru", "el", "grc", "ar", "he", "fa"]
 
@@ -61,6 +63,29 @@ public struct Lexicon: Sendable {
         self.loose = loose
         self.fromEnglish = fromEnglish
         self.roman = roman
+    }
+
+    var bySense: [String: [String]] { senses.index { Lexicon.senseIndex(entries) } }
+
+    static func senseIndex(_ entries: [LexEntry]) -> [String: [String]] {
+        var senses: [String: [(rank: Int, word: String)]] = [:]
+        for entry in entries {
+            for (n, sense) in entry.english.prefix(2).enumerated() {
+                for (p, k) in senseKeys(sense).enumerated() {
+                    senses[k, default: []].append((n * 1000 + p * 100 + min(entry.english.count, 99), entry.word))
+                }
+            }
+        }
+        return senses.mapValues { list in
+            var seen: Set<String> = []
+            return list.enumerated().sorted { ($0.element.rank, $0.offset) < ($1.element.rank, $1.offset) }.map(\.element.word).filter { seen.insert($0).inserted }
+        }
+    }
+
+    static func senseKeys(_ sense: String) -> [String] {
+        let bare = !sense.contains("(") ? sense : sense.replacingOccurrences(of: #"\s*\([^)]*\)?"#, with: "", options: .regularExpression)
+        return bare.split(whereSeparator: { $0 == "," || $0 == ";" }).map { key(String($0)) }
+            .filter { !$0.isEmpty && $0.split(separator: " ").count <= senseWords }
     }
 
     public static func key(_ s: String) -> String {
@@ -158,10 +183,11 @@ public struct Lexicon: Sendable {
         return nil
     }
 
-    public func words(forEnglish english: String) -> [String] {
+    public func words(forEnglish english: String, fromSenses: Bool = false) -> [String] {
+        let index = fromSenses ? bySense : fromEnglish
         let k = Lexicon.key(english)
-        if let hit = fromEnglish[k] { return hit }
-        if k.hasPrefix("to "), let hit = fromEnglish[String(k.dropFirst(3))] { return hit }
+        if let hit = index[k] { return hit }
+        if k.hasPrefix("to "), let hit = index[String(k.dropFirst(3))] { return hit }
         return []
     }
 
@@ -173,6 +199,20 @@ public struct Lexicon: Sendable {
         tagger.string = word
         tagger.setLanguage(NLLanguage(rawValue: lang), range: word.startIndex..<word.endIndex)
         return tagger.tag(at: word.startIndex, unit: .word, scheme: .lemma).0?.rawValue
+    }
+}
+
+final class SenseIndex: @unchecked Sendable {
+    private let lock = NSLock()
+    private var built: [String: [String]]?
+
+    func index(_ build: () -> [String: [String]]) -> [String: [String]] {
+        lock.withLock {
+            if let built { return built }
+            let made = build()
+            built = made
+            return made
+        }
     }
 }
 

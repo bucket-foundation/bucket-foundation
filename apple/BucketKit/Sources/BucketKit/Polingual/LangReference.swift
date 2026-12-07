@@ -123,7 +123,7 @@ public enum LangReference {
         let own = item?.form(detail.lang) ?? detail.word
         let ownIPA = (item?.readings[detail.lang] ?? detail.reading)?.ipa
         let forms = Lang.codes.filter { $0 != detail.lang }.compactMap { l -> WordWeb.Form? in
-            guard let w = item?.form(l) ?? found[l].flatMap({ $0.isEmpty ? nil : $0 }) else { return nil }
+            guard let w = item?.form(l) ?? found[l].map(TranslateEngine.firstSense).flatMap({ $0.isEmpty ? nil : $0 }) else { return nil }
             let reading = item?.readings[l]
             let cognate = item.map { $0.cognateLangs.contains(l) && $0.cognateLangs.contains(detail.lang) } ?? false
             let heard = ownIPA.flatMap { o in reading?.ipa.map { soundLikeness(o, $0) } }
