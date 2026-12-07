@@ -1114,18 +1114,28 @@ public struct UnitStatus: Sendable, Identifiable {
     public let started: Int
     public let unlocked: Bool
     public let done: Bool
+    public let toOpen: Int
     public var id: String { unit.id }
+}
+
+func startsToOpen(covered: Int, total: Int) -> Int {
+    var n = 0
+    while total > 0, Double(covered + n) / Double(total) < Lang.unitUnlockShare { n += 1 }
+    return n
 }
 
 public func unitStatus(_ system: LangSystem, _ corpus: LangCorpus, _ state: EngineState, _ lang: String) -> [UnitStatus] {
     var out: [UnitStatus] = []
     var prevDone = true
+    var prevNeed = 0
     for unit in corpus.units {
         let items = corpus.items.filter { $0.unit == unit.index && isVocab($0) && usable($0, system.root, lang) }
         let started = items.filter { state.cards.started(cardId(lang, $0.id)) }.count
         let covered = items.filter { state.cards.started(cardId(lang, $0.id)) || $0.tier < (system.placement[lang] ?? 0) }.count
         let done = items.isEmpty || Double(covered) / Double(items.count) >= Lang.unitUnlockShare
-        out.append(UnitStatus(unit: unit, total: items.count, started: started, unlocked: prevDone, done: done))
+        let firstLocked = !prevDone && (out.last?.unlocked ?? false)
+        out.append(UnitStatus(unit: unit, total: items.count, started: started, unlocked: prevDone, done: done, toOpen: firstLocked ? prevNeed : 0))
+        prevNeed = startsToOpen(covered: covered, total: items.count)
         prevDone = prevDone && done
     }
     return out
