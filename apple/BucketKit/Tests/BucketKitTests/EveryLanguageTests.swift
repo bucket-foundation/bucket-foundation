@@ -5,20 +5,38 @@ import Testing
 @Suite struct EveryLanguageTests {
     @Test func forwardEntriesAnswerAnEnglishWordTheCuratedIndexLacks() {
         let ru = Lexicon(lang: "ru", tsv: "зимний\twinter|wintry\t\tzímnij\nзима\twinter\t\tzimá\nснег\tsnow\n=snow\tснег\n")
-        #expect(ru.words(forEnglish: "winter") == ["зима", "зимний"])
+        #expect(ru.words(forEnglish: "winter").isEmpty)
+        #expect(ru.words(forEnglish: "winter", fromSenses: true) == ["зима", "зимний"])
         #expect(ru.words(forEnglish: "snow") == ["снег"])
-        #expect(ru.words(forEnglish: "wintry") == ["зимний"])
+        #expect(ru.words(forEnglish: "wintry", fromSenses: true) == ["зимний"])
     }
 
-    @Test func curatedIndexWinsOverForwardSenses() {
-        let de = Lexicon(lang: "de", tsv: "Haus\thouse\nHeim\thouse|home\n=house\tHaus|Gebäude\n")
-        #expect(de.words(forEnglish: "house") == ["Haus", "Gebäude"])
+    @Test func sensesDropParentheticalsAndSplitOnCommas() {
+        let tr = Lexicon(lang: "tr", tsv: "kış\twinter (fourth season, marked by short days…\nkışlık\tsuitable for winter\n")
+        #expect(tr.words(forEnglish: "winter", fromSenses: true) == ["kış"])
+        let el = Lexicon(lang: "el", tsv: "χειμώνας\twinter, wintertime\t\tcheimónas\n")
+        #expect(el.words(forEnglish: "winter", fromSenses: true) == ["χειμώνας"])
+        #expect(el.words(forEnglish: "wintertime", fromSenses: true) == ["χειμώνας"])
+    }
+
+    @Test func curatedIndexOnALaterPivotWinsOverASenseOnTheFirst() {
+        let tsv = [
+            "es": "hogar\thome|hearth\n",
+            "de": "Heim\thome\nHerd\thearth|stove\n=hearth\tFeuerstelle\n",
+        ]
+        let shelf = LexiconShelf(capacity: 4) { lang in tsv[lang].flatMap { try? (Data($0.utf8) as NSData).compressed(using: .zlib) as Data } }
+        let rows = TranslateEngine.answer("hogar", from: ["es"], to: ["de"], corpus: nil, shelf: shelf)?.rows
+        #expect(rows?["de"] == "Feuerstelle")
+        let senseOnly = LexiconShelf(capacity: 4) { lang in
+            (lang == "de" ? "Heim\thome\n" : tsv[lang]).flatMap { try? (Data($0.utf8) as NSData).compressed(using: .zlib) as Data }
+        }
+        #expect(TranslateEngine.answer("hogar", from: ["es"], to: ["de"], corpus: nil, shelf: senseOnly)?.rows["de"] == "Heim")
     }
 
     @Test func longSensesStayOutOfTheIndex() {
         let es = Lexicon(lang: "es", tsv: "invierno\twinter|first-person singular present indicative of invernar\n")
-        #expect(es.words(forEnglish: "first-person singular present indicative of invernar").isEmpty)
-        #expect(es.words(forEnglish: "winter") == ["invierno"])
+        #expect(es.words(forEnglish: "first-person singular present indicative of invernar", fromSenses: true).isEmpty)
+        #expect(es.words(forEnglish: "winter", fromSenses: true) == ["invierno"])
     }
 
     @Test func webShowsOneFormPerLanguage() {
@@ -40,6 +58,8 @@ import Testing
         #expect(rows["ru"]?.hasPrefix("зима") == true)
         #expect(rows["ko"]?.hasPrefix("겨울") == true)
         #expect(rows["ar"] == "شتاء")
-        #expect(rows.count >= 20)
+        #expect(rows["tr"] == "kış")
+        #expect(rows["pt"]?.hasPrefix("inverno") == true)
+        #expect(rows.count >= 24)
     }
 }
