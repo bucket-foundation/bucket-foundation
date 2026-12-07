@@ -23,7 +23,7 @@ enum SeasonClock {
     }
 }
 
-enum HolidayPalette {
+enum HolidayInk {
     static let red = PL.vermilion
     static let green = PL.malachite
     static let gold = PL.ochre
@@ -32,7 +32,7 @@ enum HolidayPalette {
 }
 
 extension TodayLooks {
-    static let holiday = TileLook.vivid(HolidayPalette.green, PL.malachiteDeep)
+    static let holiday = TileLook.vivid(HolidayInk.green, PL.malachiteDeep)
 }
 
 struct HolidayLights: View {
@@ -58,10 +58,10 @@ struct HolidayLights: View {
                     ForEach(0..<count, id: \.self) { i in
                         let lit = still || (i + tick) % 3 != 0
                         Capsule()
-                            .fill(HolidayPalette.bulbs[i % HolidayPalette.bulbs.count])
+                            .fill(HolidayInk.bulbs[i % HolidayInk.bulbs.count])
                             .frame(width: 7, height: 11)
                             .opacity(lit ? 1 : 0.45)
-                            .shadow(color: HolidayPalette.bulbs[i % HolidayPalette.bulbs.count].opacity(lit ? 0.7 : 0), radius: 4)
+                            .shadow(color: HolidayInk.bulbs[i % HolidayInk.bulbs.count].opacity(lit ? 0.7 : 0), radius: 4)
                             .position(x: step * CGFloat(i) + step / 2, y: 15)
                             .animation(still ? nil : .easeInOut(duration: 0.6), value: lit)
                     }
@@ -190,7 +190,7 @@ struct HolidayTodayCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background {
             ZStack {
-                RoundedRectangle(cornerRadius: PL.Radius.xl).fill(LinearGradient(colors: [HolidayPalette.night, PL.tyrianDeep], startPoint: .topLeading, endPoint: .bottomTrailing))
+                RoundedRectangle(cornerRadius: PL.Radius.xl).fill(LinearGradient(colors: [HolidayInk.night, PL.tyrianDeep], startPoint: .topLeading, endPoint: .bottomTrailing))
                 HolidaySnow(flakes: 18).clipShape(.rect(cornerRadius: PL.Radius.xl))
             }
         }
@@ -210,7 +210,7 @@ struct HolidayCard: View {
             HStack {
                 ShareBrand(mark: 44, color: PL.paper)
                 Spacer()
-                Image(systemName: "gift.fill").font(PL.text(40)).foregroundStyle(HolidayPalette.gold)
+                Image(systemName: "gift.fill").font(PL.text(40)).foregroundStyle(HolidayInk.gold)
             }
             Spacer(minLength: 0)
             ForEach(greetings.prefix(5), id: \.lang) { g in
@@ -222,14 +222,14 @@ struct HolidayCard: View {
             Spacer(minLength: 0)
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 if streak > 0 {
-                    Image(systemName: "flame.fill").font(PL.text(30)).foregroundStyle(HolidayPalette.gold)
+                    Image(systemName: "flame.fill").font(PL.text(30)).foregroundStyle(HolidayInk.gold)
                     Text("\(streak) day streak").font(PL.script(28, .heavy)).foregroundStyle(PL.paper)
                 } else if learned > 0 {
-                    Image(systemName: "star.fill").font(PL.text(30)).foregroundStyle(HolidayPalette.gold)
+                    Image(systemName: "star.fill").font(PL.text(30)).foregroundStyle(HolidayInk.gold)
                     Text("\(learned) words learned").font(PL.script(28, .heavy)).foregroundStyle(PL.paper)
                 }
             }
-            Text("Learning languages with \(Feedback.appName)").font(PL.capsFont(16)).tracking(1.2).foregroundStyle(HolidayPalette.gold)
+            Text("Learning languages with \(Feedback.appName)").font(PL.capsFont(16)).tracking(1.2).foregroundStyle(HolidayInk.gold)
         }
         .padding(.horizontal, 44)
         .padding(.top, 64)
@@ -237,18 +237,18 @@ struct HolidayCard: View {
         .frame(width: ShareCardView.size.width, height: ShareCardView.size.height, alignment: .leading)
         .background {
             ZStack {
-                LinearGradient(colors: [HolidayPalette.night, PL.tyrianDeep], startPoint: .top, endPoint: .bottom)
+                LinearGradient(colors: [HolidayInk.night, PL.tyrianDeep], startPoint: .top, endPoint: .bottom)
                 HolidaySnow(flakes: 40, frozen: true)
             }
         }
         .overlay(alignment: .top) { HolidayLights(count: 12, frozen: true).padding(.horizontal, 10).padding(.top, 6) }
         .overlay(alignment: .bottom) {
             HStack(spacing: 0) {
-                HolidayPalette.red
-                HolidayPalette.green
-                HolidayPalette.gold
-                HolidayPalette.green
-                HolidayPalette.red
+                HolidayInk.red
+                HolidayInk.green
+                HolidayInk.gold
+                HolidayInk.green
+                HolidayInk.red
             }
             .frame(height: 14)
         }
