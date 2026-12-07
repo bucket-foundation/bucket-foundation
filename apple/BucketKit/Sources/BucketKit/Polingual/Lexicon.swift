@@ -20,7 +20,9 @@ public struct Lexicon: Sendable {
     let exact: [String: [Int]]
     let loose: [String: [Int]]
     let fromEnglish: [String: [String]]
+    let bySense: [String: [String]]
     let roman: [String: [Int]]
+    static let senseWords = 3
 
     public static let foldsMarks: Set<String> = ["en", "es", "fr", "it", "pt", "de", "nl", "sv", "pl", "fi", "tr", "cs", "id", "vi", "la", "ang", "ru", "el", "grc", "ar", "he", "fa"]
 
@@ -31,6 +33,7 @@ public struct Lexicon: Sendable {
         var loose: [String: [Int]] = [:]
         var fromEnglish: [String: [String]] = [:]
         var roman: [String: [Int]] = [:]
+        var senses: [String: [(rank: Int, word: String)]] = [:]
         let marks = Lexicon.foldsMarks.contains(lang)
         for line in tsv.split(separator: "\n", omittingEmptySubsequences: true) {
             let cols = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
@@ -52,6 +55,11 @@ public struct Lexicon: Sendable {
             entries.append(entry)
             exact[Lexicon.key(entry.word), default: []].append(i)
             if marks { loose[Lexicon.fold(entry.word), default: []].append(i) }
+            for (n, sense) in entry.english.prefix(2).enumerated() where sense.split(separator: " ").count <= Lexicon.senseWords {
+                let k = Lexicon.key(sense)
+                guard !k.isEmpty else { continue }
+                senses[k, default: []].append((n * 100 + min(entry.english.count, 99), entry.word))
+            }
             if let r = entry.roman {
                 for part in r.split(separator: ",") { roman[Lexicon.romanKey(String(part)), default: []].append(i) }
             }
@@ -60,6 +68,10 @@ public struct Lexicon: Sendable {
         self.exact = exact
         self.loose = loose
         self.fromEnglish = fromEnglish
+        self.bySense = senses.mapValues { list in
+            var seen: Set<String> = []
+            return list.enumerated().sorted { ($0.element.rank, $0.offset) < ($1.element.rank, $1.offset) }.map(\.element.word).filter { seen.insert($0).inserted }
+        }
         self.roman = roman
     }
 
@@ -160,8 +172,11 @@ public struct Lexicon: Sendable {
 
     public func words(forEnglish english: String) -> [String] {
         let k = Lexicon.key(english)
-        if let hit = fromEnglish[k] { return hit }
-        if k.hasPrefix("to "), let hit = fromEnglish[String(k.dropFirst(3))] { return hit }
+        let bare = k.hasPrefix("to ") ? String(k.dropFirst(3)) : nil
+        for index in [fromEnglish, bySense] {
+            if let hit = index[k] { return hit }
+            if let bare, let hit = index[bare] { return hit }
+        }
         return []
     }
 
