@@ -200,7 +200,15 @@ public final class LangStore {
             await retryPending()
             guard epoch == mine else { return }
         }
-        if late, live(mine) { Task { await resync() } }
+        if late, live(mine) {
+            Task {
+                await resync()
+                guard pulled, epoch == mine else { return }
+                await healPlacements(epoch: mine)
+                guard epoch == mine else { return }
+                await retryPending()
+            }
+        }
         if reloadAfter {
             reloadAfter = false
             status = .idle
@@ -927,6 +935,7 @@ public final class LangStore {
         let reply = await pull()
         guard live(mine), reply.branches != nil else { return }
         let (changed, failure) = await exclusive { [self] in await mergeNow(reply, epoch: mine) }
+        if live(mine) { pulled = true }
         for (id, branch) in changed {
             guard live(mine) else { return }
             await push(id, branch)

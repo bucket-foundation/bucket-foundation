@@ -235,6 +235,7 @@ final class HeldTransport: Transport, @unchecked Sendable {
         #expect(s.state("s1").cards.has(Self.adios) && !s.state("s1").cards.has(cardId("es", "w0")))
         held.pulls.mutate { $0 = false }
         await until { s.state("s1").cards.has(cardId("es", "w0")) }
+        await until { s.pulled }
         #expect(s.state("s1").cards.has(Self.adios))
     }
 
