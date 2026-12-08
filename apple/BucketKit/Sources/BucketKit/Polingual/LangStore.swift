@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import Synchronization
 
 public enum SaveResult: String, Sendable { case idle, saving, synced, localOnly, offline, failed, needsProfile, refused }
 
@@ -91,6 +92,7 @@ public final class LangStore {
     public static let heldTTL: Double = 30 * 24 * 3600 * 1000
     public static let unknownOwner = "unknown-owner"
     @ObservationIgnored private var reloadAfter = false
+    @ObservationIgnored public var pullWait: Duration?
     @ObservationIgnored private var sending: Task<Void, Never>?
     @ObservationIgnored private var syncUser: String?
     @ObservationIgnored private var choosing = false
@@ -168,7 +170,7 @@ public final class LangStore {
         let mine = epoch
         async let c = loadCorpus()
         async let clipIndex = loadClips()
-        let reply = await pull()
+        let (reply, late) = if let pullWait, !force, hasLocalSystems { await pull(within: pullWait) } else { (await pull(), false) }
         let server = reply.branches
         guard epoch == mine else { return }
         let list = loadSystems(server)
@@ -198,6 +200,7 @@ public final class LangStore {
             await retryPending()
             guard epoch == mine else { return }
         }
+        if late, live(mine) { Task { await resync() } }
         if reloadAfter {
             reloadAfter = false
             status = .idle
@@ -321,6 +324,26 @@ public final class LangStore {
 
     public func hasClip(_ lang: String, _ text: String) -> Bool { clips[lang]?.contains(LangAudio.key(lang, text)) ?? false }
     public func clipURL(_ lang: String, _ text: String) -> URL { api.base.appending(path: LangAudio.path(lang, text)) }
+
+    final class FirstOnce: Sendable {
+        private let done = Mutex(false)
+        func take() -> Bool { done.withLock { d in defer { d = true }; return !d } }
+    }
+
+    func pull(within wait: Duration) async -> (Reply, Bool) {
+        let pulling = Task { await pull() }
+        let first = FirstOnce()
+        return await withCheckedContinuation { (c: CheckedContinuation<(Reply, Bool), Never>) in
+            Task {
+                let reply = await pulling.value
+                if first.take() { c.resume(returning: (reply, false)) }
+            }
+            Task {
+                try? await Task.sleep(for: wait)
+                if first.take() { c.resume(returning: (Reply(), true)) }
+            }
+        }
+    }
 
     func pull() async -> Reply {
         let mine = epoch

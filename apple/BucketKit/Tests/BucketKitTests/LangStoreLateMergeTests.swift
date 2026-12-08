@@ -221,6 +221,55 @@ final class HeldTransport: Transport, @unchecked Sendable {
         #expect(last == s.state("s1") && !s.hasUnsyncedWork)
     }
 
+    @Test func aSlowPullOpensLocalProgressThenMergesTheServer() async {
+        let server = LangStoreSyncTests().seeded()
+        var remote = EngineState(js: server.branches.value[Self.branch])
+        remote = gradeCard(remote, "es", "w0", 3, now: 1_800, tz: "UTC")
+        server.branches.mutate { $0[Self.branch] = remote.js }
+        let held = HeldTransport(server.api)
+        held.pulls.mutate { $0 = true }
+        let s = store(held, disk())
+        s.pullWait = .milliseconds(300)
+        await s.load()
+        #expect(s.status == .ready && !s.pulled)
+        #expect(s.state("s1").cards.has(Self.adios) && !s.state("s1").cards.has(cardId("es", "w0")))
+        held.pulls.mutate { $0 = false }
+        await until { s.state("s1").cards.has(cardId("es", "w0")) }
+        #expect(s.state("s1").cards.has(Self.adios))
+    }
+
+    @Test func aFirstLoadWithNoLocalProgressWaitsForThePull() async {
+        let server = LangStoreSyncTests().seeded()
+        let held = HeldTransport(server.api)
+        held.pulls.mutate { $0 = true }
+        let s = store(held, MemoryLangDisk())
+        s.pullWait = .milliseconds(100)
+        let loading = Task { await s.load() }
+        await until { held.pulling.value > 0 }
+        try? await Task.sleep(for: .milliseconds(400))
+        #expect(s.status == .loading)
+        held.pulls.mutate { $0 = false }
+        await loading.value
+        #expect(s.status == .ready && s.pulled && !s.systems.isEmpty)
+    }
+
+    @Test func aForcedReloadWaitsForItsPull() async {
+        let server = LangStoreSyncTests().seeded()
+        let held = HeldTransport(server.api)
+        let s = store(held, disk())
+        s.pullWait = .milliseconds(100)
+        await s.load()
+        held.pulls.mutate { $0 = true }
+        let before = held.pulling.value
+        let loading = Task { await s.load(force: true) }
+        await until { held.pulling.value > before }
+        try? await Task.sleep(for: .milliseconds(400))
+        #expect(s.status == .loading)
+        held.pulls.mutate { $0 = false }
+        await loading.value
+        #expect(s.status == .ready && s.pulled)
+    }
+
     @Test func aNewerServerReviewWins() async {
         let server = LangStoreSyncTests().seeded()
         let newer = gradeCard(EngineState(), "es", "adios", 1, now: 1_900, tz: "UTC")
