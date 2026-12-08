@@ -49,7 +49,7 @@ struct TodayHero: View {
         case .done: nil
         default:
             if set.count > 1 {
-                step.map { String(localized: "Continue set · \($0) of \(set.count)") } ?? String(localized: "Start a set of \(set.count)")
+                step == nil ? String(localized: "Start a set") : String(localized: "Continue set")
             } else {
                 next.map { String(localized: "Start · \($0)") }
             }

@@ -24,6 +24,7 @@ struct BucketApp: App {
         PushRegistry.shared.token = { await account.freshToken() }
         PushRegistry.shared.user = { account.session?.userId }
         let langs = LangStore(api: BucketAPI(), user: { account.session?.userId }, token: { await account.freshToken() })
+        langs.pullWait = .seconds(4)
         LangVoice.shared.store = langs
         _account = State(initialValue: account)
         Beta.shared.account = account
