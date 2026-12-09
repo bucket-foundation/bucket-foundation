@@ -163,7 +163,7 @@ run_case "a squash body carrying [skip ci] lines still builds a site change" bui
   "VERCEL_GIT_PREVIOUS_SHA=$SHA_DOCS" \
   "VERCEL_GIT_COMMIT_SHA=$SHA_SITE"
 
-run_case "the whats-new bot commit on main builds despite [skip ci]" build \
+run_case "the whats-new bot commit on main skips and ships with the next deploy" skip \
   "VERCEL_GIT_COMMIT_REF=main" \
   "VERCEL_GIT_COMMIT_MESSAGE=whats-new: append merged PR entries [skip ci]" \
   "VERCEL_GIT_PREVIOUS_SHA=$SHA_DOCS" \
