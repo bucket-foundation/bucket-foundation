@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { getBrowserSupabase } from "./browser";
+import { getBrowserSupabase } from "@bucket-foundation/academy-shared/src/lib/supabase/browser";
 
 export function getSupabase(): SupabaseClient {
   return getBrowserSupabase();

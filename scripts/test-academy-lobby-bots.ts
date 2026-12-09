@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { assembleLobby, buildPrompts, joinLobbyDecision, LOBBY_CAP, openLobbies, visiblePrompts, type LobbyPlayerRow, type LobbyRow } from "../src/lib/academy/lobbies";
+import { assembleLobby, buildPrompts, joinLobbyDecision, LOBBY_CAP, openLobbies, visiblePrompts, type LobbyPlayerRow, type LobbyRow } from "@bucket-foundation/academy-shared/src/lib/academy/lobbies";
 import {
   botChoice,
   BOTS,
@@ -22,7 +22,7 @@ import {
   STANDING_RESULTS_MS,
   STANDING_SLOTS,
   type FormLookup,
-} from "../src/lib/academy/lobby-bots";
+} from "@bucket-foundation/academy-shared/src/lib/academy/lobby-bots";
 
 const T0 = Date.parse("2026-11-12T10:00:00.000Z");
 

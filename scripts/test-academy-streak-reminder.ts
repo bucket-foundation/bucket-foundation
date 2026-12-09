@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { streakPayload } from "../src/lib/academy/apns";
-import { dayKey } from "../src/lib/academy/engine";
-import { studyStats, type BranchRow } from "../src/lib/academy/groups";
+import { dayKey } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import { studyStats, type BranchRow } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import {
   atRiskStreak,
   dueDay,

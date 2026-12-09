@@ -1,4 +1,4 @@
-import type { MobileSync } from "../../../src/lib/academy/mobile-sync";
+import type { MobileSync } from "@bucket-foundation/academy-shared/src/lib/academy/mobile-sync";
 import { ROS_RESOURCES, webRosSource, type RosResource } from "@ros/contract";
 
 export const MOBILE_SESSION = "mobile";

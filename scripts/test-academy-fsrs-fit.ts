@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
 import { Worker } from "node:worker_threads";
-import { DAY_MS, FSRS, FSRS_DEFAULT_W, type Card, type Rating } from "../src/lib/academy/fsrs";
+import { DAY_MS, FSRS, FSRS_DEFAULT_W, type Card, type Rating } from "@bucket-foundation/academy-shared/src/lib/academy/fsrs";
 import { FSRS_FIT_GATE, MAX_WEIGHT_RATIO, weightCap, fitFsrsWeights, fitInWorker, type FitWorker, splitByCard, logLoss, predictions, type ReviewEntry } from "../src/lib/academy/fsrs-fit";
 
 const T0 = 1_800_000_000_000;

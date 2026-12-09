@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { BTN_PRIMARY, BTN_SECONDARY } from "@/components/ui";
-import { currentConsent, joinStudy, leaveStudy, markTaken, readEnrolment, readTaken } from "@/lib/academy/experiment-store";
-import { loadYesNoForms } from "@/lib/academy/lang-client";
-import { scoreTest, testDue, type TestItem, type YesNoForms } from "@/lib/academy/yes-no-test";
-import type { LangSystemHandle } from "./useLangSystem";
+import { BTN_PRIMARY, BTN_SECONDARY } from "@bucket-foundation/academy-shared/src/components/ui";
+import { currentConsent, joinStudy, leaveStudy, markTaken, readEnrolment, readTaken } from "@bucket-foundation/academy-shared/src/lib/academy/experiment-store";
+import { loadYesNoForms } from "@bucket-foundation/academy-shared/src/lib/academy/lang-client";
+import { scoreTest, testDue, type TestItem, type YesNoForms } from "@bucket-foundation/academy-shared/src/lib/academy/yes-no-test";
+import type { LangSystemHandle } from "@bucket-foundation/academy-shared/src/app/research-os/(app)/learn/languages/useLangSystem";
 
 const DAY_MS = 86_400_000;
 

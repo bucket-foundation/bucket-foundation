@@ -1,9 +1,9 @@
 import type { NextRequest, NextResponse } from "next/server";
-import { deckRoot } from "@/lib/academy/deck-root";
+import { deckRoot } from "@bucket-foundation/academy-shared/src/lib/academy/deck-root";
 import { json, langCorpus, preflight } from "@/lib/academy/groups-server";
-import { interludeAt } from "@/lib/academy/lobbies";
+import { interludeAt } from "@bucket-foundation/academy-shared/src/lib/academy/lobbies";
 import { authed, lobbyFail, memberLobby, tvSeat } from "@/lib/academy/lobbies-server";
-import { ATLAS_ROUNDS, atlasRevealedBefore, atlasRounds, nightAtlasKey, nightAtlasRounds } from "@/lib/academy/voice-atlas";
+import { ATLAS_ROUNDS, atlasRevealedBefore, atlasRounds, nightAtlasKey, nightAtlasRounds } from "@bucket-foundation/academy-shared/src/lib/academy/voice-atlas";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

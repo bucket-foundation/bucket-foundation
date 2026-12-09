@@ -1,5 +1,5 @@
 import type { NextRequest, NextResponse } from "next/server";
-import { missingColumn, renameInput } from "@/lib/academy/groups";
+import { missingColumn, renameInput } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import { configured, fail, joinLimited, json, MEMBERS, NAME_NOT_ALLOWED, preflight, readBody, requestUser, service } from "@/lib/academy/groups-server";
 
 export const runtime = "nodejs";

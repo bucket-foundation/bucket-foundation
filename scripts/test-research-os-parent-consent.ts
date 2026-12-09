@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { signParentToken, verifyParentToken, parentApprovalCheck, sameEmail, DECIDE_TTL_MS } from "../src/lib/research-os/parent-consent";
 import { summariesForGroup } from "../src/lib/academy/minor-visibility";
-import type { MemberSummary } from "../src/lib/academy/groups";
+import type { MemberSummary } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 
 const SECRET = "test-secret";
 const base = { requestId: "req-1", action: "decide" as const, email: "parent@example.com", expiresAt: Date.now() + DECIDE_TTL_MS };

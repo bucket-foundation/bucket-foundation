@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PageHeader, Panel } from "@/components/ui";
+import { PageHeader, Panel } from "@bucket-foundation/academy-shared/src/components/ui";
 import records from "@/lib/research-os/solvability-records-data.json";
 import claimsData from "@/lib/research-os/solvability-claims-data.json";
 import { FORMAL_LABEL, MATCH_LABEL, claimsFor, neighbourPositions, recordFor, type ClaimEntry, type ClaimsData, type NeighbourRef, type PackedRecords } from "@/lib/research-os/solvability-records";

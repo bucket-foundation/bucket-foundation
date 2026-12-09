@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
-import type { Atom, Depth, QuizItem } from "@/lib/academy/engine";
-import type { Rating } from "@/lib/academy/fsrs";
-import { BTN_PRIMARY } from "@/components/ui";
+import type { Atom, Depth, QuizItem } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import type { Rating } from "@bucket-foundation/academy-shared/src/lib/academy/fsrs";
+import { BTN_PRIMARY } from "@bucket-foundation/academy-shared/src/components/ui";
 
 const RATINGS: { g: Rating; label: string; hint: string }[] = [
   { g: 1, label: "Again", hint: "did not have it" },

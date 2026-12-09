@@ -2,7 +2,7 @@ import type { NextRequest, NextResponse } from "next/server";
 import { json, preflight, service } from "@/lib/academy/groups-server";
 import { authed, checkLobby, lobbyFail } from "@/lib/academy/lobbies-server";
 import { addPoints, claimed, inRoom, insertOnce, purgeRounds, roomSeats, TRIVIA, TRIVIA_ANSWERS, triviaAnswers, UUID_RE } from "@/lib/academy/lobby-rooms-server";
-import { triviaAllowed, triviaFresh, triviaSet, triviaView, TRIVIA_POINTS, type TriviaAction, type TriviaRow } from "@/lib/academy/lobby-trivia";
+import { triviaAllowed, triviaFresh, triviaSet, triviaView, TRIVIA_POINTS, type TriviaAction, type TriviaRow } from "@bucket-foundation/academy-shared/src/lib/academy/lobby-trivia";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { GOAL_EVENT, certFromGoal, readGoal } from "@/lib/academy/outcomes/goal";
-import { LINK, Panel } from "@/components/ui";
+import { LINK, Panel } from "@bucket-foundation/academy-shared/src/components/ui";
 
 export interface PathStep {
   topic: string;

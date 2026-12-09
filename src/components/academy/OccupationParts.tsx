@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Panel } from "@/components/ui";
+import { Panel } from "@bucket-foundation/academy-shared/src/components/ui";
 import type { Capped, LadderRung, LinkRow } from "@/lib/academy/certgraph/occupations";
 import { sourceAttribution } from "@/lib/academy/certgraph/occupations";
 import lc from "@/components/academy/light.module.css";

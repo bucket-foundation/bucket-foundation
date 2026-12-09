@@ -1,5 +1,5 @@
 import { isEnglish, parseLocaleNumber, parseNumberFor } from "./locale-number";
-import type { Rating } from "./fsrs";
+import type { Rating } from "@bucket-foundation/academy-shared/src/lib/academy/fsrs";
 
 export type QuestionKind = "pick" | "calculate" | "order" | "spot-error" | "match";
 

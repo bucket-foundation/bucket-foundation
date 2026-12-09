@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { NextRequest } from "next/server";
 import * as groups from "../src/lib/academy/groups-server";
 import * as gate from "../src/lib/research-os/learn-gate";
-import { ATLAS_HOMES } from "../src/lib/academy/voice-atlas";
+import { ATLAS_HOMES } from "@bucket-foundation/academy-shared/src/lib/academy/voice-atlas";
 import { fakeDb, type Row } from "./lobby-fake-db";
 
 const ID = "00000000-0000-4000-8000-0000000000c3";

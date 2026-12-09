@@ -2,7 +2,7 @@ import test from "node:test";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { APPLE_SIGNIN_REPLY_BUDGET_MS, appleAudiences, bearerToken, clientIp, sessionClientIp, createSessionHandler, firstSignIn, OTP_LOCKOUT_MESSAGE, RATE_MESSAGE, SESSION_LIMITS, type AuthResult, type SessionDeps } from "../src/lib/academy/session-server";
-import { PROXY_IP_HEADER, PROXY_TS_HEADER, signClientIp, verifiedProxyIp } from "../src/lib/academy/proxy-ip";
+import { PROXY_IP_HEADER, PROXY_TS_HEADER, signClientIp, verifiedProxyIp } from "@bucket-foundation/academy-shared/src/lib/academy/proxy-ip";
 
 const SESSION = { access_token: "at", refresh_token: "rt", expires_in: 3600, user: { id: "u1" } };
 

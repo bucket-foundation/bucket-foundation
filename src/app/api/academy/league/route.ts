@@ -1,7 +1,7 @@
 import type { NextRequest, NextResponse } from "next/server";
 import { configured, json, preflight, readBody, requestUser, service } from "@/lib/academy/groups-server";
 import { readAgeBand } from "@/lib/research-os/learn-gate";
-import { basePoints, claimOpen, cohortFor, DAILY_CAP, leagueAllowed, nextTier, previousWeekId, ranked, TIER_NAMES, weekOf } from "@/lib/academy/league";
+import { basePoints, claimOpen, cohortFor, DAILY_CAP, leagueAllowed, nextTier, previousWeekId, ranked, TIER_NAMES, weekOf } from "@bucket-foundation/academy-shared/src/lib/academy/league";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

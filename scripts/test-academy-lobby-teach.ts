@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { NextRequest } from "next/server";
 import * as groups from "../src/lib/academy/groups-server";
 import * as gate from "../src/lib/research-os/learn-gate";
-import { accountRefusal, recordRefusal, teachAllowed, teachChoices, teachClip, teachScores, teachView, type TeachRow } from "../src/lib/academy/lobby-teach";
+import { accountRefusal, recordRefusal, teachAllowed, teachChoices, teachClip, teachScores, teachView, type TeachRow } from "@bucket-foundation/academy-shared/src/lib/academy/lobby-teach";
 import { fakeDb } from "./lobby-fake-db";
 
 const CLIP = `data:audio/webm;codecs=opus;base64,${"A".repeat(400)}`;

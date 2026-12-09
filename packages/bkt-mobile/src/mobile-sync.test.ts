@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { createMobileSync } from "../../../src/lib/academy/mobile-sync";
+import { createMobileSync } from "@bucket-foundation/academy-shared/src/lib/academy/mobile-sync";
 import { createSyncFetch } from "./adapter";
 import { SESSION_KEY, SecureStorageVault, type SecureStore } from "./token";
 

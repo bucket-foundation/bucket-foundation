@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { normalizeState, type Depth, type EngineState } from "./engine";
-import type { Rating } from "./fsrs";
+import { normalizeState, type Depth, type EngineState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import type { Rating } from "@bucket-foundation/academy-shared/src/lib/academy/fsrs";
 import type { AppendResult, AppendRow, FoldState, StoredReview } from "./review-log-server";
 
 const PAGE = 1000;

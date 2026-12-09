@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { BTN_SECONDARY } from "@/components/ui";
+import { BTN_SECONDARY } from "@bucket-foundation/academy-shared/src/components/ui";
 import { OUTAGE_COPY, isTransientOutage, readErrorCode } from "@/lib/research-os/outage";
 import type { LearningModule, ModuleItem, ModuleKind } from "@/lib/research-os/modules/generate";
 

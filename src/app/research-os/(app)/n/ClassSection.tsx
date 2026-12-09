@@ -4,7 +4,7 @@ import { OUTAGE_COPY, isTransientOutage } from "@/lib/research-os/outage";
 import { useState, type FormEvent } from "react";
 import Section from "./Section";
 import type { NodeData } from "./types";
-import { BTN_PRIMARY, STAGE_LABEL } from "@/components/ui";
+import { BTN_PRIMARY, STAGE_LABEL } from "@bucket-foundation/academy-shared/src/components/ui";
 import ReviewOnNode from "./ReviewOnNode";
 
 export default function ClassSection({ data, onChanged }: { data: NodeData; onChanged: () => void }) {

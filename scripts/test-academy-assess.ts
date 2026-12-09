@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildRun, gradeAnswer, gradeItem, parseNumber, summarize } from "../src/lib/academy/assess";
-import { withLeverage, type Atom } from "../src/lib/academy/engine";
+import { withLeverage, type Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const standalone = require("../learning/app/js/assess.js") as { gradeItem: (input: string, item: object) => { correct?: boolean } };
 

@@ -1,10 +1,10 @@
 import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { parseSession, type StoredSession, type TokenVault } from "../../../../src/lib/academy/token-store";
+import { parseSession, type StoredSession, type TokenVault } from "@bucket-foundation/academy-shared/src/lib/academy/token-store";
 import { SERVICE, SecretToolKeyring } from "../keyring";
 
-export type { StoredSession, TokenVault } from "../../../../src/lib/academy/token-store";
-export { MemoryVault, parseSession } from "../../../../src/lib/academy/token-store";
+export type { StoredSession, TokenVault } from "@bucket-foundation/academy-shared/src/lib/academy/token-store";
+export { MemoryVault, parseSession } from "@bucket-foundation/academy-shared/src/lib/academy/token-store";
 
 export const SESSION_ACCOUNT = "account-session";
 export const SECRET_TOOL_TIMEOUT_MS = 10_000;

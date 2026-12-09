@@ -3,7 +3,7 @@
 import { OUTAGE_COPY, isTransientOutage, readErrorCode } from "@/lib/research-os/outage";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { BTN_SECONDARY, LoadingState, PageHeader, Panel, STAGE_LABEL } from "@/components/ui";
+import { BTN_SECONDARY, LoadingState, PageHeader, Panel, STAGE_LABEL } from "@bucket-foundation/academy-shared/src/components/ui";
 import type { LearnerAssignment } from "@/lib/research-os/class-db";
 import { targetIsLinkable } from "@/lib/research-os/assignments";
 

@@ -1,4 +1,4 @@
-import type { PublicProfile } from "../profile";
+import type { PublicProfile } from "@bucket-foundation/academy-shared/src/lib/academy/profile";
 import { selectEligible } from "./build";
 import type { OpenBadgeCredential, VerifyResult } from "./types";
 

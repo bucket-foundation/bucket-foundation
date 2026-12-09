@@ -9,7 +9,7 @@ import DailyTheme from "@/components/DailyTheme";
 import { applyScript } from "@/lib/daily-theme";
 import { FONTS_HREF, LOGO, THEME_COLOR } from "@/lib/brand";
 import { CANON_BRANCHES } from "@/lib/contribute";
-import { SessionProvider } from "@/providers/SessionProvider";
+import { SessionProvider } from "@bucket-foundation/academy-shared/src/providers/SessionProvider";
 import { AccountGateProvider } from "@/components/auth/AccountGate";
 import SiteFooter from "@/components/SiteFooter";
 import { signInOpen } from "@/lib/launch";

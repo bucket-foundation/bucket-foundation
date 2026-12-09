@@ -1,5 +1,5 @@
 import { service } from "./groups-server";
-import { fairPoints, timeFactor, timingBand, windowSeconds, type Band, type FairCard } from "./fair-score";
+import { fairPoints, timeFactor, timingBand, windowSeconds, type Band, type FairCard } from "@bucket-foundation/academy-shared/src/lib/academy/fair-score";
 
 export async function familyPoints(lobbyId: string, uid: string, round: number, roundSeconds: number, decision: { correct: boolean; ms: number; points: number }): Promise<number> {
   const [cards, seats] = await Promise.all([

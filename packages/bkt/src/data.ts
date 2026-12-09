@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { Atom } from "../../../src/lib/academy/engine";
+import type { Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { openable } from "./canon";
 import { NOTICE_KIND, type CanonPack } from "./pack/canon";
 import type { Pack } from "./pack/export";

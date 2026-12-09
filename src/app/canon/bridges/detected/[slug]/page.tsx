@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllDetectedBridges, getDetectedBridge } from "@/lib/canon-detected-bridges";
-import { RawDetails } from "@/components/ui";
+import { RawDetails } from "@bucket-foundation/academy-shared/src/components/ui";
 import Sources from "@/components/Sources";
 
 export const dynamic = "force-static";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { getBrowserSupabase, supabaseConfigured } from "@/lib/supabase/browser";
+import { getBrowserSupabase, supabaseConfigured } from "@bucket-foundation/academy-shared/src/lib/supabase/browser";
 import { uploadAndAttach } from "@/lib/research-os/import-client";
 import { isTransientOutage, OUTAGE_COPY } from "@/lib/research-os/outage";
 import { MAX_TITLE } from "@/lib/research-os/import-types";

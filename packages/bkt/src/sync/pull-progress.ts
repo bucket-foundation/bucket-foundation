@@ -1,5 +1,5 @@
-import { mergeState, normalizeState, type EngineState } from "../../../../src/lib/academy/engine";
-import { SYSTEMS_BRANCH } from "../../../../src/lib/academy/lang-client";
+import { mergeState, normalizeState, type EngineState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import { SYSTEMS_BRANCH } from "@bucket-foundation/academy-shared/src/lib/academy/lang-client";
 import { SyncError, type RemoteSync } from "../../../../src/lib/academy/remote-sync";
 
 const BRANCH_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;

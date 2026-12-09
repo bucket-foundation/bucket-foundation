@@ -1,5 +1,5 @@
 import type { NextRequest, NextResponse } from "next/server";
-import { removeDecision, uuidOrNull } from "@/lib/academy/groups";
+import { removeDecision, uuidOrNull } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import { configured, fail, groupById, json, MEMBERS, membersOf, preflight, readBody, requestUser, service } from "@/lib/academy/groups-server";
 
 export const runtime = "nodejs";

@@ -1,8 +1,8 @@
 import type { NextRequest, NextResponse } from "next/server";
 import { json, preflight } from "@/lib/academy/groups-server";
-import { nameAllowed } from "@/lib/academy/groups-names";
+import { nameAllowed } from "@bucket-foundation/academy-shared/src/lib/academy/groups-names";
 import { service } from "@/lib/academy/groups-server";
-import { CHAT_PER_MINUTE, normalizeMessage } from "@/lib/academy/lobbies";
+import { CHAT_PER_MINUTE, normalizeMessage } from "@bucket-foundation/academy-shared/src/lib/academy/lobbies";
 import { authed, checkLobby, limited, lobbyFail, lobbyState, memberLobby, MESSAGES } from "@/lib/academy/lobbies-server";
 
 export const runtime = "nodejs";

@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type { RequestUser } from "@/lib/auth/verify";
-import { forwardedClientIp } from "@/lib/academy/proxy-ip";
+import { forwardedClientIp } from "@bucket-foundation/academy-shared/src/lib/academy/proxy-ip";
 import { MAX_REPORT_BYTES, parseTranslationReport, recordTranslationReport, type TranslationReportStore } from "@/lib/academy/translation-report";
 
 const NO_STORE = { "cache-control": "no-store" };

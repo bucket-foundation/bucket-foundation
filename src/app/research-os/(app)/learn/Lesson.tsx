@@ -7,8 +7,8 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import katex from "katex";
 import { InlineMath } from "@/components/math/InlineMath";
-import type { Atom } from "@/lib/academy/engine";
-import { RawDetails } from "@/components/ui";
+import type { Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import { RawDetails } from "@bucket-foundation/academy-shared/src/components/ui";
 
 const DEPTHS: { key: string; label: string }[] = [
   { key: "eli5", label: "Plain" },

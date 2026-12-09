@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { normalizeState, type EngineState } from "@/lib/academy/engine";
-import { useAccountGate } from "@/lib/academy/account-gate-context";
-import { loadLangCorpus, loadSystems, saveSystems, type SaveResult, type SystemsChange } from "@/lib/academy/lang-client";
+import { normalizeState, type EngineState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import { useAccountGate } from "@bucket-foundation/academy-shared/src/lib/academy/account-gate-context";
+import { loadLangCorpus, loadSystems, saveSystems, type SaveResult, type SystemsChange } from "@bucket-foundation/academy-shared/src/lib/academy/lang-client";
 import SaveNotice from "./SaveNotice";
 import {
   availableSystems,
@@ -22,11 +22,11 @@ import {
   type LangSystem,
   type SystemError,
   LANGS,
-} from "@/lib/academy/lang-systems";
-import { webProgressStore } from "@/lib/academy/progress-store";
-import { sharedMemoryActive } from "@/lib/academy/lang-memory";
-import { browserMemoryIO, openShared } from "@/lib/academy/lang-memory-store";
-import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LoadingState, PageHeader, Panel } from "@/components/ui";
+} from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
+import { webProgressStore } from "@bucket-foundation/academy-shared/src/lib/academy/progress-store";
+import { sharedMemoryActive } from "@bucket-foundation/academy-shared/src/lib/academy/lang-memory";
+import { browserMemoryIO, openShared } from "@bucket-foundation/academy-shared/src/lib/academy/lang-memory-store";
+import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LoadingState, PageHeader, Panel } from "@bucket-foundation/academy-shared/src/components/ui";
 
 const ERROR_TEXT: Record<SystemError, string> = {
   "no-targets": "Pick at least one language to learn.",

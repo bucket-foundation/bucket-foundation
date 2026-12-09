@@ -9,6 +9,7 @@ on:
       - "packages/ros-contract/**"
       - "src/lib/research-os/**"
       - "src/lib/academy/**"
+      - "package-lock.json"
       - ".github/workflows/bkt-desktop.yml"
   push:
     tags: ["bkt-v*"]

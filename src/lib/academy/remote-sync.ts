@@ -1,12 +1,12 @@
-import { pushSettled } from "./progress-guard";
+import { pushSettled } from "@bucket-foundation/academy-shared/src/lib/academy/progress-guard";
 import { randomBytes, randomUUID } from "node:crypto";
-import type { EngineState } from "./engine";
+import type { EngineState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { canonicalRequest, DEVICE_HEADER, formatDeviceHeader } from "./device-sign";
-import { createReviewSync, type Fetcher, type ReviewSync } from "./review-sync";
-import { canonicalSyncBase } from "./sync-base";
-import { refreshSession, type StoredSession, type TokenVault } from "./token-store";
+import { createReviewSync, type Fetcher, type ReviewSync } from "@bucket-foundation/academy-shared/src/lib/academy/review-sync";
+import { canonicalSyncBase } from "@bucket-foundation/academy-shared/src/lib/academy/sync-base";
+import { refreshSession, type StoredSession, type TokenVault } from "@bucket-foundation/academy-shared/src/lib/academy/token-store";
 
-export { canonicalSyncBase, DEFAULT_SYNC_BASE } from "./sync-base";
+export { canonicalSyncBase, DEFAULT_SYNC_BASE } from "@bucket-foundation/academy-shared/src/lib/academy/sync-base";
 export const REFRESH_MARGIN_S = 60;
 
 export interface DeviceSigner {

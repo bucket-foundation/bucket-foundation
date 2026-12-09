@@ -10,7 +10,7 @@ export const ID_LIST_FILES = new Set(["solvability-similarity-data.json", "solva
 export const ID_RUN = 6;
 export const MIN_MARKERS = 3;
 export const MIN_ID_MARKERS = 1;
-const CODE = [join(REPO, "src/components/research-os/views"), join(REPO, "src/components/ui"), join(REPO, "packages/bkt-ui/src")];
+const CODE = [join(REPO, "src/components/research-os/views"), join(REPO, "node_modules/@bucket-foundation/academy-shared/src/components/ui"), join(REPO, "packages/bkt-ui/src")];
 
 function strings(v: unknown, out: string[]) {
   if (typeof v === "string") out.push(v);

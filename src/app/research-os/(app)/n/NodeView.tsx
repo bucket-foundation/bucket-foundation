@@ -3,7 +3,7 @@
 import { OUTAGE_COPY, UNCONFIGURED_COPY, isTransientOutage, readErrorCode } from "@/lib/research-os/outage";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { ErrorState, LoadingState, StageChip } from "@/components/ui";
+import { ErrorState, LoadingState, StageChip } from "@bucket-foundation/academy-shared/src/components/ui";
 import type { NodeData, Quote } from "./types";
 import { KIND_LABEL, branchName } from "./types";
 import LearnSection from "./LearnSection";
@@ -17,7 +17,7 @@ import ProductionsSection from "./ProductionsSection";
 import ClassSection from "./ClassSection";
 import AccessBlock from "../workspace/AccessBlock";
 import Section from "./Section";
-import { useSession } from "@/providers/SessionProvider";
+import { useSession } from "@bucket-foundation/academy-shared/src/providers/SessionProvider";
 import { isIdeaNode } from "@/lib/research-os/idea";
 
 const SECTIONS: { id: string; label: string; level: string }[] = [

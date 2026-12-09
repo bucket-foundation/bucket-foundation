@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { certGoalId, writeGoal } from "@/lib/academy/outcomes/goal";
-import { BTN_PRIMARY } from "@/components/ui";
+import { BTN_PRIMARY } from "@bucket-foundation/academy-shared/src/components/ui";
 
 export default function StartPath({ certId, label }: { certId: string; label: string }) {
   const [busy, setBusy] = useState(false);

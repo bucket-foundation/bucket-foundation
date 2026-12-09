@@ -1,4 +1,4 @@
-import { DAY_MS, FSRS, FSRS_DEFAULT_W, type Card, type Rating } from "./fsrs";
+import { DAY_MS, FSRS, FSRS_DEFAULT_W, type Card, type Rating } from "@bucket-foundation/academy-shared/src/lib/academy/fsrs";
 
 export interface ReviewEntry {
   cardId: string;

@@ -1,4 +1,4 @@
-import { generateLobbyCode, normalizeLobbyCode } from "./lobbies";
+import { generateLobbyCode, normalizeLobbyCode } from "@bucket-foundation/academy-shared/src/lib/academy/lobbies";
 
 export const MATCH_SIZE = 11;
 export const RACK_SIZE = 7;

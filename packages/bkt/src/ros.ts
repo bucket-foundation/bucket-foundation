@@ -2,7 +2,7 @@ import { exportFileName } from "../../../src/lib/research-os/privacy-actions";
 import { DELETE_CONFIRM_TOKEN } from "../../../src/lib/research-os/types";
 import { saveTextToDownloads } from "./downloads";
 import type { Database } from "bun:sqlite";
-import type { Atom } from "../../../src/lib/academy/engine";
+import type { Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { computeAncestorClosure } from "../../../src/lib/research-os/closure";
 import { crossBranchConnections } from "../../../src/lib/research-os/connections";
 import { parseRos, ROS_LIVE_PATHS, ROS_PATHS, type RosPayloads, type RosResource } from "../../../src/lib/research-os/contract";

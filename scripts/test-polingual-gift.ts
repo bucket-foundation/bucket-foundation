@@ -2,9 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { handleWebhook } from "../src/lib/billing/polingual-checkout";
-import { giftCardHash, parseGiftCardHash, qrRuns } from "../src/lib/billing/gift-card";
+import { giftCardHash, parseGiftCardHash, qrRuns } from "@bucket-foundation/academy-shared/src/lib/billing/gift-card";
 import { qrModules } from "../src/lib/billing/gift-qr";
-import { currentHolidaySeason, holidaySeason } from "../src/lib/holiday-season";
+import { currentHolidaySeason, holidaySeason } from "@bucket-foundation/academy-shared/src/lib/holiday-season";
 import {
   deliverDueGifts,
   formatGiftCode,

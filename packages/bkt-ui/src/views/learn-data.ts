@@ -1,4 +1,4 @@
-import { normalizeState, type Atom, type EngineState } from "@academy/engine";
+import { normalizeState, type Atom, type EngineState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import type { Api, DeckRow } from "../api";
 
 export type PlacedAtom = Atom & { deck: string; deckTitle: string };

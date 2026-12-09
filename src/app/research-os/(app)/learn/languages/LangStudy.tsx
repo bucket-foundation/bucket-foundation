@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { heritageLangs, langName, studyHref } from "@/lib/academy/lang-systems";
-import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LoadingState } from "@/components/ui";
-import LangExercise, { ReadingsContext } from "./LangExercise";
-import { useLangSession } from "./useLangSession";
-import { useLangSystem } from "./useLangSystem";
+import { heritageLangs, langName, studyHref } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
+import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LoadingState } from "@bucket-foundation/academy-shared/src/components/ui";
+import LangExercise, { ReadingsContext } from "@bucket-foundation/academy-shared/src/app/research-os/(app)/learn/languages/LangExercise";
+import { useLangSession } from "@bucket-foundation/academy-shared/src/app/research-os/(app)/learn/languages/useLangSession";
+import { useLangSystem } from "@bucket-foundation/academy-shared/src/app/research-os/(app)/learn/languages/useLangSystem";
 import ExperimentPanel from "./ExperimentPanel";
 
 export function HeritageLink({ systemId, langs, on }: { systemId: string; langs: string[]; on: boolean }) {

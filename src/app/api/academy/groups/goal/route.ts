@@ -1,5 +1,5 @@
 import type { NextRequest, NextResponse } from "next/server";
-import { normalizeWeeklyGoal, uuidOrNull, validTimeZone } from "@/lib/academy/groups";
+import { normalizeWeeklyGoal, uuidOrNull, validTimeZone } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import { configured, fail, groupById, GROUPS, json, oneGroup, preflight, readBody, requestUser, service } from "@/lib/academy/groups-server";
 
 export const runtime = "nodejs";

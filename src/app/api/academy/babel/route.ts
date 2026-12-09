@@ -1,11 +1,11 @@
 import type { NextRequest, NextResponse } from "next/server";
-import { canonicalDeckUrl, deckRoot, hasExtraParams, langsWithoutRoot } from "@/lib/academy/deck-root";
+import { canonicalDeckUrl, deckRoot, hasExtraParams, langsWithoutRoot } from "@bucket-foundation/academy-shared/src/lib/academy/deck-root";
 import { NextResponse as Res } from "next/server";
 
 const KEYS = ["langs", "level", "root"];
 import { json, langCorpus, preflight } from "@/lib/academy/groups-server";
-import { babelLevel, babelMeanings, BABEL_MEANINGS } from "@/lib/academy/babel";
-import { foreheadLangs } from "@/lib/academy/forehead";
+import { babelLevel, babelMeanings, BABEL_MEANINGS } from "@bucket-foundation/academy-shared/src/lib/academy/babel";
+import { foreheadLangs } from "@bucket-foundation/academy-shared/src/lib/academy/forehead";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

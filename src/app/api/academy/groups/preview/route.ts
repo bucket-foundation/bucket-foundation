@@ -1,5 +1,5 @@
 import type { NextRequest, NextResponse } from "next/server";
-import { groupPreview, normalizeInviteCode } from "@/lib/academy/groups";
+import { groupPreview, normalizeInviteCode } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import { clientIp, configured, fail, groupByCode, json, membersOf, preflight, previewLimited } from "@/lib/academy/groups-server";
 
 export const runtime = "nodejs";

@@ -1,6 +1,6 @@
 import { DEFAULT_FROM, DEFAULT_NOTIFY_TO } from "@/lib/download/notify";
 import { SHARE_BUCKET, SHARE_ITEM_COLS, SHARE_PER_MINUTE, type SharedItemRow } from "./group-shares";
-import { windowLimiter } from "./groups";
+import { windowLimiter } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import { service } from "./groups-server";
 
 export const ITEMS = "group_shared_items";

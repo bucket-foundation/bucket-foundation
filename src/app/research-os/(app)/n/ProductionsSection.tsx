@@ -6,7 +6,7 @@ import Section from "./Section";
 import ProduceForm, { type ProduceKind } from "./ProduceForm";
 import type { NodeData, Quote } from "./types";
 import { EDGE_LABEL } from "./types";
-import { BTN_SECONDARY } from "@/components/ui";
+import { BTN_SECONDARY } from "@bucket-foundation/academy-shared/src/components/ui";
 
 const STATUS: Record<string, string> = { draft: "draft", submitted: "waiting on review", accepted: "accepted", returned: "returned" };
 const VERB: { kind: ProduceKind; label: string; hint: string; needs?: string }[] = [

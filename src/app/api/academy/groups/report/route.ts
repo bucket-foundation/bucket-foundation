@@ -1,5 +1,5 @@
 import type { NextRequest, NextResponse } from "next/server";
-import { missingTable, normalizeReportReason, uuidOrNull } from "@/lib/academy/groups";
+import { missingTable, normalizeReportReason, uuidOrNull } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import { configured, emailReport, fail, groupById, json, membersOf, preflight, readBody, reportLimited, REPORTS, requestUser, service } from "@/lib/academy/groups-server";
 
 export const runtime = "nodejs";

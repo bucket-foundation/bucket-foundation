@@ -1,6 +1,6 @@
 "use client";
 
-import { useAccountGate } from "@/lib/academy/account-gate-context";
+import { useAccountGate } from "@bucket-foundation/academy-shared/src/lib/academy/account-gate-context";
 import LanguagesHome from "./languages/LanguagesHome";
 import LearnHome from "./LearnHome";
 

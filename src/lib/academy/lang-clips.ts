@@ -1,4 +1,4 @@
-import { exerciseFor, type LangCorpus, type LangSystem } from "./lang-systems";
+import { exerciseFor, type LangCorpus, type LangSystem } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
 
 export interface ClipText {
   lang: string;

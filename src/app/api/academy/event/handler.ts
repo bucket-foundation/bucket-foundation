@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type { RequestUser } from "@/lib/auth/verify";
-import { parseClientBatch, parseClientEvent } from "@/lib/academy/events";
+import { parseClientBatch, parseClientEvent } from "@bucket-foundation/academy-shared/src/lib/academy/events";
 import { recordLearnBatch, recordLearnEvent, type LearnEventStore } from "@/lib/academy/events-server";
 
 export const MAX_EVENT_BYTES = 16_384;

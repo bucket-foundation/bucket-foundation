@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { normalizeState } from "../src/lib/academy/engine";
-import { buildLangCorpus, cardId, createSystem } from "../src/lib/academy/lang-systems";
+import { normalizeState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import { buildLangCorpus, cardId, createSystem } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
 import { allMilestones, completed, MILESTONES, milestoneProgress, shareLines, shareText } from "../src/lib/academy/lang-milestones";
 import { CARD_W, fitText, layoutCard, MIN_FONT, PAD, type Measure } from "../src/lib/academy/milestone-card";
 

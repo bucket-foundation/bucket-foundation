@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { getBrowserSupabase, supabaseConfigured } from "@/lib/supabase/browser";
+import { getBrowserSupabase, supabaseConfigured } from "@bucket-foundation/academy-shared/src/lib/supabase/browser";
 import { uploadAndAttach } from "@/lib/research-os/import-client";
 import { MAX_IMPORT_BYTES } from "@/lib/research-os/import-storage";
 import { detectType, IMPORT_KINDS, MAX_NOTE, MAX_TITLE, validateMetadata, type ImportKind } from "@/lib/research-os/import-types";

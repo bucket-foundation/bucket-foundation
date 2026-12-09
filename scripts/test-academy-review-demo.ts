@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { findUserByEmail, isMissingRpc, rpcLookupWithFallback, isReviewDemoEmail, isReviewDemoUser, mintReviewSession, reviewCodeMatches, reviewDemoConfig, type ReviewDemoAuth, type ReviewDemoUser } from "../src/lib/academy/review-demo";
 import { reviewPeerEmail, reviewProgressRows, reviewSystem, reviewSystemsDoc } from "../src/lib/academy/review-demo-seed";
 import { createSessionHandler, SESSION_LIMITS, type AuthResult, type SessionDeps } from "../src/lib/academy/session-server";
-import { memberSummary, normalizeInviteCode } from "../src/lib/academy/groups";
-import { normalizeSystemsDoc, progressBranch } from "../src/lib/academy/lang-systems";
+import { memberSummary, normalizeInviteCode } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
+import { normalizeSystemsDoc, progressBranch } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
 
 const EMAIL = "review@bucket.example";
 const CODE = "48151623";

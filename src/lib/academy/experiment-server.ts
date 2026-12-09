@@ -1,4 +1,4 @@
-import { assignArm, EXPERIMENT_ID, parseEnrolment, type Enrolment, type Stratum } from "./input-experiment";
+import { assignArm, EXPERIMENT_ID, parseEnrolment, type Enrolment, type Stratum } from "@bucket-foundation/academy-shared/src/lib/academy/input-experiment";
 import type { GateReason } from "./events-server";
 
 export interface ExperimentDeps {

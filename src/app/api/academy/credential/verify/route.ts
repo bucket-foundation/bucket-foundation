@@ -10,7 +10,7 @@ import {
   assemblePublicProfile,
   type ProgressRow,
   type PublicProfile,
-} from "@/lib/academy/profile";
+} from "@bucket-foundation/academy-shared/src/lib/academy/profile";
 import type { OpenBadgeCredential, VerifyResult } from "@/lib/academy/credential/types";
 
 export const runtime = "nodejs";

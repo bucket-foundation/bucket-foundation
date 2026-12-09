@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSession } from "@/providers/SessionProvider";
+import { useSession } from "@bucket-foundation/academy-shared/src/providers/SessionProvider";
 import { signInUrl } from "@/lib/auth/paths";
 
 const BUTTON =

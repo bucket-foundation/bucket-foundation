@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { NAME_MAX, WAITLIST_ROLES } from "@/lib/waitlist/core";
-import { RawDetails } from "@/components/ui";
+import { RawDetails } from "@bucket-foundation/academy-shared/src/components/ui";
 import { signupTrouble } from "@/lib/auth/sign-in-words";
 
 const INPUT =

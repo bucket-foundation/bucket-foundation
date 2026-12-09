@@ -1,6 +1,6 @@
-import { mergeState, normalizeState, type EngineState } from "./engine";
-import type { ProgressStore, ServerBranches } from "./progress-store";
-import type { PulledReview, QueuedReview, ReviewEvent } from "./review-sync";
+import { mergeState, normalizeState, type EngineState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import type { ProgressStore, ServerBranches } from "@bucket-foundation/academy-shared/src/lib/academy/progress-store";
+import type { PulledReview, QueuedReview, ReviewEvent } from "@bucket-foundation/academy-shared/src/lib/academy/review-sync";
 
 export interface BktServeStoreOptions {
   token: string;

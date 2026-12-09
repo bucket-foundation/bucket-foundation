@@ -1,5 +1,5 @@
-import type { Atom } from "./engine";
-import { allBranchSlugs, loadCorpusForBranch } from "./corpus";
+import type { Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import { allBranchSlugs, loadCorpusForBranch } from "@bucket-foundation/academy-shared/src/lib/academy/corpus";
 
 export interface TutorAtom {
   atom: Atom;

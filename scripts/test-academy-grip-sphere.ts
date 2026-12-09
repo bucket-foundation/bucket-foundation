@@ -1,6 +1,6 @@
 import { gripSphere, branchAngle, atomCurrentAndPeak } from "../src/lib/academy/grip-sphere";
 import { BRANCH_ORDER } from "../src/components/canon-globe/projections";
-import type { StoredEngineState } from "../src/lib/academy/mastery";
+import type { StoredEngineState } from "@bucket-foundation/academy-shared/src/lib/academy/mastery";
 
 let failures = 0;
 function ok(c: boolean, m: string) {

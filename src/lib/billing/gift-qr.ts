@@ -1,5 +1,5 @@
 import qrcode from "qrcode-generator";
-import { qrRuns } from "./gift-card";
+import { qrRuns } from "@bucket-foundation/academy-shared/src/lib/billing/gift-card";
 
 export function qrModules(text: string): boolean[][] {
   const qr = qrcode(0, "M");

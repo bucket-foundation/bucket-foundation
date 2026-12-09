@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useAcademy } from "../learn/useAcademy";
 import { deckLabel } from "@/lib/academy/corpus-client";
-import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LoadingState, PageHeader, Panel } from "@/components/ui";
+import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LoadingState, PageHeader, Panel } from "@bucket-foundation/academy-shared/src/components/ui";
 
 const SHELLS: { key: string; label: string; hint: string }[] = [
   { key: "prereq", label: "prerequisites", hint: "the base everything rests on" },

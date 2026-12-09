@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import "./mocks";
 import { live } from "./live-fake";
 import { NextRequest } from "next/server";
-import type { Atom } from "@/lib/academy/engine";
+import type { Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { parseRosLive, ROS_LIVE_PATHS, ROS_LIVE_ROUTES, rosLiveLocal, type RosLiveRoute } from "@/lib/research-os/contract";
 import { RosGraph, rosLiveRoutes, rosNodeId, syncRosGraph } from "../../bkt/src/ros";
 import { newDataKey } from "../../bkt/src/crypto";

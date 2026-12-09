@@ -1,5 +1,5 @@
 import { SecureStorage } from "@aparajita/capacitor-secure-storage";
-import { parseSession, type StoredSession, type TokenVault } from "../../../src/lib/academy/token-store";
+import { parseSession, type StoredSession, type TokenVault } from "@bucket-foundation/academy-shared/src/lib/academy/token-store";
 
 export const SESSION_KEY = "bkt.sync.session";
 const LEGACY_TOKEN_KEY = "bkt.sync.token";

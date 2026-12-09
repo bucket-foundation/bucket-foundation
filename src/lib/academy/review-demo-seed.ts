@@ -1,7 +1,7 @@
-import { dayKey } from "./engine";
-import { generateInviteCode } from "./groups";
-import { cardId, progressBranch, type LangSystem, type SystemsDoc } from "./lang-systems";
-import type { StoredEngineState } from "./mastery";
+import { dayKey } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import { generateInviteCode } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
+import { cardId, progressBranch, type LangSystem, type SystemsDoc } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
+import type { StoredEngineState } from "@bucket-foundation/academy-shared/src/lib/academy/mastery";
 
 export const REVIEW_GROUP_NAME = "Review Family";
 export const REVIEW_GROUP_KIND = "family";

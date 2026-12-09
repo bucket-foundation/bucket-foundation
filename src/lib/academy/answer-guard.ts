@@ -1,4 +1,4 @@
-import type { Atom } from "./engine";
+import type { Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { asciiMath, normSymbolic, numbersClose, parseNumber } from "./assess";
 
 export interface GuardVerdict {

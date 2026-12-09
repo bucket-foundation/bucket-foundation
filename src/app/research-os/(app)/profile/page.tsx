@@ -11,7 +11,7 @@ import GameSection from "./GameSection";
 import ConsentPayeeSection from "./ConsentPayeeSection";
 import PrivacySection from "./PrivacySection";
 import SignInGate from "@/components/auth/SignInGate";
-import { RawDetails } from "@/components/ui";
+import { RawDetails } from "@bucket-foundation/academy-shared/src/components/ui";
 
 const ROLE_OPTIONS: LearnerRole[] = ["student", "teacher", "independent"];
 const BUCKET_OPTIONS: BirthYearBucket[] = ["under13", "13to17", "18plus"];

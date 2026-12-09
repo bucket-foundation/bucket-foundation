@@ -1,6 +1,6 @@
 import { Database } from "bun:sqlite";
 import { beforeEach, describe, expect, test } from "bun:test";
-import type { Atom } from "../../../src/lib/academy/engine";
+import type { Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { parseRosLive, ROS_LIVE_PATHS, ROS_LIVE_ROUTES, type RosLiveRoute } from "../../../src/lib/research-os/contract";
 import { newDataKey } from "../src/crypto";
 import { mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";

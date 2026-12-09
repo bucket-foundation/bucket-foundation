@@ -3,12 +3,12 @@
 import { OUTAGE_COPY, UNCONFIGURED_COPY, isTransientOutage, readErrorCode } from "@/lib/research-os/outage";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useSession } from "@/providers/SessionProvider";
+import { useSession } from "@bucket-foundation/academy-shared/src/providers/SessionProvider";
 import SignInGate from "@/components/auth/SignInGate";
 import ClassesPanel from "./ClassesPanel";
 import ConnectionsPanel from "./ConnectionsPanel";
 import LoopPanel from "./LoopPanel";
-import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LINK, LoadingState, PageHeader, Panel, StageChip } from "@/components/ui";
+import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LINK, LoadingState, PageHeader, Panel, StageChip } from "@bucket-foundation/academy-shared/src/components/ui";
 
 const DEFAULT_TARGET = "why-the-sky-is-blue";
 const DEFAULT_BRANCH = "02-physics";

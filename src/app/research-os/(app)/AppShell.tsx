@@ -9,7 +9,7 @@ import { trackOpenOnce } from "@/lib/analytics/funnel";
 import SearchPalette from "./SearchPalette";
 import WorkQuiz from "./quiz/WorkQuiz";
 import { inLaunchScope } from "@/lib/research-os/launch-scope";
-import { RESEARCH_PREFIX, researchHref } from "@/lib/research-host";
+import { RESEARCH_PREFIX, researchHref } from "@bucket-foundation/academy-shared/src/lib/research-host";
 
 export interface ShellUser {
   email: string | null;

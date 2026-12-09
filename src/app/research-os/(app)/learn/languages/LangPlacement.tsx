@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { langName } from "@/lib/academy/lang-systems";
-import { levelLabel } from "@/lib/academy/placement-cefr";
-import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LoadingState, PageHeader } from "@/components/ui";
-import { useLangSystem } from "./useLangSystem";
-import { useCefrPlacement } from "./useCefrPlacement";
+import { langName } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
+import { levelLabel } from "@bucket-foundation/academy-shared/src/lib/academy/placement-cefr";
+import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LoadingState, PageHeader } from "@bucket-foundation/academy-shared/src/components/ui";
+import { useLangSystem } from "@bucket-foundation/academy-shared/src/app/research-os/(app)/learn/languages/useLangSystem";
+import { useCefrPlacement } from "@bucket-foundation/academy-shared/src/app/research-os/(app)/learn/languages/useCefrPlacement";
 import SaveNotice from "./SaveNotice";
-import LangExercise from "./LangExercise";
+import LangExercise from "@bucket-foundation/academy-shared/src/app/research-os/(app)/learn/languages/LangExercise";
 
 export default function LangPlacement({ systemId, lang: requested }: { systemId: string; lang: string | null }) {
   const h = useLangSystem(systemId);

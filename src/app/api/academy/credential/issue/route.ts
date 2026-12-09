@@ -4,7 +4,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import {
   assemblePublicProfile,
   type ProgressRow,
-} from "@/lib/academy/profile";
+} from "@bucket-foundation/academy-shared/src/lib/academy/profile";
 import { buildCredential, selectEligible } from "@/lib/academy/credential/build";
 import { signCredential } from "@/lib/academy/credential/sign";
 import { canIssue } from "@/lib/academy/credential/issuer";

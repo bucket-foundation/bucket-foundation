@@ -3,7 +3,7 @@ import { COOKIE_MAX_AGE_SECONDS, COOKIE_NAME, verifyToken } from "@/lib/kruse-to
 import { PATH_HEADER, isProtectedPath } from "@/lib/auth/paths";
 import { protectedRedirectTarget, redirectUrl, signInRedirectTarget } from "@/lib/sign-in-gate";
 import { refreshMiddlewareSession, authConfigured } from "@/lib/supabase/server";
-import { cookieMigrationHeaders, isResearchHost, parseCookieHeader, researchRoute } from "@/lib/research-host";
+import { cookieMigrationHeaders, isResearchHost, parseCookieHeader, researchRoute } from "@bucket-foundation/academy-shared/src/lib/research-host";
 
 export const config = {
   matcher: [

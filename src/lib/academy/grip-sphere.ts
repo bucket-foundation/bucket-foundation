@@ -1,5 +1,5 @@
 import { BRANCH_ORDER, bareBranch } from "../../components/canon-globe/projections";
-import { fusedConceptMastery, proficiencyScore, type StoredEngineState } from "./mastery";
+import { fusedConceptMastery, proficiencyScore, type StoredEngineState } from "@bucket-foundation/academy-shared/src/lib/academy/mastery";
 
 export interface GripBranchInput {
   branch: string;

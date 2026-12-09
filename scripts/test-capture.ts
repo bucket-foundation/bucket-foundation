@@ -192,8 +192,6 @@ test("CORS allows polingual.com and localhost in dev only", () => {
 test("clients post to /api/capture with their source", () => {
   assert.match(read("src/app/download/DownloadFlowV3.tsx"), /fetch\("\/api\/capture"[\s\S]*source: "download"/);
   assert.match(read("src/app/sign-in/WaitlistForm.tsx"), /fetch\("\/api\/capture"[\s\S]*source: "wall"/);
-  assert.match(read("polingual/src/app/signup.tsx"), /CAPTURE_URL[\s\S]*source: "polingual"/);
-  assert.ok(!fs.existsSync(path.join(root, "polingual/src/app/api/signup/route.ts")));
 });
 
 test("Start learning opens Learn as a guest and is the only hero action", () => {

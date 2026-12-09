@@ -1,8 +1,8 @@
 import type { NextRequest, NextResponse } from "next/server";
 import { readAgeBand } from "@/lib/research-os/learn-gate";
-import { familyJoinAllowed } from "@/lib/academy/league";
-import { chosenDisplayName, joinBlocked, joinDecision, normalizeDisplayName, normalizeInviteCode } from "@/lib/academy/groups";
-import { nameAllowed } from "@/lib/academy/groups-names";
+import { familyJoinAllowed } from "@bucket-foundation/academy-shared/src/lib/academy/league";
+import { chosenDisplayName, joinBlocked, joinDecision, normalizeDisplayName, normalizeInviteCode } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
+import { nameAllowed } from "@bucket-foundation/academy-shared/src/lib/academy/groups-names";
 import {
   blocksTouching,
   clientIp,

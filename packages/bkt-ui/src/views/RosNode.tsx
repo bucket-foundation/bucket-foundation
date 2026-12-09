@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { InlineMath } from "@/components/math/InlineMath";
-import { STAGE_LABEL } from "@/components/ui";
+import { STAGE_LABEL } from "@bucket-foundation/academy-shared/src/components/ui";
 import { href } from "../router";
 import { windowHref } from "../site-fetch";
 import "../ros.css";

@@ -1,4 +1,4 @@
-import { allBranchSlugs, loadCorpusForBranch } from "@/lib/academy/corpus";
+import { allBranchSlugs, loadCorpusForBranch } from "@bucket-foundation/academy-shared/src/lib/academy/corpus";
 import type { LearnAtom } from "./learn-match";
 
 let cached: LearnAtom[] | null = null;

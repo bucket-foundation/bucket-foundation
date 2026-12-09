@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { hebrewPhonemes } from "../src/lib/academy/hebrew-phonemes";
-import { LANGS } from "../src/lib/academy/lang-systems";
+import { LANGS } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
 
 const APP = join(__dirname, "..", "learning", "app");
 const CORPUS = join(APP, "corpus", "lang-core.json");

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { NextRequest, NextResponse } from "next/server";
 import { json, preflight } from "@/lib/academy/groups-server";
-import { bonusQuestion, roomSignal } from "@/lib/academy/lobbies";
+import { bonusQuestion, roomSignal } from "@bucket-foundation/academy-shared/src/lib/academy/lobbies";
 import { audienceSeat, authed, broadcastRoom, limited, lobbyFail, memberLobby, promptsOf, recordVote, roomRealtime } from "@/lib/academy/lobbies-server";
 
 export const runtime = "nodejs";

@@ -5,7 +5,7 @@ import { gradeAnswer, isCorrect, log10Distance, nextCard, normalizeResponse, FER
 import { DAILY_CAP, MIN_GAP_ACTIVE_MS, P_PER_ACTIVE_MINUTE, TICK_MS, initialState, markShown, normalizeState, tick, type TriggerState } from "../src/lib/research-os/work-quiz/trigger";
 import { checkLimits, shortTitle } from "../src/lib/research-os/work-quiz/limits";
 import { QUIZ_TYPES, retiredNotice, toPublic, type WorkSources } from "../src/lib/research-os/work-quiz/types";
-import { DAY_MS } from "../src/lib/academy/fsrs";
+import { DAY_MS } from "@bucket-foundation/academy-shared/src/lib/academy/fsrs";
 
 const SOURCES: WorkSources = {
   repoUrl: "https://github.com/example/repo",
@@ -274,7 +274,7 @@ import { keyTerms, matchLearnItem } from "../src/lib/research-os/work-quiz/learn
 import { answerQuestion, issueQuestion, refreshDue, type QuizDeps } from "../src/lib/research-os/work-quiz/service";
 import type { AnswerFields, AttemptRow, CardRow, QuizMode } from "../src/lib/research-os/work-quiz/db";
 import type { QuizQuestion } from "../src/lib/research-os/work-quiz/types";
-import type { Card } from "../src/lib/academy/fsrs";
+import type { Card } from "@bucket-foundation/academy-shared/src/lib/academy/fsrs";
 
 test("source parsers keep valid rows and skip bad ones", () => {
   const beads = parseBeads(['{"id":"bkt-1","title":"A","status":"open","priority":1,"created_at":"2026-09-27T01:00:00Z"}', "not json", '{"id":2}', ""].join("\n"));

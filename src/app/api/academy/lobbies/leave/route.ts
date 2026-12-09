@@ -1,6 +1,6 @@
 import type { NextRequest, NextResponse } from "next/server";
 import { json, preflight } from "@/lib/academy/groups-server";
-import { endEnabled } from "@/lib/academy/lobbies";
+import { endEnabled } from "@bucket-foundation/academy-shared/src/lib/academy/lobbies";
 import { service } from "@/lib/academy/groups-server";
 import { authed, closeRace, handOffHost, lobbyById, lobbyFail, lobbyIdOf } from "@/lib/academy/lobbies-server";
 

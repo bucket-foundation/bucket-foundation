@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { moderationToken, normalizeShare, reportEmailText, shareRpcError, toSharedItem, verifyModerationToken, visibleItems, MAX_SHARE_IMAGE, MODERATION_TOKEN_TTL_MS, type SharedItemRow } from "../src/lib/academy/group-shares";
-import type { MemberRow } from "../src/lib/academy/groups";
+import type { MemberRow } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 
 const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]).toString("base64");
 

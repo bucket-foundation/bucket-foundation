@@ -1,4 +1,4 @@
-import { FSRS, type Card, type Rating } from "../../../src/lib/academy/fsrs";
+import { FSRS, type Card, type Rating } from "@bucket-foundation/academy-shared/src/lib/academy/fsrs";
 import { LIMITS } from "../../../src/lib/research-os/work-quiz/limits";
 
 export type { Card, Rating };

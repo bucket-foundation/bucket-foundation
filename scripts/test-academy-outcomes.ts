@@ -3,8 +3,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildCredential, outcomeAlignments, selectEligible } from "../src/lib/academy/credential/build";
 import { checkConsistency } from "../src/lib/academy/credential/consistency";
-import type { ConceptSignal } from "../src/lib/academy/mastery";
-import type { PublicProfile } from "../src/lib/academy/profile";
+import type { ConceptSignal } from "@bucket-foundation/academy-shared/src/lib/academy/mastery";
+import type { PublicProfile } from "@bucket-foundation/academy-shared/src/lib/academy/profile";
 import { GET } from "../src/app/api/academy/outcomes/route";
 import { goalLadder, goalOptions, payLabel } from "../src/lib/academy/outcomes/goal";
 

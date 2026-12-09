@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { audioKey, audioUrl, pickVoice } from "../src/lib/academy/lang-audio";
+import { audioKey, audioUrl, pickVoice } from "@bucket-foundation/academy-shared/src/lib/academy/lang-audio";
 import { hebrewPhonemes, stressFromIpa } from "../src/lib/academy/hebrew-phonemes";
-import { buildLangCorpus, langDir, LANG_CODES, LANGS } from "../src/lib/academy/lang-systems";
+import { buildLangCorpus, langDir, LANG_CODES, LANGS } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
 import { clipTexts } from "../src/lib/academy/lang-clips";
 
 let failures = 0;
@@ -87,7 +87,7 @@ async function playWith(installed: { lang: string }[], text: string, lang: strin
   g.window = w;
   g.SpeechSynthesisUtterance = Utterance;
   g.fetch = async () => ({ ok: true, json: async () => index });
-  const client = await import("../src/lib/academy/lang-client");
+  const client = await import("@bucket-foundation/academy-shared/src/lib/academy/lang-client");
   await client.loadClipIndex();
   client.speak(text, lang);
   return out;

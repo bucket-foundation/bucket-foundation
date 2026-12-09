@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { buildEncompassingMap, grade, normalizeState, type Atom } from "../../../src/lib/academy/engine";
+import { buildEncompassingMap, grade, normalizeState, type Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { SyncError, type RemoteSync } from "../../../src/lib/academy/remote-sync";
 import { newDataKey } from "../src/crypto";
 import { Store } from "../src/store";

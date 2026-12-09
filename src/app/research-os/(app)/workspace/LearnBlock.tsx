@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { learnTargetFor, recallFor, type RecallSummary } from "@/lib/research-os/learn-link";
-import { MASTERED_THRESHOLD } from "@/lib/academy/mastery";
+import { MASTERED_THRESHOLD } from "@bucket-foundation/academy-shared/src/lib/academy/mastery";
 
 export default function LearnBlock({
   node,

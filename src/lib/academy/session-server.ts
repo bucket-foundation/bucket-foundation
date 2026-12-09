@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { GoogleIdentity } from "./google-token";
-import { forwardedClientIp, proxyVerdict, verifiedProxyIp } from "./proxy-ip";
+import { forwardedClientIp, proxyVerdict, verifiedProxyIp } from "@bucket-foundation/academy-shared/src/lib/academy/proxy-ip";
 import { isReviewDemoEmail, reviewCodeMatches, type ReviewDemo, type ReviewDemoOutcome } from "./review-demo";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

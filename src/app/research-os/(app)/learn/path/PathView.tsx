@@ -6,11 +6,11 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { deckLabel, loadCorpus, loadDecks } from "@/lib/academy/corpus-client";
-import { masteryFor, type Atom } from "@/lib/academy/engine";
-import { MASTERED_THRESHOLD } from "@/lib/academy/mastery";
-import { peekBranch, pullServer } from "@/lib/academy/progress-store";
+import { masteryFor, type Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import { MASTERED_THRESHOLD } from "@bucket-foundation/academy-shared/src/lib/academy/mastery";
+import { peekBranch, pullServer } from "@bucket-foundation/academy-shared/src/lib/academy/progress-store";
 import { graphFromAtoms, planPath, repairMastery, type PathError } from "@/lib/academy/prereq-path";
-import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LINK, LoadingState, PageHeader, Panel, RawDetails } from "@/components/ui";
+import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LINK, LoadingState, PageHeader, Panel, RawDetails } from "@bucket-foundation/academy-shared/src/components/ui";
 
 interface Loaded {
   atoms: Map<string, Atom & { branch: string; branchLabel: string }>;

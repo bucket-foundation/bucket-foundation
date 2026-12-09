@@ -3,13 +3,13 @@ import { seatRows } from "./seat-prompts-server";
 import type { NextRequest, NextResponse } from "next/server";
 import { blocksTouching, configured, GroupsError, json, readBody, requestUser, service } from "./groups-server";
 import { bearer, isGuestToken, liveGuest } from "./lobby-guests";
-import { uuidOrNull, type BlockRow } from "./groups";
-import { botsEnabled, gameTiming, STANDING_LOBBY_MS, STANDING_RESULTS_MS } from "./lobby-bots";
-import { revealEntries } from "./lobby-reveal";
+import { uuidOrNull, type BlockRow } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
+import { botsEnabled, gameTiming, STANDING_LOBBY_MS, STANDING_RESULTS_MS } from "@bucket-foundation/academy-shared/src/lib/academy/lobby-bots";
+import { revealEntries } from "@bucket-foundation/academy-shared/src/lib/academy/lobby-reveal";
 import { corpusLookup } from "./lang-lookup";
 import { langCorpus } from "./groups-server";
-import { atlasPrompts } from "./voice-atlas";
-import { LANG_CODES } from "./lang-systems";
+import { atlasPrompts } from "@bucket-foundation/academy-shared/src/lib/academy/voice-atlas";
+import { LANG_CODES } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
 import {
   allReady,
   breakMs,
@@ -55,7 +55,7 @@ import {
   type RaceDecision,
   seatAllowed,
   type LobbySeat,
-} from "./lobbies";
+} from "@bucket-foundation/academy-shared/src/lib/academy/lobbies";
 
 export const LOBBIES = "lobbies";
 export const PLAYERS = "lobby_players";

@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { nameAllowed } from "./groups-names";
-import type { MemberRow } from "./groups";
+import { nameAllowed } from "@bucket-foundation/academy-shared/src/lib/academy/groups-names";
+import type { MemberRow } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 
 export type ShareKind = "url" | "text" | "image";
 

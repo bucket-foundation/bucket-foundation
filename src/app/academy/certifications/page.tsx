@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHeader } from "@/components/ui";
+import { PageHeader } from "@bucket-foundation/academy-shared/src/components/ui";
 import { certSummaries } from "@/lib/academy/certgraph/pages";
 import type { Stage } from "@/lib/academy/certgraph/types";
 import Credits from "./Credits";

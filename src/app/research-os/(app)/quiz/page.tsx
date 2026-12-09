@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PageHeader } from "@/components/ui";
+import { PageHeader } from "@bucket-foundation/academy-shared/src/components/ui";
 import { getSessionUser } from "@/lib/supabase/server";
 import { isStaff } from "@/lib/research-os/staff";
 import QuizPanel from "./QuizPanel";

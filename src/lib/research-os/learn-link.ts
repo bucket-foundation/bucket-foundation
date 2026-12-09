@@ -1,4 +1,4 @@
-import { masteryFromStability, retrievability, type StoredCard } from "../academy/mastery";
+import { masteryFromStability, retrievability, type StoredCard } from "@bucket-foundation/academy-shared/src/lib/academy/mastery";
 
 export interface LearnTarget {
   branchFile: string;

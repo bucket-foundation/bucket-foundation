@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { messageReportDecision, normalizeMessageReport } from "../src/lib/academy/lobbies";
+import { messageReportDecision, normalizeMessageReport } from "@bucket-foundation/academy-shared/src/lib/academy/lobbies";
 import { fileMessageReport, normalizeBlockChange, type ReportDeps, type ReportRow } from "../src/lib/academy/lobby-reports";
 
 const LOBBY = "11111111-1111-4111-8111-111111111111";

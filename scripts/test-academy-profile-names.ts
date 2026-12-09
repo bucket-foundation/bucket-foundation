@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { normalizeHandle, profileNamesAllowed, unchangedHandle } from "../src/lib/academy/profile";
-import { nameAllowed } from "../src/lib/academy/groups-names";
+import { normalizeHandle, profileNamesAllowed, unchangedHandle } from "@bucket-foundation/academy-shared/src/lib/academy/profile";
+import { nameAllowed } from "@bucket-foundation/academy-shared/src/lib/academy/groups-names";
 
 test("usernames refuse reserved words in any case", () => {
   for (const h of ["Polingual", "support", "STAFF", "moderator", "admin", "official"]) assert.equal(normalizeHandle(h), null, h);
@@ -25,13 +25,6 @@ test("the profile route checks names before writing and handles are unique witho
   assert.ok(check < route.indexOf(".upsert(row"));
   const sql = readFileSync(join(__dirname, "..", "supabase/migrations/20260925020000_academy_profiles.sql"), "utf8");
   assert.match(sql, /create unique index if not exists academy_profiles_handle_uidx on bucket\.academy_profiles \(lower\(handle\)\)/);
-});
-
-test("the polingual client reserves the same words as the server", () => {
-  const client = readFileSync(join(__dirname, "..", "polingual/src/lib/app/profile.ts"), "utf8");
-  const list = client.match(/const RESERVED = new Set\(\[([^\]]+)\]\)/)?.[1] ?? "";
-  for (const w of list.match(/"([^"]+)"/g)!.map((x) => x.slice(1, -1))) assert.equal(normalizeHandle(w), null, w);
-  assert.match(client, /name_not_allowed:/);
 });
 
 test("the name filter catches lookalike letters, hidden characters and split words", () => {

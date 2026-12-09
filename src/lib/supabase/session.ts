@@ -1,6 +1,6 @@
 import type { NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
-import { persistentCookie, sessionCookieOptions, type PendingCookie } from "./cookie-options";
+import { persistentCookie, sessionCookieOptions, type PendingCookie } from "@bucket-foundation/academy-shared/src/lib/supabase/cookie-options";
 
 export interface SessionResult {
   res: NextResponse;

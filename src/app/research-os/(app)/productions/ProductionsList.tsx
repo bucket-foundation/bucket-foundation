@@ -3,7 +3,7 @@
 import { OUTAGE_COPY, UNCONFIGURED_COPY, isTransientOutage, readErrorCode } from "@/lib/research-os/outage";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { BTN_PRIMARY, EmptyState, ErrorState, LoadingState, PageHeader, Panel } from "@/components/ui";
+import { BTN_PRIMARY, EmptyState, ErrorState, LoadingState, PageHeader, Panel } from "@bucket-foundation/academy-shared/src/components/ui";
 
 interface Production {
   id: string;

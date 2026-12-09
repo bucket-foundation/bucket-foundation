@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { Atom } from "../../../../src/lib/academy/engine";
+import type { Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { contentItemIds, type Item } from "../grade";
 
 export interface PackDeck {

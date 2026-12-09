@@ -1,5 +1,5 @@
 import { createBktServeStore, type BktServeStore } from "@academy/bkt-serve-store";
-import type { Atom } from "@academy/engine";
+import type { Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import type { CanonGraph } from "@/lib/canon-graph-core";
 import type { AdvisorRow, PrimeDirections } from "@ros/advisor-review";
 import { parseRos, ROS_PATHS, type RosPayloads, type RosResource } from "@ros/contract";

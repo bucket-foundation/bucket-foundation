@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { reviewSync } from "@/lib/academy/progress-store";
-import { getBrowserSupabase, supabaseConfigured } from "@/lib/supabase/browser";
+import { reviewSync } from "@bucket-foundation/academy-shared/src/lib/academy/progress-store";
+import { getBrowserSupabase, supabaseConfigured } from "@bucket-foundation/academy-shared/src/lib/supabase/browser";
 
 export default function ReviewAuthWatch(): null {
   useEffect(() => {

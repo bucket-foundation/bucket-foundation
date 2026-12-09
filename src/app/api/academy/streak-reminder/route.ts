@@ -1,6 +1,6 @@
 import type { NextRequest, NextResponse } from "next/server";
 import { configured, fail, json, preflight, readBody, requestUser } from "@/lib/academy/groups-server";
-import { validTimeZone } from "@/lib/academy/groups";
+import { validTimeZone } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import { disableReminders, enableReminders, isAdult, reminderStatus } from "@/lib/academy/streak-reminder-server";
 
 export const runtime = "nodejs";

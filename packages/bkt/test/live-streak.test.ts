@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { dayKey } from "../../../src/lib/academy/engine";
+import { dayKey } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { liveStreak } from "../src/core/learn";
 
 const DAY = 86_400_000;

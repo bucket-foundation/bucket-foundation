@@ -1,4 +1,4 @@
-import { heldAction, type ReviewEvent } from "../../../../src/lib/academy/review-sync";
+import { heldAction, type ReviewEvent } from "@bucket-foundation/academy-shared/src/lib/academy/review-sync";
 import type { Route } from "../serve";
 import { SyncError, type LoginPrompt, type RemoteSync } from "../../../../src/lib/academy/remote-sync";
 

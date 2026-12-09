@@ -1,8 +1,8 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { escapeHtml, SITE_URL } from "../whats-new-email/digest";
-import { dayKey } from "./engine";
-import { shiftDay, studyStats, uuidOrNull, validTimeZone, type BranchRow } from "./groups";
-import type { StoredEngineState } from "./mastery";
+import { dayKey } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import { shiftDay, studyStats, uuidOrNull, validTimeZone, type BranchRow } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
+import type { StoredEngineState } from "@bucket-foundation/academy-shared/src/lib/academy/mastery";
 
 type Fetch = (url: string, init: RequestInit) => Promise<Response>;
 

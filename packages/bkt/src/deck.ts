@@ -1,4 +1,4 @@
-import type { EncEdge } from "../../../src/lib/academy/engine";
+import type { EncEdge } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { buildQuestion, gradeChoice, isDue, seededRandom, type GradeResult, type Item, type Question, type Rating } from "./grade";
 import { buildShortQuestion, hasShort, SHORT_FIELDS, withShort, type ShortFile } from "./short-fields";
 import type { Store } from "./store";

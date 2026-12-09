@@ -1,10 +1,10 @@
 import type { NextRequest, NextResponse } from "next/server";
 import { json, preflight } from "@/lib/academy/groups-server";
-import { nameAllowed } from "@/lib/academy/groups-names";
-import { hiddenUsers, normalizeDisplayName, uuidOrNull } from "@/lib/academy/groups";
+import { nameAllowed } from "@bucket-foundation/academy-shared/src/lib/academy/groups-names";
+import { hiddenUsers, normalizeDisplayName, uuidOrNull } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import { blocksTouching, clientIp, NAME_NOT_ALLOWED } from "@/lib/academy/groups-server";
-import { audienceDecision, audienceEnabled, type AudienceViewer, JOIN_PER_MINUTE, joinLobbyDecision, isRace, nativePlayable, nativePlays, NATIVE_PLAYS_HEADER, normalizeLobbyCode, RACE_CLIENT_HEADER, WEB_CLIENT_HEADER, screenJoinDecision, wantsScreen } from "@/lib/academy/lobbies";
-import { botsEnabled } from "@/lib/academy/lobby-bots";
+import { audienceDecision, audienceEnabled, type AudienceViewer, JOIN_PER_MINUTE, joinLobbyDecision, isRace, nativePlayable, nativePlays, NATIVE_PLAYS_HEADER, normalizeLobbyCode, RACE_CLIENT_HEADER, WEB_CLIENT_HEADER, screenJoinDecision, wantsScreen } from "@bucket-foundation/academy-shared/src/lib/academy/lobbies";
+import { botsEnabled } from "@bucket-foundation/academy-shared/src/lib/academy/lobby-bots";
 import { bearer, isGuestToken } from "@/lib/academy/lobby-guests";
 import { readAgeBand } from "@/lib/research-os/learn-gate";
 import { service } from "@/lib/academy/groups-server";

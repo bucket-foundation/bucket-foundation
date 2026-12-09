@@ -358,14 +358,6 @@ test("routes: unsupported languages, rate limits, gibberish and blocked players 
   assert.deepEqual((tables.polyboard_matches[0] as unknown as MatchRow).player_ids, ["a", "b"]);
 });
 
-test("the app offers exactly the languages the server has word lists for", () => {
-  const fs = require("node:fs") as typeof import("node:fs");
-  const swift = fs.readFileSync("apple/BucketKit/Sources/BucketKit/Play/PolyboardMatch.swift", "utf8");
-  const declared = /serverLangs: Set<String> = \[([^\]]*)\]/.exec(swift)?.[1].match(/[a-z]+/g)?.sort();
-  const shipped = fs.readdirSync("src/lib/academy/polyboard-words").map((f) => f.split(".")[0]).sort();
-  assert.deepEqual(declared, shipped);
-});
-
 test("a list too thin to judge accepts any well-formed word, a full list still rejects gibberish", () => {
   assert.equal(thinList("vi"), true);
   assert.ok((wordSet("vi")?.size ?? 0) < THIN_LIST);

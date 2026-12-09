@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { normalizeState } from "../../../src/lib/academy/engine";
+import { normalizeState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { newDataKey } from "../src/crypto";
 import { contentItemId, contentItemIds, promptHash, schedule } from "../src/grade";
 import { RosGraph, syncRosGraph } from "../src/ros";

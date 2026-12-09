@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { normalizeState, type EngineState } from "@academy/engine";
+import { normalizeState, type EngineState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import type { LearnData, PlacedAtom } from "./views/learn-data";
 import { boxOf, layoutTopics, topicStates, wrapTitle, type LayoutSize } from "./views/path-graph";
 

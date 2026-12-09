@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { inputDays, inputSeconds, langMetrics, streakFromDays } from "../src/lib/academy/progress-metric";
+import { inputDays, inputSeconds, langMetrics, streakFromDays } from "@bucket-foundation/academy-shared/src/lib/academy/progress-metric";
 
 const H = 3_600_000;
 const D = 86_400_000;

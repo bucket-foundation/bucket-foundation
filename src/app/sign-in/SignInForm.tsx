@@ -3,11 +3,11 @@
 import { friendly } from "@/lib/auth/sign-in-words";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { getBrowserSupabase, supabaseConfigured } from "@/lib/supabase/browser";
+import { getBrowserSupabase, supabaseConfigured } from "@bucket-foundation/academy-shared/src/lib/supabase/browser";
 import { safeNextPath } from "@/lib/auth/paths";
 import { callbackRedirectUrl } from "@/lib/auth/callback";
 import { trackFunnel } from "@/lib/analytics/funnel";
-import { useSession } from "@/providers/SessionProvider";
+import { useSession } from "@bucket-foundation/academy-shared/src/providers/SessionProvider";
 
 type Step = "email" | "code" | "done";
 

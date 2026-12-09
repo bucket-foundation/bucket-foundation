@@ -1,7 +1,7 @@
 import type { NextRequest, NextResponse } from "next/server";
 import { DEFAULT_FROM, DEFAULT_NOTIFY_TO } from "@/lib/download/notify";
 import { clientIp, json, preflight, service } from "@/lib/academy/groups-server";
-import { MESSAGE_REPORTS, type LobbyMessageRow } from "@/lib/academy/lobbies";
+import { MESSAGE_REPORTS, type LobbyMessageRow } from "@bucket-foundation/academy-shared/src/lib/academy/lobbies";
 import { authed, checkLobby, lobbyFail, memberLobby, MESSAGES, namedPlayersOf } from "@/lib/academy/lobbies-server";
 import { fileMessageReport, MODERATION_RESPONSE_HOURS, type ReportDeps, type ReportRow } from "@/lib/academy/lobby-reports";
 

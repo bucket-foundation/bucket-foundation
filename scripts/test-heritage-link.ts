@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { heritageLangs, studyHref } from "../src/lib/academy/lang-systems";
+import { heritageLangs, studyHref } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
 import { HeritageLink } from "../src/app/research-os/(app)/learn/languages/LangStudy";
 
 test("heritage applies to targets written in a non-Latin script", () => {

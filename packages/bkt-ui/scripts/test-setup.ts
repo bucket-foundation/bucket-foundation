@@ -5,6 +5,8 @@ import { exploreAliases } from "../explore-aliases";
 
 const HERE = resolve(import.meta.dir, "..");
 const SITE = `${resolve(HERE, "../../src")}/`;
+const SHARED = `${resolve(HERE, "../../node_modules/@bucket-foundation/academy-shared/src")}/`;
+const esc = (p: string) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const SHIMS: Record<string, string> = {
   "next/link": resolve(HERE, "src/shims/next-link.tsx"),
   "next/dynamic": resolve(HERE, "src/shims/next-dynamic.tsx"),
@@ -20,7 +22,7 @@ plugin({
   name: "bkt-ui-site-imports",
   setup(build) {
     build.onLoad({ filter: /smiles-drawer\/dist\/smiles-drawer\.min\.js$/ }, () => ({ contents: `export { default } from ${JSON.stringify(resolve(HERE, "node_modules/smiles-drawer/dist/smiles-drawer.min.mjs"))}`, loader: "js" }));
-    build.onLoad({ filter: new RegExp(`^${SITE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}.*\\.tsx?$`) }, async ({ path }) => {
+    build.onLoad({ filter: new RegExp(`^(${esc(SITE)}|${esc(SHARED)}).*\\.tsx?$`) }, async ({ path }) => {
       const source = (await Bun.file(path).text()).replace(IMPORT, (all, lead: string, quote: string, spec: string) => {
         const to = own(spec);
         return to ? `${lead}${quote}${to}${quote}` : all;

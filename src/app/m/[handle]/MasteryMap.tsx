@@ -1,4 +1,4 @@
-import type { BranchSummary, ConceptSignal } from "@/lib/academy/mastery";
+import type { BranchSummary, ConceptSignal } from "@bucket-foundation/academy-shared/src/lib/academy/mastery";
 
 const SHELL_COLOR: Record<string, string> = {
   prereq: "var(--aegean)",

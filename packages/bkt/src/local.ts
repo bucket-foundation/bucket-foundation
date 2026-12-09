@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
 import { ALREADY_IMPORTED, checkState, importProgress } from "./core/importer";
-import { mergeState, normalizeState } from "../../../src/lib/academy/engine";
-import { SYSTEMS_BRANCH } from "../../../src/lib/academy/lang-client";
-import { mergeSystems, normalizeSystemsDoc } from "../../../src/lib/academy/lang-systems";
+import { mergeState, normalizeState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import { SYSTEMS_BRANCH } from "@bucket-foundation/academy-shared/src/lib/academy/lang-client";
+import { mergeSystems, normalizeSystemsDoc } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
 import { dueCards, deckProgress, Encompassing, gradeQuiz, LearnError, publicQuestion, quizSession, rateCard } from "./core/learn";
 import type { Question } from "./grade";
 import type { Route } from "./serve";

@@ -1,13 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { buildEncompassingMap, grade, masteryFor, normalizeState, route, summary, type Atom, type Depth, type EncEdge, type EngineState, type RouteItem, type Summary } from "@/lib/academy/engine";
-import type { Rating } from "@/lib/academy/fsrs";
+import { buildEncompassingMap, grade, masteryFor, normalizeState, route, summary, type Atom, type Depth, type EncEdge, type EngineState, type RouteItem, type Summary } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import type { Rating } from "@bucket-foundation/academy-shared/src/lib/academy/fsrs";
 import { loadCorpus, type LoadedCorpus } from "@/lib/academy/corpus-client";
-import { webProgressStore, type ProgressStore } from "@/lib/academy/progress-store";
-import { corpusAtomsVersion } from "@/lib/academy/replay";
-import { guestMayGrade } from "@/lib/academy/guest-merge";
-import { useAccountGate } from "@/lib/academy/account-gate-context";
+import { webProgressStore, type ProgressStore } from "@bucket-foundation/academy-shared/src/lib/academy/progress-store";
+import { corpusAtomsVersion } from "@bucket-foundation/academy-shared/src/lib/academy/replay";
+import { guestMayGrade } from "@bucket-foundation/academy-shared/src/lib/academy/guest-merge";
+import { useAccountGate } from "@bucket-foundation/academy-shared/src/lib/academy/account-gate-context";
 
 export type AcademyStatus = "loading" | "ready" | "missing" | "error";
 

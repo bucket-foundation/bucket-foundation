@@ -1,7 +1,7 @@
-import { createMobileSync } from "../../../src/lib/academy/mobile-sync";
-import { watchReconnect } from "../../../src/lib/academy/reconnect";
-import { canonicalSyncBase, DEFAULT_SYNC_BASE } from "../../../src/lib/academy/sync-base";
-import type { TokenVault } from "../../../src/lib/academy/token-store";
+import { createMobileSync } from "@bucket-foundation/academy-shared/src/lib/academy/mobile-sync";
+import { watchReconnect } from "@bucket-foundation/academy-shared/src/lib/academy/reconnect";
+import { canonicalSyncBase, DEFAULT_SYNC_BASE } from "@bucket-foundation/academy-shared/src/lib/academy/sync-base";
+import type { TokenVault } from "@bucket-foundation/academy-shared/src/lib/academy/token-store";
 import { createSyncFetch } from "./adapter";
 import { outboxStorage } from "./outbox-storage";
 import { SecureStorageVault } from "./token";

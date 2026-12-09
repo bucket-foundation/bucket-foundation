@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { goalLadder, goalOptions, readGoal, readGoalLabel, writeGoal } from "@/lib/academy/outcomes/goal";
-import { Panel } from "@/components/ui";
+import { Panel } from "@bucket-foundation/academy-shared/src/components/ui";
 
 export default function GoalPick() {
   const [goal, setGoal] = useState<string | null>(null);

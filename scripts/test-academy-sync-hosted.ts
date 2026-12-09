@@ -1,16 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { normalizeState, type Atom } from "../src/lib/academy/engine";
-import { createMobileSync } from "../src/lib/academy/mobile-sync";
-import { RETRY_MS, watchReconnect } from "../src/lib/academy/reconnect";
+import { normalizeState, type Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import { createMobileSync } from "@bucket-foundation/academy-shared/src/lib/academy/mobile-sync";
+import { RETRY_MS, watchReconnect } from "@bucket-foundation/academy-shared/src/lib/academy/reconnect";
 import { createRemoteSync } from "../src/lib/academy/remote-sync";
 import { deviceCodeFromSearch, isSignedOut } from "../src/lib/academy/device-code";
-import { corpusAtomsVersion } from "../src/lib/academy/replay";
+import { corpusAtomsVersion } from "@bucket-foundation/academy-shared/src/lib/academy/replay";
 import { createReviewLogHandlers, type AppendRow, type StoredReview } from "../src/lib/academy/review-log-server";
-import { createReviewSync, type Fetcher, type ReviewEvent } from "../src/lib/academy/review-sync";
-import { canonicalSyncBase, DEFAULT_SYNC_BASE } from "../src/lib/academy/sync-base";
-import { MemoryVault, type StoredSession } from "../src/lib/academy/token-store";
+import { createReviewSync, type Fetcher, type ReviewEvent } from "@bucket-foundation/academy-shared/src/lib/academy/review-sync";
+import { canonicalSyncBase, DEFAULT_SYNC_BASE } from "@bucket-foundation/academy-shared/src/lib/academy/sync-base";
+import { MemoryVault, type StoredSession } from "@bucket-foundation/academy-shared/src/lib/academy/token-store";
 
 const BRANCH = "01-mathematics";
 const ATOMS = [{ id: "a1", title: "A1", shell: "nucleus" }] as unknown as Atom[];

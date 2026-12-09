@@ -1,5 +1,5 @@
-import { uuidOrNull } from "./groups";
-import { messageReportDecision, normalizeMessageReport, type LobbyMessageRow, type MessageReport } from "./lobbies";
+import { uuidOrNull } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
+import { messageReportDecision, normalizeMessageReport, type LobbyMessageRow, type MessageReport } from "@bucket-foundation/academy-shared/src/lib/academy/lobbies";
 
 export const REPORTS_PER_HOUR = 10;
 export const MODERATION_RESPONSE_HOURS = 24;

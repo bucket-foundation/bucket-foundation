@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fnv1a32 } from "../src/lib/academy/input-experiment";
-import { assembleTest, buildLexicon, formBalance, FORM_TOLERANCE, normalizeWord, type Lexicon, type TestItem } from "../src/lib/academy/yes-no-test";
+import { fnv1a32 } from "@bucket-foundation/academy-shared/src/lib/academy/input-experiment";
+import { assembleTest, buildLexicon, formBalance, FORM_TOLERANCE, normalizeWord, type Lexicon, type TestItem } from "@bucket-foundation/academy-shared/src/lib/academy/yes-no-test";
 
 export const FORMS_VERSION = "ci14-yesno-v2";
 export const MAX_B_SEEDS = 3000;

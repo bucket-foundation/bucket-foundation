@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { assembleTest, buildLexicon, mulberry32, pseudoword, scoreTest, syllabify, testDue, yesNoKnown } from "../src/lib/academy/yes-no-test";
+import { assembleTest, buildLexicon, mulberry32, pseudoword, scoreTest, syllabify, testDue, yesNoKnown } from "@bucket-foundation/academy-shared/src/lib/academy/yes-no-test";
 
 const top = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "apple/Shared/Corpus/top1000/es.json"), "utf8")) as { word: string; rank: number }[];
 const words = top.map((t) => t.word);

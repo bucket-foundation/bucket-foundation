@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAcademy } from "../learn/useAcademy";
-import { pickLevel, type Depth, type RouteItem } from "@/lib/academy/engine";
-import type { Rating } from "@/lib/academy/fsrs";
+import { pickLevel, type Depth, type RouteItem } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import type { Rating } from "@bucket-foundation/academy-shared/src/lib/academy/fsrs";
 import { deckLabel } from "@/lib/academy/corpus-client";
 import { newEventId, sendLearnEvent } from "@/lib/academy/events-client";
 import Lesson from "./Lesson";
 import Drill from "./Drill";
-import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LoadingState } from "@/components/ui";
+import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LoadingState } from "@bucket-foundation/academy-shared/src/components/ui";
 
 export default function StudySession({ branch }: { branch: string }) {
   const a = useAcademy(branch);

@@ -1,4 +1,4 @@
-import { mergeState, normalizeState, type EngineState } from "../../../../src/lib/academy/engine";
+import { mergeState, normalizeState, type EngineState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { webBranches } from "../local";
 import type { PackDeck } from "../pack/export";
 import type { Store } from "../store";

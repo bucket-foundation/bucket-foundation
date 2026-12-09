@@ -2,7 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import { digestConfig } from "../whats-new-email/send";
 import { unsubscribeSecret } from "../whats-new-email/unsubscribe";
 import { readAgeBand } from "../research-os/learn-gate";
-import type { BranchRow } from "./groups";
+import type { BranchRow } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import { progressRows, service } from "./groups-server";
 import { pushStreakToDevices } from "./push-server";
 import { DEFAULT_REMINDER_FROM, sendReminderEmail, type ReminderDeps, type ReminderMailConfig, type Subscriber } from "./streak-reminder";

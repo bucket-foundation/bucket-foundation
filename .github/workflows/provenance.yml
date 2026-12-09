@@ -47,4 +47,6 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci --no-audit --no-fund
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npx --yes tsx@4.21.0 --test scripts/test-provenance-packet.ts

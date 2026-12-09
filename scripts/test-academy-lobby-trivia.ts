@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { NextRequest } from "next/server";
 import * as groups from "../src/lib/academy/groups-server";
-import { triviaAllowed, triviaQuestion, triviaScores, triviaSet, triviaView, type TriviaRow } from "../src/lib/academy/lobby-trivia";
+import { triviaAllowed, triviaQuestion, triviaScores, triviaSet, triviaView, type TriviaRow } from "@bucket-foundation/academy-shared/src/lib/academy/lobby-trivia";
 import { fakeDb } from "./lobby-fake-db";
 
 const Q = { prompt: "Where did Abuela grow up?", choices: ["Lima", "Quito", "Cusco"], answer: 2 };

@@ -1,12 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type { CompleteOptions, LlmCallResult, LlmUsage, Provider } from "@/lib/llm/client";
 import type { RequestUser } from "@/lib/auth/verify";
-import type { Atom } from "@/lib/academy/engine";
+import type { Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import type { TutorAtom } from "@/lib/academy/find-atom";
 import { capsFor, checkDailyLimits, type DailyCaps, type DailyLimiter } from "@/lib/llm/daily-limit";
 import { bad, limitResponse, NO_STORE, readBody } from "@/lib/llm/route-guard";
 import { leaksAnswer } from "@/lib/academy/answer-guard";
-import type { LearnEventProps } from "@/lib/academy/events";
+import type { LearnEventProps } from "@bucket-foundation/academy-shared/src/lib/academy/events";
 
 export const MODEL = "claude-sonnet-4-5";
 export const MAX_BODY_BYTES = 16_384;

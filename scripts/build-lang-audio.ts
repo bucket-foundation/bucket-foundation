@@ -2,9 +2,9 @@ import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
 import { join } from "node:path";
-import { audioKey } from "../src/lib/academy/lang-audio";
+import { audioKey } from "@bucket-foundation/academy-shared/src/lib/academy/lang-audio";
 import { clipTexts } from "../src/lib/academy/lang-clips";
-import { buildLangCorpus, LANGS } from "../src/lib/academy/lang-systems";
+import { buildLangCorpus, LANGS } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
 import { espeakInput } from "./build-lang-extra";
 
 const ROOT = join(__dirname, "..");

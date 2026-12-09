@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import ZoomPane from "./ZoomPane";
-import { PageHeader, Panel } from "@/components/ui";
+import { PageHeader, Panel } from "@bucket-foundation/academy-shared/src/components/ui";
 import type { Stratum } from "@/lib/research-os/solvability-backtest";
 import { REACH_CLASSES, type Prediction } from "@/lib/research-os/solvability-predictions";
 import { boundSentence, cutoffSummary, f3, ledeCodings, methodParagraphs, n, pct, verdict, weakParagraphs, type ReportData } from "@/lib/research-os/solvability-frontier-report-copy";

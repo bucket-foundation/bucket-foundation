@@ -58,10 +58,10 @@ test("web and desktop sync one account through local Supabase, and revocation cu
     return;
   }
   const { createClient } = await import("@supabase/supabase-js");
-  const { createReviewSync } = await import("../src/lib/academy/review-sync");
-  const { corpusAtomsVersion } = await import("../src/lib/academy/replay");
+  const { createReviewSync } = await import("@bucket-foundation/academy-shared/src/lib/academy/review-sync");
+  const { corpusAtomsVersion } = await import("@bucket-foundation/academy-shared/src/lib/academy/replay");
   const { createRemoteSync } = await import("../src/lib/academy/remote-sync");
-  const { MemoryVault } = await import("../src/lib/academy/token-store");
+  const { MemoryVault } = await import("@bucket-foundation/academy-shared/src/lib/academy/token-store");
   const { deviceIdFor } = await import("../src/lib/academy/device-flow");
   const table = await routes();
 

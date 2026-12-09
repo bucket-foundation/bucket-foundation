@@ -1,7 +1,7 @@
 import { service } from "./groups-server";
 import { bearer, isGuestToken } from "./lobby-guests";
 import { checkLobby, LOBBIES, PLAYERS, SCREENS } from "./lobbies-server";
-import { roomCard, type RoomCard } from "./lobby-cards";
+import { roomCard, type RoomCard } from "@bucket-foundation/academy-shared/src/lib/academy/lobby-cards";
 
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

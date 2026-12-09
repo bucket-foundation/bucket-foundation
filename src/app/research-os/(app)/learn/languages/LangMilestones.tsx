@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { allMilestones, shareText, type MilestoneProgress } from "@/lib/academy/lang-milestones";
-import { langDir } from "@/lib/academy/lang-systems";
+import { langDir } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
 import { cardBlob, drawMilestoneCard } from "@/lib/academy/milestone-card";
-import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LoadingState, PageHeader, Panel } from "@/components/ui";
-import { useLangSystem } from "./useLangSystem";
+import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LoadingState, PageHeader, Panel } from "@bucket-foundation/academy-shared/src/components/ui";
+import { useLangSystem } from "@bucket-foundation/academy-shared/src/app/research-os/(app)/learn/languages/useLangSystem";
 
 function ShareButton({ p }: { p: MilestoneProgress }) {
   const canvas = useRef<HTMLCanvasElement>(null);

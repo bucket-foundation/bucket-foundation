@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { deckLabel, loadCorpus, loadDecks, type Deck } from "@/lib/academy/corpus-client";
 import { gripSphere, type GripSphere } from "@/lib/academy/grip-sphere";
-import { exportLocal, webProgressStore } from "@/lib/academy/progress-store";
-import type { EngineState } from "@/lib/academy/engine";
+import { exportLocal, webProgressStore } from "@bucket-foundation/academy-shared/src/lib/academy/progress-store";
+import type { EngineState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import GoalPick from "./GoalPick";
 import CertGoalPath from "./CertGoalPath";
-import { BTN_PRIMARY, EmptyState, ErrorState, LoadingState, PageHeader, Panel } from "@/components/ui";
+import { BTN_PRIMARY, EmptyState, ErrorState, LoadingState, PageHeader, Panel } from "@bucket-foundation/academy-shared/src/components/ui";
 
 const FOCUS = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--gold-deep)]";
 const CARD = "flex flex-col rounded-sm border border-[color:var(--hairline)] transition-colors hover:border-[color:var(--gold-deep)] focus-within:border-[color:var(--gold-deep)]";

@@ -1,4 +1,4 @@
-import type { GroupRow, MemberSummary } from "./groups";
+import type { GroupRow, MemberSummary } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 
 export function summariesForGroup(
   group: Pick<GroupRow, "kind" | "owner_id">,

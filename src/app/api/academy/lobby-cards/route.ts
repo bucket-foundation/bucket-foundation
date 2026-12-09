@@ -1,7 +1,7 @@
 import type { NextRequest, NextResponse } from "next/server";
 import { json, preflight, service } from "@/lib/academy/groups-server";
 import { authed, checkLobby, lobbyFail, LOBBIES, PLAYERS, SCREENS } from "@/lib/academy/lobbies-server";
-import { CARD_TTL_MS, cardEditable, seatBandOf, cardReadAllowed, cardStorable, freshCard, roomCard, sharedCards } from "@/lib/academy/lobby-cards";
+import { CARD_TTL_MS, cardEditable, seatBandOf, cardReadAllowed, cardStorable, freshCard, roomCard, sharedCards } from "@bucket-foundation/academy-shared/src/lib/academy/lobby-cards";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

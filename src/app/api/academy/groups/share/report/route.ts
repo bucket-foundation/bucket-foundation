@@ -1,5 +1,5 @@
 import type { NextRequest, NextResponse } from "next/server";
-import { normalizeReportReason, uuidOrNull } from "@/lib/academy/groups";
+import { normalizeReportReason, uuidOrNull } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import { moderationToken, reportEmailText, shareRpcError } from "@/lib/academy/group-shares";
 import { emailItemReport, itemById, siteOrigin } from "@/lib/academy/group-shares-server";
 import { configured, fail, json, preflight, readBody, reportLimited, requestUser, service } from "@/lib/academy/groups-server";

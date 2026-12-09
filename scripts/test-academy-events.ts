@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { NextRequest } from "next/server";
-import { EVENT_DAILY_CAPS, parseClientEvent, parseProps, type LearnEventProps } from "../src/lib/academy/events";
+import { EVENT_DAILY_CAPS, parseClientEvent, parseProps, type LearnEventProps } from "@bucket-foundation/academy-shared/src/lib/academy/events";
 import { learnEventGate, recordLearnEvent, type LearnEventRow, type LearnEventStore, type WriteOutcome } from "../src/lib/academy/events-server";
 import { createEventSender } from "../src/lib/academy/events-client";
 import { handleLearnEvent } from "../src/app/api/academy/event/handler";

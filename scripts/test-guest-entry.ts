@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { NextRequest } from "next/server";
 import { isGuestPath, PATH_HEADER } from "../src/lib/auth/paths";
-import { guestMayGrade, mergeGuestProgress } from "../src/lib/academy/guest-merge";
+import { guestMayGrade, mergeGuestProgress } from "@bucket-foundation/academy-shared/src/lib/academy/guest-merge";
 
 class MemoryStorage {
   private m = new Map<string, string>();
@@ -77,7 +77,7 @@ test("a demo tag comes from the URL first, then the session, and must be a short
 });
 
 test("a guest's language lesson is one system within one sitting, and merge clears it", async () => {
-  const { guestMayStudyLanguage, GUEST_LESSON_KEY, GUEST_LESSON_MS } = await import("../src/lib/academy/guest-merge");
+  const { guestMayStudyLanguage, GUEST_LESSON_KEY, GUEST_LESSON_MS } = await import("@bucket-foundation/academy-shared/src/lib/academy/guest-merge");
   store.clear();
   assert.equal(guestMayStudyLanguage("en-ru", 1000), true);
   assert.equal(guestMayStudyLanguage("en-ru", 2000), true);
@@ -89,7 +89,7 @@ test("a guest's language lesson is one system within one sitting, and merge clea
 });
 
 test("merge saves local language systems to the account", async () => {
-  const { SYSTEMS_KEY } = await import("../src/lib/academy/lang-client");
+  const { SYSTEMS_KEY } = await import("@bucket-foundation/academy-shared/src/lib/academy/lang-client");
   store.clear();
   store.setItem(SYSTEMS_KEY, JSON.stringify({ systems: [], removed: {} }));
   const posts: { branch: string }[] = [];

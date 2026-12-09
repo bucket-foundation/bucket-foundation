@@ -1,4 +1,4 @@
-import type { Card, Rating } from "@/lib/academy/fsrs";
+import type { Card, Rating } from "@bucket-foundation/academy-shared/src/lib/academy/fsrs";
 import type { AnswerFields, AttemptRow, CardRow, QuizMode } from "./db";
 import { generateQuestion, rewriteQuestion, seededRng } from "./generate";
 import { gradeAnswer, nextCard, normalizeResponse } from "./grade";

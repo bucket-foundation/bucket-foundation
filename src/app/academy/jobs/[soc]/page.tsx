@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PageHeader, Panel } from "@/components/ui";
+import { PageHeader, Panel } from "@bucket-foundation/academy-shared/src/components/ui";
 import { LevelLadder, LinkList, SourcesFooter } from "@/components/academy/OccupationParts";
 import { fieldHref, jobIds, jobPage } from "@/lib/academy/certgraph/occupations";
 import { payLabel } from "@/lib/academy/outcomes/goal";

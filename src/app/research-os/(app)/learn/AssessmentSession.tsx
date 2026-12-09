@@ -9,7 +9,7 @@ import { useAcademy } from "../learn/useAcademy";
 import { buildRun, gradeItem, ratingFor, summarize, type Run, type RunResult, type Verdict } from "@/lib/academy/assess";
 import { deckLabel } from "@/lib/academy/corpus-client";
 import { newEventId, sendLearnEvent } from "@/lib/academy/events-client";
-import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LoadingState } from "@/components/ui";
+import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LoadingState } from "@bucket-foundation/academy-shared/src/components/ui";
 
 const INPUT = "w-full border border-[color:var(--hairline)] px-3 py-3 text-[15px] bg-white/70 text-[color:var(--basalt)] focus:outline-none focus:border-[color:var(--gold-deep)]";
 type Step = "intro" | "answer" | "verdict" | "selfcheck" | "done";

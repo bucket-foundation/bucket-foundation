@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { reviewSync } from "@/lib/academy/progress-store";
+import { reviewSync } from "@bucket-foundation/academy-shared/src/lib/academy/progress-store";
 import { syncView, type SyncView } from "@/lib/academy/sync-status";
 
 export const SYNC_POLL_MS = 3_000;

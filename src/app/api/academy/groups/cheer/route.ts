@@ -1,5 +1,5 @@
 import type { NextRequest, NextResponse } from "next/server";
-import { cheerDecision, normalizeCheerKind, normalizeCheerReaction, toCheer, uuidOrNull, type CheerRow } from "@/lib/academy/groups";
+import { cheerDecision, normalizeCheerKind, normalizeCheerReaction, toCheer, uuidOrNull, type CheerRow } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import {
   configured,
   fail,

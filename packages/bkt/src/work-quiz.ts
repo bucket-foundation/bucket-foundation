@@ -9,14 +9,14 @@ import { resourceForQuestion } from "../../../src/lib/research-os/work-quiz/reso
 import { cardFields } from "../../../src/lib/research-os/work-quiz/fact";
 import { dueFrom, sampleQuiz, splitFactId, usedOn, type CoverageRow, type DueCard, type SamplePick } from "../../../src/lib/research-os/work-quiz/sampler";
 import { gradeAnswer, introduceCard, nextCard, normalizeResponse } from "../../../src/lib/research-os/work-quiz/grade";
-import type { Card, Rating } from "../../../src/lib/academy/fsrs";
+import type { Card, Rating } from "@bucket-foundation/academy-shared/src/lib/academy/fsrs";
 import { githubUrl, parseBeads, parsePrLog } from "../../../src/lib/research-os/work-quiz/sources-parse";
 import { toPublic, type BeadFact, type QuizQuestion, type WorkSources } from "../../../src/lib/research-os/work-quiz/types";
 import { CHAT_OFF, CHAT_ROOT_NAMES, localDay, readChatSources, type ChatScan, type ChatToggles } from "./chat-sources";
 import { open, seal } from "./crypto";
 import { checkLimits } from "../../../src/lib/research-os/work-quiz/limits";
 import { LANGUAGES_ERROR, languagesByName, parseLanguages, systemLanguageCodes, withSystemLanguages } from "../../../src/lib/research-os/work-quiz/languages";
-import { normalizeSystemsDoc } from "../../../src/lib/academy/lang-systems";
+import { normalizeSystemsDoc } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
 import { SYSTEMS_META } from "./local";
 import { answerDaily, LearnError } from "./core/learn";
 import { DAILY_MAX, DAILY_MIN, DailyQuizStore, overLength, TOO_FEW, validDay, type DailyQuiz } from "./daily-quiz";

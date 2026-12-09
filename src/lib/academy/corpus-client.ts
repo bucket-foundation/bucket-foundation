@@ -1,6 +1,6 @@
 "use client";
 
-import { withLeverage, type Atom } from "./engine";
+import { withLeverage, type Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 
 export interface Deck {
   id: string;

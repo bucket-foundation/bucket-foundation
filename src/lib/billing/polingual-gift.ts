@@ -1,8 +1,8 @@
 import { createHash, randomBytes } from "node:crypto";
 import type { HandlerResult } from "./polingual-checkout";
-import { CARD_COPY, CARD_GREETINGS, giftCardUrl } from "./gift-card";
+import { CARD_COPY, CARD_GREETINGS, giftCardUrl } from "@bucket-foundation/academy-shared/src/lib/billing/gift-card";
 import { qrTableHtml } from "./gift-qr";
-import { holidaySeason } from "../holiday-season";
+import { holidaySeason } from "@bucket-foundation/academy-shared/src/lib/holiday-season";
 
 export type GiftLocale = "en" | "es";
 export const GIFT_LOCALES: readonly GiftLocale[] = ["en", "es"];

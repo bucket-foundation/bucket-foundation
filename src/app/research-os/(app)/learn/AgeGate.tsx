@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { useSession } from "@/providers/SessionProvider";
-import { mergeGuestProgress } from "@/lib/academy/guest-merge";
-import { BTN_PRIMARY, BTN_SECONDARY, ErrorState, LoadingState, PageHeader, Panel } from "@/components/ui";
+import { useSession } from "@bucket-foundation/academy-shared/src/providers/SessionProvider";
+import { mergeGuestProgress } from "@bucket-foundation/academy-shared/src/lib/academy/guest-merge";
+import { BTN_PRIMARY, BTN_SECONDARY, ErrorState, LoadingState, PageHeader, Panel } from "@bucket-foundation/academy-shared/src/components/ui";
 import { BIRTH_YEAR_BUCKET_LABELS } from "@/lib/research-os/profile";
 import type { BirthYearBucket } from "@/lib/research-os/consent";
 

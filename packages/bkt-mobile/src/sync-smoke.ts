@@ -1,5 +1,5 @@
-import type { MobileSync } from "../../../src/lib/academy/mobile-sync";
-import { MemoryVault, type TokenVault } from "../../../src/lib/academy/token-store";
+import type { MobileSync } from "@bucket-foundation/academy-shared/src/lib/academy/mobile-sync";
+import { MemoryVault, type TokenVault } from "@bucket-foundation/academy-shared/src/lib/academy/token-store";
 
 export const SMOKE_CARD = "es:smoke-phone";
 const STEP_MS = 30_000;

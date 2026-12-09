@@ -1,5 +1,5 @@
 import { langCorpus } from "./groups-server";
-import type { LangItem } from "./lang-systems";
+import type { LangItem } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
 
 export type LangWord = Pick<LangItem, "forms" | "readings" | "gloss">;
 

@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import Section from "./Section";
 import type { NodeData, Quote } from "./types";
-import { BTN_PRIMARY, BTN_SECONDARY } from "@/components/ui";
+import { BTN_PRIMARY, BTN_SECONDARY } from "@bucket-foundation/academy-shared/src/components/ui";
 
 type Verdict = "support" | "contradiction";
 const CONFIDENCE: { v: string; label: string }[] = [

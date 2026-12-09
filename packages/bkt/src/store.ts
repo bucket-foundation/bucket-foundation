@@ -3,7 +3,7 @@ import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { randomUUID } from "node:crypto";
 import { open, seal } from "./crypto";
-import { ADAPTIVE, grade as engineGrade, normalizeState, updateProficiency, type Depth, type EncEdge, type EngineState } from "../../../src/lib/academy/engine";
+import { ADAPTIVE, grade as engineGrade, normalizeState, updateProficiency, type Depth, type EncEdge, type EngineState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { contentItemIds, deckOf, LEGACY_DECKS, type Card, type Item, type Rating } from "./grade";
 
 import { cardKey } from "../../../src/lib/research-os/work-quiz/fact";

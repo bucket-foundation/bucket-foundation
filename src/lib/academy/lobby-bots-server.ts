@@ -1,6 +1,6 @@
 import { service } from "./groups-server";
 import { corpusLookup } from "./lang-lookup";
-import { duelEnabled, gameEndMs, generateLobbyCode, generateSeed, nextGame, REVEAL_SECONDS, revealEnabled, setupEnabled, roundAt, STALE_MS, visiblePrompts, type LobbyPlayerRow, type LobbyRow } from "./lobbies";
+import { duelEnabled, gameEndMs, generateLobbyCode, generateSeed, nextGame, REVEAL_SECONDS, revealEnabled, setupEnabled, roundAt, STALE_MS, visiblePrompts, type LobbyPlayerRow, type LobbyRow } from "@bucket-foundation/academy-shared/src/lib/academy/lobbies";
 import {
   botChoice,
   botTileChoice,
@@ -22,7 +22,7 @@ import {
   TICK_LEASE_MS,
   type BotProfile,
   type BotSkill,
-} from "./lobby-bots";
+} from "@bucket-foundation/academy-shared/src/lib/academy/lobby-bots";
 import { POWERS, ANSWERS, checkLobby, LOBBIES, LOBBY_COLS, MESSAGES, PLAYERS, playersOf, PROMPTS, promptsOf, settle, startLobby, submitAnswer } from "./lobbies-server";
 
 const byId = new Map(BOTS.map((b) => [b.userId, b]));

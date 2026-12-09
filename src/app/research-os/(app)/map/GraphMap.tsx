@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { layoutGraph, ROW_H } from "@/lib/research-os/graph-layout";
-import { ErrorState, LoadingState, STAGE_LABEL } from "@/components/ui";
+import { ErrorState, LoadingState, STAGE_LABEL } from "@bucket-foundation/academy-shared/src/components/ui";
 
 interface GNode {
   id: string;

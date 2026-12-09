@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { BTN_PRIMARY, BTN_SECONDARY } from "@/components/ui";
+import { BTN_PRIMARY, BTN_SECONDARY } from "@bucket-foundation/academy-shared/src/components/ui";
 import { InlineMath } from "@/components/math/InlineMath";
 import { DONE_EVENT, START_EVENT } from "@/lib/research-os/work-quiz/trigger";
 import { resourceForQuestion } from "@/lib/research-os/work-quiz/resources";

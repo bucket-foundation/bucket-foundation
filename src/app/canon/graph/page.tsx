@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { RawDetails } from "@/components/ui";
+import { RawDetails } from "@bucket-foundation/academy-shared/src/components/ui";
 import { plainBranch } from "@/lib/plain-branch";
 import { getCanonGraph } from "@/lib/canon-graph";
 import {

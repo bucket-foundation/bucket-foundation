@@ -5,8 +5,8 @@ import {
   assemblePublicProfile,
   type ProgressRow,
   type PublicProfile,
-} from "@/lib/academy/profile";
-import type { BranchSummary } from "@/lib/academy/mastery";
+} from "@bucket-foundation/academy-shared/src/lib/academy/profile";
+import type { BranchSummary } from "@bucket-foundation/academy-shared/src/lib/academy/mastery";
 import MasteryMap from "./MasteryMap";
 import CredentialPanel from "./CredentialPanel";
 

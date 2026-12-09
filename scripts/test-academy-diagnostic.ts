@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { Diagnostic, buildClosures, hardestQuiz, placementLevels, prerequisiteDepth } from "../src/lib/academy/diagnostic";
-import { withLeverage, type Atom } from "../src/lib/academy/engine";
+import { withLeverage, type Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 
 const q = (id: string) => [
   { level: "recall", prompt: `${id}?`, answer: id },

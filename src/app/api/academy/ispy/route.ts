@@ -1,8 +1,8 @@
 import type { NextRequest, NextResponse } from "next/server";
 import { json, langCorpus, preflight } from "@/lib/academy/groups-server";
-import { spyRounds, spyScene } from "@/lib/academy/ispy";
-import { LANGS } from "@/lib/academy/lang-systems";
-import { revealEntries } from "@/lib/academy/lobby-reveal";
+import { spyRounds, spyScene } from "@bucket-foundation/academy-shared/src/lib/academy/ispy";
+import { LANGS } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
+import { revealEntries } from "@bucket-foundation/academy-shared/src/lib/academy/lobby-reveal";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

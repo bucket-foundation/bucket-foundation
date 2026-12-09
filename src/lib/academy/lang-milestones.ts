@@ -1,5 +1,5 @@
-import type { EngineState } from "./engine";
-import { cardId, langDir, langName, type LangCard, type LangCorpus, type LangSystem } from "./lang-systems";
+import type { EngineState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import { cardId, langDir, langName, type LangCard, type LangCorpus, type LangSystem } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
 
 export interface Milestone {
   id: string;

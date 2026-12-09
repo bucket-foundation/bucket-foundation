@@ -1,5 +1,5 @@
 import type { NextRequest, NextResponse } from "next/server";
-import { memberGraph, uuidOrNull } from "@/lib/academy/groups";
+import { memberGraph, uuidOrNull } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import { configured, fail, isHidden, json, lookup, membersOf, preflight, progressRows, requestUser, words } from "@/lib/academy/groups-server";
 
 export const runtime = "nodejs";

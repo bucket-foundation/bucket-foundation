@@ -11,6 +11,7 @@ const SECURITY_HEADERS = [
 
 const nextConfig = {
   eslint: { ignoreDuringBuilds: false },
+  transpilePackages: ["@bucket-foundation/academy-shared"],
 
   experimental: {
     outputFileTracingExcludes: {

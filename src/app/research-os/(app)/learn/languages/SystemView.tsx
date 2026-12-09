@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { falseFriendsFor, LANG_CODES, langName, MAX_TARGETS, langProgress, sharedRootLangs, systemSummary, unitStatus } from "@/lib/academy/lang-systems";
-import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LoadingState, PageHeader, Panel } from "@/components/ui";
-import { useLangSystem } from "./useLangSystem";
+import { falseFriendsFor, LANG_CODES, langName, MAX_TARGETS, langProgress, sharedRootLangs, systemSummary, unitStatus } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
+import { BTN_PRIMARY, BTN_SECONDARY, EmptyState, ErrorState, LoadingState, PageHeader, Panel } from "@bucket-foundation/academy-shared/src/components/ui";
+import { useLangSystem } from "@bucket-foundation/academy-shared/src/app/research-os/(app)/learn/languages/useLangSystem";
 import SaveNotice from "./SaveNotice";
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;

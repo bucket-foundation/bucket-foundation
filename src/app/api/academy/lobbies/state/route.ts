@@ -1,7 +1,7 @@
 import type { NextRequest, NextResponse } from "next/server";
 import { json, preflight } from "@/lib/academy/groups-server";
 import { service } from "@/lib/academy/groups-server";
-import { SEEN_EVERY_MS } from "@/lib/academy/lobbies";
+import { SEEN_EVERY_MS } from "@bucket-foundation/academy-shared/src/lib/academy/lobbies";
 import { tickLobby } from "@/lib/academy/lobby-bots-server";
 import { purgeRounds } from "@/lib/academy/lobby-rooms-server";
 import { authed, checkLobby, lobbyFail, lobbyState, memberLobby, PLAYERS, SCREENS, pace, settle } from "@/lib/academy/lobbies-server";

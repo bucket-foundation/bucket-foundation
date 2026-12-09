@@ -2,9 +2,9 @@ import { createHash } from "node:crypto";
 import type { DeviceCheck } from "./device-auth";
 import type { BirthYearBucket } from "../research-os/consent";
 import { decideLearnWrite } from "../research-os/learn-gate";
-import type { Atom, Depth, EngineState } from "./engine";
-import type { Rating } from "./fsrs";
-import { compareReviewRows, LANG_ATOMS_VERSION, replay, type ReviewRow } from "./replay";
+import type { Atom, Depth, EngineState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import type { Rating } from "@bucket-foundation/academy-shared/src/lib/academy/fsrs";
+import { compareReviewRows, LANG_ATOMS_VERSION, replay, type ReviewRow } from "@bucket-foundation/academy-shared/src/lib/academy/replay";
 
 export const MAX_FUTURE_MS = 24 * 60 * 60 * 1000;
 export const MIN_REVIEWED_AT = Date.UTC(2020, 0, 1);
@@ -77,7 +77,7 @@ export interface ReviewLogDeps {
   atoms: (branch: string) => Readonly<Record<string, Atom[]>>;
 }
 
-export { corpusAtomsVersion } from "./replay";
+export { corpusAtomsVersion } from "@bucket-foundation/academy-shared/src/lib/academy/replay";
 
 export const MAX_REFOLD_ROWS = 20_000;
 

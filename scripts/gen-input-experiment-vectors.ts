@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { assignArm, canFill, enrolmentKey, experimentMix, fnv1a32, type Consent, type Enrolment } from "../src/lib/academy/input-experiment";
+import { assignArm, canFill, enrolmentKey, experimentMix, fnv1a32, type Consent, type Enrolment } from "@bucket-foundation/academy-shared/src/lib/academy/input-experiment";
 
 const keys = ["", "a", "device-0001", "3f2a9c1e-7b44-4d0e-9a51-1c2d3e4f5a6b", "ñandú", "学生", "𝒜x"];
 const hashes = keys.map((k) => ({ key: k, hash: fnv1a32(k) }));

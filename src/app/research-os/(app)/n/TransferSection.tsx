@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import Section from "./Section";
 import type { NodeData } from "./types";
-import { BTN_PRIMARY } from "@/components/ui";
+import { BTN_PRIMARY } from "@bucket-foundation/academy-shared/src/components/ui";
 
 export default function TransferSection({ data, onChanged }: { data: NodeData; onChanged: () => void }) {
   const [answer, setAnswer] = useState("");

@@ -41,7 +41,7 @@ test("the web bundle loads no remote script", () => {
 });
 
 test("tokens go through secure storage and never web storage", () => {
-  const src = read("src/token.ts") + read("src/adapter.ts") + read("src/main.ts") + read("../../src/lib/academy/mobile-sync.ts") + read("../../src/lib/academy/token-store.ts");
+  const src = read("src/token.ts") + read("src/adapter.ts") + read("src/main.ts") + read("../../node_modules/@bucket-foundation/academy-shared/src/lib/academy/mobile-sync.ts") + read("../../node_modules/@bucket-foundation/academy-shared/src/lib/academy/token-store.ts");
   expect(src).toContain("@aparajita/capacitor-secure-storage");
   expect(src).not.toMatch(/localStorage|sessionStorage|indexedDB/);
   expect(read("src/main.ts")).toContain("const vault = new SecureStorageVault();");
@@ -49,7 +49,7 @@ test("tokens go through secure storage and never web storage", () => {
 
 test("only the review outbox uses web storage, and it holds no session", () => {
   expect(read("src/outbox-storage.ts")).toContain("window.localStorage");
-  expect(read("../../src/lib/academy/review-sync.ts")).not.toMatch(/access_token|refresh_token/);
+  expect(read("../../node_modules/@bucket-foundation/academy-shared/src/lib/academy/review-sync.ts")).not.toMatch(/access_token|refresh_token/);
 });
 
 test("only the debug build may reach the emulator host over http, and it keeps the pins", () => {

@@ -1,6 +1,6 @@
 import type { NextRequest, NextResponse } from "next/server";
 import { json, preflight, service } from "@/lib/academy/groups-server";
-import { coinsOf, duelEnabled, powerDecision, type LobbyAnswerRow } from "@/lib/academy/lobbies";
+import { coinsOf, duelEnabled, powerDecision, type LobbyAnswerRow } from "@bucket-foundation/academy-shared/src/lib/academy/lobbies";
 import { ANSWERS, authed, checkLobby, lobbyFail, lobbyState, memberLobby, POWERS, powersOf } from "@/lib/academy/lobbies-server";
 
 export const runtime = "nodejs";

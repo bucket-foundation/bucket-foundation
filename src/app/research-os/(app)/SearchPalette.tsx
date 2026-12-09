@@ -3,7 +3,7 @@
 import { OUTAGE_COPY, isTransientOutage, readErrorCode } from "@/lib/research-os/outage";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { STAGE_LABEL } from "@/components/ui";
+import { STAGE_LABEL } from "@bucket-foundation/academy-shared/src/components/ui";
 
 interface Hit {
   id: string;

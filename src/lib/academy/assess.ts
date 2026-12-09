@@ -1,6 +1,6 @@
 import { isEnglish, parseLocaleNumber, resolveNumber } from "./locale-number";
-import type { Atom, Depth } from "./engine";
-import type { Card, Rating } from "./fsrs";
+import type { Atom, Depth } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import type { Card, Rating } from "@bucket-foundation/academy-shared/src/lib/academy/fsrs";
 
 export const ASSESS = {
   NUM_REL_TOL: 0.01,

@@ -1,6 +1,6 @@
 import type { NextRequest, NextResponse } from "next/server";
-import { chosenDisplayName, MAX_OWNED, normalizeDisplayName, normalizeGroupName, normalizeKind, validTimeZone } from "@/lib/academy/groups";
-import { nameAllowed } from "@/lib/academy/groups-names";
+import { chosenDisplayName, MAX_OWNED, normalizeDisplayName, normalizeGroupName, normalizeKind, validTimeZone } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
+import { nameAllowed } from "@bucket-foundation/academy-shared/src/lib/academy/groups-names";
 import {
   configured,
   countOwned,

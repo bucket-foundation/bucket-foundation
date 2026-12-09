@@ -1,4 +1,4 @@
-import type { Atom, Depth, QuizItem } from "./engine";
+import type { Atom, Depth, QuizItem } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 
 export const MAX_QUESTIONS_DEFAULT = 18;
 export const KNOWN_THRESHOLD = 0.62;

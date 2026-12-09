@@ -2,7 +2,7 @@ import type { NextRequest, NextResponse } from "next/server";
 import { json, preflight, service } from "@/lib/academy/groups-server";
 import { authed, checkLobby, lobbyFail } from "@/lib/academy/lobbies-server";
 import { addPoints, claimed, guestRequest, inRoom, insertOnce, purgeRounds, roomSeats, seatCard, TEACH, TEACH_GUESSES, teachGuesses, UUID_RE } from "@/lib/academy/lobby-rooms-server";
-import { accountRefusal, recordRefusal, teachAllowed, teachChoices, teachClip, teachFresh, teachLang, teachScores, teachView, type TeachAction, type TeachRow } from "@/lib/academy/lobby-teach";
+import { accountRefusal, recordRefusal, teachAllowed, teachChoices, teachClip, teachFresh, teachLang, teachScores, teachView, type TeachAction, type TeachRow } from "@bucket-foundation/academy-shared/src/lib/academy/lobby-teach";
 import { readAgeBand } from "@/lib/research-os/learn-gate";
 
 export const runtime = "nodejs";

@@ -3,7 +3,7 @@ import Link from "next/link";
 import CanonGlobeMount from "@/app/canon/CanonGlobeMount";
 import { getBranches } from "@/lib/canon-fs";
 import type { GlobeBranch } from "@/components/CanonGlobe";
-import { PageHeader } from "@/components/ui";
+import { PageHeader } from "@bucket-foundation/academy-shared/src/components/ui";
 import GraphMap from "./GraphMap";
 
 export const metadata: Metadata = { title: "Map", robots: { index: false, follow: false } };

@@ -1,6 +1,6 @@
 import type { NextRequest, NextResponse } from "next/server";
-import { nameAllowed } from "@/lib/academy/groups-names";
-import { normalizeDisplayName } from "@/lib/academy/groups";
+import { nameAllowed } from "@bucket-foundation/academy-shared/src/lib/academy/groups-names";
+import { normalizeDisplayName } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import { clientIp, configured, json, NAME_NOT_ALLOWED, preflight, readBody } from "@/lib/academy/groups-server";
 import { GUEST_PER_MINUTE, guestUserId, issueGuestToken, normalizeGuestId } from "@/lib/academy/lobby-guests";
 import { guestRevoked, guestSecret, limited, lobbyFail } from "@/lib/academy/lobbies-server";

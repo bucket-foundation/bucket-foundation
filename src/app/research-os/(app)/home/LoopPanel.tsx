@@ -3,7 +3,7 @@
 import { OUTAGE_COPY, UNCONFIGURED_COPY, isTransientOutage, readErrorCode } from "@/lib/research-os/outage";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { BTN_PRIMARY, ErrorState, LoadingState } from "@/components/ui";
+import { BTN_PRIMARY, ErrorState, LoadingState } from "@bucket-foundation/academy-shared/src/components/ui";
 import { internalizationDetail, internalizationLit, internalizationState, type LoopResponse } from "@/lib/research-os/loop-shape";
 
 type Loop = LoopResponse;

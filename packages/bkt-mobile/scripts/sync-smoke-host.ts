@@ -1,5 +1,5 @@
-import { createMobileSync } from "../../../src/lib/academy/mobile-sync";
-import { MemoryVault, type TokenVault } from "../../../src/lib/academy/token-store";
+import { createMobileSync } from "@bucket-foundation/academy-shared/src/lib/academy/mobile-sync";
+import { MemoryVault, type TokenVault } from "@bucket-foundation/academy-shared/src/lib/academy/token-store";
 import { runSyncSmoke } from "../src/sync-smoke";
 
 const base = process.env.SITE_URL ?? "http://127.0.0.1:3000";

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { NextRequest, NextResponse } from "next/server";
-import { hiddenUsers, uuidOrNull } from "@/lib/academy/groups";
+import { hiddenUsers, uuidOrNull } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import { imagePath, normalizeShare, shareRpcError, toSharedItem, visibleItems, type SharedItemRow } from "@/lib/academy/group-shares";
 import { deleteImage, itemsOf, reportedBy, shareLimited, signedImageUrls, uploadImage } from "@/lib/academy/group-shares-server";
 import { blocksTouching, configured, fail, json, membersOf, preflight, readBody, requestUser, service } from "@/lib/academy/groups-server";

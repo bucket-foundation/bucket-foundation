@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/ui";
+import { PageHeader } from "@bucket-foundation/academy-shared/src/components/ui";
 import PickQuiz from "./PickQuiz";
 
 export const metadata: Metadata = {

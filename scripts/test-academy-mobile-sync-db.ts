@@ -43,9 +43,9 @@ test("a phone signs in with an email code and round-trips a review with the web 
     return;
   }
   const { createClient } = await import("@supabase/supabase-js");
-  const { createMobileSync } = await import("../src/lib/academy/mobile-sync");
-  const { createReviewSync } = await import("../src/lib/academy/review-sync");
-  const { MemoryVault } = await import("../src/lib/academy/token-store");
+  const { createMobileSync } = await import("@bucket-foundation/academy-shared/src/lib/academy/mobile-sync");
+  const { createReviewSync } = await import("@bucket-foundation/academy-shared/src/lib/academy/review-sync");
+  const { MemoryVault } = await import("@bucket-foundation/academy-shared/src/lib/academy/token-store");
   /* eslint-disable @typescript-eslint/no-require-imports */
   const table: Record<string, Record<string, Handler>> = {
     "/api/academy/review-log": require("../src/app/api/academy/review-log/route"),

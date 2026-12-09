@@ -7,6 +7,7 @@ on:
       - "packages/bkt/**"
       - "packages/bkt-ui/**"
       - "src/lib/academy/**"
+      - "package-lock.json"
       - "src/lib/canon-rank.ts"
       - "src/lib/canon-index-loader.ts"
       - "src/lib/explore/**"
@@ -38,6 +39,7 @@ on:
       - "packages/bkt/**"
       - "packages/bkt-ui/**"
       - "src/lib/academy/**"
+      - "package-lock.json"
       - "src/lib/canon-rank.ts"
       - "src/lib/canon-index-loader.ts"
       - "src/lib/explore/**"
@@ -101,6 +103,8 @@ jobs:
       - uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76
       - name: install
         run: npm ci --ignore-scripts && (cd packages/ros-contract && bun install --frozen-lockfile)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: public content for bkt serve
         working-directory: packages/bkt
         run: bun run src/pack/staff.ts

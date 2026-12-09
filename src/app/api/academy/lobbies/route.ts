@@ -1,10 +1,10 @@
 import type { NextRequest, NextResponse } from "next/server";
 import { json, preflight } from "@/lib/academy/groups-server";
-import { nameAllowed } from "@/lib/academy/groups-names";
-import { normalizeDisplayName } from "@/lib/academy/groups";
+import { nameAllowed } from "@bucket-foundation/academy-shared/src/lib/academy/groups-names";
+import { normalizeDisplayName } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import { blocksTouching, clientIp, NAME_NOT_ALLOWED, service } from "@/lib/academy/groups-server";
-import { abandonedLobby, endEnabled, isRace, setupGames, CREATE_PER_MINUTE, generateSeed, hostedSince, MAX_HOSTED, nativePlayable, nativePlays, NATIVE_PLAYS_HEADER, raceGames, raceVisible, RACE_CLIENT_HEADER, WEB_CLIENT_HEADER, normalizeLobbyConfig, OPEN_WINDOW_MS, openLobbies } from "@/lib/academy/lobbies";
-import { botsEnabled } from "@/lib/academy/lobby-bots";
+import { abandonedLobby, endEnabled, isRace, setupGames, CREATE_PER_MINUTE, generateSeed, hostedSince, MAX_HOSTED, nativePlayable, nativePlays, NATIVE_PLAYS_HEADER, raceGames, raceVisible, RACE_CLIENT_HEADER, WEB_CLIENT_HEADER, normalizeLobbyConfig, OPEN_WINDOW_MS, openLobbies } from "@bucket-foundation/academy-shared/src/lib/academy/lobbies";
+import { botsEnabled } from "@bucket-foundation/academy-shared/src/lib/academy/lobby-bots";
 import { ensureStanding } from "@/lib/academy/lobby-bots-server";
 import { addPlayer, addScreen, authed, freshScreens, closeHostedLobbies, closeLobbies, limited, checkLobby, insertLobby, LOBBIES, lobbyFail, lobbyState, namedPlayersOf, openRows } from "@/lib/academy/lobbies-server";
 

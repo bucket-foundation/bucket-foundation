@@ -1,4 +1,4 @@
-import { buildEncompassingMap, dayKey, withLeverage, type Atom, type EncEdge } from "../../../../src/lib/academy/engine";
+import { buildEncompassingMap, dayKey, withLeverage, type Atom, type EncEdge } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { gradeAnswer, log10Distance, normalizeResponse } from "../../../../src/lib/research-os/work-quiz/grade";
 import { checkLimits } from "../../../../src/lib/research-os/work-quiz/limits";
 import type { LearnAtom } from "../../../../src/lib/research-os/work-quiz/learn-match";

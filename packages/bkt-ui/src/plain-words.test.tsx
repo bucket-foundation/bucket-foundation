@@ -1,7 +1,7 @@
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
 import { afterAll, afterEach, beforeAll, describe, expect, mock, test } from "bun:test";
-import { grade, masteryFor, normalizeState, type Atom, type EngineState } from "@academy/engine";
-import { MASTERED_THRESHOLD } from "@academy/mastery";
+import { grade, masteryFor, normalizeState, type Atom, type EngineState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import { MASTERED_THRESHOLD } from "@bucket-foundation/academy-shared/src/lib/academy/mastery";
 import { generateQuestion } from "@ros/work-quiz/generate";
 import { QUIZ_TYPES, type WorkSources } from "@ros/work-quiz/types";
 import { analysisCard } from "../../bkt/src/job-specs";

@@ -1,9 +1,9 @@
 import type { NextRequest, NextResponse } from "next/server";
 import { json, preflight, service } from "@/lib/academy/groups-server";
-import { botsEnabled, FILL_SEATS } from "@/lib/academy/lobby-bots";
+import { botsEnabled, FILL_SEATS } from "@bucket-foundation/academy-shared/src/lib/academy/lobby-bots";
 import { fillLobby } from "@/lib/academy/lobby-bots-server";
 import { authed, checkLobby, LOBBIES, LOBBY_COLS, lobbyFail, lobbyState, memberLobby, playersOf } from "@/lib/academy/lobbies-server";
-import { isRace, type LobbyRow } from "@/lib/academy/lobbies";
+import { isRace, type LobbyRow } from "@bucket-foundation/academy-shared/src/lib/academy/lobbies";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

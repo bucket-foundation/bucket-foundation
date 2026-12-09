@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { parseCookieHeader, COOKIE_MIGRATION_MARKER, cookieDomainFor, cookieMigrationHeaders, isResearchHost, researchHref, researchRoute } from "../src/lib/research-host";
+import { parseCookieHeader, COOKIE_MIGRATION_MARKER, cookieDomainFor, cookieMigrationHeaders, isResearchHost, researchHref, researchRoute } from "@bucket-foundation/academy-shared/src/lib/research-host";
 
 const R = "research.bucket.foundation";
 

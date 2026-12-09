@@ -56,7 +56,7 @@ import {
   startDecision,
   type LobbyPlayerRow,
   type LobbyRow,
-} from "../src/lib/academy/lobbies";
+} from "@bucket-foundation/academy-shared/src/lib/academy/lobbies";
 
 const T0 = Date.parse("2026-11-12T10:00:00.000Z");
 

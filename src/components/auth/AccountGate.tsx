@@ -2,13 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { useSession } from "@/providers/SessionProvider";
+import { useSession } from "@bucket-foundation/academy-shared/src/providers/SessionProvider";
 import SignInForm from "@/app/sign-in/SignInForm";
 import Logo from "@/components/Logo";
-import { mergeGuestProgress } from "@/lib/academy/guest-merge";
-import { AccountGateContext, type GatedAction } from "@/lib/academy/account-gate-context";
+import { mergeGuestProgress } from "@bucket-foundation/academy-shared/src/lib/academy/guest-merge";
+import { AccountGateContext, type GatedAction } from "@bucket-foundation/academy-shared/src/lib/academy/account-gate-context";
 
-export { useAccountGate } from "@/lib/academy/account-gate-context";
+export { useAccountGate } from "@bucket-foundation/academy-shared/src/lib/academy/account-gate-context";
 
 export function AccountGateProvider({ allowNewAccounts, children }: { allowNewAccounts: boolean; children: ReactNode }) {
   const { user, enabled, loading } = useSession();

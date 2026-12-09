@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSession } from "@/providers/SessionProvider";
+import { useSession } from "@bucket-foundation/academy-shared/src/providers/SessionProvider";
 import { useSignInClosed, useSignInHref } from "@/components/auth/SignInEntryContext";
 import { useAccountGate } from "@/components/auth/AccountGate";
 import SyncedAccountPill from "@/components/auth/SyncedAccountPill";

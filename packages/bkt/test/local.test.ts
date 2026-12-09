@@ -7,7 +7,7 @@ import { localRoutes } from "../src/local";
 import { startServe, type Serve } from "../src/serve";
 import { Store } from "../src/store";
 import { createBktServeStore } from "../../../src/lib/academy/bkt-serve-store";
-import { grade, buildEncompassingMap, normalizeState, route } from "../../../src/lib/academy/engine";
+import { grade, buildEncompassingMap, normalizeState, route } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 
 const items: Item[] = ["a", "b", "c", "d", "e"].map((id) => ({
   id: `phys/${id}/0`,

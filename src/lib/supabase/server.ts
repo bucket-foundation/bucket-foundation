@@ -1,5 +1,5 @@
 import { cookies, headers } from "next/headers";
-import { persistentCookie, sessionCookieOptions } from "./cookie-options";
+import { persistentCookie, sessionCookieOptions } from "@bucket-foundation/academy-shared/src/lib/supabase/cookie-options";
 import { updateSession, type SessionResult } from "./session";
 import type { NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";

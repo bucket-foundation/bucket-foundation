@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ErrorState, RawDetails } from "../src/components/ui";
+import { ErrorState, RawDetails } from "@bucket-foundation/academy-shared/src/components/ui";
 import { describePathError, rawPathError } from "../src/lib/academy/path-words";
 import { friendly, signupTrouble } from "../src/lib/auth/sign-in-words";
 

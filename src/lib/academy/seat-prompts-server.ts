@@ -1,7 +1,7 @@
 import { langCorpus, service } from "./groups-server";
-import type { LobbyPromptRow, LobbyRow } from "./lobbies";
-import type { FairCard } from "./fair-score";
-import { seatPrompt } from "./seat-prompts";
+import type { LobbyPromptRow, LobbyRow } from "@bucket-foundation/academy-shared/src/lib/academy/lobbies";
+import type { FairCard } from "@bucket-foundation/academy-shared/src/lib/academy/fair-score";
+import { seatPrompt } from "@bucket-foundation/academy-shared/src/lib/academy/seat-prompts";
 
 export async function seatCard(lobbyId: string, uid: string): Promise<FairCard | null> {
   const res = await service().from("lobby_cards").select("card").eq("lobby_id", lobbyId).eq("user_id", uid).maybeSingle();

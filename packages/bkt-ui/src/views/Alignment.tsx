@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import type { Atom } from "@academy/engine";
+import type { Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import type { Api, ResearchDetail, ReviewRow } from "../api";
 import { applyDecision, atomParts, atomState, cleanReviewer, decisionKey, deckProgress, mergeDecisions, parseDecisions, parseOpinions, parseEdges, parseLinks, qualityLine, qualitySamples, queuedAtoms, QUEUES, REASONS, REVIEW_SCHEMA, REVIEW_SLUG, today, UNREVIEWED, verifiedTable, type Decision, type DecisionKind, type Edge, type Link, type Queue, type Reason } from "../alignment";
 import { holdPendingSave } from "../pending-saves";

@@ -4,9 +4,9 @@ import { NextRequest } from "next/server";
 import { handleTutor, MAX_GROUNDING_CHARS, type TutorDeps } from "../src/app/api/academy/tutor/handler";
 import { memoryLimiter, type DailyLimiter } from "../src/lib/llm/daily-limit";
 import { findTutorAtom, type TutorAtom } from "../src/lib/academy/find-atom";
-import { loadCorpusForBranch } from "../src/lib/academy/corpus";
+import { loadCorpusForBranch } from "@bucket-foundation/academy-shared/src/lib/academy/corpus";
 import type { CompleteOptions } from "../src/lib/llm/client";
-import type { Atom } from "../src/lib/academy/engine";
+import type { Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 
 const ATOM: Atom = {
   id: "newton-2",

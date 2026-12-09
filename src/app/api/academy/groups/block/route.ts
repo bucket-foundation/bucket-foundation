@@ -1,5 +1,5 @@
 import type { NextRequest, NextResponse } from "next/server";
-import { toBlock, uuidOrNull } from "@/lib/academy/groups";
+import { toBlock, uuidOrNull } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import { blocksTouching, configured, fail, groupById, json, membersOf, preflight, readBody, requestUser, service } from "@/lib/academy/groups-server";
 
 export const runtime = "nodejs";

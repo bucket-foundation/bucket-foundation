@@ -3,7 +3,7 @@
 import { useSignInHref } from "@/components/auth/SignInEntryContext";
 import { useState } from "react";
 import Link from "next/link";
-import { useSession } from "@/providers/SessionProvider";
+import { useSession } from "@bucket-foundation/academy-shared/src/providers/SessionProvider";
 import { ToolOfflineNoticeV2, detectToolOffline } from "../tools/_shared/ToolOfflineNoticeV2";
 
 type Citation = { id: string; title: string; url?: string; doi?: string };

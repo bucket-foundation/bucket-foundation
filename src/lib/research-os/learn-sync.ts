@@ -1,4 +1,4 @@
-import { MASTERED_THRESHOLD, fusedConceptMastery, type StoredEngineState } from "../academy/mastery";
+import { MASTERED_THRESHOLD, fusedConceptMastery, type StoredEngineState } from "@bucket-foundation/academy-shared/src/lib/academy/mastery";
 import { graphService, recordEvidence } from "./db";
 import { onAcademyMastery } from "./stages";
 import type { Stage } from "./types";

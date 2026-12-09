@@ -2,7 +2,7 @@
 
 import AccountPill from "@/components/auth/AccountPill";
 import { useSyncStatus } from "@/components/academy/useSyncStatus";
-import { useSession } from "@/providers/SessionProvider";
+import { useSession } from "@bucket-foundation/academy-shared/src/providers/SessionProvider";
 
 export default function SyncedAccountPill() {
   const { user } = useSession();

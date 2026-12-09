@@ -5,7 +5,7 @@ import { answerEquations, leaksAnswer, leaksAnswerText } from "../src/lib/academ
 import { handleTutor, RETRY_RULE, WITHHELD_REPLY, type TutorDeps } from "../src/app/api/academy/tutor/handler";
 import { memoryLimiter } from "../src/lib/llm/daily-limit";
 import { findTutorAtom } from "../src/lib/academy/find-atom";
-import type { Atom } from "../src/lib/academy/engine";
+import type { Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import type { CompleteOptions } from "../src/lib/llm/client";
 
 const NEWTON = "F = dp/dt; it reduces to F = ma when mass m is constant, so dp/dt = m·dv/dt = ma.";

@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createExperimentHandlers, rowToEnrolment } from "../src/lib/academy/experiment-server";
-import { assignArm, type Enrolment } from "../src/lib/academy/input-experiment";
-import { fetchEnrolment, registerEnrolment } from "../src/lib/academy/experiment-store";
+import { assignArm, type Enrolment } from "@bucket-foundation/academy-shared/src/lib/academy/input-experiment";
+import { fetchEnrolment, registerEnrolment } from "@bucket-foundation/academy-shared/src/lib/academy/experiment-store";
 
 function harness(opts: { user?: string | null; gate?: "ok" | "under_age" | "no_consent" | "no_profile" | null; configured?: boolean; loadFails?: boolean } = {}) {
   const rows = new Map<string, Enrolment>();

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { BTN_PRIMARY, BTN_SECONDARY, PageHeader } from "@/components/ui";
+import { BTN_PRIMARY, BTN_SECONDARY, PageHeader } from "@bucket-foundation/academy-shared/src/components/ui";
 import { deviceCodeFromSearch, isSignedOut } from "@/lib/academy/device-code";
 
 interface DeviceRow {

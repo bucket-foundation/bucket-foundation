@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { getSupabase } from "@/lib/supabase/client";
 import SignInGate from "@/components/auth/SignInGate";
-import { RawDetails } from "@/components/ui";
+import { RawDetails } from "@bucket-foundation/academy-shared/src/components/ui";
 
 interface PendingRecord {
   id: string;

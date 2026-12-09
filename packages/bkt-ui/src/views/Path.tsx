@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { masteryFor } from "@academy/engine";
+import { masteryFor } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { gripSphere } from "@academy/grip-sphere";
-import { MASTERED_THRESHOLD } from "@academy/mastery";
+import { MASTERED_THRESHOLD } from "@bucket-foundation/academy-shared/src/lib/academy/mastery";
 import { graphFromAtoms, planPath, repairMastery, type PathError } from "@academy/prereq-path";
 import { bareBranch } from "@/components/canon-globe/projections";
 import type { Api } from "../api";

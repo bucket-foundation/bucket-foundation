@@ -6,7 +6,7 @@ import { newDataKey } from "../src/crypto";
 import { saveTextToDownloads } from "../src/downloads";
 import { localRoutes } from "../src/local";
 import { Store } from "../src/store";
-import { normalizeState } from "../../../src/lib/academy/engine";
+import { normalizeState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 
 let dir: string;
 let store: Store;

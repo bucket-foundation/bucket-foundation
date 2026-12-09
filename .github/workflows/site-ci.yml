@@ -40,7 +40,11 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: "@bucket-foundation"
       - run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: typecheck
         run: npm run typecheck
       - name: lint
@@ -111,7 +115,11 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: "@bucket-foundation"
       - run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         if: steps.paths.outputs.run == 'true'
       - name: local supabase
         if: steps.paths.outputs.run == 'true'
@@ -175,7 +183,11 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: "@bucket-foundation"
       - run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: local supabase
         run: npx supabase@2.117.0 start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor
       - name: env

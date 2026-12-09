@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import type { Atom, EngineState } from "../src/lib/academy/engine";
+import type { Atom, EngineState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { MAX_FUTURE_MS, MAX_REFOLD_ROWS, createReviewLogHandlers, payloadHash, toAppendRow, type AppendResult, type AppendRow, type ReviewLogDeps, type StoredReview } from "../src/lib/academy/review-log-server";
 import type { BirthYearBucket } from "../src/lib/research-os/consent";
 

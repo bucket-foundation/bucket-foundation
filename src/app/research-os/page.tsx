@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import FixedCanonGlobeBackground from "@/components/FixedCanonGlobeBackground";
 import RevealRow from "./RevealRow";
 import "./landing.css";
-import { RESEARCH_ORIGIN } from "@/lib/research-host";
+import { RESEARCH_ORIGIN } from "@bucket-foundation/academy-shared/src/lib/research-host";
 
 export const metadata: Metadata = {
   title: "Research OS for K-12 · find, quote, check, organize",

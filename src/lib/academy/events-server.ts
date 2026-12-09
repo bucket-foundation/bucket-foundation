@@ -3,7 +3,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { decideConsent, readLearnerProfile, type LearnerProfile } from "@/lib/research-os/consent";
 import { configured, graphService } from "@/lib/research-os/db";
 import { secondsUntilUtcMidnight } from "@/lib/llm/daily-limit";
-import { BATCH_EVENT_NAMES, CLIENT_EVENT_NAMES, type BatchEventName, EVENT_DAILY_CAPS, parseProps, validArm, type ClientEventName, type LearnEvent, type LearnEventName, type LearnEventProps } from "./events";
+import { BATCH_EVENT_NAMES, CLIENT_EVENT_NAMES, type BatchEventName, EVENT_DAILY_CAPS, parseProps, validArm, type ClientEventName, type LearnEvent, type LearnEventName, type LearnEventProps } from "@bucket-foundation/academy-shared/src/lib/academy/events";
 
 export type WriteOutcome = "recorded" | "duplicate" | "refused";
 export type GateReason = "no_profile" | "under_age" | "no_consent";

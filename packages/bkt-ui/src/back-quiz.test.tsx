@@ -1,7 +1,7 @@
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
 import { afterAll, afterEach, beforeAll, describe, expect, test } from "bun:test";
 import type { ReactElement } from "react";
-import { normalizeState, type Atom } from "@academy/engine";
+import { normalizeState, type Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { ApiError, type Api, type DailyQuiz, type QuizQuestion, type QuizResult, type ReviewItem, type WorkStatus } from "./api";
 import { attachBack, BACK_HINT, BACK_LABEL, BACK_NAME, BACK_WAIT_MS, BackTrail, isBackKey, isBackMouse } from "./back";
 import { firstRunHash, href, parseHash } from "./router";

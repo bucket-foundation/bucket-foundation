@@ -2,7 +2,7 @@
 
 import { OUTAGE_COPY, isTransientOutage, readErrorCode } from "@/lib/research-os/outage";
 import { useCallback, useEffect, useState } from "react";
-import { BTN_PRIMARY, BTN_SECONDARY, LoadingState } from "@/components/ui";
+import { BTN_PRIMARY, BTN_SECONDARY, LoadingState } from "@bucket-foundation/academy-shared/src/components/ui";
 
 interface Hold {
   learnerId: string;

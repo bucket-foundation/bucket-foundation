@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { useSession } from "@/providers/SessionProvider";
+import { useSession } from "@bucket-foundation/academy-shared/src/providers/SessionProvider";
 import { useAccountGate } from "@/components/auth/AccountGate";
 import { avatarInitial, nextIndex, pillItems } from "@/lib/account-pill";
 

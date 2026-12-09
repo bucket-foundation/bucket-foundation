@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { PageHeader, Panel } from "@/components/ui";
+import { PageHeader, Panel } from "@bucket-foundation/academy-shared/src/components/ui";
 import { certIds, certPage, precisionRange, type CertPage } from "@/lib/academy/certgraph/pages";
 import { payLabel } from "@/lib/academy/outcomes/goal";
 import type { Stage } from "@/lib/academy/certgraph/types";

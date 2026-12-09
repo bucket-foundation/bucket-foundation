@@ -1,7 +1,7 @@
 import type { NextRequest, NextResponse } from "next/server";
-import { uuidOrNull } from "@/lib/academy/groups";
+import { uuidOrNull } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import { configured, fail, groupById, json, membersOf, preflight, requestUser, service } from "@/lib/academy/groups-server";
-import { familyQuest, ROOMS_BRANCH } from "@/lib/academy/family-quest";
+import { familyQuest, ROOMS_BRANCH } from "@bucket-foundation/academy-shared/src/lib/academy/family-quest";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

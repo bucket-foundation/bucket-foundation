@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { normalizeState } from "../src/lib/academy/engine";
-import { peekBranch } from "../src/lib/academy/progress-store";
+import { normalizeState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import { peekBranch } from "@bucket-foundation/academy-shared/src/lib/academy/progress-store";
 import { closureOf, graphFromAtoms, planPath, repairMastery, type PrereqGraph } from "../src/lib/academy/prereq-path";
 
 let failures = 0;

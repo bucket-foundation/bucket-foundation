@@ -4,13 +4,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { useAcademy } from "../learn/useAcademy";
-import { pickLevel, type Depth } from "@/lib/academy/engine";
-import type { Rating } from "@/lib/academy/fsrs";
+import { pickLevel, type Depth } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import type { Rating } from "@bucket-foundation/academy-shared/src/lib/academy/fsrs";
 import { deckLabel } from "@/lib/academy/corpus-client";
 import Lesson from "./Lesson";
 import Drill from "./Drill";
 import PracticePanel from "../practice/PracticePanel";
-import { BTN_PRIMARY, BTN_SECONDARY, ErrorState, LoadingState } from "@/components/ui";
+import { BTN_PRIMARY, BTN_SECONDARY, ErrorState, LoadingState } from "@bucket-foundation/academy-shared/src/components/ui";
 
 export default function AtomView({ branch, atomId }: { branch: string; atomId: string }) {
   const a = useAcademy(branch);

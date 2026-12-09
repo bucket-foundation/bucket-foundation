@@ -7,10 +7,10 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { useAcademy } from "../learn/useAcademy";
 import { Diagnostic, type DiagnosticItem, type Placement } from "@/lib/academy/diagnostic";
-import { pickLevel } from "@/lib/academy/engine";
+import { pickLevel } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { deckLabel } from "@/lib/academy/corpus-client";
 import { newEventId, sendLearnEvent } from "@/lib/academy/events-client";
-import { BTN_PRIMARY, BTN_SECONDARY, ErrorState, LoadingState } from "@/components/ui";
+import { BTN_PRIMARY, BTN_SECONDARY, ErrorState, LoadingState } from "@bucket-foundation/academy-shared/src/components/ui";
 
 const SLOW_MS = 45_000;
 type Step = "intro" | "ask" | "done";

@@ -1,9 +1,9 @@
 import type { NextRequest, NextResponse } from "next/server";
-import { canonicalDeckUrl, deckRoot } from "@/lib/academy/deck-root";
+import { canonicalDeckUrl, deckRoot } from "@bucket-foundation/academy-shared/src/lib/academy/deck-root";
 import { NextResponse as Res } from "next/server";
 import { json, langCorpus, preflight } from "@/lib/academy/groups-server";
-import { deckDate } from "@/lib/academy/flag-tiles";
-import { shiftBoard } from "@/lib/academy/shift";
+import { deckDate } from "@bucket-foundation/academy-shared/src/lib/academy/flag-tiles";
+import { shiftBoard } from "@bucket-foundation/academy-shared/src/lib/academy/shift";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

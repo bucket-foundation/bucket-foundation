@@ -7,9 +7,9 @@ import type { NodeData } from "./types";
 import { useAcademy } from "../learn/useAcademy";
 import Lesson from "../learn/Lesson";
 import Drill from "../learn/Drill";
-import { pickLevel, type Depth } from "@/lib/academy/engine";
-import type { Rating } from "@/lib/academy/fsrs";
-import { BTN_SECONDARY, LoadingState } from "@/components/ui";
+import { pickLevel, type Depth } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import type { Rating } from "@bucket-foundation/academy-shared/src/lib/academy/fsrs";
+import { BTN_SECONDARY, LoadingState } from "@bucket-foundation/academy-shared/src/components/ui";
 
 function AtomLearn({ branch, atomId }: { branch: string; atomId: string }) {
   const a = useAcademy(branch);

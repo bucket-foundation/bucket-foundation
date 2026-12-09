@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { buildEncompassingMap, grade, masteryFor, normalizeState, pickLevel, route, summary, withLeverage, type Atom, type EngineState } from "@academy/engine";
-import type { Rating } from "@academy/fsrs";
+import { buildEncompassingMap, grade, masteryFor, normalizeState, pickLevel, route, summary, withLeverage, type Atom, type EngineState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import type { Rating } from "@bucket-foundation/academy-shared/src/lib/academy/fsrs";
 import { InlineMath, Tex } from "@/components/math/InlineMath";
 import type { Api } from "../api";
 import { href } from "../router";

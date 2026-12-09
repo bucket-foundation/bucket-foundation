@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import SliceCircle from "./SliceCircle";
 import { ERAS, SPACE_VIEWS, eraOf, type SpaceView } from "@/lib/research-os/solvability-space";
 import { branchColor, solvabilityGuides, solvabilityLayout, visibleRows } from "@/lib/research-os/solvability-scene";
-import { PageHeader, Panel } from "@/components/ui";
+import { PageHeader, Panel } from "@bucket-foundation/academy-shared/src/components/ui";
 import {
   BRANCHES,
   MINT_HINT,

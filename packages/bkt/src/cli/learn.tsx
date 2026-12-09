@@ -5,7 +5,7 @@ import type { LearnBackend } from "../core/backend";
 import { LearnError, type PublicQuestion, type QuizOutcome, type ReviewCard } from "../core/learn";
 import type { Rating } from "../grade";
 import type { PackDeck } from "../pack/export";
-import type { Atom } from "../../../../src/lib/academy/engine";
+import type { Atom } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
 import { jsonLine, textRows } from "./out";
 import { CancelledError, NoDataError, UsageError } from "./run";
 import { EXIT, type CommandSpec } from "./table";

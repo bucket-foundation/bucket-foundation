@@ -1,4 +1,4 @@
-import type { SaveResult } from "@/lib/academy/lang-client";
+import type { SaveResult } from "@bucket-foundation/academy-shared/src/lib/academy/lang-client";
 
 export default function SaveNotice({ state }: { state: SaveResult | "idle" | "saving" }) {
   if (state !== "failed" && state !== "local-only") return null;

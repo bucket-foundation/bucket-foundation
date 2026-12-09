@@ -4,7 +4,7 @@ import { OUTAGE_COPY, isTransientOutage } from "@/lib/research-os/outage";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import type { Quote } from "./types";
-import { BTN_PRIMARY, BTN_SECONDARY } from "@/components/ui";
+import { BTN_PRIMARY, BTN_SECONDARY } from "@bucket-foundation/academy-shared/src/components/ui";
 
 export type ProduceKind = "production" | "extension" | "replication" | "peer_review";
 const KIND_LABEL: Record<ProduceKind, string> = { production: "production", extension: "extension", replication: "replication", peer_review: "peer review" };

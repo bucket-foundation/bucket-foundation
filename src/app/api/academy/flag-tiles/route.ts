@@ -1,8 +1,8 @@
 import type { NextRequest, NextResponse } from "next/server";
-import { canonicalDeckUrl, deckRoot } from "@/lib/academy/deck-root";
+import { canonicalDeckUrl, deckRoot } from "@bucket-foundation/academy-shared/src/lib/academy/deck-root";
 import { NextResponse as Res } from "next/server";
 import { json, langCorpus, preflight } from "@/lib/academy/groups-server";
-import { deckDate, flagTilesDeck, ghosts } from "@/lib/academy/flag-tiles";
+import { deckDate, flagTilesDeck, ghosts } from "@bucket-foundation/academy-shared/src/lib/academy/flag-tiles";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

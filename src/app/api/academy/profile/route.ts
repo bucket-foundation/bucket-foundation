@@ -7,8 +7,8 @@ import {
   profileNamesAllowed,
   unchangedHandle,
   type ProgressRow,
-} from "@/lib/academy/profile";
-import { nameAllowed } from "@/lib/academy/groups-names";
+} from "@bucket-foundation/academy-shared/src/lib/academy/profile";
+import { nameAllowed } from "@bucket-foundation/academy-shared/src/lib/academy/groups-names";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

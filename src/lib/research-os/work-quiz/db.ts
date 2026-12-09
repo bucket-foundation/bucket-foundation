@@ -1,6 +1,6 @@
-import type { Card } from "@/lib/academy/fsrs";
+import type { Card } from "@bucket-foundation/academy-shared/src/lib/academy/fsrs";
 import { graphService, publicService } from "../db";
-import { normalizeSystemsDoc } from "@/lib/academy/lang-systems";
+import { normalizeSystemsDoc } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
 import { systemLanguageCodes, withSystemLanguages } from "./languages";
 import type { QuizQuestion } from "./types";
 import { cardFields } from "./fact";

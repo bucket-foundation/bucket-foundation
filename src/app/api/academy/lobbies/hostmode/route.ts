@@ -1,5 +1,5 @@
 import type { NextRequest, NextResponse } from "next/server";
-import { normalizeDisplayName } from "@/lib/academy/groups";
+import { normalizeDisplayName } from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 import { json, preflight, service } from "@/lib/academy/groups-server";
 import { addPlayer, addScreen, authed, checkLobby, lobbyById, lobbyFail, lobbyState, memberLobby, PLAYERS, SCREENS } from "@/lib/academy/lobbies-server";
 

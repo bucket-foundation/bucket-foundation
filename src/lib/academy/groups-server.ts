@@ -4,10 +4,10 @@ import { verifyRequestUser } from "@/lib/auth/verify";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { DEFAULT_FROM, DEFAULT_NOTIFY_TO } from "@/lib/download/notify";
-import { branchLabel, corpusDir, loadCorpusForBranch } from "./corpus";
+import { branchLabel, corpusDir, loadCorpusForBranch } from "@bucket-foundation/academy-shared/src/lib/academy/corpus";
 import { summariesForGroup } from "./minor-visibility";
 import { graphService } from "../research-os/db";
-import { buildLangCorpus, type LangCorpus } from "./lang-systems";
+import { buildLangCorpus, type LangCorpus } from "@bucket-foundation/academy-shared/src/lib/academy/lang-systems";
 import {
   assembleGroup,
   currentWeek,
@@ -31,7 +31,7 @@ import {
   type GroupRow,
   type MemberRow,
   type MemberSummary,
-} from "./groups";
+} from "@bucket-foundation/academy-shared/src/lib/academy/groups";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
 const ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;

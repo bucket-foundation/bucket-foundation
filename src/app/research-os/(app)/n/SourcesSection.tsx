@@ -4,7 +4,7 @@ import { OUTAGE_COPY, isTransientOutage } from "@/lib/research-os/outage";
 import { useState } from "react";
 import Section from "./Section";
 import type { NodeData, Quote } from "./types";
-import { BTN_PRIMARY } from "@/components/ui";
+import { BTN_PRIMARY } from "@bucket-foundation/academy-shared/src/components/ui";
 
 interface QuoteResponse {
   kind: "quote" | "summary";

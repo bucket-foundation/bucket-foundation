@@ -1,4 +1,4 @@
-import type { ClientEventName, LearnEventProps } from "./events";
+import type { ClientEventName, LearnEventProps } from "@bucket-foundation/academy-shared/src/lib/academy/events";
 
 const API = "/api/academy/event";
 const RETRY_MS = 1500;

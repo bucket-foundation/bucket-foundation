@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { buildEncompassingMap, grade, mergeState, normalizeState, type Atom, type EngineState } from "../src/lib/academy/engine";
-import { corpusAtomsVersion } from "../src/lib/academy/replay";
+import { buildEncompassingMap, grade, mergeState, normalizeState, type Atom, type EngineState } from "@bucket-foundation/academy-shared/src/lib/academy/engine";
+import { corpusAtomsVersion } from "@bucket-foundation/academy-shared/src/lib/academy/replay";
 import { createReviewLogHandlers, type AppendRow, type StoredReview } from "../src/lib/academy/review-log-server";
-import { OUTBOX_CAP, OUTBOX_KEY, createReviewSync, heldAction, type Fetcher, type ReviewEvent, type ReviewSync } from "../src/lib/academy/review-sync";
+import { OUTBOX_CAP, OUTBOX_KEY, createReviewSync, heldAction, type Fetcher, type ReviewEvent, type ReviewSync } from "@bucket-foundation/academy-shared/src/lib/academy/review-sync";
 
 const BRANCH = "01-mathematics";
 const ATOMS = [

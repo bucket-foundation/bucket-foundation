@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { NextRequest, NextResponse } from "next/server";
-import { SESSION_COOKIE_MAX_AGE_SECONDS, persistentCookie, sessionCookieOptions } from "../src/lib/supabase/cookie-options";
+import { SESSION_COOKIE_MAX_AGE_SECONDS, persistentCookie, sessionCookieOptions } from "@bucket-foundation/academy-shared/src/lib/supabase/cookie-options";
 import { updateSession } from "../src/lib/supabase/session";
 
 const SUPA = "http://127.0.0.1:54321";

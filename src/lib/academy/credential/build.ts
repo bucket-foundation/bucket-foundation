@@ -1,6 +1,6 @@
-import type { PublicProfile } from "../profile";
-import type { BranchSummary, ConceptSignal } from "../mastery";
-import { loadCorpusForBranch } from "../corpus";
+import type { PublicProfile } from "@bucket-foundation/academy-shared/src/lib/academy/profile";
+import type { BranchSummary, ConceptSignal } from "@bucket-foundation/academy-shared/src/lib/academy/mastery";
+import { loadCorpusForBranch } from "@bucket-foundation/academy-shared/src/lib/academy/corpus";
 import {
   ISSUER_ID,
   ISSUER_NAME,

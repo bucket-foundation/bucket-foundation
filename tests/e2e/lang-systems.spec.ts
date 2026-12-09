@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { BAND_FAIL } from "../../src/lib/academy/placement-cefr";
+import { BAND_FAIL } from "@bucket-foundation/academy-shared/src/lib/academy/placement-cefr";
 
 const MAIL = process.env.E2E_MAIL_URL || "http://127.0.0.1:54324";
 const email = `e2e-lang-${Date.now()}@bucket.local`;
