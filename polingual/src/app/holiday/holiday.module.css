@@ -1,8 +1,0 @@
-.bar{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:10px 16px 14px;background:linear-gradient(90deg,var(--pl-tyrian-deep),var(--pl-tyrian) 45%,var(--pl-lapis));color:var(--pl-white);font:var(--pl-type-small);text-align:center;overflow:hidden}
-.bar a{color:var(--pl-white);font-weight:800;text-decoration:none;background:var(--pl-vermilion);box-shadow:0 2px 0 var(--pl-vermilion-deep);padding:4px 12px;border-radius:var(--pl-radius-pill)}
-.bar a:focus-visible{outline:2px solid var(--pl-ochre);outline-offset:2px}
-.lights{position:absolute;left:0;right:0;bottom:0;height:8px;pointer-events:none;background:radial-gradient(circle,var(--pl-ochre) 0 2.5px,transparent 3px) 0 50%/28px 8px repeat-x,radial-gradient(circle,var(--pl-maya) 0 2.5px,transparent 3px) 14px 50%/28px 8px repeat-x;animation:twinkle 2.4s ease-in-out infinite alternate}
-.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,var(--pl-white) 0 1.6px,transparent 2px),radial-gradient(circle,var(--pl-gloss) 0 2.4px,transparent 3px),radial-gradient(circle,var(--pl-white) 0 1px,transparent 1.5px);background-size:120px 120px,200px 200px,70px 70px;background-position:0 0,40px 60px,20px 30px;animation:fall 14s linear infinite;opacity:.85}
-@keyframes twinkle{from{opacity:.55}to{opacity:1}}
-@keyframes fall{to{background-position:30px 120px,80px 260px,40px 100px}}
-@media (prefers-reduced-motion:reduce){.lights,.snow{animation:none}}
