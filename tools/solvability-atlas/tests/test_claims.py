@@ -20,7 +20,7 @@ import scoring
 REPO = HERE.parent.parent
 NEIGHBORS = REPO / "src" / "lib" / "research-os" / "solvability-neighbors-data.json"
 PACKED = REPO / "src" / "lib" / "research-os" / "solvability-records-data.json"
-BASELINE_SOLVED = 1694
+BASELINE_SOLVED = 2560
 
 
 def entry(pid, match="problem", **extra):
@@ -51,6 +51,16 @@ def marked(ledger):
 @pytest.fixture(scope="module")
 def ledger():
     return json.load(open(claims.LEDGERS / "openai-math-2026-10.json"))
+
+
+@pytest.fixture(scope="module")
+def bare():
+    return {n["id"]: n for n in atlas.full_nodes(atlas.load_problems(), atlas.load_bucketmath(), ledger=[])}
+
+
+@pytest.fixture(scope="module")
+def claimed_ids(bare):
+    return {pid for pid in claims.governing(claims.entries()) if bare[pid]["status"] not in ("solved", "partial")}
 
 
 @pytest.fixture(scope="module")
@@ -136,13 +146,17 @@ def test_the_ledger_is_the_hand_map_joined_to_the_catalogue(ledger):
         assert rebuilt == ledger
 
 
-def test_nothing_is_marked_solved_by_the_batch(ledger, nodes):
+def test_nothing_is_marked_solved_by_the_batch(ledger, nodes, bare, claimed_ids):
     by_id = {n["id"]: n for n in nodes}
-    claimed = {pid for pid, rule in claims.governing(claims.entries()).items()}
-    assert claimed and all(by_id[pid]["status"] == claims.CLAIMED and by_id[pid]["solved"] is False and by_id[pid]["resolved"] is None for pid in claimed)
-    assert sum(1 for n in nodes if n["solved"] and n["kind"] != "lean") == BASELINE_SOLVED
-    noted = {e["id"] for e in ledger["claims"]} - claimed
-    assert noted and all(by_id[pid]["status"] in ("open", "partial") for pid in noted)
+    ruled = set(claims.governing(claims.entries()))
+    assert claimed_ids and all(by_id[pid]["status"] == claims.CLAIMED and by_id[pid]["solved"] is False and by_id[pid]["resolved"] is None for pid in claimed_ids)
+    already = ruled - claimed_ids
+    assert all(bare[pid]["status"] in ("solved", "partial") and by_id[pid]["status"] == bare[pid]["status"] and by_id[pid]["resolved"] == bare[pid]["resolved"] for pid in already)
+    assert sum(1 for n in nodes if n["solved"] and n["kind"] != "lean") == sum(1 for n in bare.values() if n["solved"] and n["kind"] != "lean") == BASELINE_SOLVED
+    unconfirmed = {e["id"] for e in claims.entries() if e["confirmation"] is None}
+    assert all(not by_id[pid]["solved"] or bare[pid]["solved"] for pid in unconfirmed)
+    noted = {e["id"] for e in ledger["claims"]} - ruled
+    assert noted and all(by_id[pid]["status"] == bare[pid]["status"] != claims.CLAIMED for pid in noted)
 
 
 def test_the_committed_neighbour_data_carries_the_claimed_status_and_the_same_solved_set(nodes):
@@ -167,16 +181,15 @@ def test_a_claimed_row_is_tested_as_open_by_the_forecast_and_never_settled_by_th
     assert scored["all"]["resolvedInside"] == 0 and scored["auc"] is None
 
 
-def test_packed_records_code_claimed_rows_as_open_and_keep_their_claims(ledger):
+def test_packed_records_code_claimed_rows_as_open_and_keep_their_claims(claimed_ids):
     data = records_all.unpack(json.load(open(PACKED)))
     assert record_schema.row_errors(data) == []
     by_id = {r["id"]: r for r in data["rows"]}
-    governed = claims.governing(claims.entries())
-    assert {r["id"] for r in data["rows"] if r["status"] == claims.CLAIMED} == set(governed)
-    for pid in governed:
+    assert {r["id"] for r in data["rows"] if r["status"] == claims.CLAIMED} == claimed_ids
+    for pid in claimed_ids:
         r = by_id[pid]
         assert r["coding"] == "open" and r["zone"] != "solved" and r["resolved"] is None
-    assert {r["id"] for r in data["rows"] if r.get("claims")} == {e["id"] for e in ledger["claims"]}
+    assert {r["id"] for r in data["rows"] if r.get("claims")} == {e["id"] for e in claims.entries()}
     bad = json.loads(json.dumps(data))
     row = next(r for r in bad["rows"] if r["status"] == claims.CLAIMED)
     row["claims"] = []
@@ -195,7 +208,7 @@ def test_hand_records_carry_their_ledger_entries_and_validate():
         assert rec.get("claims", []) == claims.record_claims(rec["id"], items)
         assert record_schema.errors(rec) == []
         with_claims += "claims" in rec
-    assert with_claims == 9
+    assert with_claims == 10
     rec = json.load(open(HERE / "records" / "uniquegames.json"))
     assert rec["resolved"] is None and rec["claims"][0]["match"] == "problem" and rec["claims"][0]["confirmation"] is None
     broken = copy.deepcopy(rec)

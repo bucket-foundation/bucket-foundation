@@ -22,7 +22,7 @@ Two features exist before a resolution. Newer problems have a lower resolved sha
 
 ## Claimed Rows
 
-Resolved means a resolved year in `problems.tsv`. A row with status `claimed` in the claims ledger has no resolved year and counts as open here, the rule in `claims.py`. One catalog problem is claimed today, `uniquegames`, and `backtest.json` lists it under `claimed_counted_open` beside `claims_ledger_sha256`, the SHA-256 of each ledger file read [empirical: tools/solvability-atlas/backtest.json, 2026-10-13, python3 backtest.py].
+Resolved means a resolved year in `problems.tsv`. A row with status `claimed` in the claims ledger has no resolved year and counts as open here, the rule in `claims.py`. Two catalog problems are claimed today, `riemann` and `uniquegames`, and `backtest.json` lists them under `claimed_counted_open` beside `claims_ledger_sha256`, the SHA-256 of each ledger file read [empirical: tools/solvability-atlas/backtest.json, 2026-10-13, python3 backtest.py].
 
 ## Resolved Problems
 

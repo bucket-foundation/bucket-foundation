@@ -365,5 +365,28 @@
  "quality": {
   "status": "full",
   "reason": "15 relevant works of 25 considered, 3642 works with the phrase"
- }
+ },
+ "claims": [
+  {
+   "family": "openai-ym",
+   "family_title": "Existence of pure Yang-Mills theory",
+   "claimant": "OpenAI",
+   "date": "2026-10-26",
+   "source_url": "https://explainx.ai/blog/openai-yang-mills-gross-group-lean-validation-november-2026",
+   "manuscripts": [],
+   "statement": "Claims existence of pure quantum Yang-Mills on R4; the mass gap is not claimed.",
+   "match": "related",
+   "match_note": "The row is the mass gap problem, which the claim leaves open.",
+   "formal": {
+    "exists": false,
+    "scope": "none",
+    "statement": null,
+    "url": null,
+    "note": "Lean code published by the Gross working group on 2026-11-10."
+   },
+   "confirmation": null,
+   "withdrawn": null,
+   "batch": "news-2026-12"
+  }
+ ]
 }

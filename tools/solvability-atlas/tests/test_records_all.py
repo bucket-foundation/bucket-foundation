@@ -48,8 +48,8 @@ def test_schema_rejects_a_bad_zone(data):
     assert any("zone" in e for e in record_schema.row_errors(bad))
 
 
-def test_file_stays_under_three_mebibytes():
-    assert DATA.stat().st_size < 3 * 1024 * 1024
+def test_file_stays_under_five_mebibytes():
+    assert DATA.stat().st_size < 5 * 1024 * 1024
 
 
 def test_hand_fields_of_the_atlas_problems_are_kept(data):

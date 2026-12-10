@@ -1,13 +1,13 @@
 {
  "schema": "bucket.solvability-atlas.forecast/v1",
  "cutoff": 2015,
- "built": "2026-10-08",
+ "built": "2026-12-10",
  "model": "BAAI/bge-small-en-v1.5",
  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
  "k": 50,
- "input_hash": "043f8923e4087cb2b6ef34b0d4e9e4759d7ae9db3339096e9dfb69070a872230",
- "solved": 213,
- "threshold_bounded": 16,
+ "input_hash": "bc0fba0d59d9acd7a26a49dd64bb751f7f8cdf9898718a1617ccbf51307027ff",
+ "solved": 219,
+ "threshold_bounded": 23,
  "threshold": 0.639,
  "rows": [
   {
@@ -123,9 +123,9 @@
    "branch": "chemistry",
    "posed": 1835,
    "words": 196,
-   "reach": 0.604,
+   "reach": 0.652,
    "bounded": false,
-   "zone": "outside"
+   "zone": "inside"
   },
   {
    "id": "circadian",
@@ -150,9 +150,9 @@
    "branch": "mathematics",
    "posed": 1937,
    "words": 193,
-   "reach": 0.754,
-   "bounded": false,
-   "zone": "inside"
+   "reach": 0.761,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "consciousness",
@@ -816,7 +816,7 @@
    "branch": "mind",
    "posed": 2005,
    "words": 21,
-   "reach": 0.617,
+   "reach": 0.615,
    "bounded": true,
    "zone": "outside"
   },
@@ -1176,7 +1176,7 @@
    "branch": "physics",
    "posed": 2005,
    "words": 18,
-   "reach": 0.643,
+   "reach": 0.644,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1203,7 +1203,7 @@
    "branch": "physics",
    "posed": 2005,
    "words": 21,
-   "reach": 0.6,
+   "reach": 0.603,
    "bounded": true,
    "zone": "outside"
   },
@@ -1536,7 +1536,7 @@
    "branch": "information",
    "posed": 1977,
    "words": 163,
-   "reach": 0.695,
+   "reach": 0.7,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1545,7 +1545,7 @@
    "branch": "mathematics",
    "posed": 1958,
    "words": 87,
-   "reach": 0.785,
+   "reach": 0.794,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1563,7 +1563,7 @@
    "branch": "mathematics",
    "posed": 2008,
    "words": 19,
-   "reach": 0.816,
+   "reach": 0.821,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1572,7 +1572,7 @@
    "branch": "mathematics",
    "posed": 1984,
    "words": 87,
-   "reach": 0.791,
+   "reach": 0.802,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1586,6 +1586,33 @@
    "zone": "inside"
   },
   {
+   "id": "fc-erdosproblems-1169-hajnal-under-ch",
+   "branch": "mathematics",
+   "posed": 1971,
+   "words": 19,
+   "reach": 0.791,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-erdosproblems-118-larson",
+   "branch": "mathematics",
+   "posed": 2000,
+   "words": 35,
+   "reach": 0.766,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-erdosproblems-1211-erdos-1211",
+   "branch": "mathematics",
+   "posed": 1980,
+   "words": 79,
+   "reach": 0.788,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
    "id": "fc-erdosproblems-1214-erdos-1214",
    "branch": "mathematics",
    "posed": 1988,
@@ -1595,11 +1622,29 @@
    "zone": "inside"
   },
   {
+   "id": "fc-erdosproblems-1219-erdos-1219",
+   "branch": "mathematics",
+   "posed": 1971,
+   "words": 74,
+   "reach": 0.821,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-erdosproblems-1220-erdos-1220",
+   "branch": "mathematics",
+   "posed": 1971,
+   "words": 109,
+   "reach": 0.785,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
    "id": "fc-erdosproblems-123-erdos-123-powers-2-3",
    "branch": "mathematics",
    "posed": 1992,
    "words": 94,
-   "reach": 0.809,
+   "reach": 0.814,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1608,7 +1653,7 @@
    "branch": "mathematics",
    "posed": 1997,
    "words": 67,
-   "reach": 0.8,
+   "reach": 0.808,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1617,7 +1662,7 @@
    "branch": "mathematics",
    "posed": 1984,
    "words": 136,
-   "reach": 0.789,
+   "reach": 0.795,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1626,16 +1671,16 @@
    "branch": "mathematics",
    "posed": 1973,
    "words": 95,
-   "reach": 0.816,
-   "bounded": true,
-   "zone": "undecided"
+   "reach": 0.825,
+   "bounded": false,
+   "zone": "inside"
   },
   {
    "id": "fc-erdosproblems-19-erdos-19",
    "branch": "mathematics",
    "posed": 1972,
    "words": 16,
-   "reach": 0.765,
+   "reach": 0.779,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1644,7 +1689,7 @@
    "branch": "mathematics",
    "posed": 1975,
    "words": 179,
-   "reach": 0.801,
+   "reach": 0.811,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1662,9 +1707,18 @@
    "branch": "mathematics",
    "posed": 1980,
    "words": 85,
-   "reach": 0.781,
-   "bounded": false,
-   "zone": "inside"
+   "reach": 0.782,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-erdosproblems-360-erdos-360",
+   "branch": "mathematics",
+   "posed": 1980,
+   "words": 80,
+   "reach": 0.789,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "fc-erdosproblems-384-erdos-384",
@@ -1680,7 +1734,16 @@
    "branch": "mathematics",
    "posed": 1980,
    "words": 37,
-   "reach": 0.813,
+   "reach": 0.816,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-erdosproblems-446-erdos-446",
+   "branch": "mathematics",
+   "posed": 1986,
+   "words": 164,
+   "reach": 0.738,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1689,7 +1752,7 @@
    "branch": "mathematics",
    "posed": 1961,
    "words": 75,
-   "reach": 0.784,
+   "reach": 0.791,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1707,7 +1770,7 @@
    "branch": "mathematics",
    "posed": 1962,
    "words": 59,
-   "reach": 0.763,
+   "reach": 0.768,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1725,7 +1788,52 @@
    "branch": "mathematics",
    "posed": 1987,
    "words": 43,
-   "reach": 0.75,
+   "reach": 0.757,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-erdosproblems-504-erdos-504",
+   "branch": "mathematics",
+   "posed": 1960,
+   "words": 11,
+   "reach": 0.799,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-erdosproblems-504-erdos-504-endpoint",
+   "branch": "mathematics",
+   "posed": 1960,
+   "words": 14,
+   "reach": 0.8,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-erdosproblems-504-erdos-504-sendov",
+   "branch": "mathematics",
+   "posed": 1995,
+   "words": 106,
+   "reach": 0.755,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-erdosproblems-504-erdos-504-szekeres-lower",
+   "branch": "mathematics",
+   "posed": 1941,
+   "words": 23,
+   "reach": 0.757,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-erdosproblems-504-erdos-504-szekeres-upper",
+   "branch": "mathematics",
+   "posed": 1941,
+   "words": 76,
+   "reach": 0.776,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1743,16 +1851,25 @@
    "branch": "mathematics",
    "posed": 1966,
    "words": 84,
-   "reach": 0.77,
-   "bounded": true,
-   "zone": "undecided"
+   "reach": 0.826,
+   "bounded": false,
+   "zone": "inside"
   },
   {
    "id": "fc-erdosproblems-595-erdos-595",
    "branch": "mathematics",
    "posed": 1987,
    "words": 31,
-   "reach": 0.822,
+   "reach": 0.829,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-erdosproblems-601-erdos-hajnal-milner-1970",
+   "branch": "mathematics",
+   "posed": 1970,
+   "words": 27,
+   "reach": 0.781,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1761,16 +1878,43 @@
    "branch": "mathematics",
    "posed": 1999,
    "words": 43,
-   "reach": 0.797,
+   "reach": 0.812,
    "bounded": true,
    "zone": "undecided"
+  },
+  {
+   "id": "fc-erdosproblems-636-erdos-636",
+   "branch": "mathematics",
+   "posed": 1993,
+   "words": 69,
+   "reach": 0.815,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-erdosproblems-733-erdos-733",
+   "branch": "mathematics",
+   "posed": 1981,
+   "words": 110,
+   "reach": 0.777,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-erdosproblems-735-erdos-735",
+   "branch": "mathematics",
+   "posed": 1981,
+   "words": 103,
+   "reach": 0.769,
+   "bounded": false,
+   "zone": "inside"
   },
   {
    "id": "fc-erdosproblems-803-erdos-803",
    "branch": "mathematics",
    "posed": 1970,
    "words": 117,
-   "reach": 0.785,
+   "reach": 0.794,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1779,16 +1923,25 @@
    "branch": "mathematics",
    "posed": 1977,
    "words": 86,
-   "reach": 0.8,
-   "bounded": false,
-   "zone": "inside"
+   "reach": 0.805,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-erdosproblems-808-erdos-808",
+   "branch": "mathematics",
+   "posed": 1983,
+   "words": 165,
+   "reach": 0.821,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "fc-erdosproblems-814-erdos-814",
    "branch": "mathematics",
    "posed": 1991,
    "words": 102,
-   "reach": 0.824,
+   "reach": 0.83,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1802,13 +1955,31 @@
    "zone": "inside"
   },
   {
+   "id": "fc-erdosproblems-864-erdos-864",
+   "branch": "mathematics",
+   "posed": 1991,
+   "words": 101,
+   "reach": 0.817,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
    "id": "fc-erdosproblems-871-erdos-871",
    "branch": "mathematics",
    "posed": 1988,
    "words": 117,
-   "reach": 0.759,
+   "reach": 0.764,
    "bounded": true,
    "zone": "undecided"
+  },
+  {
+   "id": "fc-erdosproblems-875-erdos-875",
+   "branch": "mathematics",
+   "posed": 1998,
+   "words": 123,
+   "reach": 0.813,
+   "bounded": false,
+   "zone": "inside"
   },
   {
    "id": "fc-erdosproblems-894-erdos-894",
@@ -1833,16 +2004,34 @@
    "branch": "mathematics",
    "posed": 1975,
    "words": 103,
-   "reach": 0.816,
+   "reach": 0.823,
    "bounded": true,
    "zone": "undecided"
+  },
+  {
+   "id": "fc-erdosproblems-934-erdos-934",
+   "branch": "mathematics",
+   "posed": 1988,
+   "words": 83,
+   "reach": 0.797,
+   "bounded": false,
+   "zone": "inside"
   },
   {
    "id": "fc-erdosproblems-944-erdos-944-dirac-conjecture",
    "branch": "mathematics",
    "posed": 1970,
    "words": 36,
-   "reach": 0.785,
+   "reach": 0.805,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-erdosproblems-957-erdos-957",
+   "branch": "mathematics",
+   "posed": 1990,
+   "words": 78,
+   "reach": 0.79,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1851,7 +2040,16 @@
    "branch": "mathematics",
    "posed": 1947,
    "words": 73,
-   "reach": 0.809,
+   "reach": 0.818,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-greensopenproblems-91-green-91",
+   "branch": "mathematics",
+   "posed": 1988,
+   "words": 113,
+   "reach": 0.761,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1860,7 +2058,7 @@
    "branch": "mathematics",
    "posed": 2013,
    "words": 13,
-   "reach": 0.795,
+   "reach": 0.796,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1869,43 +2067,25 @@
    "branch": "mathematics",
    "posed": 1852,
    "words": 23,
-   "reach": 0.791,
+   "reach": 0.794,
    "bounded": true,
    "zone": "undecided"
-  },
-  {
-   "id": "fc-millennium-bsd-weak-birch-swinnerton-dyer-conjecture",
-   "branch": "mathematics",
-   "posed": 1965,
-   "words": 8,
-   "reach": 0.815,
-   "bounded": true,
-   "zone": "undecided"
-  },
-  {
-   "id": "fc-millennium-bsd-weak-birch-swinnerton-dyer-conjecture-rat",
-   "branch": "mathematics",
-   "posed": 1965,
-   "words": 13,
-   "reach": 0.83,
-   "bounded": false,
-   "zone": "inside"
   },
   {
    "id": "fc-millennium-navierstokes-navier-stokes-breakdown-periodic",
    "branch": "mathematics",
    "posed": 2000,
    "words": 19,
-   "reach": 0.685,
-   "bounded": false,
-   "zone": "inside"
+   "reach": 0.691,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "fc-millennium-navierstokes-navier-stokes-breakdown-r3",
    "branch": "mathematics",
    "posed": 2000,
    "words": 19,
-   "reach": 0.68,
+   "reach": 0.683,
    "bounded": true,
    "zone": "undecided"
   },
@@ -1931,8 +2111,8 @@
    "id": "fc-millennium-poincare-poincare-conjecture-smooth-dimension-fou",
    "branch": "mathematics",
    "posed": 1904,
-   "words": 16,
-   "reach": 0.794,
+   "words": 62,
+   "reach": 0.786,
    "bounded": false,
    "zone": "inside"
   },
@@ -1950,9 +2130,9 @@
    "branch": "mathematics",
    "posed": 1904,
    "words": 33,
-   "reach": 0.806,
-   "bounded": false,
-   "zone": "inside"
+   "reach": 0.814,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "fc-millennium-pvsnp-p-ne-np",
@@ -1967,10 +2147,10 @@
    "id": "fc-millennium-riemannhypothesis-generalized-riemann-hypothesis",
    "branch": "mathematics",
    "posed": 1884,
-   "words": 26,
-   "reach": 0.771,
-   "bounded": false,
-   "zone": "inside"
+   "words": 50,
+   "reach": 0.765,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "fc-millennium-riemannhypothesis-riemannhypothesis",
@@ -1986,7 +2166,7 @@
    "branch": "mathematics",
    "posed": 1958,
    "words": 12,
-   "reach": 0.789,
+   "reach": 0.819,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2000,11 +2180,29 @@
    "zone": "inside"
   },
   {
+   "id": "fc-oeis-212496-conjecture-4",
+   "branch": "mathematics",
+   "posed": 2012,
+   "words": 38,
+   "reach": 0.811,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-oeis-240088-conjecture",
+   "branch": "mathematics",
+   "posed": 2009,
+   "words": 13,
+   "reach": 0.831,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
    "id": "fc-openquantumproblems-35-ame-4-2-not-exists",
    "branch": "physics",
    "posed": 2000,
    "words": 14,
-   "reach": 0.75,
+   "reach": 0.756,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2013,7 +2211,7 @@
    "branch": "physics",
    "posed": 2012,
    "words": 17,
-   "reach": 0.788,
+   "reach": 0.789,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2022,7 +2220,25 @@
    "branch": "mathematics",
    "posed": 1924,
    "words": 59,
-   "reach": 0.793,
+   "reach": 0.797,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-paper-bollobaseldridgecatlinconjecture-bollobas-eldridge-cat",
+   "branch": "mathematics",
+   "posed": 1978,
+   "words": 35,
+   "reach": 0.82,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-paper-bollobaseldridgecatlinconjecture-bollobas-eldridge-cat-2",
+   "branch": "mathematics",
+   "posed": 1978,
+   "words": 15,
+   "reach": 0.781,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2031,9 +2247,153 @@
    "branch": "mathematics",
    "posed": 1973,
    "words": 26,
-   "reach": 0.788,
+   "reach": 0.793,
    "bounded": true,
    "zone": "undecided"
+  },
+  {
+   "id": "fc-paper-manickammiklossinghiconjecture-manickam-miklos-singhi",
+   "branch": "mathematics",
+   "posed": 1988,
+   "words": 70,
+   "reach": 0.85,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-paper-manickammiklossinghiconjecture-manickam-miklos-singhi-2",
+   "branch": "mathematics",
+   "posed": 2015,
+   "words": 30,
+   "reach": 0.819,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-paper-manickammiklossinghiconjecture-manickam-miklos-singhi-3",
+   "branch": "mathematics",
+   "posed": 2014,
+   "words": 11,
+   "reach": 0.839,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-paper-onetwothreeconjecture-one-two-three-conjecture-one-to",
+   "branch": "mathematics",
+   "posed": 2010,
+   "words": 10,
+   "reach": 0.79,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-paper-onetwothreeconjecture-one-two-three-conjecture-one-to-2",
+   "branch": "mathematics",
+   "posed": 2007,
+   "words": 16,
+   "reach": 0.786,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-wikipedia-alonsaksseymourconjecture-alon-saks-seymour-conjec-2",
+   "branch": "mathematics",
+   "posed": 1971,
+   "words": 33,
+   "reach": 0.806,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-alonsaksseymourconjecture-alon-saks-seymour-conjec-3",
+   "branch": "mathematics",
+   "posed": 2012,
+   "words": 29,
+   "reach": 0.806,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-wikipedia-artintitsgroup-spherical-torsion-free",
+   "branch": "mathematics",
+   "posed": 1972,
+   "words": 15,
+   "reach": 0.761,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-bergefulkersonconjecture-berge-fulkerson-conjectur-3",
+   "branch": "mathematics",
+   "posed": 1994,
+   "words": 28,
+   "reach": 0.893,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-wikipedia-bergefulkersonconjecture-berge-fulkerson-conjectur-4",
+   "branch": "mathematics",
+   "posed": 1891,
+   "words": 32,
+   "reach": 0.887,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-wikipedia-boonehigmanconjecture-boone-higman-characterizatio",
+   "branch": "mathematics",
+   "posed": 1974,
+   "words": 48,
+   "reach": 0.737,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-boonehigmanconjecture-boone-higman-conjecture",
+   "branch": "mathematics",
+   "posed": 1973,
+   "words": 70,
+   "reach": 0.752,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-brauerkbconjecture-brauer-feit-quadratic-bound",
+   "branch": "mathematics",
+   "posed": 1959,
+   "words": 31,
+   "reach": 0.766,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-brauerkbconjecture-brauer-kb-conjecture",
+   "branch": "mathematics",
+   "posed": 1946,
+   "words": 33,
+   "reach": 0.791,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-chebyshevbias-littlewood-mod-four-sign-changes",
+   "branch": "mathematics",
+   "posed": 1914,
+   "words": 27,
+   "reach": 0.78,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-collatzconjecture-le-period-collatzshortcut",
+   "branch": "mathematics",
+   "posed": 1993,
+   "words": 30,
+   "reach": 0.775,
+   "bounded": false,
+   "zone": "inside"
   },
   {
    "id": "fc-wikipedia-dedekindnumber-m-eq-kisielewiczformula",
@@ -2041,6 +2401,132 @@
    "posed": 1988,
    "words": 57,
    "reach": 0.79,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-wikipedia-ellipticdivisibilitysequence-einsiedler-everest-wa",
+   "branch": "mathematics",
+   "posed": 2001,
+   "words": 51,
+   "reach": 0.789,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-ellipticdivisibilitysequence-silverman-eds-primiti",
+   "branch": "mathematics",
+   "posed": 1988,
+   "words": 30,
+   "reach": 0.798,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-eswarathasanlevineconjecture-eswarathasan-levine-h",
+   "branch": "mathematics",
+   "posed": 1991,
+   "words": 11,
+   "reach": 0.832,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-eswarathasanlevineconjecture-eswarathasan-levine-h-2",
+   "branch": "mathematics",
+   "posed": 1991,
+   "words": 12,
+   "reach": 0.848,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-eswarathasanlevineconjecture-eswarathasan-levine-t",
+   "branch": "mathematics",
+   "posed": 1991,
+   "words": 32,
+   "reach": 0.785,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-hajosconjecture-hajos-conjecture",
+   "branch": "mathematics",
+   "posed": 1961,
+   "words": 50,
+   "reach": 0.815,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-wikipedia-hajosconjecture-hajos-conjecture-catlin",
+   "branch": "mathematics",
+   "posed": 1979,
+   "words": 10,
+   "reach": 0.806,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-wikipedia-hedetniemiconjecture-hedetniemi-conjecture",
+   "branch": "mathematics",
+   "posed": 1966,
+   "words": 60,
+   "reach": 0.838,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-wikipedia-hedetniemiconjecture-hedetniemi-conjecture-el-zaha",
+   "branch": "mathematics",
+   "posed": 1985,
+   "words": 44,
+   "reach": 0.828,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-wikipedia-hyperperfectnumber-mccranie-odd-hyperperfect-conje",
+   "branch": "mathematics",
+   "posed": 2000,
+   "words": 31,
+   "reach": 0.827,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-lineararboricityconjecture-linear-arboricity-conje-4",
+   "branch": "mathematics",
+   "posed": 1988,
+   "words": 40,
+   "reach": 0.823,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-wikipedia-lovaszconjecture-lovasz-conjecture",
+   "branch": "mathematics",
+   "posed": 1970,
+   "words": 12,
+   "reach": 0.806,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-wikipedia-lovaszconjecture-lovasz-conjecture-babai",
+   "branch": "mathematics",
+   "posed": 1979,
+   "words": 27,
+   "reach": 0.794,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-wikipedia-lovaszconjecture-lovasz-conjecture-dense",
+   "branch": "mathematics",
+   "posed": 2014,
+   "words": 52,
+   "reach": 0.779,
    "bounded": false,
    "zone": "inside"
   },
@@ -2058,16 +2544,52 @@
    "branch": "mathematics",
    "posed": 1977,
    "words": 61,
-   "reach": 0.778,
-   "bounded": false,
-   "zone": "inside"
+   "reach": 0.78,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "fc-wikipedia-lovaszplummerconjecture-sheehan-conjecture-thomass",
    "branch": "mathematics",
    "posed": 1998,
    "words": 22,
-   "reach": 0.755,
+   "reach": 0.765,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-maximalprimegap-shanks-maximal-prime-gap-conjectur",
+   "branch": "mathematics",
+   "posed": 1964,
+   "words": 37,
+   "reach": 0.81,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-mersenne-rotkiewicz-infinite-non-wieferich-of-squa",
+   "branch": "mathematics",
+   "posed": 1965,
+   "words": 39,
+   "reach": 0.819,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-meynielconjecture-meyniel-conjecture-scott-sudakov",
+   "branch": "mathematics",
+   "posed": 2011,
+   "words": 43,
+   "reach": 0.815,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-montgomerypaircorrelationconjecture-montgomery-pai",
+   "branch": "mathematics",
+   "posed": 1973,
+   "words": 44,
+   "reach": 0.79,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2081,11 +2603,146 @@
    "zone": "inside"
   },
   {
+   "id": "fc-wikipedia-multivariablemahlermeasure-boyd-mahler-measure-set",
+   "branch": "mathematics",
+   "posed": 1981,
+   "words": 30,
+   "reach": 0.78,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-multivariablemahlermeasure-boyd-mahler-measure-str",
+   "branch": "mathematics",
+   "posed": 1981,
+   "words": 31,
+   "reach": 0.791,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-multivariablemahlermeasure-smyth-three-variable-li",
+   "branch": "mathematics",
+   "posed": 1981,
+   "words": 17,
+   "reach": 0.747,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-niemenmaaconjecture-csorgo-abelian-inner-mapping-c",
+   "branch": "mathematics",
+   "posed": 2007,
+   "words": 55,
+   "reach": 0.749,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-wikipedia-niemenmaaconjecture-niemenmaa-finite-nilpotent-inn",
+   "branch": "mathematics",
+   "posed": 2009,
+   "words": 16,
+   "reach": 0.751,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-noninnerautomorphism-abdollahi-class-two-non-inner",
+   "branch": "mathematics",
+   "posed": 2007,
+   "words": 25,
+   "reach": 0.756,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-noninnerautomorphism-gaschutz-hasnoninneraut-of-ca",
+   "branch": "mathematics",
+   "posed": 1966,
+   "words": 37,
+   "reach": 0.77,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-noninnerautomorphism-gaschutz-non-inner-p-power-au",
+   "branch": "mathematics",
+   "posed": 1966,
+   "words": 21,
+   "reach": 0.773,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-postcorrespondenceproblem-pcp-ge-five-undecidable",
+   "branch": "mathematics",
+   "posed": 2015,
+   "words": 19,
+   "reach": 0.784,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-postcorrespondenceproblem-pcp-two-decidable",
+   "branch": "mathematics",
+   "posed": 1982,
+   "words": 14,
+   "reach": 0.79,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-postcorrespondenceproblem-pcp-undecidable",
+   "branch": "mathematics",
+   "posed": 1946,
+   "words": 10,
+   "reach": 0.773,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-wikipedia-reconstructionconjecture-edge-reconstruction-conje-2",
+   "branch": "mathematics",
+   "posed": 1972,
+   "words": 44,
+   "reach": 0.771,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-wikipedia-reconstructionconjecture-edge-reconstruction-conje-3",
+   "branch": "mathematics",
+   "posed": 1977,
+   "words": 40,
+   "reach": 0.778,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-refactorablenumber-no-three-consecutive-refactorab",
+   "branch": "mathematics",
+   "posed": 2002,
+   "words": 10,
+   "reach": 0.805,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-wikipedia-refactorablenumber-refactorable-hasdensity-zero",
+   "branch": "mathematics",
+   "posed": 1990,
+   "words": 9,
+   "reach": 0.789,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
    "id": "fc-wikipedia-riemannzetavalues-exists-irrational-of-five-seven",
    "branch": "mathematics",
    "posed": 2001,
    "words": 31,
-   "reach": 0.751,
+   "reach": 0.756,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2094,7 +2751,7 @@
    "branch": "mathematics",
    "posed": 2000,
    "words": 42,
-   "reach": 0.807,
+   "reach": 0.81,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2103,7 +2760,52 @@
    "branch": "mathematics",
    "posed": 1979,
    "words": 15,
-   "reach": 0.755,
+   "reach": 0.756,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-rowlandsequence-rowland-diff-eq-one-or-prime",
+   "branch": "mathematics",
+   "posed": 2008,
+   "words": 22,
+   "reach": 0.795,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-rowlandsequence-rowland-generates-all-odd-primes",
+   "branch": "mathematics",
+   "posed": 2008,
+   "words": 48,
+   "reach": 0.82,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-seymoursecondneighborhoodconjecture-seymour-second",
+   "branch": "mathematics",
+   "posed": 1990,
+   "words": 32,
+   "reach": 0.813,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-wikipedia-seymoursecondneighborhoodconjecture-seymour-second-3",
+   "branch": "mathematics",
+   "posed": 2001,
+   "words": 23,
+   "reach": 0.808,
+   "bounded": false,
+   "zone": "inside"
+  },
+  {
+   "id": "fc-wikipedia-seymoursecondneighborhoodconjecture-seymour-second-4",
+   "branch": "mathematics",
+   "posed": 2003,
+   "words": 35,
+   "reach": 0.796,
    "bounded": false,
    "zone": "inside"
   },
@@ -2111,8 +2813,8 @@
    "id": "fc-wikipedia-sidorenkoconjecture-sidorenko-conjecture",
    "branch": "mathematics",
    "posed": 1993,
-   "words": 34,
-   "reach": 0.824,
+   "words": 76,
+   "reach": 0.833,
    "bounded": false,
    "zone": "inside"
   },
@@ -2120,10 +2822,10 @@
    "id": "fc-wikipedia-sidorenkoconjecture-sidorenko-conjecture-graphon",
    "branch": "mathematics",
    "posed": 1993,
-   "words": 50,
-   "reach": 0.801,
-   "bounded": false,
-   "zone": "inside"
+   "words": 100,
+   "reach": 0.804,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "fc-wikipedia-sidorenkoconjecture-sidorenko-conjecture-path-blak",
@@ -2135,13 +2837,31 @@
    "zone": "inside"
   },
   {
+   "id": "fc-wikipedia-skewesnumber-littlewood-pi-minus-li-infinite-sign",
+   "branch": "mathematics",
+   "posed": 1914,
+   "words": 22,
+   "reach": 0.768,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-smithnumber-mcdaniel-infinitely-many-smith-numbers",
+   "branch": "mathematics",
+   "posed": 1987,
+   "words": 9,
+   "reach": 0.809,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
    "id": "fc-wikipedia-steinersystem-infinitely-many-steiner-t4",
    "branch": "mathematics",
    "posed": 2014,
    "words": 125,
-   "reach": 0.776,
-   "bounded": false,
-   "zone": "inside"
+   "reach": 0.779,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "fc-wikipedia-steinersystem-infinitely-many-steiner-t5",
@@ -2153,40 +2873,76 @@
    "zone": "inside"
   },
   {
+   "id": "fc-wikipedia-sumneruniversaltournamentconjecture-sumner-conject",
+   "branch": "mathematics",
+   "posed": 1971,
+   "words": 24,
+   "reach": 0.812,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-sumneruniversaltournamentconjecture-sumner-conject-2",
+   "branch": "mathematics",
+   "posed": 2011,
+   "words": 12,
+   "reach": 0.85,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-sumneruniversaltournamentconjecture-sumner-conject-3",
+   "branch": "mathematics",
+   "posed": 2004,
+   "words": 37,
+   "reach": 0.812,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
    "id": "fc-wikipedia-surjunctivegroup-gottschalk-surjunctivity-conjectu",
    "branch": "mathematics",
    "posed": 1973,
-   "words": 27,
-   "reach": 0.765,
-   "bounded": false,
-   "zone": "inside"
+   "words": 56,
+   "reach": 0.754,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-totalcoloringconjecture-total-coloring-conjecture-4",
+   "branch": "mathematics",
+   "posed": 1998,
+   "words": 36,
+   "reach": 0.762,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "fc-wikipedia-transcendental-transcendental-gamma-one-div-four",
    "branch": "mathematics",
    "posed": 1984,
    "words": 14,
-   "reach": 0.767,
-   "bounded": false,
-   "zone": "inside"
+   "reach": 0.771,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "fc-wikipedia-transcendental-transcendental-gamma-one-div-six",
    "branch": "mathematics",
    "posed": 1984,
    "words": 14,
-   "reach": 0.76,
-   "bounded": false,
-   "zone": "inside"
+   "reach": 0.764,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "fc-wikipedia-transcendental-transcendental-gamma-one-div-three",
    "branch": "mathematics",
    "posed": 1984,
    "words": 14,
-   "reach": 0.771,
-   "bounded": false,
-   "zone": "inside"
+   "reach": 0.777,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "fc-wikipedia-transcendental-transcendental-gamma-one-div-two",
@@ -2198,11 +2954,38 @@
    "zone": "inside"
   },
   {
+   "id": "fc-wikipedia-tuzaconjecture-tuza-conjecture",
+   "branch": "mathematics",
+   "posed": 1981,
+   "words": 36,
+   "reach": 0.811,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-tuzaconjecture-tuza-conjecture-haxell",
+   "branch": "mathematics",
+   "posed": 1999,
+   "words": 11,
+   "reach": 0.819,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
+   "id": "fc-wikipedia-untouchablenumber-chen-zhao-untouchable-lower-dens",
+   "branch": "mathematics",
+   "posed": 1973,
+   "words": 32,
+   "reach": 0.79,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
    "id": "fc-wikipedia-vizingconjecture-vizing-conjecture",
    "branch": "mathematics",
    "posed": 1968,
    "words": 25,
-   "reach": 0.804,
+   "reach": 0.814,
    "bounded": false,
    "zone": "inside"
   },
@@ -2211,7 +2994,7 @@
    "branch": "mathematics",
    "posed": 2000,
    "words": 30,
-   "reach": 0.798,
+   "reach": 0.813,
    "bounded": false,
    "zone": "inside"
   },
@@ -2220,7 +3003,7 @@
    "branch": "mathematics",
    "posed": 2012,
    "words": 26,
-   "reach": 0.803,
+   "reach": 0.816,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2247,7 +3030,7 @@
    "branch": "physics",
    "posed": 1950,
    "words": 124,
-   "reach": 0.573,
+   "reach": 0.584,
    "bounded": true,
    "zone": "outside"
   },
@@ -2274,7 +3057,7 @@
    "branch": "mathematics",
    "posed": 1742,
    "words": 124,
-   "reach": 0.752,
+   "reach": 0.759,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2292,7 +3075,7 @@
    "branch": "mathematics",
    "posed": 1893,
    "words": 121,
-   "reach": 0.681,
+   "reach": 0.688,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2310,7 +3093,7 @@
    "branch": "mathematics",
    "posed": 1900,
    "words": 19,
-   "reach": 0.786,
+   "reach": 0.787,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2318,17 +3101,17 @@
    "id": "hilbert-13",
    "branch": "mathematics",
    "posed": 1900,
-   "words": 41,
-   "reach": 0.698,
-   "bounded": false,
-   "zone": "inside"
+   "words": 42,
+   "reach": 0.702,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "hilbert-14",
    "branch": "mathematics",
    "posed": 1900,
    "words": 22,
-   "reach": 0.752,
+   "reach": 0.755,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2346,7 +3129,7 @@
    "branch": "mathematics",
    "posed": 1900,
    "words": 23,
-   "reach": 0.678,
+   "reach": 0.686,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2355,7 +3138,7 @@
    "branch": "mathematics",
    "posed": 1900,
    "words": 14,
-   "reach": 0.728,
+   "reach": 0.732,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2364,7 +3147,7 @@
    "branch": "mathematics",
    "posed": 1900,
    "words": 8,
-   "reach": 0.736,
+   "reach": 0.739,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2382,7 +3165,7 @@
    "branch": "mathematics",
    "posed": 1900,
    "words": 18,
-   "reach": 0.725,
+   "reach": 0.73,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2391,7 +3174,7 @@
    "branch": "mathematics",
    "posed": 1900,
    "words": 9,
-   "reach": 0.731,
+   "reach": 0.733,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2409,7 +3192,7 @@
    "branch": "mathematics",
    "posed": 1900,
    "words": 7,
-   "reach": 0.715,
+   "reach": 0.717,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2418,7 +3201,7 @@
    "branch": "mathematics",
    "posed": 1900,
    "words": 12,
-   "reach": 0.752,
+   "reach": 0.755,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2427,7 +3210,7 @@
    "branch": "mathematics",
    "posed": 1900,
    "words": 6,
-   "reach": 0.672,
+   "reach": 0.682,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2445,9 +3228,9 @@
    "branch": "mathematics",
    "posed": 1900,
    "words": 10,
-   "reach": 0.684,
-   "bounded": false,
-   "zone": "inside"
+   "reach": 0.687,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "hodge",
@@ -2481,16 +3264,16 @@
    "branch": "mathematics",
    "posed": 1939,
    "words": 113,
-   "reach": 0.718,
-   "bounded": false,
-   "zone": "inside"
+   "reach": 0.723,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "langlands",
    "branch": "mathematics",
    "posed": 1967,
    "words": 132,
-   "reach": 0.667,
+   "reach": 0.668,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2589,7 +3372,7 @@
    "branch": "information",
    "posed": 2010,
    "words": 173,
-   "reach": 0.625,
+   "reach": 0.633,
    "bounded": false,
    "zone": "outside"
   },
@@ -2634,7 +3417,7 @@
    "branch": "cosmology",
    "posed": 1930,
    "words": 126,
-   "reach": 0.607,
+   "reach": 0.608,
    "bounded": true,
    "zone": "outside"
   },
@@ -2643,9 +3426,9 @@
    "branch": "mathematics",
    "posed": 1935,
    "words": 44,
-   "reach": 0.732,
-   "bounded": false,
-   "zone": "inside"
+   "reach": 0.739,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "rc-can-a-quantum-system-have-a-ground-state-in-perpetual-motion",
@@ -2733,7 +3516,7 @@
    "branch": "physics",
    "posed": 1990,
    "words": 185,
-   "reach": 0.653,
+   "reach": 0.658,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2742,7 +3525,7 @@
    "branch": "mathematics",
    "posed": 1998,
    "words": 7,
-   "reach": 0.744,
+   "reach": 0.749,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2752,15 +3535,15 @@
    "posed": 1998,
    "words": 45,
    "reach": 0.702,
-   "bounded": false,
-   "zone": "inside"
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "smale-12",
    "branch": "mathematics",
    "posed": 1998,
    "words": 64,
-   "reach": 0.731,
+   "reach": 0.736,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2769,7 +3552,7 @@
    "branch": "mathematics",
    "posed": 1998,
    "words": 52,
-   "reach": 0.742,
+   "reach": 0.749,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2814,7 +3597,7 @@
    "branch": "mathematics",
    "posed": 1998,
    "words": 47,
-   "reach": 0.771,
+   "reach": 0.774,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2832,7 +3615,7 @@
    "branch": "mathematics",
    "posed": 1998,
    "words": 27,
-   "reach": 0.718,
+   "reach": 0.723,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2841,9 +3624,9 @@
    "branch": "mathematics",
    "posed": 1998,
    "words": 33,
-   "reach": 0.748,
-   "bounded": false,
-   "zone": "inside"
+   "reach": 0.75,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "smale-8",
@@ -2886,7 +3669,7 @@
    "branch": "mathematics",
    "posed": 1849,
    "words": 165,
-   "reach": 0.721,
+   "reach": 0.731,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2904,7 +3687,7 @@
    "branch": "mathematics",
    "posed": 1950,
    "words": 89,
-   "reach": 0.727,
+   "reach": 0.73,
    "bounded": false,
    "zone": "inside"
   },
@@ -2949,7 +3732,7 @@
    "branch": "mathematics",
    "posed": 1924,
    "words": 13,
-   "reach": 0.797,
+   "reach": 0.799,
    "bounded": true,
    "zone": "undecided"
   },
@@ -2967,7 +3750,7 @@
    "branch": "mathematics",
    "posed": 1978,
    "words": 64,
-   "reach": 0.793,
+   "reach": 0.806,
    "bounded": false,
    "zone": "inside"
   },
@@ -2976,9 +3759,9 @@
    "branch": "mathematics",
    "posed": 1966,
    "words": 16,
-   "reach": 0.824,
-   "bounded": false,
-   "zone": "inside"
+   "reach": 0.827,
+   "bounded": true,
+   "zone": "undecided"
   },
   {
    "id": "wp-egan-conjecture-sergei-drozdov-2023",
@@ -3030,7 +3813,7 @@
    "branch": "mathematics",
    "posed": 1917,
    "words": 25,
-   "reach": 0.765,
+   "reach": 0.769,
    "bounded": true,
    "zone": "undecided"
   },
@@ -3066,7 +3849,7 @@
    "branch": "mathematics",
    "posed": 1971,
    "words": 39,
-   "reach": 0.774,
+   "reach": 0.78,
    "bounded": true,
    "zone": "undecided"
   },
@@ -3107,6 +3890,15 @@
    "zone": "inside"
   },
   {
+   "id": "wp-stability-of-topological-order-in-three-dimensions-20012026",
+   "branch": "physics",
+   "posed": 2001,
+   "words": 95,
+   "reach": 0.716,
+   "bounded": true,
+   "zone": "undecided"
+  },
+  {
    "id": "wp-telescope-conjecture",
    "branch": "mathematics",
    "posed": 1984,
@@ -3120,9 +3912,9 @@
    "branch": "mathematics",
    "posed": 1950,
    "words": 11,
-   "reach": 0.796,
-   "bounded": true,
-   "zone": "undecided"
+   "reach": 0.798,
+   "bounded": false,
+   "zone": "inside"
   },
   {
    "id": "wp-weibel-s-conjecture-moritz-kerz-florian-strunk-and-georg-tam",
@@ -3165,9 +3957,9 @@
    "branch": "information",
    "posed": 1985,
    "words": 153,
-   "reach": 0.686,
-   "bounded": false,
-   "zone": "inside"
+   "reach": 0.692,
+   "bounded": true,
+   "zone": "undecided"
   }
  ]
 }

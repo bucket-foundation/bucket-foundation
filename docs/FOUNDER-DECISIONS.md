@@ -28,6 +28,10 @@ A ruling given in one session is invisible to every other one. On 2026-09-21 two
 
 | Date | Decision | Asked in | Carried by |
 |---|---|---|---|
+| 2026-12-10 | Release to agents: 122 P3/P4 fixes, 53 P2 beads, 40 critic-under-7 page fixes, 21 Polingual follow-ups without founder review | bucket-quiz | bkt-nuc |
+| 2026-12-10 | Solvability frontier keeps structural closeness as its target; variants of it are studied with the same plots | frontier refresh | bkt-nuc |
+| 2026-12-10 | Frontier instance is the Lean declaration; embedding inputs are chosen by a feature study with linear and nonlinear regression and correlation matrices, written up as the next frontier paper | frontier refresh | bkt-nuc |
+| 2026-12-10 | A full-scope Lean-checked claim counts as solved in the frontier; claim handling stays short of strict | frontier refresh | bkt-nuc |
 | 2026-11-16 | FD-8 direction: Bucket Foundation is the entity of record. Polingual is licensed or spun into a new company that hires. The exact structure waits on counsel | Founder quiz, briefing session | Counsel bead, source-founder |
 | 2026-11-16 | Polingual preorder incentive: founding family, free for life, first 500 families, up to 6 members through Apple Family Sharing | Founder quiz, briefing session | polingual.com founding flow PR |
 | 2026-11-16 | Merge policy: the parent agent merges PRs into dev after the critic passes above 8.0 and CI is green | Founder quiz, briefing session | Agent workflow |

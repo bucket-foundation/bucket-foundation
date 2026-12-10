@@ -278,12 +278,12 @@ def test_committed_intervals_hold_their_point_estimates(committed):
 
 def test_headline_tau_values_are_pinned(committed):
     derived = committed["cross_section"]["derived_tau"]
-    assert {k: round(v["tau"], 3) for k, v in derived.items()} == {"youden": 0.832, "fixed_fpr_0.1": 0.861, "fixed_fpr_0.2": 0.843, "quantile_rule": 0.752, "shipped": 0.762}
-    assert round(derived["youden"]["youden_j"], 3) == 0.254
+    assert {k: round(v["tau"], 3) for k, v in derived.items()} == {"youden": 0.828, "fixed_fpr_0.1": 0.874, "fixed_fpr_0.2": 0.856, "quantile_rule": 0.773, "shipped": 0.791}
+    assert round(derived["youden"]["youden_j"], 3) == 0.182
     held = committed["cross_section"]["held_out_branch_tau"]
     taus = {b["branch"]: round(b["tau"], 3) for b in held["branches"]}
-    assert taus.pop("mathematics") == 0.697 and set(taus.values()) == {0.832}
-    assert round(held["pooled"]["youden_j"]["value"], 3) == 0.141
+    assert taus.pop("mathematics") == 0.697 and set(taus.values()) == {0.828, 0.833}
+    assert round(held["pooled"]["youden_j"]["value"], 3) == 0.122
     assert held["pooled"]["youden_j"]["ci95"][1] < derived["youden"]["youden_j"]
 
 

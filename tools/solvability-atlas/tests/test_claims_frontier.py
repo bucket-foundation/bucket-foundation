@@ -110,11 +110,19 @@ def test_the_frozen_baseline_is_the_classification_of_the_parent_commit(frozen, 
 
 
 def test_the_claimed_status_moves_no_reach_zone_or_class(frozen):
-    now = cf.classify(json.load(open(NEIGHBORS)))
-    assert now["threshold"] == 0.762
-    assert [(r["id"], r["zone"], r["reach"], r["class"], r["group"]) for r in now["rows"]] == [(r["id"], r["zone"], r["reach"], r["class"], r["group"]) for r in frozen]
-    changed = {r["id"] for r, b in zip(now["rows"], frozen) if r["status"] != b["status"]}
-    assert changed == set(claims.governing(claims.entries()))
+    data = json.load(open(NEIGHBORS))
+    now = cf.classify(data)
+    relabelled = json.loads(json.dumps(data))
+    for n in relabelled["nodes"]:
+        if n["status"] == "claimed":
+            n["status"] = "open"
+    bare = cf.classify(relabelled)
+    assert now["threshold"] == bare["threshold"]
+    assert not {n["id"] for n in data["nodes"] if n["status"] == "claimed"} & set(data["solved"])
+    assert [(r["id"], r["zone"], r["reach"], r["class"], r["group"]) for r in now["rows"]] == [(r["id"], r["zone"], r["reach"], r["class"], r["group"]) for r in bare["rows"]]
+    changed = {r["id"] for r, b in zip(now["rows"], bare["rows"]) if r["status"] != b["status"]}
+    assert changed == {n["id"] for n in data["nodes"] if n["status"] == "claimed"}
+    assert all(r["zone"] != "solved" for r in now["rows"] if r["status"] == "claimed")
     assert all(r["status"] != "claimed" for r in frozen)
 
 
