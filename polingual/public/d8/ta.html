@@ -538,8 +538,22 @@ html,body{height:100%!important;overflow:hidden!important}
 #app .wnav a{color:#231F20;text-decoration:none}
 .fx{display:contents}
 .fc a{color:inherit}
-.hd a.q{color:var(--lapis);text-decoration:underline;text-underline-offset:4px;font-weight:800;padding:0 6px}</style><style>small{letter-spacing:0!important;font-family:Nunito,sans-serif!important}</style><style>#app .band{min-height:clamp(150px,25dvh,260px);height:auto;padding-top:clamp(64px,11.5dvh,120px)}</style></head><body>
+.hd a.q{color:var(--lapis);text-decoration:underline;text-underline-offset:4px;font-weight:800;padding:0 6px}</style><style>
+.holi{display:flex;flex:none;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;position:relative;overflow:hidden;padding:8px 14px 13px;background:linear-gradient(90deg,#3A0F2F,#5B1A4A 45%,#26428B);color:#fff;font:700 14px/1.3 Nunito,sans-serif;text-decoration:none;text-align:center;z-index:3}
+.holi[hidden]{display:none}
+.holi b{position:relative;background:#D9381E;box-shadow:0 2px 0 #8E2312;padding:3px 12px;border-radius:999px;font-weight:800}
+.holi span{position:relative}
+.holi::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#fff 0 1.6px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.45) 0 2.4px,transparent 3px);background-size:120px 120px,200px 200px;background-position:0 0,40px 60px;animation:holisnow 14s linear infinite;opacity:.85}
+.holi::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:radial-gradient(circle,#E9A23B 0 2.5px,transparent 3px) 0 50%/28px 8px repeat-x,radial-gradient(circle,#6FB7C2 0 2.5px,transparent 3px) 14px 50%/28px 8px repeat-x;animation:holitw 2.4s ease-in-out infinite alternate}
+html.holiday #dk .hero::after,html.holiday #app .in::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#fff 0 2px,transparent 2.5px),radial-gradient(circle,#C9D3EA 0 3px,transparent 3.5px),radial-gradient(circle,#fff 0 1.2px,transparent 1.7px);background-size:160px 160px,260px 260px,90px 90px;background-position:0 0,70px 110px,30px 40px;animation:holifall 22s linear infinite;opacity:.55;z-index:1}
+@keyframes holisnow{to{background-position:30px 120px,80px 260px}}
+@keyframes holifall{to{background-position:50px 160px,140px 370px,60px 130px}}
+@keyframes holitw{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.holi::before,.holi::after,html.holiday #dk .hero::after,html.holiday #app .in::after{animation:none}}
+</style>
+<style>small{letter-spacing:0!important;font-family:Nunito,sans-serif!important}</style><style>#app .band{min-height:clamp(150px,25dvh,260px);height:auto;padding-top:clamp(64px,11.5dvh,120px)}</style></head><body>
 <div id="app">
+<a class="holi" href="/gift" hidden><span>விடுமுறைப் பரிசு: வாழ்நாள் முழுவதற்குமான ஒரு மொழியைப் பரிசளியுங்கள்</span><b>பரிசுகளைப் பாருங்கள்</b></a>
  <div class="in">
   <a class="top" href="/"><img src="/d8/mark-pl.svg" alt="">polingual</a><span class="wnav"><a class="wtop" href="/ta/word">சொற்கள்</a><a href="/play">விளையாடு</a></span>
   <h1><em>பன்மொழி</em> கற்பவர்களுக்கான மொழிக் கற்றல்.</h1>
@@ -557,6 +571,7 @@ html,body{height:100%!important;overflow:hidden!important}
 </div>
 
 <div id="dk">
+<a class="holi" href="/gift" hidden><span>விடுமுறைப் பரிசு: வாழ்நாள் முழுவதற்குமான ஒரு மொழியைப் பரிசளியுங்கள்</span><b>பரிசுகளைப் பாருங்கள்</b></a>
 <header class="hd"><div class="wrap"><nav aria-label="முதன்மை">
   <a class="brand" href="/"><span class="mark" data-slot="logo"><img src="/d8/mark-pl.svg" alt="Polingual"></span>polingual</a>
   <a class="l" href="/ta/word" data-slot="words">சொற்கள்</a><a class="l" href="/play" data-slot="play">விளையாடு</a><a class="l" href="/support">உதவி</a><select class="lsel" aria-label="Language" onchange="location.href=this.value" style="font:inherit;font-size:inherit;color:inherit;background:transparent;border:0;cursor:pointer;margin-left:12px"><option value="/" lang="en">English</option><option value="/ar" lang="ar">العربية</option><option value="/cs" lang="cs">Čeština</option><option value="/de" lang="de">Deutsch</option><option value="/el" lang="el">Ελληνικά</option><option value="/es" lang="es">Español</option><option value="/fa" lang="fa">فارسی</option><option value="/fi" lang="fi">Suomi</option><option value="/fr" lang="fr">Français</option><option value="/he" lang="he">עברית</option><option value="/hi" lang="hi">हिन्दी</option><option value="/id" lang="id">Bahasa Indonesia</option><option value="/it" lang="it">Italiano</option><option value="/ja" lang="ja">日本語</option><option value="/ko" lang="ko">한국어</option><option value="/nl" lang="nl">Nederlands</option><option value="/pl" lang="pl">Polski</option><option value="/pt" lang="pt">Português</option><option value="/ru" lang="ru">Русский</option><option value="/sv" lang="sv">Svenska</option><option value="/ta" lang="ta" selected>தமிழ்</option><option value="/th" lang="th">ไทย</option><option value="/tr" lang="tr">Türkçe</option><option value="/vi" lang="vi">Tiếng Việt</option><option value="/zh" lang="zh">简体中文</option></select>
@@ -734,4 +749,5 @@ lay();addEventListener("resize",lay);document.fonts.ready.then(lay)})()</script>
 <script>(()=>{const f=()=>document.querySelectorAll(".wd-art").forEach(a=>{const b=a.firstElementChild;if(!a.clientWidth)return;b.style.setProperty("--k",Math.min(a.clientWidth/520,a.clientHeight/1060))});f();addEventListener("resize",f);setTimeout(f,300)})()</script>
 <script>(()=>{const mq=matchMedia("(min-width:680px)");let last=null;const art=()=>document.querySelector("#mb .art")||document.querySelector(".pg .art");const snap=()=>{const a=art();if(a&&a.offsetParent)last=a.getBoundingClientRect()};snap();mq.addEventListener("change",()=>{const a=art();if(!a||!last)return snap();const n=a.getBoundingClientRect();if(!n.width)return snap();const dx=last.left-n.left,dy=last.top-n.top,sx=last.width/n.width,sy=last.height/n.height;a.animate([{transformOrigin:"0 0",transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`},{transformOrigin:"0 0",transform:"none"}],{duration:650,easing:"cubic-bezier(.2,.8,.2,1)"});snap()});addEventListener("resize",()=>{clearTimeout(window.plS);window.plS=setTimeout(snap,120)})})()</script>
 <script>const fit=()=>{const w=hero.clientWidth,h=hero.clientHeight;if(!w)return;const k=w/1920;const H=Math.max(1080,h/k);stage.style.height=H+"px";stage.style.setProperty("--ex",((H-1080)/2)+"px");stage.style.setProperty("--cs",Math.min(1,((H-1080)/2+258)/374).toFixed(3));const k2=Math.min(k,h/1080);stage.style.transform=`translate(${(w-1920*k2)/2}px,${(h-H*k2)/2}px) scale(${k2})`};fit();addEventListener("resize",fit);matchMedia("(max-width:759px),(max-aspect-ratio:5/4)").addEventListener("change",fit)</script>
+<script src="/d8/holiday.js"></script>
 </body></html>

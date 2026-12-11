@@ -13,6 +13,7 @@ enum LangRoute: Hashable {
 struct StudyBand: Hashable {
     let lang: String
     let rank: Int
+    var holiday = false
 }
 
 struct SaveNotice: View {

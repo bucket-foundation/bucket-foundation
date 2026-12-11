@@ -38,19 +38,22 @@ public enum BandStudy {
     }
 
     public static func queue(_ system: LangSystem, lang: String, band: Int, _ corpus: LangCorpus, _ state: EngineState, now: Double, freq: FrequencyRank, heldOut sets: [String: Set<String>] = [:], newLimit: Int = newPerRound, reviewLimit: Int = reviewsPerRound) -> [QueueEntry] {
-        let all = items(system, lang: lang, band: band, corpus, freq: freq, heldOut: sets)
+        queue(items(system, lang: lang, band: band, corpus, freq: freq, heldOut: sets).map(\.item), lang: lang, state, now: now, newLimit: newLimit, reviewLimit: reviewLimit)
+    }
+
+    public static func queue(_ all: [LangItem], lang: String, _ state: EngineState, now: Double, newLimit: Int = newPerRound, reviewLimit: Int = reviewsPerRound) -> [QueueEntry] {
         let card = { (item: LangItem) in state.cards[cardId(lang, item.id)] }
-        let due = all.filter { isStarted(card($0.item)) && (card($0.item)?.due ?? .infinity) <= now }
-            .stableSorted { (card($0.item)?.due ?? 0) < (card($1.item)?.due ?? 0) }
+        let due = all.filter { isStarted(card($0)) && (card($0)?.due ?? .infinity) <= now }
+            .stableSorted { (card($0)?.due ?? 0) < (card($1)?.due ?? 0) }
             .prefix(max(0, reviewLimit))
-            .map { QueueEntry(itemId: $0.item.id, lang: lang, stage: .review) }
-        let fresh = all.filter { !isStarted(card($0.item)) }.prefix(max(0, newLimit))
-            .flatMap { [QueueEntry(itemId: $0.item.id, lang: lang, stage: .intro), QueueEntry(itemId: $0.item.id, lang: lang, stage: .check)] }
+            .map { QueueEntry(itemId: $0.id, lang: lang, stage: .review) }
+        let fresh = all.filter { !isStarted(card($0)) }.prefix(max(0, newLimit))
+            .flatMap { [QueueEntry(itemId: $0.id, lang: lang, stage: .intro), QueueEntry(itemId: $0.id, lang: lang, stage: .check)] }
         if due.isEmpty && fresh.isEmpty {
-            return all.filter { isStarted(card($0.item)) }
-                .stableSorted { FSRS().mastery(card($0.item)!) < FSRS().mastery(card($1.item)!) }
+            return all.filter { isStarted(card($0)) }
+                .stableSorted { FSRS().mastery(card($0)!) < FSRS().mastery(card($1)!) }
                 .prefix(max(0, reviewLimit))
-                .map { QueueEntry(itemId: $0.item.id, lang: lang, stage: .review) }
+                .map { QueueEntry(itemId: $0.id, lang: lang, stage: .review) }
         }
         return spacedChecks(SessionMix.disperse(Array(due), into: fresh))
     }

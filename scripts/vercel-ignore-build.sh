@@ -32,7 +32,7 @@ if [[ "$SUBJECT" == feed:* ]]; then
   skip "commit message starts with 'feed:' (bot feed sync)"
 fi
 if [[ "$SUBJECT" == whats-new:* ]]; then
-  build "whats-new entries changed"
+  skip "whats-new entries ship with the next site deploy"
 fi
 for token in "[skip ci]" "[skip vercel]" "[vercel skip]"; do
   if [[ "$SUBJECT" == *"$token"* ]]; then

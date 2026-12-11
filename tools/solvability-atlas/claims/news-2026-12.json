@@ -1,0 +1,187 @@
+{
+ "schema": "bucket.solvability-atlas.claims/v1",
+ "batch": "news-2026-12",
+ "source": {
+  "url": "https://www.quantamagazine.org/update/169564/",
+  "commit": "",
+  "licence": "facts with per-entry citation; no text reproduced",
+  "retrieved": "2026-12-10",
+  "claimant": "several, per entry",
+  "date": "2026-12-10",
+  "review": "News reports 2026-10-01 to 2026-12-10. No entry carries a named-expert or refereed confirmation of the full statement as of retrieval.",
+  "sha256": {},
+  "history": "",
+  "withdrawn_manuscripts": 0
+ },
+ "claims": [
+  {
+   "id": "riemann",
+   "family": "alpoge-rh",
+   "family_title": "Riemann hypothesis",
+   "claimant": "Levent Alpöge with Claude",
+   "date": "2026-11-20",
+   "source_url": "https://www.quantamagazine.org/update/169564/",
+   "manuscripts": [],
+   "statement": "Announces a proof of the Riemann hypothesis, compiled in Lean against Mathlib.",
+   "match": "problem",
+   "match_note": "The announcement states the Riemann hypothesis itself.",
+   "formal": {
+    "exists": false,
+    "scope": "none",
+    "statement": null,
+    "url": null,
+    "note": "About 17M Lean lines compiled by third parties; no referee report or human-readable proof yet."
+   },
+   "confirmation": null,
+   "withdrawn": null
+  },
+  {
+   "id": "wp-generalized-riemann-hypothesis",
+   "family": "alpoge-grh",
+   "family_title": "GRH for Dirichlet L-functions",
+   "claimant": "Levent Alpöge with Claude",
+   "date": "2026-11-20",
+   "source_url": "https://www.quantamagazine.org/update/169564/",
+   "manuscripts": [],
+   "statement": "States that the method yields GRH for Dirichlet L-functions over all moduli and characters.",
+   "match": "special_case",
+   "match_note": "Dirichlet L-functions only; Dedekind, Hecke and automorphic L-functions stay open.",
+   "formal": {
+    "exists": false,
+    "scope": "none",
+    "statement": null,
+    "url": null,
+    "note": "Lean development reported in coverage; repository URL not yet pinned."
+   },
+   "confirmation": null,
+   "withdrawn": null
+  },
+  {
+   "id": "wp-is-the-exponential-time-hypothesis-true",
+   "family": "eth",
+   "family_title": "Exponential Time Hypothesis refuted",
+   "claimant": "OpenAI and Anthropic",
+   "date": "2026-10-25",
+   "source_url": "https://letsdatascience.com/news/openai-and-anthropic-claim-ai-models-disproved-exponential-t-f4369e39",
+   "manuscripts": [],
+   "statement": "Claims a 3-SAT algorithm in subexponential time, refuting ETH.",
+   "match": "problem",
+   "match_note": "A refutation settles the question the row asks.",
+   "formal": {
+    "exists": false,
+    "scope": "none",
+    "statement": null,
+    "url": null,
+    "note": ""
+   },
+   "confirmation": null,
+   "withdrawn": null
+  },
+  {
+   "id": "wp-do-siegel-zeros-exist",
+   "family": "openai-siegel",
+   "family_title": "Landau-Siegel zeros do not exist",
+   "claimant": "OpenAI",
+   "date": "2026-10-01",
+   "source_url": "https://arxiv.org/abs/2610.15483",
+   "manuscripts": [
+    "https://arxiv.org/pdf/2610.15483"
+   ],
+   "statement": "Claims no Landau-Siegel zero exists.",
+   "match": "problem",
+   "match_note": "Answers the row's question in the negative.",
+   "formal": {
+    "exists": false,
+    "scope": "none",
+    "statement": null,
+    "url": null,
+    "note": ""
+   },
+   "confirmation": null,
+   "withdrawn": null
+  },
+  {
+   "id": "wp-regularity-of-solutions-of-euler-equations",
+   "family": "buckmaster-euler",
+   "family_title": "Finite-time singularity for 3D Euler",
+   "claimant": "Buckmaster, Alpöge, Coiculescu",
+   "date": "2026-11-20",
+   "source_url": "https://arxiv.org/abs/2611.26772",
+   "manuscripts": [
+    "https://arxiv.org/pdf/2611.26772"
+   ],
+   "statement": "Claims finite-time singularity from smooth data for unforced 3D incompressible Euler.",
+   "match": "problem",
+   "match_note": "A singularity from smooth data settles the regularity question negatively.",
+   "formal": {
+    "exists": false,
+    "scope": "none",
+    "statement": null,
+    "url": null,
+    "note": ""
+   },
+   "confirmation": null,
+   "withdrawn": null
+  },
+  {
+   "id": "navier",
+   "family": "buckmaster-ns",
+   "family_title": "Navier-Stokes blowup without forcing",
+   "claimant": "Tristan Buckmaster and Levent Alpöge",
+   "date": "2026-11-20",
+   "source_url": "https://thenextweb.com/news/navier-stokes-blow-up-without-force-buckmaster-alpoge",
+   "manuscripts": [],
+   "statement": "Claims finite-time blowup for unforced Navier-Stokes.",
+   "match": "unestablished",
+   "match_note": "Coverage does not show the setting matches the Clay R3 breakdown statement; held as a note until the manuscript is read.",
+   "formal": {
+    "exists": false,
+    "scope": "none",
+    "statement": null,
+    "url": null,
+    "note": ""
+   },
+   "confirmation": null,
+   "withdrawn": null
+  },
+  {
+   "id": "yangmills",
+   "family": "openai-ym",
+   "family_title": "Existence of pure Yang-Mills theory",
+   "claimant": "OpenAI",
+   "date": "2026-10-26",
+   "source_url": "https://explainx.ai/blog/openai-yang-mills-gross-group-lean-validation-november-2026",
+   "manuscripts": [],
+   "statement": "Claims existence of pure quantum Yang-Mills on R4; the mass gap is not claimed.",
+   "match": "related",
+   "match_note": "The row is the mass gap problem, which the claim leaves open.",
+   "formal": {
+    "exists": false,
+    "scope": "none",
+    "statement": null,
+    "url": null,
+    "note": "Lean code published by the Gross working group on 2026-11-10."
+   },
+   "confirmation": null,
+   "withdrawn": null
+  }
+ ],
+ "absent": [
+  {
+   "reference": "VP != VNP, Anthropic and OpenAI, 2026-11-23, https://www.quantamagazine.org/update/169054/",
+   "reason": "no atlas row"
+  },
+  {
+   "reference": "Aaronson-Ambainis conjecture, 2026-11-06, https://arxiv.org/abs/2611.09773",
+   "reason": "no atlas row"
+  },
+  {
+   "reference": "Local smoothing conjecture, OpenAI, 2026-10-25, https://www.quantamagazine.org/update/168664/",
+   "reason": "no atlas row"
+  },
+  {
+   "reference": "GRH for Dirichlet L-functions, Alpöge, 2026-11-20, against fc-millennium-riemannhypothesis-generalized-riemann-hypothesis",
+   "reason": "row already solved at source"
+  }
+ ]
+}

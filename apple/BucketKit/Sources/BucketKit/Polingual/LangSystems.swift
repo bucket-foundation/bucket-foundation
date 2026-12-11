@@ -265,6 +265,7 @@ public struct LangCorpus: Sendable {
     public let persons: [String: [String]]
     public let falseFriends: [FalseFriend]
     public let units: [LangUnit]
+    public var holiday: [LangItem] = []
 }
 
 public struct LangSystem: Sendable, Identifiable, Equatable, Hashable {
@@ -347,7 +348,7 @@ func strings(_ v: JSValue?) -> [String: String] {
     return out
 }
 
-public func buildLangCorpus(core: JSValue?, cognates: JSValue?, phrases: JSValue?, layers: JSValue?, accept: JSValue? = nil) -> LangCorpus {
+public func buildLangCorpus(core: JSValue?, cognates: JSValue?, phrases: JSValue?, layers: JSValue?, accept: JSValue? = nil, holiday: JSValue? = nil) -> LangCorpus {
     let concepts = cognates?["concepts"]?.object ?? JSObject()
     let fix = layers?["forms"]?.object ?? JSObject()
     let ffs = (layers?["falseFriends"]?.array ?? []).compactMap(FalseFriend.init(js:))
@@ -449,14 +450,16 @@ public func buildLangCorpus(core: JSValue?, cognates: JSValue?, phrases: JSValue
     }
     var persons: [String: [String]] = [:]
     for (l, p) in layers?["persons"]?.object?.entries ?? [] { persons[l] = p.stringArray ?? [] }
+    let seasonal = HolidayWords.items(holiday)
     var byId: [String: LangItem] = [:]
-    for i in items { byId[i.id] = i }
+    for i in items + seasonal { byId[i.id] = i }
     return LangCorpus(
         items: items, byId: byId,
         attribution: cognates?["meta"]?["attribution"]?.string ?? "Language data from Wiktionary contributors via Kaikki (kaikki.org), CC-BY-SA 4.0.",
         sources: layers?["meta"]?["attribution"]?.stringArray ?? [],
         pool: pool, poolKeys: poolObj.keys, persons: persons, falseFriends: ffs,
-        units: Lang.units.enumerated().map { LangUnit(index: $0.offset, id: $0.element.id, title: $0.element.title, grammar: $0.element.grammar) })
+        units: Lang.units.enumerated().map { LangUnit(index: $0.offset, id: $0.element.id, title: $0.element.title, grammar: $0.element.grammar) },
+        holiday: seasonal)
 }
 
 public func systemName(_ root: String, _ targets: [String]) -> String {
@@ -781,7 +784,8 @@ public func distractors(_ corpus: LangCorpus, _ item: LangItem, _ optionLang: St
     let kind: ItemKind = item.kind == .phrase ? .phrase : .word
     let nRight = normalizeAnswer(right, optionLang)
     let nOther = normalizeAnswer(other, otherLang)
-    let same = corpus.items.filter { x in
+    let source = item.category == HolidayWords.category ? corpus.holiday + corpus.items : corpus.items
+    let same = source.filter { x in
         guard x.baseId != item.baseId, x.kind == kind, let o = x.form(optionLang), let p = x.form(otherLang) else { return false }
         return normalizeAnswer(o, optionLang) != nRight && normalizeAnswer(p, otherLang) != nOther
     }
@@ -1110,18 +1114,28 @@ public struct UnitStatus: Sendable, Identifiable {
     public let started: Int
     public let unlocked: Bool
     public let done: Bool
+    public let toOpen: Int
     public var id: String { unit.id }
+}
+
+func startsToOpen(covered: Int, total: Int) -> Int {
+    var n = 0
+    while total > 0, Double(covered + n) / Double(total) < Lang.unitUnlockShare { n += 1 }
+    return n
 }
 
 public func unitStatus(_ system: LangSystem, _ corpus: LangCorpus, _ state: EngineState, _ lang: String) -> [UnitStatus] {
     var out: [UnitStatus] = []
     var prevDone = true
+    var prevNeed = 0
     for unit in corpus.units {
         let items = corpus.items.filter { $0.unit == unit.index && isVocab($0) && usable($0, system.root, lang) }
         let started = items.filter { state.cards.started(cardId(lang, $0.id)) }.count
         let covered = items.filter { state.cards.started(cardId(lang, $0.id)) || $0.tier < (system.placement[lang] ?? 0) }.count
         let done = items.isEmpty || Double(covered) / Double(items.count) >= Lang.unitUnlockShare
-        out.append(UnitStatus(unit: unit, total: items.count, started: started, unlocked: prevDone, done: done))
+        let firstLocked = !prevDone && (out.last?.unlocked ?? false)
+        out.append(UnitStatus(unit: unit, total: items.count, started: started, unlocked: prevDone, done: done, toOpen: firstLocked ? prevNeed : 0))
+        prevNeed = startsToOpen(covered: covered, total: items.count)
         prevDone = prevDone && done
     }
     return out

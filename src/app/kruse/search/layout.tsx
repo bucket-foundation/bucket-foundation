@@ -1,15 +1,15 @@
-import { Fraunces, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const fraunces = localFont({
+  src: "./fraunces-latin-wght-normal.woff2",
+  weight: "100 900",
   variable: "--font-fraunces",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const jetbrainsMono = localFont({
+  src: "./jetbrains-mono-latin-wght-normal.woff2",
+  weight: "100 800",
   variable: "--font-jetbrains",
   display: "swap",
 });

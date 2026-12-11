@@ -536,6 +536,27 @@
  },
  "claims": [
   {
+   "family": "alpoge-rh",
+   "family_title": "Riemann hypothesis",
+   "claimant": "Levent Alpöge with Claude",
+   "date": "2026-11-20",
+   "source_url": "https://www.quantamagazine.org/update/169564/",
+   "manuscripts": [],
+   "statement": "Announces a proof of the Riemann hypothesis, compiled in Lean against Mathlib.",
+   "match": "problem",
+   "match_note": "The announcement states the Riemann hypothesis itself.",
+   "formal": {
+    "exists": false,
+    "scope": "none",
+    "statement": null,
+    "url": null,
+    "note": "About 17M Lean lines compiled by third parties; no referee report or human-readable proof yet."
+   },
+   "confirmation": null,
+   "withdrawn": null,
+   "batch": "news-2026-12"
+  },
+  {
    "family": "003",
    "family_title": "The quasi-Riemann hypothesis",
    "claimant": "OpenAI, unreleased internal model",

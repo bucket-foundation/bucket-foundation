@@ -36,6 +36,7 @@ struct PolingualApp: App {
         #endif
         let account = Account(api: api, store: sessions, lock: FileRefreshLock(appGroup: WidgetSnapshot.group))
         let store = LangStore(api: api, disk: disk, user: { account.session?.userId }, token: { await account.freshToken() })
+        store.pullWait = .seconds(4)
         PushRegistry.shared.api = api
         PushRegistry.shared.token = { await account.freshToken() }
         PushRegistry.shared.user = { account.session?.userId }

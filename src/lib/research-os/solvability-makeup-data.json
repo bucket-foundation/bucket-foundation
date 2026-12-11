@@ -1,96 +1,97 @@
 {
  "schema": "bucket.solvability-atlas.makeup/v1",
- "built": "2026-10-08",
- "rows": 5209,
+ "built": "2026-12-10",
+ "rows": 6908,
  "atlas_rows": 71,
- "sourced_rows": 5138,
- "threshold": 0.762,
+ "sourced_rows": 6837,
+ "threshold": 0.791,
  "labels": {
   "branch": {
    "title": "Branch",
    "counts": {
-    "mathematics": 4112,
-    "physics": 278,
+    "mathematics": 5803,
+    "physics": 289,
     "chemistry": 104,
-    "information": 137,
-    "biophysics": 218,
+    "information": 135,
+    "biophysics": 217,
     "cosmology": 139,
     "mind": 139,
     "applied": 82
    },
-   "present": 5209,
+   "present": 6908,
    "absent": 0
   },
   "status": {
    "title": "Status",
    "counts": {
-    "solved": 1694,
-    "partial": 907,
-    "open": 2608
+    "solved": 2560,
+    "partial": 1247,
+    "open": 3101
    },
-   "present": 5209,
+   "present": 6908,
    "absent": 0
   },
   "form": {
    "title": "Form",
    "counts": {
-    "variant": 2194,
-    "question": 1342,
-    "problem": 1260,
-    "conjecture": 413
+    "variant": 3331,
+    "problem": 1762,
+    "question": 1336,
+    "conjecture": 479
    },
-   "present": 5209,
+   "present": 6908,
    "absent": 0
   },
   "source": {
    "title": "Source",
    "counts": {
-    "formal-conjectures, Erdős problems": 2057,
-    "Wikipedia, unsolved problems in mathematics": 524,
-    "formal-conjectures, Wikipedia conjectures": 472,
-    "formal-conjectures, OEIS": 319,
-    "formal-conjectures, Green open problems": 229,
+    "formal-conjectures, Erdős problems": 2921,
+    "formal-conjectures, Wikipedia conjectures": 688,
+    "formal-conjectures, OEIS": 605,
+    "Wikipedia, unsolved problems in mathematics": 528,
+    "formal-conjectures, Green open problems": 317,
+    "formal-conjectures, papers": 243,
     "solved timelines, Wikipedia and Kavli": 157,
-    "formal-conjectures, papers": 146,
+    "formal-conjectures, arXiv": 151,
     "dated list, Science and SJTU 2021, 125 questions": 122,
-    "Wikipedia, unsolved problems in physics": 121,
+    "Wikipedia, unsolved problems in physics": 120,
     "dated list, Science 2005, 125 questions": 117,
-    "formal-conjectures, arXiv": 105,
-    "Wikipedia, unsolved problems in biology": 96,
+    "formal-conjectures, Written on the Wall II": 96,
+    "Wikipedia, unsolved problems in biology": 95,
     "Wikipedia, unsolved problems in astronomy": 81,
     "atlas, problems.tsv": 71,
+    "formal-conjectures, open quantum problems": 61,
     "Wikipedia, other pages": 60,
-    "formal-conjectures, Written on the Wall II": 54,
-    "Wikipedia, unsolved problems in computer science": 49,
-    "formal-conjectures, open quantum problems": 49,
+    "Wikipedia, unsolved problems in computer science": 47,
     "Wikipedia, unsolved problems in neuroscience": 47,
-    "formal-conjectures, books": 39,
-    "formal-conjectures, other": 34,
+    "formal-conjectures, books": 40,
+    "formal-conjectures, other": 38,
+    "formal-conjectures, optimization constants": 32,
+    "formal-conjectures, MathOverflow": 31,
     "Wikipedia, unsolved problems in chemistry": 27,
     "dated list, Holy Grails in Chemistry": 26,
-    "formal-conjectures, MathOverflow": 25,
     "Wikipedia, Hilbert's problems": 23,
     "dated list, 23 Problems in Systems Neuroscience": 23,
     "dated list, XPRIZE and Longitude Prize": 21,
+    "formal-conjectures, Kourovka Notebook": 19,
     "Wikipedia, unsolved problems in geoscience": 16,
     "dated list, DARPA prize competitions": 16,
     "Wikipedia, unsolved problems in economics": 15,
     "Wikipedia, Smale's problems": 14,
     "formal-conjectures, Millennium": 13,
-    "formal-conjectures, Kourovka Notebook": 10,
     "Wikipedia, unsolved problems in statistics": 9,
     "Wikipedia, unsolved problems in information theory": 7,
     "formal-conjectures, Hilbert problems": 7,
-    "formal-conjectures, optimization constants": 5,
-    "formal-conjectures, Litt problems": 3
+    "formal-conjectures, Litt problems": 3,
+    "formal-conjectures, randomstrasse": 1
    },
-   "present": 5209,
+   "present": 6908,
    "absent": 0
   },
   "licence": {
    "title": "Licence",
    "counts": {
-    "Apache-2.0": 3557,
+    "Apache-2.0": 5256,
     "CC BY-SA 4.0": 1283,
     "AAAS copyright, headline cited, statement paraphrased": 239,
     "MIT": 71,
@@ -98,28 +99,28 @@
     "Library of Congress record, chapter titles cited": 23,
     "Apache-2.0 and CC BY-SA 4.0": 10
    },
-   "present": 5209,
+   "present": 6908,
    "absent": 0
   },
   "resolved_kind": {
    "title": "Resolution evidence, solved rows",
    "counts": {
-    "formal-conjectures status field": 1419,
+    "formal-conjectures status field": 2279,
     "posed question, curated timeline row": 157,
-    "Wikipedia status column or solved section": 69,
+    "Wikipedia status column or solved section": 75,
     "dated list, 2026 status check": 34,
     "curated, resolved year in problems.tsv": 15
    },
-   "present": 1694,
-   "absent": 3515
+   "present": 2560,
+   "absent": 4348
   },
   "posed_present": {
    "title": "Posed year",
    "counts": {
-    "posed year present": 687,
-    "posed year absent": 4522
+    "posed year present": 785,
+    "posed year absent": 6123
    },
-   "present": 5209,
+   "present": 6908,
    "absent": 0
   },
   "posed_decade": {
@@ -135,23 +136,23 @@
     "1860s": 2,
     "1870s": 4,
     "1880s": 5,
-    "1890s": 9,
+    "1890s": 10,
     "1900s": 34,
-    "1910s": 8,
+    "1910s": 10,
     "1920s": 19,
     "1930s": 23,
-    "1940s": 9,
-    "1950s": 18,
-    "1960s": 32,
-    "1970s": 39,
-    "1980s": 35,
-    "1990s": 43,
-    "2000s": 168,
-    "2010s": 72,
-    "2020s": 134
+    "1940s": 13,
+    "1950s": 19,
+    "1960s": 38,
+    "1970s": 57,
+    "1980s": 55,
+    "1990s": 57,
+    "2000s": 184,
+    "2010s": 82,
+    "2020s": 140
    },
-   "present": 687,
-   "absent": 4522
+   "present": 785,
+   "absent": 6123
   },
   "resolved_decade": {
    "title": "Resolved year by decade, where present",
@@ -168,81 +169,81 @@
     "1890s": 2,
     "1900s": 7,
     "1910s": 6,
-    "1920s": 11,
+    "1920s": 12,
     "1930s": 16,
     "1940s": 13,
     "1950s": 16,
     "1960s": 13,
     "1970s": 17,
-    "1980s": 6,
-    "1990s": 16,
+    "1980s": 7,
+    "1990s": 17,
     "2000s": 29,
-    "2010s": 66,
-    "2020s": 59
+    "2010s": 71,
+    "2020s": 118
    },
-   "present": 309,
-   "absent": 4900
+   "present": 376,
+   "absent": 6532
   },
   "zone": {
    "title": "Zone",
    "counts": {
-    "solved": 1694,
-    "reachable": 2434,
-    "beyond": 1081
+    "solved": 2560,
+    "reachable": 2980,
+    "beyond": 1368
    },
-   "present": 5209,
+   "present": 6908,
    "absent": 0
   },
   "prediction_class": {
    "title": "Prediction class",
    "counts": {
-    "close to known results": 268,
-    "borderline": 863,
-    "needs a new idea": 954,
-    "solved": 1694,
-    "variant": 1430
+    "close to known results": 298,
+    "borderline": 926,
+    "needs a new idea": 1106,
+    "solved": 2560,
+    "variant": 2018
    },
-   "present": 5209,
+   "present": 6908,
    "absent": 0
   },
   "level": {
    "title": "Variant or top-level",
    "counts": {
-    "top-level": 3015,
-    "variant": 2194
+    "top-level": 3577,
+    "variant": 3331
    },
-   "present": 5209,
+   "present": 6908,
    "absent": 0
   },
   "text_kind": {
    "title": "Embedding text kind",
    "counts": {
-    "statement": 5138,
+    "statement": 6837,
     "record": 71
    },
-   "present": 5209,
+   "present": 6908,
    "absent": 0
   },
   "length_band": {
    "title": "Statement length band",
    "counts": {
-    "under 20 words": 1956,
-    "20 to 40 words": 1894,
-    "over 40 words": 1359
+    "under 20 words": 2267,
+    "20 to 40 words": 2475,
+    "over 40 words": 2166
    },
-   "present": 5209,
+   "present": 6908,
    "absent": 0
   }
  },
  "status_by_branch": {
   "mathematics": {
-   "solved": 1475,
-   "partial": 765,
-   "open": 1872
+   "solved": 2331,
+   "partial": 1104,
+   "open": 2368
   },
   "physics": {
-   "solved": 55,
-   "partial": 33,
+   "solved": 65,
+   "partial": 34,
    "open": 190
   },
   "chemistry": {
@@ -253,12 +254,12 @@
   "information": {
    "solved": 41,
    "partial": 5,
-   "open": 91
+   "open": 89
   },
   "biophysics": {
    "solved": 31,
    "partial": 59,
-   "open": 128
+   "open": 127
   },
   "cosmology": {
    "solved": 28,
@@ -277,19 +278,19 @@
   }
  },
  "openalex": {
-  "queried": 499,
-  "with_works": 388,
+  "queried": 493,
+  "with_works": 383,
   "median_works_by_branch": {
    "mathematics": 15
   },
   "works_by_branch": {
    "mathematics": {
-    "0": 111,
-    "1 to 9": 115,
-    "10 to 99": 153,
-    "100 to 999": 79,
+    "0": 110,
+    "1 to 9": 113,
+    "10 to 99": 152,
+    "100 to 999": 78,
     "1,000 to 9,999": 29,
-    "10,000 and up": 12,
+    "10,000 and up": 11,
     "no result": 0
    }
   },
@@ -337,31 +338,31 @@
    "statement": 14
   },
   "Wikipedia, unsolved problems in mathematics": {
-   "rows": 524,
+   "rows": 528,
    "licences": {
-    "CC BY-SA 4.0": 524
+    "CC BY-SA 4.0": 528
    },
    "status": {
-    "open": 480,
-    "solved": 42,
+    "open": 479,
+    "solved": 47,
     "partial": 2
    },
    "posed": 21,
-   "resolved": 41,
-   "statement": 524
+   "resolved": 45,
+   "statement": 528
   },
   "Wikipedia, unsolved problems in physics": {
-   "rows": 121,
+   "rows": 120,
    "licences": {
-    "CC BY-SA 4.0": 121
+    "CC BY-SA 4.0": 120
    },
    "status": {
-    "open": 102,
-    "solved": 19
+    "open": 100,
+    "solved": 20
    },
-   "posed": 14,
-   "resolved": 15,
-   "statement": 121
+   "posed": 15,
+   "resolved": 16,
+   "statement": 120
   },
   "Wikipedia, unsolved problems in chemistry": {
    "rows": 27,
@@ -376,28 +377,28 @@
    "statement": 27
   },
   "Wikipedia, unsolved problems in biology": {
-   "rows": 96,
+   "rows": 95,
    "licences": {
-    "CC BY-SA 4.0": 96
+    "CC BY-SA 4.0": 95
    },
    "status": {
-    "open": 96
+    "open": 95
    },
    "posed": 0,
    "resolved": 0,
-   "statement": 96
+   "statement": 95
   },
   "Wikipedia, unsolved problems in computer science": {
-   "rows": 49,
+   "rows": 47,
    "licences": {
-    "CC BY-SA 4.0": 49
+    "CC BY-SA 4.0": 47
    },
    "status": {
-    "open": 49
+    "open": 47
    },
    "posed": 0,
    "resolved": 0,
-   "statement": 49
+   "statement": 47
   },
   "Wikipedia, unsolved problems in neuroscience": {
    "rows": 47,
@@ -472,47 +473,47 @@
    "statement": 7
   },
   "formal-conjectures, books": {
-   "rows": 39,
+   "rows": 40,
    "licences": {
-    "Apache-2.0": 39
+    "Apache-2.0": 40
    },
    "status": {
-    "solved": 17,
-    "open": 11,
+    "solved": 19,
+    "open": 10,
     "partial": 11
    },
    "posed": 0,
    "resolved": 0,
-   "statement": 39
+   "statement": 40
   },
   "formal-conjectures, Erdős problems": {
-   "rows": 2057,
+   "rows": 2921,
    "licences": {
-    "Apache-2.0": 2048,
+    "Apache-2.0": 2912,
     "Apache-2.0 and CC BY-SA 4.0": 9
    },
    "status": {
-    "solved": 963,
-    "open": 642,
-    "partial": 452
+    "solved": 1420,
+    "open": 815,
+    "partial": 686
    },
-   "posed": 36,
-   "resolved": 12,
-   "statement": 2057
+   "posed": 57,
+   "resolved": 32,
+   "statement": 2921
   },
   "formal-conjectures, Green open problems": {
-   "rows": 229,
+   "rows": 317,
    "licences": {
-    "Apache-2.0": 229
+    "Apache-2.0": 317
    },
    "status": {
-    "open": 92,
-    "solved": 71,
-    "partial": 66
+    "solved": 116,
+    "open": 119,
+    "partial": 82
    },
-   "posed": 0,
-   "resolved": 0,
-   "statement": 229
+   "posed": 1,
+   "resolved": 2,
+   "statement": 317
   },
   "formal-conjectures, Hilbert problems": {
    "rows": 7,
@@ -529,18 +530,18 @@
    "statement": 7
   },
   "formal-conjectures, Kourovka Notebook": {
-   "rows": 10,
+   "rows": 19,
    "licences": {
-    "Apache-2.0": 10
+    "Apache-2.0": 19
    },
    "status": {
-    "open": 6,
-    "partial": 1,
-    "solved": 3
+    "solved": 6,
+    "open": 9,
+    "partial": 4
    },
    "posed": 0,
    "resolved": 0,
-   "statement": 10
+   "statement": 19
   },
   "formal-conjectures, Litt problems": {
    "rows": 3,
@@ -556,18 +557,18 @@
    "statement": 3
   },
   "formal-conjectures, MathOverflow": {
-   "rows": 25,
+   "rows": 31,
    "licences": {
-    "Apache-2.0": 25
+    "Apache-2.0": 31
    },
    "status": {
-    "solved": 12,
-    "open": 10,
-    "partial": 3
+    "solved": 14,
+    "open": 12,
+    "partial": 5
    },
    "posed": 1,
    "resolved": 2,
-   "statement": 25
+   "statement": 31
   },
   "formal-conjectures, Millennium": {
    "rows": 13,
@@ -575,124 +576,138 @@
     "Apache-2.0": 13
    },
    "status": {
-    "open": 10,
+    "open": 7,
     "partial": 2,
-    "solved": 1
+    "solved": 4
    },
-   "posed": 12,
+   "posed": 10,
    "resolved": 2,
    "statement": 13
   },
   "formal-conjectures, OEIS": {
-   "rows": 319,
+   "rows": 605,
    "licences": {
-    "Apache-2.0": 319
+    "Apache-2.0": 605
    },
    "status": {
-    "solved": 120,
-    "open": 189,
-    "partial": 10
-   },
-   "posed": 4,
-   "resolved": 1,
-   "statement": 319
-  },
-  "formal-conjectures, open quantum problems": {
-   "rows": 49,
-   "licences": {
-    "Apache-2.0": 49
-   },
-   "status": {
-    "solved": 2,
-    "open": 28,
-    "partial": 19
+    "solved": 210,
+    "open": 372,
+    "partial": 23
    },
    "posed": 6,
-   "resolved": 0,
-   "statement": 49
+   "resolved": 10,
+   "statement": 605
   },
-  "formal-conjectures, optimization constants": {
-   "rows": 5,
+  "formal-conjectures, open quantum problems": {
+   "rows": 61,
    "licences": {
-    "Apache-2.0": 5
+    "Apache-2.0": 61
    },
    "status": {
-    "solved": 2,
-    "open": 3
+    "solved": 11,
+    "open": 30,
+    "partial": 20
+   },
+   "posed": 6,
+   "resolved": 2,
+   "statement": 61
+  },
+  "formal-conjectures, optimization constants": {
+   "rows": 32,
+   "licences": {
+    "Apache-2.0": 32
+   },
+   "status": {
+    "solved": 18,
+    "open": 10,
+    "partial": 4
    },
    "posed": 0,
    "resolved": 0,
-   "statement": 5
+   "statement": 32
   },
   "formal-conjectures, other": {
-   "rows": 34,
+   "rows": 38,
    "licences": {
-    "Apache-2.0": 34
+    "Apache-2.0": 38
    },
    "status": {
-    "open": 16,
+    "open": 15,
     "partial": 5,
-    "solved": 13
-   },
-   "posed": 1,
-   "resolved": 0,
-   "statement": 34
-  },
-  "formal-conjectures, papers": {
-   "rows": 146,
-   "licences": {
-    "Apache-2.0": 146
-   },
-   "status": {
-    "open": 70,
-    "partial": 32,
-    "solved": 44
+    "solved": 18
    },
    "posed": 1,
    "resolved": 1,
-   "statement": 146
+   "statement": 38
+  },
+  "formal-conjectures, papers": {
+   "rows": 243,
+   "licences": {
+    "Apache-2.0": 243
+   },
+   "status": {
+    "solved": 117,
+    "open": 72,
+    "partial": 54
+   },
+   "posed": 10,
+   "resolved": 4,
+   "statement": 243
+  },
+  "formal-conjectures, randomstrasse": {
+   "rows": 1,
+   "licences": {
+    "Apache-2.0": 1
+   },
+   "status": {
+    "solved": 1
+   },
+   "posed": 0,
+   "resolved": 0,
+   "statement": 1
   },
   "formal-conjectures, Wikipedia conjectures": {
-   "rows": 472,
+   "rows": 688,
    "licences": {
-    "Apache-2.0": 471,
+    "Apache-2.0": 687,
     "Apache-2.0 and CC BY-SA 4.0": 1
    },
    "status": {
-    "open": 252,
-    "partial": 146,
-    "solved": 74
+    "open": 332,
+    "partial": 178,
+    "solved": 178
    },
-   "posed": 24,
-   "resolved": 11,
-   "statement": 472
+   "posed": 90,
+   "resolved": 28,
+   "statement": 688
   },
   "formal-conjectures, Written on the Wall II": {
-   "rows": 54,
+   "rows": 96,
    "licences": {
-    "Apache-2.0": 54
+    "Apache-2.0": 96
    },
    "status": {
-    "solved": 48,
-    "open": 6
+    "solved": 74,
+    "open": 18,
+    "partial": 4
    },
    "posed": 0,
-   "resolved": 3,
-   "statement": 54
+   "resolved": 5,
+   "statement": 96
   },
   "formal-conjectures, arXiv": {
-   "rows": 105,
+   "rows": 151,
    "licences": {
-    "Apache-2.0": 105
+    "Apache-2.0": 151
    },
    "status": {
-    "solved": 46,
-    "open": 37,
-    "partial": 22
+    "solved": 70,
+    "open": 50,
+    "partial": 31
    },
    "posed": 0,
-   "resolved": 6,
-   "statement": 105
+   "resolved": 12,
+   "statement": 151
   },
   "solved timelines, Wikipedia and Kavli": {
    "rows": 157,
@@ -705,6 +720,20 @@
    "posed": 122,
    "resolved": 157,
    "statement": 157
+  },
+  "Wikipedia, other pages": {
+   "rows": 60,
+   "licences": {
+    "CC BY-SA 4.0": 60
+   },
+   "status": {
+    "open": 57,
+    "solved": 2,
+    "partial": 1
+   },
+   "posed": 8,
+   "resolved": 2,
+   "statement": 60
   },
   "dated list, DARPA prize competitions": {
    "rows": 16,
@@ -785,20 +814,6 @@
    "posed": 21,
    "resolved": 17,
    "statement": 21
-  },
-  "Wikipedia, other pages": {
-   "rows": 60,
-   "licences": {
-    "CC BY-SA 4.0": 60
-   },
-   "status": {
-    "open": 57,
-    "solved": 2,
-    "partial": 1
-   },
-   "posed": 8,
-   "resolved": 2,
-   "statement": 60
   }
  }
 }

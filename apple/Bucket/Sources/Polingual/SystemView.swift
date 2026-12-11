@@ -157,20 +157,22 @@ struct SystemView: View {
                     ForEach(system.targets, id: \.self) { Text(langName($0)).tag($0) }
                 }
                 .pickerStyle(.segmented)
+                Text("A unit opens once 80% of the one before it has started.").noticeStyle()
                 ForEach(units) { u in
                     HStack(alignment: .firstTextBaseline) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("\(u.unit.index + 1). \(u.unit.title)").foregroundStyle(PL.ink)
                             if !u.unit.grammar.isEmpty {
-                                Text(u.unit.grammar.map { $0 == .gender ? String(localized: "articles and gender") : String(localized: "present tense") }.joined(separator: ", ")).font(PL.text(12)).foregroundStyle(PL.inkDim)
+                                Text(u.unit.grammar.map(grammarLabel).joined(separator: ", ")).font(PL.text(12)).foregroundStyle(PL.inkDim)
                             }
                         }
                         Spacer()
-                        Text(u.unlocked ? String(localized: "\(u.started)/\(u.total)") : String(localized: "locked")).font(PL.text(12)).foregroundStyle(PL.inkDim).monospacedDigit()
+                        Text(unitBadge(u)).font(PL.text(12)).foregroundStyle(PL.inkDim).monospacedDigit()
                     }
                     .opacity(u.unlocked ? 1 : 0.5)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("unit.\(u.unit.index)")
                 }
-                Text("A unit opens once 80% of the one before it has started.").noticeStyle()
             } header: {
                 Eyebrow(text: "Skill tree")
             }
@@ -221,5 +223,19 @@ struct ProgressBar: View {
             }
         }
         .frame(height: 8)
+    }
+}
+
+func unitBadge(_ u: UnitStatus) -> String {
+    if u.unlocked { return String(localized: "\(u.started)/\(u.total)") }
+    if u.toOpen > 0 { return String(localized: "\(u.toOpen) more to open") }
+    return String(localized: "after unit \(u.unit.index)")
+}
+
+func grammarLabel(_ g: Lang.Grammar) -> String {
+    switch g {
+    case .gender: String(localized: "articles and gender")
+    case .conj: String(localized: "present tense")
+    case .past: String(localized: "past tense")
     }
 }

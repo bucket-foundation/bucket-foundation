@@ -59,7 +59,7 @@ struct StudyView: View {
         .sharePage(sharePage)
         .shareObjects(wordObjects)
         .environment(\.lessonSystem, systemId)
-        .navigationTitle(band.map { inputLevelName(.band($0.rank)) } ?? store.system(systemId)?.title ?? String(localized: "Study"))
+        .navigationTitle(band.map { $0.holiday ? String(localized: "Holiday words") : inputLevelName(.band($0.rank)) } ?? store.system(systemId)?.title ?? String(localized: "Study"))
         .inlineTitle()
         .task {
             LangVoice.shared.warm()
@@ -104,7 +104,7 @@ struct StudyView: View {
         }
         let replay = GameLedger.queue(system, state)
         let now = Date().timeIntervalSince1970 * 1000
-        let planned = band.map { BandStudy.queue(system, lang: $0.lang, band: $0.rank, corpus, state, now: now, freq: frequency(system), heldOut: StudyConfig.heldOut(system.targets)) }
+        let planned = band.map { bandQueue($0, system, corpus, state, now: now) }
             ?? SessionMix.session(system, corpus, state, now: now, freq: frequency(system), lead: asked, replay: replay, writing: WritingMode.queue(system, state, now: now, corpus: corpus), heritage: HeritageMode.on(systemId))
         queue = budgeted(InputExperiment.withoutHeldOut(planned, corpus: corpus, sets: StudyConfig.heldOut(system.targets)), state, now: now)
         for id in wanted where queue?.contains(where: { $0.itemId == id }) != true { WantedWords.add(id, to: systemId) }
@@ -114,6 +114,11 @@ struct StudyView: View {
         studyStep = StudyPrefs().step(flag: StudyConfig.flag, now: now)
         if studyStep == nil { loadInput(system) }
         Task { _ = await store.flushStudy() }
+    }
+
+    func bandQueue(_ band: StudyBand, _ system: LangSystem, _ corpus: LangCorpus, _ state: EngineState, now: Double) -> [QueueEntry] {
+        band.holiday ? HolidayWords.queue(system, lang: band.lang, corpus, state, now: now)
+            : BandStudy.queue(system, lang: band.lang, band: band.rank, corpus, state, now: now, freq: frequency(system), heldOut: StudyConfig.heldOut(system.targets))
     }
 
     func finishStudyStep(_ system: LangSystem) {
@@ -286,7 +291,9 @@ struct StudyView: View {
         if limited {
             ScrollView { DailyLimitCard(place: "lesson").padding(PL.Space.s4).frame(maxWidth: 520) }.frame(maxWidth: .infinity)
         } else if queue.isEmpty {
-            if band != nil {
+            if band?.holiday == true {
+                StateMessage(title: "Nothing due", detail: "No holiday words are ready to study.", retry: nil)
+            } else if band != nil {
                 StateMessage(title: "Nothing due", detail: "No words from this band are ready to study.", retry: nil)
             } else {
                 StateMessage(title: "Nothing due", detail: "You have met today's new words in every language of this set. Come back tomorrow.", retry: nil)
@@ -339,6 +346,7 @@ struct StudyView: View {
                                 endInput()
                                 Beta.shared.studyEnded("lang:\(system.targets.joined(separator: ","))", graded: graded, correct: correct)
                                 FirstLesson.mark(graded: graded)
+                                if let band, band.holiday { TodayPlanStore.shared.finish(TodayActivity.holiday(band.lang).id) }
                             }
                         Text("Session done").font(PL.script(30, .bold))
                         SessionTally(correct: correct, graded: graded, met: met, xp: Int(state.xp - xpStart), streak: langStreak(store))
@@ -358,7 +366,7 @@ struct StudyView: View {
                         }
                         Button("Next lesson") {
                             let now = Date().timeIntervalSince1970 * 1000
-                            let planned = band.map { BandStudy.queue(system, lang: $0.lang, band: $0.rank, corpus, state, now: now, freq: frequency(system), heldOut: StudyConfig.heldOut(system.targets)) }
+                            let planned = band.map { bandQueue($0, system, corpus, state, now: now) }
                                 ?? SessionMix.session(system, corpus, state, now: now, freq: frequency(system), writing: WritingMode.queue(system, state, now: now, corpus: corpus), heritage: HeritageMode.on(systemId))
                             self.queue = budgeted(InputExperiment.withoutHeldOut(planned, corpus: corpus, sets: StudyConfig.heldOut(system.targets)), state, now: now)
                             tally = SoundTally()

@@ -81,7 +81,8 @@ public enum TranslateEngine {
             }
             guard let lex = shelf.lexicon(t) else { continue }
             let pivots = source == "en" ? [head] + english : english
-            if let w = pivots.lazy.map({ lex.words(forEnglish: $0) }).first(where: { !$0.isEmpty }) {
+            let curated = pivots.lazy.map { lex.words(forEnglish: $0) }.first { !$0.isEmpty }
+            if let w = curated ?? pivots.lazy.map({ lex.words(forEnglish: $0, fromSenses: true) }).first(where: { !$0.isEmpty }) {
                 rows[t] = w.prefix(2).joined(separator: ", ")
             }
         }

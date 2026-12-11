@@ -295,7 +295,7 @@ def run_baseline(name, entries, n, permutations):
 
 
 def run(data=None, label=None, n=BOOTSTRAPS, permutations=PERMUTATIONS):
-    entries = claims.entries()
+    entries = [e for e in claims.entries() if e["batch"] == BATCH]
     if data is None:
         baselines = {name: run_baseline(name, entries, n, permutations) for name in BASELINES}
         lead = baselines[PRIMARY]

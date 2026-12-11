@@ -11,7 +11,7 @@ Five constants shape the frontier and the solvability score. Each was set by han
 
 ## Data
 
-The committed neighbour file on `dev` holds 5,209 rows with Lean theorems left off, 1,694 of them solved. The shipped rule gives tau 0.762, 4,128 inside and 1,081 outside. The Python port in `thresholds.py` matches `buildFrontier` on tau, on all four zone counts and on both top-20 lists. The README still quotes the 2026-10-06 build: 5,080 rows, 1,621 solved, tau 0.781. Later merges added rows, and tau moved 0.019 with them.
+The committed neighbour file on `dev` holds 6,908 rows with Lean theorems left off, 2,560 of them solved. The shipped rule gives tau 0.791, 2,980 inside and 1,368 outside. The Python port in `thresholds.py` matches `buildFrontier` on tau, on all four zone counts and on both top-20 lists. The README still quotes the 2026-10-06 build: 5,080 rows, 1,621 solved, tau 0.781. Later merges added rows, and tau moved 0.019 with them.
 
 Embeddings are `BAAI/bge-small-en-v1.5` at the pinned revision, read from the cache that `build.sh` fills. The top similarity of every row agrees with the committed neighbour file to 0.0015.
 

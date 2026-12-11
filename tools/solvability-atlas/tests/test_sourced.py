@@ -301,7 +301,7 @@ def test_posed_evidence_column_is_present_and_filled_where_posed_came_from_a_lis
     assert by_id["fc-millennium-riemannhypothesis-riemannhypothesis"]["posed"] == "1859"
     assert by_id["wp-why-do-we-dream"]["posed"] == "2005"
     erdos = [r for r in data if r["id"].startswith("fc-erdosproblems") and r["posed_evidence"].startswith("formal-conjectures text")]
-    assert len(erdos) == 20
+    assert len(erdos) == 32
     assert all(r["posed"] for r in erdos)
 
 
