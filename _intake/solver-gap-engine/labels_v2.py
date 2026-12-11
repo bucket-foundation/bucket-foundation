@@ -176,7 +176,7 @@ def main():
         if table is None:
             print(f"no Nexus snapshot before {a.cutoff}")
             return
-        write_tsv(pathlib.Path(a.out) / "nexus_attempts.tsv", table, NEXUS_FIELDS)
+        write_tsv(pathlib.Path(a.out) / "nexus_attempts.tsv", sorted(table, key=lambda r: (r["source"], r["key"])), NEXUS_FIELDS)
         joined = [{"id": r["id"], **nexus_join(r["file"], r["name"], table)} for r in state.values() if r["removed"] == ""]
         write_tsv(pathlib.Path(a.out) / "nexus_join.tsv", [j for j in joined if j["nexus_problem_attempted"]], ["id", "nexus_attempted", "nexus_solved", "nexus_failed", "nexus_problem_attempted", "nexus_problem_solved"])
         print(f"nexus rows {len(table)} joined declarations {sum(j['nexus_problem_attempted'] for j in joined)} exact {sum(j['nexus_attempted'] for j in joined)}")
