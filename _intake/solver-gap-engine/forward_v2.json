@@ -1,0 +1,65 @@
+{
+ "start_commit": "e04cc601",
+ "end_commit": "17acd0f2",
+ "n": 1410,
+ "solved_later": 172,
+ "files": 844,
+ "flag_share": {
+  "finite_checkable": 0.109,
+  "counterexample_shaped": 0.147
+ },
+ "single_feature_auc": {
+  "finite_checkable": 0.478,
+  "counterexample_shaped": 0.499,
+  "same_file_reach": 0.555,
+  "file_flips_90d": 0.538,
+  "age_days": 0.43,
+  "nexus_attempted": 0.484,
+  "nexus_failed": 0.484,
+  "nexus_problem_attempted": 0.472,
+  "nexus_problem_solved": 0.5,
+  "same_file_reach_within_file": 0.422
+ },
+ "models": [
+  {
+   "features": "base",
+   "model": "logistic",
+   "grouped_auc": 0.604,
+   "grouped_ci95": [
+    0.563,
+    0.642
+   ],
+   "within_file_auc": 0.721
+  },
+  {
+   "features": "base",
+   "model": "boosting",
+   "grouped_auc": 0.531,
+   "grouped_ci95": [
+    0.486,
+    0.573
+   ],
+   "within_file_auc": 0.632
+  },
+  {
+   "features": "base+v2",
+   "model": "logistic",
+   "grouped_auc": 0.604,
+   "grouped_ci95": [
+    0.557,
+    0.648
+   ],
+   "within_file_auc": 0.698
+  },
+  {
+   "features": "base+v2",
+   "model": "boosting",
+   "grouped_auc": 0.543,
+   "grouped_ci95": [
+    0.499,
+    0.585
+   ],
+   "within_file_auc": 0.597
+  }
+ ]
+}
