@@ -5,7 +5,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-from backtest import MODEL, auc, commit_before, git, interval, stratified_auc
+from backtest import MODEL, auc, commit_before, git, stratified_auc
 from lean_features import NAMES as LEAN, lean_vector, statements
 from labels_v2 import counterexample_shaped, finite_checkable
 
@@ -38,12 +38,30 @@ def file_flips(labels, start, end):
     return c
 
 
+def file_interval(p, y, files, rng, n=1000):
+    groups = collections.defaultdict(list)
+    for k, f in enumerate(files):
+        groups[f].append(k)
+    keys = list(groups)
+    vals = []
+    for _ in range(n):
+        idx = np.concatenate([groups[keys[j]] for j in rng.integers(0, len(keys), len(keys))])
+        v = auc(p[idx], y[idx])
+        if v is not None:
+            vals.append(v)
+    return [round(float(np.percentile(vals, 2.5)), 3), round(float(np.percentile(vals, 97.5)), 3)]
+
+
+def nexus_usable(meta, start):
+    return bool(meta.get("nexus_date")) and meta.get("cutoff") == start and meta["nexus_date"] < start and meta["mapping_date"] < start
+
+
 def within_and_grouped(name, make, x, y, files, folds=5):
     p = np.zeros(len(y))
     for tr, te in GroupKFold(folds).split(x, y, files):
         p[te] = make().fit(x[tr], y[tr]).predict_proba(x[te])[:, 1]
     rng = np.random.default_rng(0)
-    return {"model": name, "grouped_auc": round(auc(p, y), 3), "grouped_ci95": interval(p, y, rng, 1000), "within_file_auc": round(stratified_auc(p, y, files), 3)}, p
+    return {"model": name, "grouped_auc": round(auc(p, y), 3), "grouped_ci95_file_bootstrap": file_interval(p, y, files, rng), "within_file_auc": round(stratified_auc(p, y, files), 3)}, p
 
 
 def logistic():
@@ -95,14 +113,20 @@ def main():
     ap.add_argument("--head", default="9ddd4a3d")
     ap.add_argument("--labels", default=str(pathlib.Path(__file__).parent / "fc_labels.tsv"))
     ap.add_argument("--nexus", default=str(pathlib.Path(__file__).parent / "nexus_join.tsv"))
+    ap.add_argument("--nexus-meta", default=str(pathlib.Path(__file__).parent / "nexus_asof.json"))
     ap.add_argument("--out", default=str(pathlib.Path(__file__).parent / "forward_v2.json"))
     a = ap.parse_args()
     ca, cb = commit_before(a.repo, a.start, a.head), commit_before(a.repo, a.end, a.head)
     model = SentenceTransformer(MODEL, device="cpu")
     embed = lambda t: model.encode(t, batch_size=64, normalize_embeddings=True, show_progress_bar=False)
-    nexus = {r["id"]: r for r in read_tsv(a.nexus)}
+    meta = json.load(open(a.nexus_meta)) if pathlib.Path(a.nexus_meta).exists() else {}
+    dated = nexus_usable(meta, a.start)
+    nexus = {r["id"]: r for r in read_tsv(a.nexus)} if dated else {}
     base, v2, y, files = build(a.repo, ca, cb, read_tsv(a.labels), nexus, embed)
     names = ["finite_checkable", "counterexample_shaped", "same_file_reach", "file_flips_90d", "age_days"] + NEXUS
+    if not dated:
+        v2 = v2[:, :5]
+        names = names[:5]
     single = {n: round(auc(v2[:, k], y), 3) for k, n in enumerate(names) if v2[:, k].std() > 0}
     single["same_file_reach_within_file"] = round(stratified_auc(v2[:, 2], y, files), 3)
     results = []
@@ -112,7 +136,11 @@ def main():
             results.append({"features": fname, **r})
     res = {"start_commit": ca[:8], "end_commit": cb[:8], "n": int(len(y)), "solved_later": int(y.sum()), "files": len(set(files)),
            "flag_share": {"finite_checkable": round(float(v2[:, 0].mean()), 3), "counterexample_shaped": round(float(v2[:, 1].mean()), 3)},
-           "single_feature_auc": single, "models": results}
+           "single_feature_auc": single,
+           "nexus": {"used": dated, "asof": meta, "status": "dated snapshot before start" if dated else "exploratory, dropped from forward test"},
+           "limits": ["flip dates come from first-parent commit dates on main, so a flip merged later than authored is dated at its merge",
+                      "within_file_auc averages only files holding both outcomes",
+                      "confidence intervals resample files"], "models": results}
     json.dump(res, open(a.out, "w"), indent=1)
     print(json.dumps(res, indent=1))
 

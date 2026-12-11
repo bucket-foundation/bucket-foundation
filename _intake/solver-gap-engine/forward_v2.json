@@ -20,14 +20,30 @@
   "nexus_problem_solved": 0.5,
   "same_file_reach_within_file": 0.422
  },
+ "nexus": {
+  "used": true,
+  "asof": {
+   "cutoff": "2026-09-30",
+   "nexus_commit": "0647711a",
+   "nexus_date": "2026-06-05",
+   "mapping_commit": "67338a15",
+   "mapping_date": "2026-05-20"
+  },
+  "status": "dated snapshot before start"
+ },
+ "limits": [
+  "flip dates come from first-parent commit dates on main, so a flip merged later than authored is dated at its merge",
+  "within_file_auc averages only files holding both outcomes",
+  "confidence intervals resample files"
+ ],
  "models": [
   {
    "features": "base",
    "model": "logistic",
    "grouped_auc": 0.604,
-   "grouped_ci95": [
-    0.563,
-    0.642
+   "grouped_ci95_file_bootstrap": [
+    0.55,
+    0.653
    ],
    "within_file_auc": 0.721
   },
@@ -35,9 +51,9 @@
    "features": "base",
    "model": "boosting",
    "grouped_auc": 0.531,
-   "grouped_ci95": [
-    0.486,
-    0.573
+   "grouped_ci95_file_bootstrap": [
+    0.478,
+    0.588
    ],
    "within_file_auc": 0.632
   },
@@ -45,9 +61,9 @@
    "features": "base+v2",
    "model": "logistic",
    "grouped_auc": 0.604,
-   "grouped_ci95": [
-    0.557,
-    0.648
+   "grouped_ci95_file_bootstrap": [
+    0.539,
+    0.67
    ],
    "within_file_auc": 0.698
   },
@@ -55,9 +71,9 @@
    "features": "base+v2",
    "model": "boosting",
    "grouped_auc": 0.543,
-   "grouped_ci95": [
-    0.499,
-    0.585
+   "grouped_ci95_file_bootstrap": [
+    0.496,
+    0.598
    ],
    "within_file_auc": 0.597
   }

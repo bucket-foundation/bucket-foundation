@@ -1,5 +1,6 @@
 import argparse, csv, pathlib, re, subprocess
-from backtest import PAT, ROOT, git
+import json
+from backtest import PAT, ROOT, commit_before, git
 from lean_features import binder_types, quantifier_trace, split_binders, ASYMPTOTIC
 
 FIELDS = ["id", "file", "name", "added", "first_status", "solved", "reopened", "removed", "status_at_head"]
@@ -22,7 +23,7 @@ def advance(state, date, rel, found):
             state[key] = row = {"id": key, "file": rel, "name": name, "added": date, "first_status": st, "solved": "", "reopened": "", "removed": "", "status_at_head": st}
         elif row["status_at_head"] == "open" and st == "solved" and not row["solved"]:
             row["solved"] = date
-        elif row["status_at_head"] == "solved" and st == "open" and row["first_status"] == "open" and row["solved"]:
+        elif row["solved"] and st == "open":
             row["reopened"] = date
         row["status_at_head"] = st
         seen.discard(key)
@@ -88,11 +89,11 @@ def counterexample_shaped(stmt):
     return bool(trace) and set(trace) == {"A"}
 
 
-def nexus_rows(nexus_repo, mapping_text):
-    root = pathlib.Path(nexus_repo)
+def nexus_rows(attempted_text, paths, mapping_text):
     rows = {}
-    attempted = [l.strip() for l in (root / "erdos_problems_attempted.txt").read_text().splitlines() if l.strip()]
-    solved = {p.stem for p in (root / "APNOutputs" / "ErdosProblems").glob("*.lean")}
+    attempted = [l.strip() for l in attempted_text.splitlines() if l.strip()]
+    stems = lambda sub: {str(pathlib.PurePath(p).relative_to(f"APNOutputs/{sub}").with_suffix("")): p for p in paths if p.startswith(f"APNOutputs/{sub}/") and p.endswith(".lean")}
+    solved = set(stems("ErdosProblems"))
     for k in sorted(set(attempted) | solved):
         rows[("erdos", k)] = {"source": "erdos", "key": k, "attempted": 1, "solved": int(k in solved)}
     number = {}
@@ -102,16 +103,28 @@ def nexus_rows(nexus_repo, mapping_text):
             number[parts[0]] = parts[1].split("_")[0].lstrip("0") or "0"
     for n in set(number.values()):
         rows[("oeis", n)] = {"source": "oeis", "key": n, "attempted": 1, "solved": 0}
-    for p in (root / "APNOutputs" / "OEIS").glob("*.lean"):
-        n = number.get(p.stem) or str(int(re.search(r"(\d+)", p.stem)[1]))
+    for stem in stems("OEIS"):
+        n = number.get(stem) or str(int(re.search(r"(\d+)", stem)[1]))
         rows.setdefault(("oeis", n), {"source": "oeis", "key": n, "attempted": 1, "solved": 0})["solved"] = 1
     for sub in ("StacksProject", "AICollaborator"):
-        for p in (root / "APNOutputs" / sub).rglob("*.lean"):
-            k = str(p.relative_to(root / "APNOutputs" / sub).with_suffix(""))
+        for k in stems(sub):
             rows[(sub.lower(), k)] = {"source": sub.lower(), "key": k, "attempted": 1, "solved": 1}
     for r in rows.values():
         r["failed"] = r["attempted"] - r["solved"]
     return list(rows.values())
+
+
+def nexus_asof(nexus_repo, fc_repo, cutoff):
+    nc = commit_before(nexus_repo, cutoff, "HEAD")
+    mc = commit_before(fc_repo, cutoff, "auto_oeis")
+    if not nc or not mc:
+        return None, {"nexus_commit": nc, "mapping_commit": mc}
+    paths = git(nexus_repo, "ls-tree", "-r", "--name-only", nc).decode().split("\n")
+    attempted = git(nexus_repo, "show", f"{nc}:erdos_problems_attempted.txt").decode()
+    mapping = git(fc_repo, "show", f"{mc}:FormalConjectures/OEIS/Auto/THEOREM_MAPPING.txt").decode()
+    meta = {"cutoff": cutoff, "nexus_commit": nc[:8], "nexus_date": git(nexus_repo, "show", "-s", "--format=%cs", nc).decode().strip(),
+            "mapping_commit": mc[:8], "mapping_date": git(fc_repo, "show", "-s", "--format=%cs", mc).decode().strip()}
+    return nexus_rows(attempted, paths, mapping), meta
 
 
 def problem_of(name):
@@ -150,6 +163,7 @@ def main():
     ap.add_argument("--repo", required=True)
     ap.add_argument("--head", default="HEAD")
     ap.add_argument("--nexus")
+    ap.add_argument("--cutoff", default="2026-09-30")
     ap.add_argument("--out", default=str(pathlib.Path(__file__).parent))
     a = ap.parse_args()
     state = history(a.repo, a.head)
@@ -157,8 +171,11 @@ def main():
     flips = sum(1 for r in state.values() if r["solved"])
     print(f"declarations {len(state)} flipped_to_solved {flips}")
     if a.nexus:
-        mapping = git(a.repo, "show", "auto_oeis:FormalConjectures/OEIS/Auto/THEOREM_MAPPING.txt").decode()
-        table = nexus_rows(a.nexus, mapping)
+        table, meta = nexus_asof(a.nexus, a.repo, a.cutoff)
+        json.dump(meta, open(pathlib.Path(a.out) / "nexus_asof.json", "w"), indent=1)
+        if table is None:
+            print(f"no Nexus snapshot before {a.cutoff}")
+            return
         write_tsv(pathlib.Path(a.out) / "nexus_attempts.tsv", table, NEXUS_FIELDS)
         joined = [{"id": r["id"], **nexus_join(r["file"], r["name"], table)} for r in state.values() if r["removed"] == ""]
         write_tsv(pathlib.Path(a.out) / "nexus_join.tsv", [j for j in joined if j["nexus_problem_attempted"]], ["id", "nexus_attempted", "nexus_solved", "nexus_failed", "nexus_problem_attempted", "nexus_problem_solved"])
